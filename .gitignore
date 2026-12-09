@@ -1,0 +1,27 @@
+# Datos descargados y derivados: se regeneran con `just datos` y `just interim` (PLAN.md §5.1)
+/data/raw/
+/data/interim/
+/data/processed/
+/models/
+*.zip
+
+# Entorno de Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+# Material de terceros que no redistribuimos
+/notas_curso/
+/Location-Recommendation-System-for-Opening-a-New-Coffee-Shop*.pdf
+
+# Secretos: la sal que cifra el id de la auditoría (PLAN.md §7.4)
+.env
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

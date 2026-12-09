@@ -1,0 +1,752 @@
+% referencias.bib — fuente única de las referencias del proyecto (APA 7 vía pandoc citeproc).
+%
+% Reglas (FUENTES.md §1):
+%   - Cada entrada se verificó antes de agregarse: DOI resuelto en doi.org, metadatos del archivo
+%     descargado o página oficial consultada. El campo `note` dice cómo, cuando no hay DOI.
+%   - Títulos en inglés en "sentence case" (APA): pandoc no cambia mayúsculas.
+%   - Autor corporativo entre llaves dobles. INEGI se cita como "INEGI", que es la forma que
+%     piden sus Términos de Libre Uso ("Fuente: INEGI, <producto>").
+%   - Para páginas que cambian se usa `urldate` (fecha de consulta).
+%
+% Verificación: 2026-12-08.
+
+% ============================================================================
+% DATOS: INEGI — DENUE, Ciudad de México (entidad 09)
+% Título, fecha (Modified) e identificador tomados de metadatos/metadatos_denue.txt de cada zip.
+% ============================================================================
+
+@dataset{inegi_denue_2010,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2010: entidad 09},
+  date      = {2010},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2010/denue_09_2010_csv.zip},
+  note      = {Sin archivo de metadatos; año según la lista de descarga masiva del INEGI}
+}
+
+@dataset{inegi_denue_2015,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2015: entidad 09},
+  date      = {2015-02-25},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2015/denue_09_25022015_csv.zip},
+  note      = {Sin archivo de metadatos; fecha tomada del nombre del archivo}
+}
+
+@dataset{inegi_denue_2019_11,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11\_2019: entidad 09},
+  date      = {2019-11-14},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2019_11/denue_09_1119_csv.zip},
+  note      = {MEX-INEGI.EEC2.11-DENUE-2019}
+}
+
+@dataset{inegi_denue_2020_04,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 04\_2020: entidad 09},
+  date      = {2020-04-17},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2020_04/denue_09_0420_csv.zip},
+  note      = {MEX-INEGI.EEC2.04-DENUE-2020}
+}
+
+@dataset{inegi_denue_2020_11,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11\_2020: entidad 09},
+  date      = {2020-11-19},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2020_11/denue_09_1120_csv.zip},
+  note      = {MEX-INEGI.EEC2.11-DENUE-2020. Según sus metadatos, se actualizó con base en los resultados definitivos de los Censos Económicos 2019}
+}
+
+@dataset{inegi_denue_2024_11,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11\_2024: entidad 09},
+  date      = {2024-11-26},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2024_11/denue_09_1124_csv.zip},
+  note      = {MEX-INEGI.EEC2.11-DENUE-2024}
+}
+
+@dataset{inegi_denue_2025_05,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 05\_2025: entidad 09},
+  date      = {2025-05-22},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2025_05/denue_09_0525_csv.zip},
+  note      = {MEX-INEGI.EEC2.05-DENUE-2025}
+}
+
+@dataset{inegi_denue_2026_05,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 05\_2026: entidad 09},
+  date      = {2026-05-20},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/2026_05/denue_09_0526_csv.zip},
+  note      = {MEX-INEGI.EEC2.05-DENUE-2026}
+}
+
+@dataset{inegi_denue_2026_11,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11\_2026: entidad 09},
+  date      = {2026-11-25},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/masiva/denue/denue_09_csv.zip},
+  urldate   = {2026-12-08},
+  note      = {MEX-INEGI.EEC2.11-DENUE-2026. La URL apunta siempre a la edición vigente}
+}
+
+% ============================================================================
+% DATOS: INEGI — Censos
+% ============================================================================
+
+@dataset{inegi_ce2019,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Censos Económicos 2019. Información quinquenal, resultados definitivos, cifras definitivas: Ciudad de México},
+  date      = {2020-12-07},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/programas/ce/2019/Datosabiertos/ce2019_cdmx_csv.zip},
+  note      = {MEX-INEGI.EEC2.01-CE-2019. Año de referencia de las cifras: 2018}
+}
+
+@dataset{inegi_cpv2020_ageb,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2020. Datos oportunos: Ciudad de México},
+  date      = {2021-07-26},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/ageb_manzana/ageb_mza_urbana_09_cpv2020_csv.zip},
+  note      = {MEX-INEGI.ESD2.01-CPV-2020}
+}
+
+@dataset{inegi_cpv2010_ageb,
+  type      = {Conjunto de datos},
+  author    = {{INEGI}},
+  title     = {Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal},
+  date      = {2013-06-26},
+  publisher = {Instituto Nacional de Estadística y Geografía},
+  url       = {https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip},
+  note      = {MEX-INEGI.40.201.01-CPV-2010}
+}
+
+% ============================================================================
+% DOCUMENTOS DEL INEGI Y DEL SNIEG (título y fecha leídos del PDF o de la página)
+% ============================================================================
+
+@report{inegi_que_es_denue,
+  author      = {{INEGI}},
+  title       = {Directorio Estadístico Nacional de Unidades Económicas: ¿qué es el DENUE?},
+  date        = {2026-11},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/app/denue/doc/que_es_el_denue.pdf}
+}
+
+@report{inegi_comunicado_denue_2025_05,
+  author      = {{INEGI}},
+  title       = {Directorio Estadístico Nacional de Unidades Económicas (DENUE) Interactivo 05/2025},
+  type        = {Comunicado de prensa 61/25},
+  date        = {2025-05-22},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/denue/denue2025_05.pdf}
+}
+
+@online{inegi_descarga_masiva,
+  author  = {{INEGI}},
+  title   = {Descarga masiva},
+  url     = {https://www.inegi.org.mx/app/descarga/?ti=6},
+  urldate = {2026-12-08}
+}
+
+@online{inegi_inpc,
+  author  = {{INEGI}},
+  title   = {Índice Nacional de Precios al Consumidor (INPC). Base segunda quincena de julio de 2018},
+  url     = {https://www.inegi.org.mx/temas/inpc/},
+  urldate = {2026-12-08}
+}
+
+@report{inegi_saic_ce2024,
+  author      = {{INEGI}},
+  title       = {Sistema Automatizado de Información Censal (SAIC). Censos Económicos 2024: documento metodológico},
+  date        = {2025},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/app/saic/saic_historico_metodologico_ce2024.pdf}
+}
+
+@report{inegi_edn2020,
+  author      = {{INEGI}},
+  title       = {Estudio sobre la Demografía de los Negocios 2020: primer conjunto de resultados},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/programas/dn/2020/doc/EDN2020Pres.pdf},
+  urldate     = {2026-12-08},
+  note        = {El PDF no trae fecha de publicación}
+}
+
+@report{inegi_edn2021,
+  author      = {{INEGI}},
+  title       = {Estudio sobre la Demografía de los Negocios 2021: segundo conjunto de resultados},
+  date        = {2022-03},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/programas/dn/2021/doc/EDN2021_Pres2.pdf}
+}
+
+@report{inegi_edn2023_cuestionario,
+  author      = {{INEGI}},
+  title       = {Cuestionario único del Estudio sobre la Demografía de los Negocios, 2023},
+  date        = {2023},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/programas/dn/2023/doc/EDN2023Cuest.pdf}
+}
+
+@online{inegi_simulador_evn,
+  author  = {{INEGI}},
+  title   = {Simulador de la esperanza de vida de los negocios en México},
+  url     = {https://www.inegi.org.mx/temas/simuladorevnm/},
+  urldate = {2026-12-08}
+}
+
+@report{inegi_scian2023,
+  author      = {{INEGI}},
+  title       = {Estructura del Sistema de Clasificación Industrial de América del Norte, México SCIAN 2023},
+  date        = {2023},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/app/scian/estructura2023.pdf}
+}
+
+@report{inegi_scian2023_2018,
+  author      = {{INEGI}},
+  title       = {Tablas comparativas: SCIAN México 2023 – SCIAN México 2018},
+  date        = {2023},
+  institution = {Instituto Nacional de Estadística y Geografía},
+  url         = {https://www.inegi.org.mx/contenidos/app/scian/tablaxv.pdf}
+}
+
+@legislation{nt_renem2019,
+  author = {{INEGI}},
+  title  = {Norma Técnica para la incorporación y actualización de información en el Registro Estadístico de Negocios de México},
+  date   = {2019-08-27},
+  note   = {Diario Oficial de la Federación. Define la Clave Estadística Empresarial (CLEE)},
+  url    = {https://www.snieg.mx/Documentos/Normatividad/Vigente/nt_renem.pdf}
+}
+
+% ============================================================================
+% DATOS: Gobierno de la CDMX (metadatos de la API CKAN de datos.cdmx.gob.mx; licencia CC BY 4.0)
+% ============================================================================
+
+@dataset{semovi_metro,
+  type      = {Conjunto de datos},
+  author    = {{Secretaría de Movilidad de la Ciudad de México}},
+  title     = {Ubicación de líneas y estaciones del Sistema de Transporte Colectivo Metro},
+  date      = {2026-09-01},
+  publisher = {Portal de Datos Abiertos de la Ciudad de México},
+  url       = {https://datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro},
+  urldate   = {2026-12-08},
+  note      = {Licencia CC BY 4.0}
+}
+
+@dataset{semovi_metrobus,
+  type      = {Conjunto de datos},
+  author    = {{Secretaría de Movilidad de la Ciudad de México}},
+  title     = {Ubicación de líneas y estaciones del Metrobús},
+  date      = {2026-09-01},
+  publisher = {Portal de Datos Abiertos de la Ciudad de México},
+  url       = {https://datos.cdmx.gob.mx/dataset/geolocalizacion-metrobus},
+  urldate   = {2026-12-08},
+  note      = {Licencia CC BY 4.0}
+}
+
+@dataset{semovi_afluencia_metro,
+  type      = {Conjunto de datos},
+  author    = {{Secretaría de Movilidad de la Ciudad de México}},
+  title     = {Afluencia diaria del Metro CDMX},
+  date      = {2026-11-19},
+  publisher = {Portal de Datos Abiertos de la Ciudad de México},
+  url       = {https://datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx},
+  urldate   = {2026-12-08},
+  note      = {Licencia CC BY 4.0}
+}
+
+% ============================================================================
+% TASAS Y RIESGO (para la tasa de descuento, D4 / P5 de PLAN.md)
+% ============================================================================
+
+@online{banxico_tasas,
+  author  = {{Banco de México}},
+  title   = {Tasas de interés en el mercado de valores: resultados de la última subasta de valores gubernamentales},
+  date    = {2026-12-08},
+  url     = {https://www.banxico.org.mx/tipcamb/llenarTasasInteresAction.do?idioma=sp},
+  urldate = {2026-12-08},
+  note    = {Cetes a 364 días: 6.88\%; Udibonos a 3 años: 3.66\% (subasta del 08/12/2026)}
+}
+
+@report{banxico_encuesta_2026_11,
+  author      = {{Banco de México}},
+  title       = {Encuesta sobre las expectativas de los especialistas en economía del sector privado: noviembre de 2026},
+  date        = {2026-12-01},
+  institution = {Banco de México},
+  url         = {https://www.banxico.org.mx/publicaciones-y-prensa/encuestas-sobre-las-expectativas-de-los-especialis/%7BB513CE17-CDAB-AF7A-F415-24AE1870D2FA%7D.pdf}
+}
+
+@online{damodaran2026ctryprem,
+  author       = {Damodaran, Aswath},
+  title        = {Country default spreads and risk premiums},
+  date         = {2026-01-05},
+  organization = {NYU Stern School of Business},
+  url          = {https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html},
+  urldate      = {2026-12-08}
+}
+
+% ============================================================================
+% TRANSPORTE: fechas de apertura y cierre (prensa; buscar fuente oficial en la Fase 0)
+% ============================================================================
+
+@article{chilango2018l7,
+  author       = {{Redacción Chilango}},
+  title        = {Ya puedes usar la Línea 7 del Metrobús (parcialmente)},
+  journaltitle = {Chilango},
+  date         = {2018-02-28},
+  url          = {https://www.chilango.com/ciudad/arranca-la-linea-7-del-metrobus/}
+}
+
+@article{eluniversal2021l5,
+  author       = {{Redacción El Universal}},
+  title        = {Metrobús. Ampliación de línea 5 dará servicio hasta Prepa 1, a partir del lunes},
+  journaltitle = {El Universal},
+  date         = {2021-05-01},
+  url          = {https://www.eluniversal.com.mx/metropoli/metrobus-ampliacion-de-linea-5-dara-servicio-hasta-prepa-1-partir-del-lunes/}
+}
+
+@article{paredes2023l12,
+  author       = {Paredes, Ariana},
+  title        = {Reabre la Línea 12: usuarios vuelven a usar las 9 estaciones del tramo subterráneo},
+  journaltitle = {El Universal},
+  date         = {2023-01-15},
+  url          = {https://www.eluniversal.com.mx/nacion/reabre-la-linea-12-usuarios-vuelven-usar-las-9-estaciones-del-tramo-subterraneo/}
+}
+
+@article{nmas2024l12,
+  author       = {{Redacción N+}},
+  title        = {Reabren tramo elevado de Línea 12 del Metro tras casi 3 años cerrado},
+  journaltitle = {N+},
+  date         = {2024-01-30},
+  url          = {https://www.nmas.com.mx/ciudad-de-mexico/linea-12-metro-reapertura-tramo-elevado-empieza-funcionar-hoy-30-de-enero-2024/}
+}
+
+% ============================================================================
+% LITERATURA Y MÉTODOS (DOI verificados en doi.org; sin DOI: página oficial de las actas)
+% ============================================================================
+
+@inproceedings{nguyen2025,
+  author    = {Nguyen, Huu-Khang and Nguyen, Trang T. D. and Pham, Phu and Nguyen, Loan T. T.},
+  title     = {Location recommendation system for opening a new coffee shop},
+  booktitle = {2025 RIVF International Conference on Computing and Communication Technologies (RIVF)},
+  date      = {2025},
+  pages     = {167--172},
+  publisher = {IEEE},
+  doi       = {10.1109/RIVF68649.2025.11365191}
+}
+
+@misc{caballero2026,
+  author       = {Caballero Ramírez, Saúl},
+  title        = {Minería de datos},
+  type         = {Notas del curso},
+  date         = {2026},
+  organization = {Instituto Tecnológico Autónomo de México},
+  url          = {https://nasaul.github.io/mineria_datos/},
+  note         = {Consultadas en el commit e13f708 del 2 de diciembre de 2026}
+}
+
+@report{chapman2000crispdm,
+  author      = {Chapman, Pete and Clinton, Julian and Kerber, Randy and Khabaza, Thomas and Reinartz, Thomas and Shearer, Colin and Wirth, Rüdiger},
+  title       = {CRISP-DM 1.0: Step-by-step data mining guide},
+  date        = {2000},
+  institution = {SPSS}
+}
+
+@book{james2023isl,
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert and Taylor, Jonathan},
+  title     = {An introduction to statistical learning: With applications in Python},
+  series    = {Springer Texts in Statistics},
+  date      = {2023},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-031-38747-0}
+}
+
+@book{hastie2009esl,
+  author    = {Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+  title     = {The elements of statistical learning},
+  edition   = {2},
+  series    = {Springer Series in Statistics},
+  date      = {2009},
+  publisher = {Springer},
+  doi       = {10.1007/978-0-387-84858-7}
+}
+
+@article{breiman2001,
+  author       = {Breiman, Leo},
+  title        = {Random forests},
+  journaltitle = {Machine Learning},
+  volume       = {45},
+  number       = {1},
+  pages        = {5--32},
+  date         = {2001},
+  doi          = {10.1023/A:1010933404324}
+}
+
+@inproceedings{chen2016xgboost,
+  author    = {Chen, Tianqi and Guestrin, Carlos},
+  title     = {XGBoost: A scalable tree boosting system},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {785--794},
+  date      = {2016},
+  publisher = {ACM},
+  doi       = {10.1145/2939672.2939785}
+}
+
+@inproceedings{ke2017lightgbm,
+  author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan},
+  title     = {LightGBM: A highly efficient gradient boosting decision tree},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  date      = {2017},
+  url       = {https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+}
+
+@inproceedings{akiba2019optuna,
+  author    = {Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori},
+  title     = {Optuna: A next-generation hyperparameter optimization framework},
+  booktitle = {Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining},
+  pages     = {2623--2631},
+  date      = {2019},
+  publisher = {ACM},
+  doi       = {10.1145/3292500.3330701}
+}
+
+@inproceedings{bergstra2011tpe,
+  author    = {Bergstra, James S. and Bardenet, Rémi and Bengio, Yoshua and Kégl, Balázs},
+  title     = {Algorithms for hyper-parameter optimization},
+  booktitle = {Advances in Neural Information Processing Systems 24 (NIPS 2011)},
+  date      = {2011},
+  url       = {https://papers.nips.cc/paper_files/paper/2011/hash/86e8f7ab32cfd12577bc2619bc635690-Abstract.html}
+}
+
+@article{pedregosa2011sklearn,
+  author       = {Pedregosa, Fabian and Varoquaux, Gaël and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, Édouard},
+  title        = {Scikit-learn: Machine learning in Python},
+  journaltitle = {Journal of Machine Learning Research},
+  volume       = {12},
+  number       = {85},
+  pages        = {2825--2830},
+  date         = {2011},
+  url          = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+@inproceedings{lundberg2017shap,
+  author    = {Lundberg, Scott M. and Lee, Su-In},
+  title     = {A unified approach to interpreting model predictions},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  date      = {2017},
+  url       = {https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}
+}
+
+@article{lundberg2020tree,
+  author       = {Lundberg, Scott M. and Erion, Gabriel and Chen, Hugh and DeGrave, Alex and Prutkin, Jordan M. and Nair, Bala and Katz, Ronit and Himmelfarb, Jonathan and Bansal, Nisha and Lee, Su-In},
+  title        = {From local explanations to global understanding with explainable AI for trees},
+  journaltitle = {Nature Machine Intelligence},
+  volume       = {2},
+  number       = {1},
+  pages        = {56--67},
+  date         = {2020},
+  doi          = {10.1038/s42256-019-0138-9}
+}
+
+@inproceedings{niculescu2005,
+  author    = {Niculescu-Mizil, Alexandru and Caruana, Rich},
+  title     = {Predicting good probabilities with supervised learning},
+  booktitle = {Proceedings of the 22nd International Conference on Machine Learning (ICML '05)},
+  pages     = {625--632},
+  date      = {2005},
+  publisher = {ACM},
+  doi       = {10.1145/1102351.1102430}
+}
+
+@inproceedings{zadrozny2002,
+  author    = {Zadrozny, Bianca and Elkan, Charles},
+  title     = {Transforming classifier scores into accurate multiclass probability estimates},
+  booktitle = {Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages     = {694--699},
+  date      = {2002},
+  publisher = {ACM},
+  doi       = {10.1145/775047.775151}
+}
+
+@inproceedings{guo2017calibration,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On calibration of modern neural networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {70},
+  pages     = {1321--1330},
+  date      = {2017},
+  url       = {https://proceedings.mlr.press/v70/guo17a.html}
+}
+
+@inproceedings{naeini2015,
+  author    = {Pakdaman Naeini, Mahdi and Cooper, Gregory and Hauskrecht, Milos},
+  title     = {Obtaining well calibrated probabilities using Bayesian binning},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {29},
+  number    = {1},
+  date      = {2015},
+  doi       = {10.1609/aaai.v29i1.9602}
+}
+
+@article{chernozhukov2018dml,
+  author       = {Chernozhukov, Victor and Chetverikov, Denis and Demirer, Mert and Duflo, Esther and Hansen, Christian and Newey, Whitney and Robins, James},
+  title        = {Double/debiased machine learning for treatment and structural parameters},
+  journaltitle = {The Econometrics Journal},
+  volume       = {21},
+  number       = {1},
+  pages        = {C1--C68},
+  date         = {2018},
+  doi          = {10.1111/ectj.12097}
+}
+
+@article{roberts2017cv,
+  author       = {Roberts, David R. and Bahn, Volker and Ciuti, Simone and Boyce, Mark S. and Elith, Jane and Guillera-Arroita, Gurutzeta and Hauenstein, Severin and Lahoz-Monfort, José J. and Schröder, Boris and Thuiller, Wilfried and Warton, David I. and Wintle, Brendan A. and Hartig, Florian and Dormann, Carsten F.},
+  title        = {Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure},
+  journaltitle = {Ecography},
+  volume       = {40},
+  number       = {8},
+  pages        = {913--929},
+  date         = {2017},
+  doi          = {10.1111/ecog.02881}
+}
+
+@article{meyer2021aoa,
+  author       = {Meyer, Hanna and Pebesma, Edzer},
+  title        = {Predicting into unknown space? Estimating the area of applicability of spatial prediction models},
+  journaltitle = {Methods in Ecology and Evolution},
+  volume       = {12},
+  number       = {9},
+  pages        = {1620--1633},
+  date         = {2021},
+  doi          = {10.1111/2041-210X.13650}
+}
+
+@article{cohen1960kappa,
+  author       = {Cohen, Jacob},
+  title        = {A coefficient of agreement for nominal scales},
+  journaltitle = {Educational and Psychological Measurement},
+  volume       = {20},
+  number       = {1},
+  pages        = {37--46},
+  date         = {1960},
+  doi          = {10.1177/001316446002000104}
+}
+
+@book{efron1994bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An introduction to the bootstrap},
+  date      = {1994},
+  publisher = {{Chapman and Hall/CRC}},
+  doi       = {10.1201/9780429246593}
+}
+
+@article{wilson1927,
+  author       = {Wilson, Edwin B.},
+  title        = {Probable inference, the law of succession, and statistical inference},
+  journaltitle = {Journal of the American Statistical Association},
+  volume       = {22},
+  number       = {158},
+  pages        = {209--212},
+  date         = {1927},
+  doi          = {10.1080/01621459.1927.10502953}
+}
+
+@article{simpson1951,
+  author       = {Simpson, E. H.},
+  title        = {The interpretation of interaction in contingency tables},
+  journaltitle = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  volume       = {13},
+  number       = {2},
+  pages        = {238--241},
+  date         = {1951},
+  doi          = {10.1111/j.2517-6161.1951.tb00088.x}
+}
+
+@article{rousseeuw1987,
+  author       = {Rousseeuw, Peter J.},
+  title        = {Silhouettes: A graphical aid to the interpretation and validation of cluster analysis},
+  journaltitle = {Journal of Computational and Applied Mathematics},
+  volume       = {20},
+  pages        = {53--65},
+  date         = {1987},
+  doi          = {10.1016/0377-0427(87)90125-7}
+}
+
+@article{davies1979,
+  author       = {Davies, David L. and Bouldin, Donald W.},
+  title        = {A cluster separation measure},
+  journaltitle = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume       = {PAMI-1},
+  number       = {2},
+  pages        = {224--227},
+  date         = {1979},
+  doi          = {10.1109/TPAMI.1979.4766909}
+}
+
+@thesis{yurdakul2018psi,
+  author      = {Yurdakul, Bilal},
+  title       = {Statistical properties of population stability index},
+  type        = {phdthesis},
+  institution = {Western Michigan University},
+  date        = {2018},
+  url         = {https://scholarworks.wmich.edu/dissertations/3208/}
+}
+
+@article{goodchild1980areal,
+  author       = {Goodchild, Michael F. and Lam, Nina Siu-Ngan},
+  title        = {Areal interpolation: A variant of the traditional spatial problem},
+  journaltitle = {Geo-Processing},
+  volume       = {1},
+  pages        = {297--312},
+  date         = {1980},
+  note         = {Sin DOI; datos confirmados en referencias de Springer y Crossref}
+}
+
+@article{mitchell2019modelcards,
+  author       = {Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
+  title        = {Model cards for model reporting},
+  journaltitle = {Proceedings of the Conference on Fairness, Accountability, and Transparency},
+  pages        = {220--229},
+  date         = {2019},
+  doi          = {10.1145/3287560.3287596}
+}
+
+@article{nosek2018prereg,
+  author       = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  title        = {The preregistration revolution},
+  journaltitle = {Proceedings of the National Academy of Sciences},
+  volume       = {115},
+  number       = {11},
+  pages        = {2600--2606},
+  date         = {2018},
+  doi          = {10.1073/pnas.1708274114}
+}
+
+@article{bohannon1997,
+  author       = {Bohannon, Richard W.},
+  title        = {Comfortable and maximum walking speed of adults aged 20–79 years: Reference values and determinants},
+  journaltitle = {Age and Ageing},
+  volume       = {26},
+  number       = {1},
+  pages        = {15--19},
+  date         = {1997},
+  doi          = {10.1093/ageing/26.1.15}
+}
+
+@online{h3_restable,
+  title        = {Tables of cell statistics across resolutions},
+  organization = {H3},
+  url          = {https://h3geo.org/docs/core-library/restable/},
+  urldate      = {2026-12-08}
+}
+
+% Software con artículo de referencia (las versiones exactas se agregan en la Fase 0 desde uv.lock)
+
+@article{harris2020numpy,
+  author       = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, Stéfan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and Wieser, Eric and Taylor, Julian and Berg, Sebastian and Smith, Nathaniel J. and Kern, Robert and Picus, Matti and Hoyer, Stephan and van Kerkwijk, Marten H. and Brett, Matthew and Haldane, Allan and del Río, Jaime Fernández and Wiebe, Mark and Peterson, Pearu and Gérard-Marchant, Pierre and Sheppard, Kevin and Reddy, Tyler and Weckesser, Warren and Abbasi, Hameer and Gohlke, Christoph and Oliphant, Travis E.},
+  title        = {Array programming with NumPy},
+  journaltitle = {Nature},
+  volume       = {585},
+  number       = {7825},
+  pages        = {357--362},
+  date         = {2020},
+  doi          = {10.1038/s41586-020-2649-2}
+}
+
+@inproceedings{mckinney2010pandas,
+  author    = {McKinney, Wes},
+  title     = {Data structures for statistical computing in Python},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  pages     = {56--61},
+  date      = {2010},
+  doi       = {10.25080/Majora-92bf1922-00a}
+}
+
+@article{hunter2007matplotlib,
+  author       = {Hunter, John D.},
+  title        = {Matplotlib: A 2D graphics environment},
+  journaltitle = {Computing in Science \& Engineering},
+  volume       = {9},
+  number       = {3},
+  pages        = {90--95},
+  date         = {2007},
+  doi          = {10.1109/MCSE.2007.55}
+}
+
+% ============================================================================
+% NORMAS, TÉRMINOS Y HERRAMIENTAS
+% ============================================================================
+
+@legislation{lfpdppp2025,
+  title = {Ley Federal de Protección de Datos Personales en Posesión de los Particulares},
+  date  = {2025-03-20},
+  note  = {Diario Oficial de la Federación, 20 de marzo de 2025; última reforma publicada en el DOF el 14 de noviembre de 2025},
+  url   = {https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf}
+}
+
+@online{inegi_terminos,
+  author  = {{INEGI}},
+  title   = {Términos de libre uso de la información del INEGI},
+  url     = {https://www.inegi.org.mx/inegi/terminos.html},
+  urldate = {2026-12-08}
+}
+
+@online{google_terminos_maps,
+  author  = {{Google}},
+  title   = {Condiciones del servicio adicionales de Google Maps o Google Earth},
+  url     = {https://www.google.com/intl/es-419_mx/help/terms_maps/},
+  urldate = {2026-12-08}
+}
+
+@online{osm_copyright,
+  author  = {{OpenStreetMap Foundation}},
+  title   = {Copyright and license},
+  url     = {https://www.openstreetmap.org/copyright},
+  urldate = {2026-12-08}
+}
+
+@online{github_pages,
+  author  = {{GitHub}},
+  title   = {What is GitHub Pages?},
+  url     = {https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages},
+  urldate = {2026-12-08}
+}
+
+@online{github_student_pack,
+  author  = {{GitHub}},
+  title   = {GitHub Student Developer Pack},
+  url     = {https://education.github.com/pack},
+  urldate = {2026-12-08}
+}
+
+@software{anthropic2026claude,
+  author  = {{Anthropic}},
+  title   = {Claude},
+  version = {Opus 5.5},
+  type    = {Modelo de lenguaje grande},
+  date    = {2026},
+  url     = {https://claude.ai},
+  note    = {Modelo de lenguaje grande. Uso documentado en bitacora/uso_ia.md}
+}
