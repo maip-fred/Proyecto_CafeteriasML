@@ -27,6 +27,29 @@ MODELS = RAIZ / "models"
 SEMILLA = 2026
 """Semilla global (regla 3 de la §1.4). Todo lo aleatorio la usa."""
 
+
+def variable_entorno(nombre: str, ruta_env: Path | None = None) -> str | None:
+    """Valor de una variable de la sesión o, si no está, de `.env` (nunca se imprime ni se sube).
+
+    `just` carga `.env` solo; esta función cubre los casos en que se corre `python -m` directo.
+
+    Args:
+        nombre: por ejemplo `CAFES_SAL` o `INEGI_TOKEN`.
+        ruta_env: el archivo `.env`; por omisión, el de la raíz del proyecto.
+
+    Returns:
+        El valor sin espacios en los extremos, o None si no existe o está vacío.
+    """
+    if os.environ.get(nombre, "").strip():
+        return os.environ[nombre].strip()
+    ruta_env = ruta_env or RAIZ / ".env"
+    if ruta_env.exists():
+        for linea in ruta_env.read_text(encoding="utf-8").splitlines():
+            if linea.startswith(f"{nombre}="):
+                return linea.split("=", 1)[1].strip() or None
+    return None
+
+
 CAFES_NIVEL = int(os.environ.get("CAFES_NIVEL", "1"))
 """Nivel del proyecto (PLAN.md §1.1): 1 = núcleo, 2 = nivel 2, 3 = nivel 3. `just datos` baja hasta este
 nivel, y los notebooks lo leen para decidir qué secciones de Nv2 y Nv3 corren."""

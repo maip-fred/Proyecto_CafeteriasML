@@ -16,6 +16,10 @@ setup:
 datos *args:
     uv run python -m cafes.descarga {{args}}
 
+# Baja el INPC con la API del INEGI (necesita INEGI_TOKEN en .env) a data/manual/inpc_mensual.csv
+inpc:
+    uv run python -m cafes.inpc
+
 # Revisa que cada archivo de data/raw coincida con su SHA-256 del manifest
 verificar:
     uv run python -m cafes.descarga --verificar

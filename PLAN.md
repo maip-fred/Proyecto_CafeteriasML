@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.11: revisión de coherencia de todo el repositorio tras D18–D21; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-08 (v1.12: Fase 1 cerrada; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0 y Gate 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -18,7 +18,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
-| 1 | Entendimiento del negocio | Nv1 | 🟡 En curso: todo listo salvo el INPC (pesos de 2024) | 2026-12-08 | — | — | `fase-1` |
+| 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-08 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ⬜ Pendiente | — | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
@@ -416,8 +416,10 @@ __pycache__/
 
 | Módulo | Responsabilidad | Funciones principales |
 |---|---|---|
-| `config.py` | Rutas, `SEMILLA`, ediciones, URL (incluida la de respaldo de la vigente), fechas t0, radios, constantes financieras base, `CAFES_NIVEL` | — |
+| `config.py` | Rutas, `SEMILLA`, ediciones, URL (incluida la de respaldo de la vigente), fechas t0, radios, constantes financieras base, `CAFES_NIVEL` | `variable_entorno()` |
 | `descarga.py` | Descargar sin repetir lo ya descargado; verificar que sea un zip; escribir `manifest.csv` con el SHA-256 | `descargar_todo()`, `verificar_manifest()` |
+| `inpc.py` | INPC mensual de la API del INEGI (serie 910392), sin imprimir la clave | `parsear_serie()`, `recortar()`, `bajar()`, `main()` |
+| `archivos.py` | Escritura de archivos publicados que nunca los cambia en silencio | `escribir_o_verificar()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
@@ -475,6 +477,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento |
 | `test_evaluacion.py` | ECE y PSI contra valores calculados a mano |
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
+| `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
 
 ### 5.5 Entorno
 
@@ -507,6 +510,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just datos` | Descarga todo, escribe `data/manifest.csv` y verifica los checksums. Si un archivo ya existe con el checksum correcto, no lo vuelve a bajar |
 | `just interim` | Armoniza el DENUE, el Censo y las estaciones a parquet |
 | `just verificar` | Revisa los SHA-256 de `data/raw` contra el manifest |
+| `just inpc` | Baja el INPC de la API del INEGI (necesita `INEGI_TOKEN` en `.env`) y escribe o comprueba `data/manual/inpc_mensual.csv`. Para replicar no hace falta: el CSV está en el repositorio |
 | `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
 | `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
 | `just nb <nombre>` | Ejecuta un notebook en su lugar (`jupyter nbconvert --execute --inplace`) |
@@ -559,7 +563,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] `descarga.py` con las fuentes de la §4 y sus URL en `config.py`.
     - Ediciones del DENUE: 2010, 2015, 11/2019, 04/2020, 11/2020, 11/2024, 05/2025, 05/2026 y la vigente, guardada como `2026_11`.
     - Verifica que cada archivo sea un zip de verdad.
-- [ ] Bajar el resto *(2026-12-08: Marco Geoestadístico 2020 y estaciones bajados; faltan el INPC, la afluencia y el Marco 2010, ver `data/README.md`)*:
+- [ ] Bajar el resto *(2026-12-08: Marco Geoestadístico 2020 y estaciones bajados; faltan la afluencia y el Marco 2010, ver `data/README.md`; el INPC se bajó en la Fase 1 con `just inpc`)*:
     - Censo 2020 y Censo 2010 por AGEB.
     - Marco Geoestadístico 2020, confirmando la versión, y el de 2010 [Nv2].
     - Estaciones de Metro y Metrobús en SHP.
@@ -812,7 +816,8 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 > - **Truncamiento:** no se calcula una versión ajustada, porque no sabemos la edad de cada cafetería en t0 (`fecha_alta` es la fecha de alta en el DENUE). El VE se declara **cota superior**; como orden de magnitud, con la supervivencia del primer año en los servicios (0.64, INEGI, boletín 087/15) el umbral sobre p subiría a 0.83.
 > - **Efecto mínimo detectable de N1:** 16.2 puntos con un test de 669 (80% de poder, bilateral); la meta de 10 puntos se detectaría con poder de 0.41. Con D21 (N1 unilateral, T0 y CV anidada) mejora: 14.4 puntos en N1, y T0 detecta un modelo moderado (AUC 0.58) con poder de 0.97 (`01_negocio.ipynb` §7.1).
 > - **Cordura:** I = $365 mil (pesos de 2018) cae en los rangos de dos sitios comerciales (de $120 mil a $600 mil; con mesas, de $300 mil a $450 mil), y algo debajo de otro (de $400 mil a $800 mil).
-> - **Falta:** el INPC para pasar a pesos de 2024 (`PENDIENTES.md`). No cambia t\*, los criterios ni el poder.
+> - **Pesos de 2024** con el INPC del INEGI (deflactor 1.3504): π = $245,911, I = $492,608, G = $932,196. t\*, los criterios y el poder no cambian.
+> - **Cerrada el 2026-12-08** (PR `fase-1-cierre`; entrada "Fase 1: entendimiento del negocio" en la bitácora).
 
 ### 8.1 Cliente, decisión, pregunta e impacto
 
@@ -847,7 +852,7 @@ No se suma el falso negativo como pérdida, para no contarlo dos veces; es la er
     - H020A son los propietarios y familiares sin remuneración. El personal no dependiente (I000A) **no** se imputa, porque su costo ya está en K000A.
     - **Por qué se imputa el trabajo no pagado:** sin ese ajuste, la "utilidad" incluye el sueldo que el dueño dejaría de ganar en otro trabajo, y el negocio parecería mejor de lo que es.
     - Preliminar: π ≈ $182,103 en pesos de 2018.
-- [ ] ⛔ **Deflactar** a pesos de 2024 con el INPC (promedio anual). Espera `data/manual/inpc_mensual.csv` (`PENDIENTES.md`); `finanzas.deflactor()` y el notebook ya lo aplican en cuanto existe. El año de referencia es 2018 para el CE 2019 y 2023 para el CE 2024.
+- [x] **Deflactar** a pesos de 2024 con el INPC (promedio anual). El año de referencia es 2018 para el CE 2019 y 2023 para el CE 2024. *Hecho el 2026-12-08:* serie 910392 de la API del INEGI (`just inpc`, `data/manual/inpc_mensual.csv`), comprobada contra los boletines de diciembre de 2018 y de 2024. Deflactor = 135.385 / 100.255 = **1.3504**. En pesos de 2024: π = $245,911, I = $492,608 y G = $932,196.
 - [x] **I, la inversión inicial:** activos fijos por unidad (Q000A) más un capital de trabajo de 2 meses de K000A.
     - Rango: de 0.5 a 2 veces la base.
     - Limitación: el acervo del censo es de negocios en marcha (ya depreciado), no de una inversión nueva.
@@ -1553,7 +1558,7 @@ Se reporta en `robustez.csv`:
 | Requisito | Evidencia | ✔ |
 |---|---|---|
 | F1: definición del problema | `01_negocio`, reporte §F1 | 🟡 `01_negocio` listo; falta el reporte |
-| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | 🟡 Calculados en `01_negocio` §6; falta el INPC (pesos de 2024) |
+| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | 🟡 Calculados en `01_negocio` §6, en pesos de 2024; falta el reporte |
 | F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | 🟡 Escritos; se congelan con el tag `preregistro` |
 | F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ⬜ |
 | F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ⬜ |
@@ -1657,6 +1662,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.12: **Fase 1 cerrada.** INPC de la API del INEGI (serie 910392; módulo `inpc.py`, receta `just inpc`), comprobado contra los boletines 7/25 y 004/19; el notebook `01` queda en pesos de 2024 (deflactor 1.3504). Nuevo módulo `archivos.py` (`escribir_o_verificar`, que ahora usan la auditoría y el INPC) y `config.variable_entorno()` | Cierre de la Fase 1 |
 | 2026-12-08 | v1.11: revisión de coherencia de todo el repositorio. La propuesta pasa a v2.3 (criterios y `just reproducir`), como pide la regla del encabezado del plan. Se cambian las menciones a `just todo` por `just reproducir`, se corrige `CAFES_NIVEL` (1, 2 o 3), y se aclara dónde se anotan las decisiones de la IA (§1.4.5). Se actualizan las tablas de módulos y pruebas, el checklist de la §16 y los avances que citaban ramas y PR cerrados. La sal se describe igual en todos los archivos (D20) | Pedido del equipo: que todo sea coherente con el plan |
 | 2026-12-08 | v1.10: criterios. D18 cambia: N2 se mide con los escenarios desfavorables de la tasa y el horizonte (la versión con la malla era imposible de cumplir) y la malla queda descriptiva. D19 confirmada. D21 (antes P6): T0, N1 unilateral, CV espacial anidada (§11.1) y tabla de lectura; el backtest B → A es la primera prioridad de Nv2. Simulación de poder en `finanzas.simular_poder` y en el notebook `01` §7.1 | Revisión de D18 y D19, y decisión de P6 por el equipo |
 | 2026-12-08 | v1.9: reproducibilidad. `just notebooks` y `just reproducir`; el notebook `02` ya no regenera la auditoría sin la sal; tablas deterministas en los notebooks; docstrings en todo el código y en las pruebas. Verificado en un clon limpio, sin `.env`: mismas tablas y misma cohorte (mismo SHA-256). D20 (la sal se publica al cerrar el Gate 0) y P6 (poder de N1). El PR #4 llevó a `main` el Gate 0 y la Fase 1 antes de sus cierres | El equipo pidió código documentado y 100% replicable (requisito del profesor) |

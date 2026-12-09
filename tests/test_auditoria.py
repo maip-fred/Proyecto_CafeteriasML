@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from cafes import auditoria
+from cafes import archivos, auditoria
 
 
 def _etiquetas(n_por_estrato):
@@ -101,10 +101,10 @@ def test_sin_sal_no_se_inventa_una(tmp_path, monkeypatch):
 def test_un_archivo_publicado_no_se_sobrescribe(tmp_path):
     ruta = tmp_path / "auditoria_enlace.csv"
     df = pd.DataFrame({"id_cifrado": ["0a1b", "ff00"], "y_id": [1, 0]})
-    assert auditoria.escribir_o_verificar(df, ruta) == "escrito"
-    assert auditoria.escribir_o_verificar(df.copy(), ruta) == "coincide"
+    assert archivos.escribir_o_verificar(df, ruta) == "escrito"
+    assert archivos.escribir_o_verificar(df.copy(), ruta) == "coincide"
     with pytest.raises(ValueError):
-        auditoria.escribir_o_verificar(df.assign(y_id=[0, 0]), ruta)
+        archivos.escribir_o_verificar(df.assign(y_id=[0, 0]), ruta)
     assert pd.read_csv(ruta)["y_id"].tolist() == [1, 0]
 
 

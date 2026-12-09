@@ -104,13 +104,13 @@ _(Lista final, con la regla de t0 verificada.)_
 |---|---|---|---|
 | Tasa de descuento | 10% real anual | 4% a 15% real | D4 (Banxico y Damodaran) |
 | Horizonte | 5 años | 3 y 7, con p_n = p5^(n/5) | D3 |
-| π, utilidad económica anual | $182,103 (pesos de 2018) | 0.5× a 2× | CE 2019, estrato 0–10 (D19) |
-| I, inversión inicial | $364,787 (pesos de 2018): activos fijos + 2 meses de gastos | 0.5× a 2× | CE 2019, estrato 0–10 (D19) |
-| G = π × FA(10%, 5) | $690,312 (FA = 3.7908) | según π, r y n | Propia |
+| π, utilidad económica anual | $245,911 en pesos de 2024 ($182,103 en pesos de 2018) | 0.5× a 2× | CE 2019, estrato 0–10 (D19), e INPC |
+| I, inversión inicial | $492,608 en pesos de 2024 ($364,787 en pesos de 2018): activos fijos + 2 meses de gastos | 0.5× a 2× | CE 2019, estrato 0–10 (D19), e INPC |
+| G = π × FA(10%, 5) | $932,196 en pesos de 2024 ($690,312 en pesos de 2018; FA = 3.7908) | según π, r y n | Propia |
 | R, recuperación al cerrar | 0 | 0 a 30% de I | Supuesto del equipo |
-| V5, valor residual | 0 | 0 a $155,799 (Q000A − 5·Q000B) | CE 2019 |
+| V5, valor residual | 0 | 0 a $210,390 en pesos de 2024 (Q000A − 5·Q000B) | CE 2019 |
 
-Los pesos de 2018 se pasan a pesos de 2024 con el INPC en cuanto se tenga la serie (`PENDIENTES.md`). El deflactor no cambia t\*, los criterios ni el poder. Detalle y fuentes: `reports/tablas/supuestos_financieros.csv`.
+Los pesos de 2018 se pasan a pesos de 2024 con el INPC del INEGI (serie 910392): promedio de 2024 entre promedio de 2018 = 135.385 / 100.255 = **1.3504** (`data/manual/inpc_mensual.csv`). El deflactor no cambia t\*, los criterios ni el poder. Detalle y fuentes: `reports/tablas/supuestos_financieros.csv`.
 
 **El VE es una cota superior:** por el truncamiento (la cohorte solo ve cafeterías que seguían abiertas en 2019), porque π es antes de impuestos y porque el acervo del censo ya está depreciado.
 

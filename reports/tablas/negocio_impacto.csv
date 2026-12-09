@@ -1,4 +1,4 @@
-delta_p,escenario,delta_ve_por_inversionista,aperturas_por_anio,impacto_anual
-0.05,la mitad de la meta de N1,34515.61843869194,669.0,23090948.73548491
-0.1,la meta de N1,69031.23687738388,669.0,46181897.47096982
-0.1624733134452903,efecto mínimo detectable (test del 20%),112157.33786695274,669.0,75033259.03299138
+delta_p,escenario,delta_ve_por_inversionista,aperturas_por_anio,impacto_anual,moneda
+0.05,la mitad de la meta de N1,46609.77621687973,669.0,31181940.289092537,pesos de 2024
+0.1,la meta de N1,93219.55243375945,669.0,62363880.578185074,pesos de 2024
+0.1441990080387136,"efecto mínimo detectable de N1 (test del 20%, unilateral)",134421.66990760964,669.0,89928097.16819085,pesos de 2024

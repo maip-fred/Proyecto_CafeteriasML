@@ -146,3 +146,20 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **La regla de dónde se anotan las decisiones de la IA** (§1.4.5), que no coincidía con lo que hacíamos.
     - **Tablas del plan.** Se pusieron al día las de módulos y pruebas y el checklist de la §16.
 - **Cómo lo verificamos:** con búsquedas de cada cifra, nombre o regla que cambió, en todos los archivos del repositorio. Las pruebas y el lint pasan, y el PDF de la propuesta se generó sin advertencias de citas.
+
+## 2026-12-08: cierre de la Fase 1 (INPC)
+
+- **Qué pedimos:** pasar las cifras a pesos de 2024 y cerrar la Fase 1.
+- **Qué hizo la IA:**
+    - Buscó una vía oficial para el INPC. La página de índices de precios del INEGI se quedó en julio de 2024, y el Banco de Indicadores no tiene el INPC. Con la clave gratuita que pidió el equipo, lo bajó de la API oficial.
+    - Agregó el módulo `inpc.py` y la receta `just inpc`. La clave vive en `.env` y nunca se imprime.
+    - Pasó el notebook `01` a pesos de 2024 (deflactor 1.3504) y escribió la entrada de la bitácora.
+- **Qué decidimos nosotros:** pedir la clave de la API en lugar de exportar a mano.
+- **Qué no hizo la IA, a propósito:** no usó la API interna de la calculadora del INEGI, que trae una clave incrustada en la página.
+- **Dónde se equivocó la IA:**
+    - Primero mandó al equipo a la página de índices de precios, que estaba desactualizada, y luego al Banco de Indicadores, que no tiene el INPC.
+    - Al pasar a pesos de 2024, la figura del valor esperado quedaba cortada, porque su eje estaba fijo. Ahora se ajusta a los datos.
+- **Cómo lo verificamos:**
+    - en el catálogo de la API, la serie 910392 es mensual y tiene base 2018 = 100;
+    - sus valores coinciden con los boletines del INEGI: diciembre de 2024 = 137.949, con 0.38% mensual y 4.21% anual; diciembre de 2018, con 0.70% mensual y 4.83% anual. Quedó como prueba con datos;
+    - volver a bajarla da exactamente el mismo archivo.
