@@ -54,9 +54,9 @@ formato:
     uv run ruff format .
     uv run ruff check --fix .
 
-# Ejecuta un notebook en su lugar (ej.: just nb 00_datos)
+# Ejecuta un notebook en su lugar (ej.: just nb 00_datos), sin guardar marcas de hora, para que dos corridas den el mismo archivo
 nb nombre:
-    uv run jupyter nbconvert --to notebook --execute --inplace notebooks/{{nombre}}.ipynb
+    uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.record_timing=False notebooks/{{nombre}}.ipynb
 
 # Ejecuta todos los notebooks en el orden en que dependen unos de otros (README, "Reproducir todo")
 notebooks:

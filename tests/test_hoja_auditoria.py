@@ -23,6 +23,8 @@ def _hoja():
                     "nombre_2020": f"CAFE {orden}",
                     "lat_2020": 19.4 + orden / 1000,
                     "lon_2020": -99.1,
+                    "direccion_2020": f"CALLE {orden} 10, COLONIA CENTRO",
+                    "en_plaza_o_mercado": "no",
                     "revision": rev,
                 }
             )
@@ -52,7 +54,8 @@ def test_un_archivo_por_revision_con_listas_y_enlaces(tmp_path):
     wb = load_workbook(tmp_path / "r1.xlsx")
     ws = wb["Revisiones"]
     assert [c.value for c in ws[1]] == hoja_auditoria.COLUMNAS
-    assert "map_action=pano" in ws.cell(row=2, column=6).hyperlink.target
+    sv = hoja_auditoria.COLUMNAS.index("street_view") + 1
+    assert "map_action=pano" in ws.cell(row=2, column=sv).hyperlink.target
     listas = [dv.formula1 for dv in ws.data_validations.dataValidation if dv.type == "list"]
     assert any("opera_mismo_negocio" in f for f in listas)
     assert "Instrucciones" in wb.sheetnames
@@ -111,6 +114,8 @@ def test_lee_filas_recortadas_como_las_exporta_google(tmp_path):
             "bbbbbbbbbbbbbbbb",
             1,
             "CAFE 2",
+            "CALLE 2",
+            "no",
             "Mapa",
             "Street View",
             "A",
@@ -141,3 +146,12 @@ def test_un_id_convertido_en_numero_es_error(tmp_path):
     wb.save(ruta)
     with pytest.raises(ValueError):
         hoja_auditoria.leer_excel(ruta)
+
+
+def test_la_direccion_lleva_enlace_de_busqueda(tmp_path):
+    ruta = tmp_path / "r1.xlsx"
+    hoja_auditoria.exportar(_hoja(), ruta, 1)
+    ws = load_workbook(ruta)["Revisiones"]
+    c = hoja_auditoria.COLUMNAS.index("direccion_2020") + 1
+    assert ws.cell(row=2, column=c).value == "CALLE 1 10, COLONIA CENTRO"
+    assert "query=CALLE+1+10" in ws.cell(row=2, column=c).hyperlink.target

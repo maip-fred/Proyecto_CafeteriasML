@@ -112,3 +112,58 @@ def test_cifrado_depende_de_la_sal():
     ids = pd.Series(["123", "456"])
     assert (auditoria.cifrar_id(ids, "a") != auditoria.cifrar_id(ids, "b")).all()
     assert auditoria.cifrar_id(ids, "a").str.len().eq(16).all()
+
+
+def test_la_direccion_va_con_su_cafeteria():
+    """Cada fila de la hoja lleva la dirección de su propia cafetería, aunque se reordene."""
+    et = _etiquetas({"E1": 300, "E2a": 50, "E2b": 50, "E3": 40, "E4": 400})
+    et["id"] = (np.arange(len(et)) + 1000).astype(str)  # texto, como en el DENUE armonizado
+    et["nom_estab"] = "CAFE " + et["id"].astype(str)
+    et["lat"], et["lon"] = 19.4, -99.1
+    m = auditoria.muestra_auditoria(et, semilla=3)
+    dirs = pd.DataFrame(
+        {"id": et["id"], "direccion": "CALLE " + et["id"].astype(str), "en_plaza_o_mercado": False}
+    )
+    _, hoja, _ = auditoria.archivos_auditoria(m, et, "sal-de-prueba", direcciones=dirs)
+    sufijo = hoja["nombre_2020"].str.removeprefix("CAFE ")
+    assert (hoja["direccion_2020"].str.removeprefix("CALLE ") == sufijo).all()
+    assert set(hoja["en_plaza_o_mercado"]) == {"no"}
+
+
+def test_armar_direccion():
+    from cafes import denue
+
+    fila = pd.Series(
+        {
+            "tipo_vial": "CALLE",
+            "nom_vial": "MORELOS",
+            "numero_ext": "12",
+            "letra_ext": "A",
+            "numero_int": "0",
+            "tipo_asent": "COLONIA",
+            "nomb_asent": "CENTRO",
+            "cod_postal": "06000",
+            "municipio": "Cuauhtémoc",
+            "tipocencom": "MERCADO",
+            "nom_cencom": "SAN JUAN",
+            "num_local": "45",
+        }
+    )
+    assert (
+        denue.armar_direccion(fila)
+        == "CALLE MORELOS 12A, COLONIA CENTRO, C.P. 06000, Cuauhtémoc, en MERCADO SAN JUAN, local 45"
+    )
+    assert (
+        denue.armar_direccion(pd.Series({"nom_vial": "REFORMA", "numero_ext": "SN"}))
+        == "REFORMA s/n"
+    )
+
+
+def test_si_falta_una_direccion_es_error():
+    et = _etiquetas({"E1": 300, "E2a": 50, "E2b": 50, "E3": 40, "E4": 400})
+    et["id"] = (np.arange(len(et)) + 1000).astype(str)
+    et["nom_estab"], et["lat"], et["lon"] = "CAFE", 19.4, -99.1
+    m = auditoria.muestra_auditoria(et, semilla=3)
+    dirs = pd.DataFrame({"id": [1000], "direccion": ["CALLE 1"], "en_plaza_o_mercado": [False]})
+    with pytest.raises(ValueError):
+        auditoria.archivos_auditoria(m, et, "sal-de-prueba", direcciones=dirs)

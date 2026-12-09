@@ -135,9 +135,19 @@ def muestra_auditoria(etiquetas: pd.DataFrame, semilla: int = config.SEMILLA) ->
 
 
 def archivos_auditoria(
-    muestra: pd.DataFrame, cohorte: pd.DataFrame, la_sal: str
+    muestra: pd.DataFrame,
+    cohorte: pd.DataFrame,
+    la_sal: str,
+    direcciones: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Arma los tres archivos de la auditoría.
+
+    Args:
+        muestra: la de `muestra_auditoria`.
+        cohorte: la cohorte A completa (con nombre y coordenadas de 2020).
+        la_sal: la sal de `CAFES_SAL`.
+        direcciones: opcional, la de `denue.direcciones("2020_11")`. Solo va a la hoja privada:
+            ayuda a encontrar el local cuando las coordenadas están corridas.
 
     Returns:
         - `etiquetas_pub`: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas (se publica).
@@ -169,7 +179,17 @@ def archivos_auditoria(
             "lat_2020": c["lat"].round(6).to_numpy(),
             "lon_2020": c["lon"].round(6).to_numpy(),
         }
-    ).sort_values("orden")
+    )
+    if direcciones is not None:  # antes de ordenar: las columnas siguen el orden de `muestra`
+        d = direcciones.assign(id=direcciones["id"].astype(str)).drop_duplicates("id")
+        d = d.set_index("id").reindex(muestra["id"].astype(str).to_numpy())
+        if d["direccion"].isna().any():  # una unión fallida no debe dejar la hoja sin direcciones
+            raise ValueError(f"Faltan direcciones de {int(d['direccion'].isna().sum())} casos")
+        casos["direccion_2020"] = d["direccion"].to_numpy()
+        casos["en_plaza_o_mercado"] = (
+            d["en_plaza_o_mercado"].map({True: "si", False: "no"}).to_numpy()
+        )
+    casos = casos.sort_values("orden")
     filas = []
     for _, f in casos.iterrows():
         for rev in (1, 2) if f["doble_revision"] else (1,):

@@ -173,4 +173,6 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Dónde se equivocó la IA:**
     - En la hoja del Gate 0, la segunda revisión de cada caso quedaba en la fila de junto a la primera, así que quien revisaba la segunda veía la primera. Por eso ahora hay dos archivos.
     - La tabla de columnas de la §7.4 del plan seguía poniendo el estrato y las etiquetas en el archivo de respuestas, contra la auditoría ciega. Ya se corrigió.
+    - Al cerrar la Fase 1 movió `escribir_o_verificar` de módulo y no actualizó el notebook `02`: con la sal, el notebook fallaba. Las pruebas no lo vieron porque el clon limpio corre sin la sal. Lo encontró al preparar el ensayo del Gate 0.
+    - La primera hoja no traía la dirección. Cuando Alfredo preguntó de dónde salían los datos, la IA comparó la hoja contra el DENUE original: nombres y coordenadas idénticos, pero 55 de los 200 puntos comparten coordenadas exactas con 3 o más negocios (puntos aproximados, muchos en mercados o plazas). Se agregaron la dirección del INEGI, con su enlace de búsqueda, y la marca de mercado o plaza.
 - **Cómo lo verificamos:** con pruebas automáticas que llenan un Excel como lo haría una persona, lo importan dos veces y comprueban que una respuesta ya capturada no se puede cambiar sin `--forzar`.

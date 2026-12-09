@@ -16,6 +16,7 @@ distinta de la ya capturada es un error (salvo con `--forzar`). Así se puede im
 
 import argparse
 import sys
+import urllib.parse
 from pathlib import Path
 
 import pandas as pd
@@ -36,6 +37,8 @@ COLUMNAS = [
     "id_cifrado",
     "revision",
     "nombre_2020",
+    "direccion_2020",
+    "en_plaza_o_mercado",
     "mapa",
     "street_view",
     "revisor",
@@ -54,6 +57,8 @@ ANCHOS = {
     "id_cifrado": 19,
     "revision": 9,
     "nombre_2020": 38,
+    "direccion_2020": 60,
+    "en_plaza_o_mercado": 11,
     "mapa": 9,
     "street_view": 12,
     "revisor": 14,
@@ -91,8 +96,15 @@ INSTRUCCIONES = [  # (texto, es_título)
     ("Pasos por caso (unos 5 minutos)", True),
     ("1. Da clic en «Street View» (o en «Mapa» y arrastra el muñequito al punto).", False),
     (
-        "2. Las coordenadas pueden estar corridas decenas de metros: revisa los locales de alrededor, "
-        "hasta unos 100 m.",
+        "2. El punto y la dirección son los que registró el INEGI en 2019–2020 (DENUE 11/2020); "
+        "pueden tener errores. El punto puede estar corrido decenas de metros: revisa los locales de "
+        "alrededor, hasta unos 100 m. Si el punto y la dirección no coinciden, da clic en la "
+        "dirección para buscarla, revisa los dos lugares y anótalo en la nota.",
+        False,
+    ),
+    (
+        "   Si en_plaza_o_mercado dice «si», el local está dentro de un mercado o plaza y casi nunca "
+        "se ve desde la calle: si no lo ves, elige no_verificable.",
         False,
     ),
     (
@@ -161,6 +173,13 @@ def _url_mapa(lat: float, lon: float) -> str:
     return f"https://www.google.com/maps/search/?api=1&query={lat:.6f},{lon:.6f}"
 
 
+def _url_busqueda(texto: str) -> str:
+    """Enlace para buscar una dirección en Google Maps (Maps URLs, para uso manual)."""
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(
+        f"{texto}, Ciudad de México"
+    )
+
+
 def _url_street_view(lat: float, lon: float) -> str:
     """Enlace para abrir Street View en el punto (Maps URLs, `map_action=pano`, para uso manual)."""
     return f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={lat:.6f},{lon:.6f}"
@@ -211,16 +230,24 @@ def exportar(hoja: pd.DataFrame, ruta: Path, revision: int) -> int:
                 f["id_cifrado"],
                 int(f["revision"]),
                 f["nombre_2020"],
+                f.get("direccion_2020") if pd.notna(f.get("direccion_2020")) else None,
+                f.get("en_plaza_o_mercado") if pd.notna(f.get("en_plaza_o_mercado")) else None,
                 "Mapa",
                 "Street View",
-                *[None] * (len(COLUMNAS) - 6),
+                *[None] * (len(COLUMNAS) - 8),
             ]
         )
         r = ws.max_row
-        ws.cell(row=r, column=5).hyperlink = _url_mapa(f["lat_2020"], f["lon_2020"])
-        ws.cell(row=r, column=6).hyperlink = _url_street_view(f["lat_2020"], f["lon_2020"])
-        for col in (5, 6):
-            ws.cell(row=r, column=col).font = Font(color="1757AC", underline="single")
+        col = {nombre: i + 1 for i, nombre in enumerate(COLUMNAS)}
+        enlaces = {
+            "mapa": _url_mapa(f["lat_2020"], f["lon_2020"]),
+            "street_view": _url_street_view(f["lat_2020"], f["lon_2020"]),
+        }
+        if pd.notna(f.get("direccion_2020")):
+            enlaces["direccion_2020"] = _url_busqueda(f["direccion_2020"])
+        for nombre, url in enlaces.items():
+            ws.cell(row=r, column=col[nombre]).hyperlink = url
+            ws.cell(row=r, column=col[nombre]).font = Font(color="1757AC", underline="single")
     ultima = ws.max_row
     for nombre, opciones in [
         ("estado_real", auditoria.ESTADOS),
@@ -238,7 +265,7 @@ def exportar(hoja: pd.DataFrame, ruta: Path, revision: int) -> int:
         dv.error, dv.errorTitle = "Año de la imagen, de 2007 a 2026", "Año no válido"
         dv.add(f"{letra}2:{letra}{ultima}")
         ws.add_data_validation(dv)
-    ws.freeze_panes = "E2"
+    ws.freeze_panes = ws.cell(row=2, column=COLUMNAS.index("mapa") + 1).coordinate
     ws.auto_filter.ref = f"A1:{ws.cell(row=1, column=len(COLUMNAS)).column_letter}{ultima}"
     wb.active = 1
     ruta.parent.mkdir(parents=True, exist_ok=True)
