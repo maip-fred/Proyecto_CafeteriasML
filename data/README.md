@@ -1,0 +1,63 @@
+# Datos
+
+Los archivos originales **no se suben** al repositorio (`.gitignore`). Se bajan con:
+
+```bash
+just datos            # núcleo (nivel 1)
+just datos --nivel 2  # además, el DENUE 2010 y el Censo 2010 (cohorte B)
+just verificar        # revisa que cada archivo conserve su SHA-256
+just interim          # arma data/interim/denue_<edición>.parquet, sin datos personales
+```
+
+`manifest.csv` sí se sube. Registra de cada archivo:
+
+- de dónde salió (`url`);
+- cuándo se bajó (`fecha_descarga`);
+- su tamaño;
+- su SHA-256;
+- su licencia;
+- su clave de cita en `referencias.bib`.
+
+Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la descarga falla. Así sabemos si el INEGI cambió un archivo.
+
+## Fuentes
+
+| Clave en el manifest | Qué es | Carpeta | Licencia | Cita (`referencias.bib`) | Nivel |
+|---|---|---|---|---|---|
+| `denue_2010` … `denue_2026_11` | Directorio Estadístico Nacional de Unidades Económicas (DENUE), entidad 09, nueve ediciones (`PLAN.md` §4.1) | `raw/denue/<edición>/` | INEGI | `inegi_denue_<edición>` | 1 (2010: 2) |
+| `censo2020_ageb` | Censo de Población y Vivienda 2020, principales resultados por AGEB y manzana urbana | `raw/censo2020/` | INEGI | `inegi_cpv2020_ageb` | 1 |
+| `censo2010_ageb` | Censo de Población y Vivienda 2010, principales resultados por AGEB urbana | `raw/censo2010/` | INEGI | `inegi_cpv2010_ageb` | 2 |
+| `ce2019` | Censos Económicos 2019, datos abiertos de la CDMX | `raw/ce2019/` | INEGI | `inegi_ce2019` | 1 |
+| `marco_geo_2020` | Marco Geoestadístico, Censo de Población y Vivienda 2020 (polígonos de AGEB y alcaldías) | `raw/marco_geo/` | INEGI | `inegi_marco_geo_2020` | 1 |
+| `metro_estaciones` | Líneas y estaciones del Metro (SHP, UTM 14N) | `raw/metro/` | CC BY 4.0 | `semovi_metro` | 1 |
+| `metrobus_estaciones` | Líneas y estaciones del Metrobús (SHP) | `raw/metrobus/` | CC BY 4.0 | `semovi_metrobus` | 1 |
+
+**Licencias y atribución** (`FUENTES.md` §1):
+
+- **INEGI:** Términos de Libre Uso de la Información del INEGI. Toda figura o tabla dice *"Fuente: elaboración propia con datos de INEGI, <producto>"*, y aclaramos que el análisis es nuestro y no del INEGI.
+- **CDMX:** Portal de Datos Abiertos de la Ciudad de México, licencia CC BY 4.0, con atribución a la Secretaría de Movilidad.
+
+## Pendientes sin descarga automática
+
+| Fuente | Qué falta | Responsable |
+|---|---|---|
+| **INPC** (`inegi_inpc`) | El INEGI no publica un zip directo. Hay dos caminos: exportar la serie mensual del índice general desde el Banco de Información Económica (BIE), o usar su API con un token gratuito, guardado en `.env` como `INEGI_TOKEN` y nunca en git. Se necesita el promedio anual de 2018, 2023 y 2024 | R1 |
+| **Censos Económicos 2024** | La URL de datos abiertos con el patrón de 2019 no existe. El INEGI publica un "Conjunto de Datos Abiertos" de los censos de 2004 a 2024, con estratos de personal ocupado por entidad y municipio, pero es un manejador en línea, sin zip directo. Hay que exportar desde ahí la clase 722515 de la CDMX con el estrato de 0 a 10 personas. Si no se puede, la base queda en el CE 2019 actualizado con el INPC | R1 |
+| **Afluencia del Metro** [Nv2] | Su URL cambia cada mes (`afluenciastc_simple_<mes>_<año>.csv`). Conviene resolverla con la API CKAN del portal al momento de bajarla | R1 |
+| **Marco Geoestadístico 2010** [Nv2] | Localizarlo; las claves de AGEB cambian respecto a 2020 | R1 |
+
+## Tablas hechas a mano (`manual/`, sí se suben)
+
+| Archivo | Qué tiene | Estado |
+|---|---|---|
+| `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Primeras filas verificadas. Falta asignar a cada tramo sus estaciones y buscar fuentes oficiales |
+| `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Primera versión, con los ejemplos de `PLAN.md` §4.2 |
+| `cadenas_revisadas.csv` | Marca, si es cadena y por qué | Se llena en el Gate 0 (§7.2) |
+
+## Calidad: hallazgos de la armonización (2026-12-08)
+
+- Las nueve ediciones se leen con los conteos del inventario de `PLAN.md` §4.1; la prueba `test_edicion_real_2020_11` lo verifica con 11/2020.
+- `fecha_alta` se reconoce en el 100% de las filas de 2015 a 11/2026. Aparecen cuatro formatos: "JULIO 2010", "2010-07", "2017 03" y, en un caso de 11/2024, "06/10/2023".
+- En 05/2025 hay **un** establecimiento con `fecha_alta` 2026-01, posterior a la propia edición. Se revisa en el reporte de calidad (Fase 2).
+- En 2010, 509 establecimientos tienen el estrato "NO ESPECIFICADO", y quedan como vacío.
+- En 11/2019 y 04/2020 hay 16 y 6 establecimientos sin AGEB.

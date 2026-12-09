@@ -30,3 +30,31 @@ Usamos datos públicos:
 Los archivos no se suben al repositorio: se descargan con `just datos`. Cuándo se bajó cada uno y cómo se cita está en `data/README.md`.
 
 *Fuente de los datos: INEGI y Gobierno de la Ciudad de México. Los cálculos, el modelo y sus conclusiones son elaboración propia del equipo y no son cifras oficiales del INEGI.*
+
+## Cómo empezar
+
+Se necesita [uv](https://docs.astral.sh/uv/) y [just](https://github.com/casey/just): `uv tool install rust-just`.
+
+```bash
+git clone https://github.com/maip-fred/Proyecto_CafeteriasML.git
+cd Proyecto_CafeteriasML
+just setup        # instala Python 3.13 y las dependencias fijadas en uv.lock
+just datos        # baja los datos (unos 450 MB) y verifica sus SHA-256
+just interim      # arma los parquet armonizados del DENUE
+just test         # corre las pruebas
+```
+
+`just` sin argumentos muestra todas las recetas.
+
+**Notas por sistema:**
+
+- **macOS:** LightGBM y XGBoost necesitan `brew install libomp`.
+- **Windows:** el PDF necesita Pango (weasyprint).
+
+## Licencia
+
+El código y los documentos del equipo están bajo la licencia [MIT](LICENSE). Hay excepciones:
+
+- **`estilos/apa.csl`:** es una adaptación del estilo APA del proyecto Citation Style Language y conserva su licencia CC BY-SA 3.0.
+- **Datos:** no están en el repositorio. Se rigen por los Términos de Libre Uso de la Información del INEGI y, los de la CDMX, por CC BY 4.0.
+- **Paper de referencia:** se cita por su DOI y no se redistribuye.

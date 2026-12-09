@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.3: tasa base de 10% real y repositorio público) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-08 (v1.4: Fase 0 en curso, con el entorno y los datos listos) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -234,6 +234,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D12 | Alcaldía como variable | One-hot de las 16 alcaldías, en lugar de la codificación por objetivo de la propuesta | Más simple, sin riesgo de fuga, y con unos 3,000 casos 16 niveles no son problema | 2026-12-08 |
 | D13 | Orden de los notebooks | El enlace (02) va antes del EDA (03) | El EDA necesita la etiqueta | 2026-12-08 |
 | D14 | Modelo de despliegue | Al abrir el test, el modelo se reentrena con **toda** la cohorte A (entrenamiento y test, sin banda), con los hiperparámetros congelados y el calibrador reajustado con las predicciones fuera de fold de toda A | Las métricas de test describen al modelo de entrenamiento. Sin este paso, el mapa dejaría en gris las zonas de test, porque la banda de exclusión quita las cafeterías de entrenamiento cercanas | 2026-12-08 |
+| D15 | Licencia | MIT para el código y los documentos del equipo. Excepciones: `estilos/apa.csl` (CC BY-SA 3.0) y los datos, que siguen los términos del INEGI y CC BY 4.0 | Decisión del equipo; el repositorio es público | 2026-12-08 |
+| D16 | Commits | Los commits, los push, los tags y las fusiones los hace siempre un integrante del equipo. La IA prepara los archivos y da los comandos | Decisión del equipo: controlar qué se publica | 2026-12-08 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -304,7 +306,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 |---|---|---|---|
 | Censo de Población 2020, AGEB urbana CDMX | Población residente (A y despliegue) | `inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/ageb_manzana/ageb_mza_urbana_09_cpv2020_csv.zip` (13.0 MB) | ✔ Descargado. Variables verificadas: `POBTOT`, `P_15A17`, `P_18A24`, `GRAPROES`, `VPH_INTER`, `VPH_AUTOM`, `TVIVPARHAB`. Mezcla filas de AGEB y de manzana |
 | Censo de Población 2010, AGEB urbana CDMX | Población residente (B) [Nv2] | `inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip` (9.8 MB) | ✔ Descargado. Mismas variables, con nombres en minúsculas |
-| Marco Geoestadístico (versión de 2020), CDMX | Polígonos de AGEB y alcaldías; contorno de la CDMX | `inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip` (83.2 MB) | ✔ Existe. Confirmar la versión en la Fase 0 |
+| Marco Geoestadístico (versión de 2020), CDMX | Polígonos de AGEB y alcaldías; contorno de la CDMX | `inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip` (83.2 MB) | ✔ Descargado el 2026-12-08. Versión confirmada en su `léeme.txt`: corte al cierre del Censo de Población y Vivienda 2020 |
 | Marco Geoestadístico 2010 | Polígonos de las AGEB de 2010 para la cohorte B [Nv2]. Las claves y los polígonos cambian respecto a 2020 | inegi.org.mx | Localizar en la Fase 0 |
 | Líneas y estaciones del Metro | Distancia a las estaciones abiertas en t0 | `datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro` (SHP, XLSX y KMZ; actualizado 2026-09-01) | ✔ Existe. **No trae fecha de apertura**: hace falta una tabla manual (§6.3) |
 | Líneas y estaciones del Metrobús | Igual que el Metro | `datos.cdmx.gob.mx/dataset/geolocalizacion-metrobus` | ✔ Existe. Mismo pendiente de las fechas |
@@ -351,7 +353,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 ├── FUENTES.md                  # reglas de citas, registro de cifras externas y referencias verificadas
 ├── referencias.bib             # única fuente de las referencias (APA 7)
 ├── estilos/apa.csl             # estilo APA 7 (CSL, CC BY-SA 3.0) con dos ajustes para español documentados
-├── pyproject.toml · uv.lock · .python-version · justfile · .gitignore
+├── pyproject.toml · uv.lock · .python-version · justfile · .gitignore · LICENSE (MIT)
 ├── .github/pull_request_template.md   # lista del protocolo de cierre (§1.2)
 ├── preregistro.md              # criterios, etiqueta, test, variables, modelos, hash del modelo
 ├── model_card.md               # ficha técnica del modelo (Fase 6)
@@ -455,6 +457,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 |---|---|
 | `test_geo.py` | Los anillos cuentan bien en datos de juguete con distancias conocidas; la propia cafetería **no** cuenta como su competencia; haversine contra un valor calculado a mano |
 | `test_movilidad.py` | No aparecen estaciones abiertas después de t0 (por ejemplo, la ampliación de la Línea 5 del Metrobús hasta Preparatoria 1, abierta el 2021-05-03, con t0 = 2019-12-31; o la Línea 7, que empezó a operar el 2018-02-28, con t0 = 2014-12-31) |
+| `test_descarga.py` | La página HTML de "no existe" no se acepta como zip; la fecha del diccionario del DENUE se lee bien; un archivo ya registrado no se vuelve a bajar; un archivo que cambió respecto al manifest es error |
 | `test_denue.py` | Los cuatro esquemas dan las mismas columnas y tipos; "JULIO 2010" → 2010-07; "2017 03" → 2017-03; con `con_pii=False` no hay columnas de datos personales |
 | `test_nombres.py` | La normalización quita acentos y sufijos societarios; los nombres genéricos no cuentan como cadena |
 | `test_enlace.py` | Un `id` que reaparece sobrevive; un cambio de `id` con el mismo nombre a r\* o menos sobrevive; una mudanza a más de r\* cuenta como cierre |
@@ -496,7 +499,9 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just setup` | `uv sync` y registra el kernel `cafes` |
 | `just datos` | Descarga todo, escribe `data/manifest.csv` y verifica los checksums. Si un archivo ya existe con el checksum correcto, no lo vuelve a bajar |
 | `just interim` | Armoniza el DENUE, el Censo y las estaciones a parquet |
-| `just test` / `just lint` | `pytest`; `ruff check` y `ruff format --check` |
+| `just verificar` | Revisa los SHA-256 de `data/raw` contra el manifest |
+| `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
+| `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
 | `just nb <nombre>` | Ejecuta un notebook en su lugar (`jupyter nbconvert --execute --inplace`) |
 | `just todo` | `interim`, luego los notebooks de `CAFES_NIVEL` en orden, luego `pdf`. Al volver a correr `06` con el mismo modelo (mismo hash) **se reproducen** los resultados del test, no se hace una evaluación nueva |
 | `just evaluar-test` | Abre el test por primera vez. Exige el tag `modelo-congelado` y el hash correcto. Después se niega a correr otra vez salvo con `--forzar`, y ese uso queda registrado en `reports/tablas/registro_test.csv` |
@@ -530,22 +535,23 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 ### 6.2 Entorno
 
-- [ ] `pyproject.toml` con el paquete `cafes` (código en `src/`) y las dependencias de la §5.5; Python 3.13.
-- [ ] `uv lock` y subir `uv.lock`.
-- [ ] `justfile`, al principio con `setup`, `datos`, `interim`, `test` y `lint`.
-- [ ] Configurar `ruff` (incluidas las reglas `D`) y `pytest` en `pyproject.toml`.
+- [x] `pyproject.toml` con el paquete `cafes` (código en `src/`) y las dependencias de la §5.5; Python 3.13.
+- [x] `uv lock` (152 paquetes; Python 3.13.12) y subir `uv.lock`.
+- [x] `justfile`, al principio con `setup`, `datos`, `interim`, `test` y `lint`; también `verificar`, `test-rapido`, `formato`, `nb`, `propuesta` y `referencias`.
+- [x] Configurar `ruff` (incluidas las reglas `D`) y `pytest` en `pyproject.toml`.
 - [ ] **Prueba de humo por integrante.** Cada quien corre `just setup`, `just datos`, `just interim` y `just test`, y marca su fila:
 
 | Integrante | Sistema | Setup | Datos | Interim | Pruebas | Notas (libomp, Pango, …) |
 |---|---|---|---|---|---|---|
-| (nombre) | | ⬜ | ⬜ | ⬜ | ⬜ | |
+| maip-fred | Linux (WSL2) | ✅ | ✅ | ✅ | ✅ | 2026-12-08. Corrida preparada por la IA en esta máquina; confirmar al clonar el repo |
+| (integrante 2) | | ⬜ | ⬜ | ⬜ | ⬜ | |
 
 ### 6.3 Datos
 
-- [ ] `descarga.py` con las fuentes de la §4 y sus URL en `config.py`.
+- [x] `descarga.py` con las fuentes de la §4 y sus URL en `config.py`.
     - Ediciones del DENUE: 2010, 2015, 11/2019, 04/2020, 11/2020, 11/2024, 05/2025, 05/2026 y la vigente, guardada como `2026_11`.
     - Verifica que cada archivo sea un zip de verdad.
-- [ ] Bajar el resto:
+- [ ] Bajar el resto *(2026-12-08: Marco Geoestadístico 2020 y estaciones bajados; faltan el INPC, la afluencia y el Marco 2010, ver `data/README.md`)*:
     - Censo 2020 y Censo 2010 por AGEB.
     - Marco Geoestadístico 2020, confirmando la versión, y el de 2010 [Nv2].
     - Estaciones de Metro y Metrobús en SHP.
@@ -553,15 +559,15 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - INPC.
     - Afluencia [Nv2].
 - [ ] **Localizar el CE 2024** de la clase 722515 en la CDMX por estrato: primero en datos abiertos, luego en el SAIC. Si no existe con ese detalle, se anota y la base queda en CE 2019 actualizada con el INPC.
-- [ ] `manifest.csv` con `fuente`, `edicion`, `url`, `fecha_descarga`, `bytes`, `sha256`, `licencia`.
-- [ ] `data/README.md` con el origen de cada fuente, cómo se obtuvo, su licencia y cómo se cita: la clave de `referencias.bib` y la frase de atribución ("Fuente: INEGI, …" o CC BY 4.0 para la CDMX).
+- [x] `manifest.csv` con `fuente`, `edicion`, `url`, `fecha_descarga`, `bytes`, `sha256`, `licencia` (y `archivo` y `cita`): 15 fuentes.
+- [x] `data/README.md` con el origen de cada fuente, cómo se obtuvo, su licencia y cómo se cita: la clave de `referencias.bib` y la frase de atribución ("Fuente: INEGI, …" o CC BY 4.0 para la CDMX).
 - [ ] **Referencias pendientes** (`FUENTES.md` §5):
     - versiones del software tomadas de `uv.lock`;
     - el Marco Geoestadístico, con su versión confirmada;
     - fuentes oficiales para las fechas de apertura y cierre de las líneas;
     - el tramo de 2020 de la Línea 5.
     - Licencias: "Términos de Libre Uso de la Información del INEGI" y la licencia del portal de datos abiertos de la CDMX.
-- [ ] **`denue.py`: armonizar a un esquema común.** Columnas de salida: `id`, `clee`, `nom_estab`, `raz_social`*, `codigo_act`, `per_ocu`, `per_ocu_medio`, `telefono`*, `correoelec`*, `www`*, `tiene_tel`, `tiene_correo`, `tiene_web`, `tipo_unidad`, `lat`, `lon`, `cve_mun`, `ageb`, `fecha_alta` (año-mes), `edicion`. (*Solo con `con_pii=True`.)
+- [x] **`denue.py`: armonizar a un esquema común.** Las nueve ediciones están en `data/interim/` y sus conteos coinciden con la §4.1. Columnas de salida: `id`, `clee`, `nom_estab`, `raz_social`*, `codigo_act`, `per_ocu`, `per_ocu_medio`, `telefono`*, `correoelec`*, `www`*, `tiene_tel`, `tiene_correo`, `tiene_web`, `tipo_unidad`, `lat`, `lon`, `cve_mun`, `ageb`, `fecha_alta` (año-mes), `edicion`. (*Solo con `con_pii=True`.)
     - Codificación: UTF-8 en 2015 y latin-1 en las demás.
     - `id` como texto sin ceros a la izquierda.
     - `fecha_alta` acepta "JULIO 2010", "2010-07" y "2017 03".
@@ -570,17 +576,17 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
         - En el primer estrato se usa 3, el punto medio de 1–5, porque un negocio en operación tiene al menos una persona.
         - El valor de "251 y más" se prueba también con 500, como sensibilidad.
     - Salida: `data/interim/denue_<ed>.parquet`.
-- [ ] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente.
+- [ ] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente. *(2026-12-08: creada con las seis filas verificadas, por tramo; falta asignar las estaciones de cada tramo.)*
     - Si la línea abrió por tramos, la fecha es la del tramo.
     - Ampliaciones del Metrobús posteriores a 2019, como la de la Línea 5 (hasta Preparatoria 1 el 2021-05-03, según El Universal; el tramo San Lázaro–Las Bombas es de 2020, con la fecha por confirmar). La Línea 7 empezó a operar, parcialmente, el 2018-02-28 (Chilango), después del t0 de B. Cada fecha lleva su fuente en la tabla (ver `FUENTES.md`).
     - **Cierres temporales:** el tramo de la Línea 12 que cerró en mayo de 2021. Fechas verificadas en prensa (`FUENTES.md`): cierre el 2021-05-03, reapertura del subterráneo el 2023-01-15 y del elevado completo el 2024-01-30; confirmar con una fuente oficial. Para t0 = 2019-12-31 está abierta; para el despliegue (2025-05-31) también.
-- [ ] Primera versión de `nombres_genericos.csv` (con la lista de la §4.2) y de `cadenas_revisadas.csv`.
+- [x] Primera versión de `nombres_genericos.csv` (con la lista de la §4.2) y de `cadenas_revisadas.csv` (solo el encabezado; se llena en el Gate 0).
 - [ ] Verificar con las tablas de comparación del INEGI que la clase 722515 tiene el mismo contenido en SCIAN 2013, 2018 y 2023. Anotar la equivalencia de la 722219 (SCIAN 2007), que solo se usa para describir 2010.
 - [ ] Verificar los códigos SCIAN de las familias de demanda (§10.2) contra SCIAN 2018 y 2023.
 
 ### 6.4 Esqueletos de documentos
 
-- [ ] `preregistro.md` con sus secciones vacías:
+- [x] `preregistro.md` con sus secciones vacías:
     - criterios y fórmulas;
     - efecto mínimo detectable;
     - etiqueta;
@@ -594,9 +600,9 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - análisis principales y exploratorios;
     - backtest [Nv2];
     - hash del modelo.
-- [ ] `bitacora/hipotesis.md` con H1–H6 de la propuesta, en una tabla: hipótesis, origen (equipo o IA), fecha, cómo se prueba, resultado y estado.
-- [ ] `bitacora/uso_ia.md`: fecha, qué se pidió, qué propuso la IA, qué aceptamos, qué rechazamos, dónde se equivocó y cómo lo verificamos. Las primeras entradas ya se pueden escribir: la revisión de la propuesta, la verificación de datos y este plan.
-- [ ] `model_card.md` con su esqueleto (§13.4).
+- [x] `bitacora/hipotesis.md` con H1–H6 de la propuesta, en una tabla: hipótesis, origen (equipo o IA), fecha, cómo se prueba, resultado y estado.
+- [x] `bitacora/uso_ia.md`: fecha, qué se pidió, qué propuso la IA, qué aceptamos, qué rechazamos, dónde se equivocó y cómo lo verificamos. Las primeras entradas ya se pueden escribir: la revisión de la propuesta, la verificación de datos y este plan.
+- [x] `model_card.md` con su esqueleto (§13.4).
 
 ### 6.5 Salidas y criterio de salida
 
@@ -1589,6 +1595,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.4: Fase 0, primera parte. Se agregan el entorno, `descarga.py`, `denue.py` (con sus pruebas), `data/README.md`, el manifest, las tablas manuales, las plantillas y la licencia MIT (D15). Se agrega D16 (commits). Hallazgos de calidad nuevos en `data/README.md` | Avance de la Fase 0 |
 | 2026-12-08 | v1.3: el equipo fija la tasa base en 10% real (P5 → D4) y crea el repositorio público (P1 → D6). Cambian la §4.3 (G ≈ $690 mil, t\* ≈ 0.53), la §8.2, la §5.4, la §12.3 y los riesgos. La Fase 0 empieza | Decisión del equipo |
 | 2026-12-08 | v1.2: fuentes y citas. Se agregan `FUENTES.md`, `referencias.bib` y `estilos/apa.csl`, la regla 12 de la §1.4 y la decisión pendiente P5. Se corrige la fecha de la Línea 7 del Metrobús (2018, no 2021) | El equipo pidió citar correctamente toda cifra externa; la verificación encontró dos errores y una tasa sin fuente |
 

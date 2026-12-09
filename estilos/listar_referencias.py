@@ -24,9 +24,16 @@ INICIO, FIN = "<!-- REFERENCIAS:INICIO -->", "<!-- REFERENCIAS:FIN -->"
 def lista_apa() -> str:
     """Devuelve todas las entradas del .bib formateadas en APA 7, una por párrafo, en Markdown."""
     cmd = [
-        pypandoc.get_pandoc_path(), "-f", "markdown", "-t", "gfm-raw_html",
-        "--citeproc", f"--bibliography={BIB}", f"--csl={CSL}",
-        "--metadata=lang:es-MX", "--wrap=none",
+        pypandoc.get_pandoc_path(),
+        "-f",
+        "markdown",
+        "-t",
+        "gfm-raw_html",
+        "--citeproc",
+        f"--bibliography={BIB}",
+        f"--csl={CSL}",
+        "--metadata=lang:es-MX",
+        "--wrap=none",
         "--fail-if-warnings",
     ]
     entrada = "---\nnocite: |\n  @*\n---\n"  # nocite en YAML para que pandoc incluya todo el .bib
@@ -37,6 +44,7 @@ def lista_apa() -> str:
 
 
 def main():
+    """Regenera la sección de referencias de FUENTES.md entre sus marcadores."""
     texto = FUENTES.read_text(encoding="utf-8")
     if INICIO not in texto or FIN not in texto:
         raise SystemExit(f"Faltan los marcadores {INICIO} / {FIN} en {FUENTES.name}")

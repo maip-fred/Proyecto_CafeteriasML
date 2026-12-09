@@ -1,0 +1,7 @@
+sistema,linea,tramo_o_estacion,evento,fecha,precision,fuente,nota
+Metrobús,7,Línea 7 (operación parcial),apertura,2018-02-28,dia,chilango2018l7,Inicio parcial; falta la lista de estaciones y la fecha del servicio completo
+Metrobús,5,Tramo San Lázaro–Las Bombas,apertura,2020,anio,,Día por confirmar con una fuente
+Metrobús,5,Ampliación hasta Preparatoria 1,apertura,2021-05-03,dia,eluniversal2021l5,Posterior al t0 de A (2019-12-31)
+Metro,12,Toda la línea,cierre,2021-05-03,dia,paredes2023l12;nmas2024l12,Cierre tras el colapso del tramo elevado
+Metro,12,Tramo subterráneo (9 estaciones),reapertura,2023-01-15,dia,paredes2023l12,
+Metro,12,Tramo elevado,reapertura,2024-01-30,dia,nmas2024l12,

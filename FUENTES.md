@@ -75,6 +75,25 @@ Tipos:
 | Nombre de la clase 722515 | "Cafeterías, fuentes de sodas, neverías, refresquerías y similares" | Externa | `inegi_scian2023` | Propuesta §3.2 |
 | Definición de la CLEE | Clave única que el INEGI asigna a cada unidad económica | Externa | `nt_renem2019` | Propuesta §3.3 |
 
+### 2.1 Software (versiones fijadas en `uv.lock`, 2026-12-08)
+
+En el texto se cita el artículo del paquete, si lo tiene, y se dice la versión. Por ejemplo: "scikit-learn 1.9.1 [@pedregosa2011sklearn]". Al actualizar `uv.lock` se actualiza esta tabla.
+
+| Paquete | Versión | Cita |
+|---|---|---|
+| numpy | 2.5.5 | `harris2020numpy` |
+| pandas | 3.1.2 | `mckinney2010pandas` |
+| matplotlib | 3.11.2 | `hunter2007matplotlib` |
+| scikit-learn | 1.9.1 | `pedregosa2011sklearn` |
+| XGBoost | 3.4.1 | `chen2016xgboost` |
+| LightGBM | 4.7.0 | `ke2017lightgbm` |
+| Optuna | 5.1.0 | `akiba2019optuna` |
+| SHAP | 0.54.1 | `lundberg2017shap` |
+| geopandas | 1.2.1 | `geopandas2026` |
+| h3 | 4.5.1 | `h3py2026` (y `h3_restable` para las áreas) |
+| folium | 1.0.0 | `folium2026` |
+| RapidFuzz | 3.14.7 | `rapidfuzz2026` |
+
 ## 3. Referencias (APA 7)
 
 Lista generada desde `referencias.bib` con `estilos/listar_referencias.py`. Solo el reporte y la propuesta incluyen únicamente las obras que citan; aquí aparecen todas.
@@ -112,6 +131,8 @@ Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE Tran
 
 Efron, B., & Tibshirani, R. J. (1994). *An introduction to the bootstrap*. Chapman and Hall/CRC. <https://doi.org/10.1201/9780429246593>
 
+*geopandas* (Versión 1.2.1). (2026). \[Software\]. <https://pypi.org/project/geopandas/1.2.1/>
+
 GitHub. (s. f.-a). *GitHub Student Developer Pack*. Recuperado el 8 de diciembre de 2026, de <https://education.github.com/pack>
 
 GitHub. (s. f.-b). *What is GitHub Pages?* Recuperado el 8 de diciembre de 2026, de <https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages>
@@ -123,6 +144,8 @@ Google. (s. f.). *Condiciones del servicio adicionales de Google Maps o Google E
 Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. *Proceedings of the 34th International Conference on Machine Learning, Proceedings of Machine Learning Research*, *70*, 1321–1330. <https://proceedings.mlr.press/v70/guo17a.html>
 
 H3. (s. f.). *Tables of cell statistics across resolutions*. Recuperado el 8 de diciembre de 2026, de <https://h3geo.org/docs/core-library/restable/>
+
+*h3: Python bindings for H3* (Versión 4.5.1). (2026). \[Software\]. <https://pypi.org/project/h3/4.5.1/>
 
 Harris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk, M. H. van, Brett, M., Haldane, A., Río, J. F. del, Wiebe, M., Peterson, P., … Oliphant, T. E. (2020). Array programming with NumPy. *Nature*, *585*(7825), 357–362. <https://doi.org/10.1038/s41586-020-2649-2>
 
@@ -136,9 +159,11 @@ INEGI. (s. f.-b). *Estudio sobre la Demografía de los Negocios 2020: primer con
 
 INEGI. (s. f.-c). *Índice Nacional de Precios al Consumidor (INPC). Base segunda quincena de julio de 2018*. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/temas/inpc/>
 
-INEGI. (s. f.-d). *Simulador de la esperanza de vida de los negocios en México*. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/temas/simuladorevnm/>
+INEGI. (s. f.-d). *Marco Geoestadístico, Censo de Población y Vivienda 2020: Ciudad de México* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip>
 
-INEGI. (s. f.-e). *Términos de libre uso de la información del INEGI*. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/inegi/terminos.html>
+INEGI. (s. f.-e). *Simulador de la esperanza de vida de los negocios en México*. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/temas/simuladorevnm/>
+
+INEGI. (s. f.-f). *Términos de libre uso de la información del INEGI*. Recuperado el 8 de diciembre de 2026, de <https://www.inegi.org.mx/inegi/terminos.html>
 
 INEGI. (2010). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2010: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2010/denue_09_2010_csv.zip>
 
@@ -210,6 +235,8 @@ Paredes, A. (2023). Reabre la Línea 12: usuarios vuelven a usar las 9 estacione
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, *12*(85), 2825–2830. <https://jmlr.org/papers/v12/pedregosa11a.html>
 
+*RapidFuzz* (Versión 3.14.7). (2026). \[Software\]. <https://pypi.org/project/rapidfuzz/3.14.7/>
+
 Redacción Chilango. (2018). Ya puedes usar la Línea 7 del Metrobús (parcialmente). *Chilango*. <https://www.chilango.com/ciudad/arranca-la-linea-7-del-metrobus/>
 
 Redacción El Universal. (2021). Metrobús. Ampliación de línea 5 dará servicio hasta Prepa 1, a partir del lunes. *El Universal*. <https://www.eluniversal.com.mx/metropoli/metrobus-ampliacion-de-linea-5-dara-servicio-hasta-prepa-1-partir-del-lunes/>
@@ -227,6 +254,8 @@ Secretaría de Movilidad de la Ciudad de México. (2026b). *Ubicación de línea
 Secretaría de Movilidad de la Ciudad de México. (2026c). *Ubicación de líneas y estaciones del Sistema de Transporte Colectivo Metro* \[Conjunto de datos\]. Portal de Datos Abiertos de la Ciudad de México. <https://datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro>
 
 Simpson, E. H. (1951). The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society: Series B (Methodological)*, *13*(2), 238–241. <https://doi.org/10.1111/j.2517-6161.1951.tb00088.x>
+
+Story, R. (2026). *folium* (Versión 1.0.0) \[Software\]. <https://pypi.org/project/folium/1.0.0/>
 
 Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, *22*(158), 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 
@@ -251,9 +280,12 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
 
 ## 5. Pendiente
 
+- [x] Versiones del software tomadas de `uv.lock` (sección 2.1), con entradas nuevas para geopandas, h3, folium y RapidFuzz (2026-12-08).
+- [x] Marco Geoestadístico: versión confirmada en su `léeme.txt` y citado como `inegi_marco_geo_2020` (2026-12-08).
 - [ ] **Fase 0:**
-    - agregar a `referencias.bib` las versiones del software tomadas de `uv.lock`: scikit-learn, LightGBM, XGBoost, Optuna, SHAP, geopandas, h3, folium y rapidfuzz;
-    - confirmar el título y la versión del Marco Geoestadístico (producto 889463807469) y citarlo;
-    - buscar fuentes oficiales (STC Metro, Metrobús, SEMOVI) para las fechas de las líneas, que hoy son de prensa, y la fecha de 2020 de la Línea 5.
+    - buscar fuentes oficiales (STC Metro, Metrobús, SEMOVI) para las fechas de las líneas, que hoy son de prensa;
+    - la fecha de 2020 de la Línea 5;
+    - las estaciones de cada tramo (`data/manual/aperturas_estaciones.csv`);
+    - citar el INPC y los Censos Económicos 2024 cuando se consigan los datos (`data/README.md`).
 - [x] Decidir la tasa base: 10% real (2026-12-08). Ya están actualizados D4, la §4.3, la §8.2, la prueba `FA(10%, 5)` de la §5.4 y la propuesta.
 - [ ] **Fase 8:** generar el reporte con `just pdf` (citas con pandoc) y hacer la revisión cruzada del registro de la sección 2 contra el texto.

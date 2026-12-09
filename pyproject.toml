@@ -1,0 +1,65 @@
+[project]
+name = "cafes"
+version = "0.1.0"
+description = "¿Dónde sobrevive una cafetería nueva en la CDMX? Proyecto final de Minería de Datos (ITAM, 2026)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    # Las del curso
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "xgboost",
+    "lightgbm",
+    "optuna",
+    "jupyter",
+    "ipykernel",
+    "nbconvert",
+    # Las que agregamos (cada una se justifica en PLAN.md §5.5)
+    "geopandas",
+    "shapely",
+    "pyogrio",
+    "h3>=4",
+    "folium",
+    "shap",
+    "rapidfuzz",
+    "openpyxl",
+    "scipy",
+    "weasyprint",
+    "pypandoc-binary",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["datos: usa los archivos de data/raw; se salta si no están descargados"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-include = ["*.ipynb"]
+exclude = ["notas_curso", "data"]
+
+[tool.ruff.lint]
+# E/W/F: errores básicos · I: orden de imports · B: errores comunes · UP: sintaxis moderna · D: docstrings (regla 11 de la §1.4)
+select = ["E", "W", "F", "I", "B", "UP", "D"]
+ignore = ["E501"]  # el largo de línea lo maneja `ruff format`
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"notebooks/*" = ["D"]
