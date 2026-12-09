@@ -143,6 +143,19 @@ INSTRUCCIONES = [  # (texto, es_título)
 ]
 
 
+EJEMPLO = [
+    ("revisor", "Alfredo"),
+    ("fecha_revision", "2026-12-09"),
+    ("anio_imagen_inicial", "2019"),
+    ("anio_imagen_final", "2024"),
+    ("estado_real", "otro_negocio_en_el_local"),
+    ("cafeteria_en_sitio_final", "no"),
+    ("confianza", "media"),
+    ("nota", "En 2024 el local es una papelería; el letrero de la cafetería ya no está"),
+]
+"""Fila de ejemplo para la pestaña de instrucciones (no va en la pestaña de revisiones)."""
+
+
 def _url_mapa(lat: float, lon: float) -> str:
     """Enlace para abrir el punto en Google Maps (Maps URLs, para uso manual)."""
     return f"https://www.google.com/maps/search/?api=1&query={lat:.6f},{lon:.6f}"
@@ -177,6 +190,12 @@ def exportar(hoja: pd.DataFrame, ruta: Path, revision: int) -> int:
         celda.alignment = Alignment(wrap_text=True, vertical="top")
         if es_titulo:
             celda.font = Font(bold=True, size=12)
+
+    ins.append([])
+    ins.append(["Ejemplo de una fila llenada (solo para ver el formato; no se importa)"])
+    ins.cell(row=ins.max_row, column=1).font = Font(bold=True, size=12)
+    for campo, valor in EJEMPLO:
+        ins.append([f"{campo}: {valor}"])
 
     ws = wb.create_sheet("Revisiones")
     ws.append(COLUMNAS)
