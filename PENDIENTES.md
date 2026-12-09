@@ -14,10 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 20 | **El Gmail volvió a quedar en `main`:** el commit del PR #4 (fusionado desde la web) lo tiene como autor. Primero el #1; luego correr el `push --force` que prepara la IA (mismo contenido, autor con el correo privado) | Alfredo | Que el correo deje de estar en el historial público | Fusión del PR #4 (2026-12-08) | ⬜ |
-| 21 | Cerrar los PR #2 y #3 (su contenido ya entró a `main` con el PR #4) y borrar las ramas `gate-0` y `fase-1` | IA, con permiso de Alfredo | Evitar confusiones | PR #4 | ⬜ |
 | 22 | **Decidir P6:** cómo darle poder a la evaluación del modelo (`PLAN.md` §3.2) | Equipo | El preregistro (Fase 3) | Fase 1 | ⬜ |
-| 1 | Activar en GitHub *Settings → Emails*: "Keep my email addresses private" y "Block command line pushes that expose my email" | Alfredo | Fusionar PR desde la web sin publicar el Gmail | Merge del PR #1 (2026-12-08) | 🟡 |
 | 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 | 6 | **INPC (unos 10 minutos):** exportar del BIE del INEGI el índice general mensual (base 2a quincena de julio de 2018 = 100), de enero de 2018 a diciembre de 2024, y guardarlo como `data/manual/inpc_mensual.csv` con las columnas `periodo` (AAAA-MM) e `indice`. Pasos en `data/README.md`. Con eso la IA vuelve a correr el notebook `01` y cierra la Fase 1 | Alfredo o un compañero | El cierre de la Fase 1 (pesos de 2024) | `data/README.md` | ⬜ |
@@ -60,6 +57,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-08 | Privacidad del correo activada en GitHub; `main` reescrito sin el Gmail (force push, mismo contenido); PR #2 y #3 cerrados y ramas `gate-0` y `fase-1` borradas |
 | 2026-12-08 | Reproducibilidad verificada en un clon limpio, sin `.env`: mismas tablas y misma cohorte. `just reproducir`; docstrings en todo el código (rama `reproducibilidad`) |
 | 2026-12-08 | PR #4: el Gate 0 y la Fase 1 entraron a `main` (antes de sus cierres) |
 | 2026-12-08 | Fase 1 casi completa: π, I y t\* desde el CE 2019, notebook `01`, preregistro §1, §2, §9 y §10, D18 y D19 |
