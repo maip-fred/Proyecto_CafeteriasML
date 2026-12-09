@@ -96,6 +96,23 @@ def test_delta_ve_y_valor_de_la_politica():
     assert np.isclose(finanzas.valor_politica(0.9, p_azar, s), finanzas.ve(0.9, s))
 
 
+def test_umbrales_de_n2_salen_de_los_escenarios_desfavorables():
+    base = finanzas.PRELIMINARES_CE2019
+    u = finanzas.umbrales_n2(base)
+    # r = 15%: t* = I / (π · FA(15%, 5)); n = 3: t*_3 elevado a 5/3.
+    assert np.isclose(u["minimo"], base.inversion / (base.pi * finanzas.factor_anualidad(0.15, 5)))
+    t3 = base.inversion / (base.pi * finanzas.factor_anualidad(0.10, 3))
+    assert np.isclose(u["meta"], t3 ** (5 / 3))
+    assert finanzas.umbral(base) < u["minimo"] < u["meta"] < 1
+    assert round(u["minimo"], 3) == 0.598 and round(u["meta"], 3) == 0.697
+
+
+def test_ni_un_modelo_perfecto_cumplia_la_malla_como_criterio():
+    # Por esto la malla dejó de ser criterio (D18): con p̄_top 10 = 1 solo pasa 79.6%.
+    m = finanzas.malla_ve(1.0, finanzas.PRELIMINARES_CE2019)
+    assert np.isclose((m > 0).to_numpy().mean(), 39 / 49)
+
+
 def test_malla_simetrica_y_su_centro_es_el_escenario_base():
     assert len(finanzas.ESCALAS_MALLA) == 7
     assert np.isclose(finanzas.ESCALAS_MALLA[0] * finanzas.ESCALAS_MALLA[-1], 1)
@@ -120,6 +137,34 @@ def test_efecto_minimo_detectable_contra_un_calculo_a_mano():
     mde = finanzas.efecto_minimo_detectable(1000)
     assert np.isclose(mde, (1.959964 + 0.841621) * np.sqrt(0.00225), atol=1e-5)
     assert np.isclose(finanzas.poder_para(mde, 1000), 0.80, atol=1e-3)
+
+
+def test_n1_unilateral_detecta_efectos_menores():
+    bilateral = finanzas.efecto_minimo_detectable(669)
+    unilateral = finanzas.efecto_minimo_detectable(669, unilateral=True)
+    assert np.isclose(unilateral / bilateral, (1.644854 + 0.841621) / (1.959964 + 0.841621))
+    assert np.isclose(finanzas.poder_para(unilateral, 669, unilateral=True), 0.80, atol=1e-3)
+
+
+def test_el_modelo_probit_reproduce_el_auc_pedido():
+    for auc in (0.55, 0.60, 0.70):
+        assert np.isclose(finanzas.auc_probit(finanzas.b_para_auc(auc)), auc, atol=1e-6)
+    assert finanzas.b_para_auc(0.5) == 0.0
+    mejoras = [finanzas.mejora_top(a) for a in (0.55, 0.60, 0.70)]
+    assert 0 < mejoras[0] < mejoras[1] < mejoras[2]
+
+
+def test_sin_senal_las_pruebas_unilaterales_se_equivocan_alfa_de_las_veces():
+    r = finanzas.simular_poder(0.5, 669, reps=4000)
+    assert abs(r["n1_unilateral"] - 0.05) < 0.015
+    assert abs(r["t0_orden"] - 0.05) < 0.015
+
+
+def test_t0_tiene_mas_poder_que_n1_y_el_poder_sube_con_n():
+    chica, grande = finanzas.simular_poder(0.58, 669), finanzas.simular_poder(0.58, 2500)
+    assert chica["n1_bilateral"] < chica["n1_unilateral"] < chica["t0_orden"]
+    assert grande["n1_unilateral"] > chica["n1_unilateral"]
+    assert finanzas.simular_poder(0.58, 669) == chica  # misma semilla, mismo resultado
 
 
 @pytest.mark.datos

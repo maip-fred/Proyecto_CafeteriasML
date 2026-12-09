@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import optimize, stats
 
 from cafes import config
 
@@ -30,8 +30,16 @@ FRACCION_R_MAX = 0.30
 """R (lo que recupera quien cierra) va de 0 al 30% de I (PLAN.md §8.2)."""
 
 ESCALAS_MALLA = tuple(float(x) for x in np.geomspace(0.5, 2, 7))
-"""Multiplicadores de I y de G para la malla de 7 × 7 del criterio N2: de 0.5 a 2 veces la base,
-espaciados en escala logarítmica para que 0.5× y 2× queden a la misma distancia de la base."""
+"""Multiplicadores de I y de G para el mapa de calor descriptivo de la §12.3 (D18): de 0.5 a 2
+veces la base, espaciados en escala logarítmica para que 0.5× y 2× queden a la misma distancia de
+la base. Ya no es un criterio: ni con supervivencia de 100% en el top 10% se llega a 80% de la
+malla, porque supone que I y π se equivocan por separado y el censo muestra que se mueven juntos."""
+
+TASA_DESFAVORABLE = 0.15
+"""Extremo alto del rango de la tasa real (D4). Define el mínimo del criterio N2."""
+
+HORIZONTE_DESFAVORABLE = 3
+"""Extremo corto del rango del horizonte (D3). Define la meta del criterio N2."""
 
 SUPERVIVENCIA_PRIMER_ANIO = 0.64
 """Probabilidad de sobrevivir el primer año de vida en los servicios privados no financieros,
@@ -310,8 +318,27 @@ def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
     return out.sort_values("efecto", ascending=False, ignore_index=True)
 
 
+def umbrales_n2(base: Supuestos = PRELIMINARES_CE2019) -> dict[str, float]:
+    """Umbrales del criterio N2 (D18): t* en los escenarios desfavorables ya fijados en D3 y D4.
+
+    N2 pide que abrir en el top 10% siga conviniendo si la tasa o el horizonte resultan peores que
+    en la base: el mínimo es p̄_top 10 > t* con r = 15% real; la meta, p̄_top 10 > t* con n = 3
+    años, expresado como supervivencia a 5 años (`umbral_en_p5`) para compararlo con la etiqueta.
+
+    Returns:
+        `{"minimo": ..., "meta": ...}`.
+    """
+    return {
+        "minimo": umbral_en_p5(replace(base, tasa=TASA_DESFAVORABLE)),
+        "meta": umbral_en_p5(replace(base, horizonte=HORIZONTE_DESFAVORABLE)),
+    }
+
+
 def malla_ve(p, base: Supuestos, escalas: tuple[float, ...] = ESCALAS_MALLA) -> pd.DataFrame:
-    """VE con probabilidad p en la malla de escalas de I (filas) y de G (columnas), criterio N2."""
+    """VE con probabilidad p en la malla de escalas de I (filas) y de G (columnas).
+
+    Es el mapa de calor descriptivo de la §12.3 (D18), no un criterio de éxito.
+    """
     valores = [
         [ve(p, replace(base, inversion=base.inversion * ei, pi=base.pi * eg)) for eg in escalas]
         for ei in escalas
@@ -368,19 +395,133 @@ def error_estandar_top(n: int, k: float = 0.10, p: float = 0.5) -> float:
     return float(np.sqrt((1 - k) ** 2 * p * (1 - p) * (1 / (k * n) + 1 / ((1 - k) * n))))
 
 
-def efecto_minimo_detectable(
-    n: int, k: float = 0.10, p: float = 0.5, alfa: float = 0.05, poder: float = 0.80
-) -> float:
-    """Diferencia mínima p̄_top − p̄ que una prueba bilateral detecta con el poder dado.
+def _z_alfa(alfa: float, unilateral: bool) -> float:
+    """Valor crítico normal de una prueba unilateral (z_{1−α}) o bilateral (z_{1−α/2})."""
+    return float(stats.norm.ppf(1 - alfa if unilateral else 1 - alfa / 2))
 
-    Supone muestreo independiente. El bootstrap por bloques ensancha el intervalo, así que el
-    efecto mínimo real es mayor: esta cifra es una cota inferior.
+
+def efecto_minimo_detectable(
+    n: int,
+    k: float = 0.10,
+    p: float = 0.5,
+    alfa: float = 0.05,
+    poder: float = 0.80,
+    unilateral: bool = False,
+) -> float:
+    """Diferencia mínima p̄_top − p̄ que la prueba detecta con el poder dado.
+
+    N1 es unilateral desde D21 (la hipótesis es que el modelo es mejor que el azar). Supone
+    muestreo independiente; el bootstrap por bloques ensancha el intervalo, así que el efecto
+    mínimo real es mayor: esta cifra es una cota inferior.
     """
-    z = stats.norm.ppf(1 - alfa / 2) + stats.norm.ppf(poder)
+    z = _z_alfa(alfa, unilateral) + stats.norm.ppf(poder)
     return float(z * error_estandar_top(n, k, p))
 
 
-def poder_para(delta: float, n: int, k: float = 0.10, p: float = 0.5, alfa: float = 0.05) -> float:
-    """Poder de la prueba bilateral para detectar una diferencia p̄_top − p̄ igual a `delta`."""
-    z = abs(delta) / error_estandar_top(n, k, p) - stats.norm.ppf(1 - alfa / 2)
+def poder_para(
+    delta: float,
+    n: int,
+    k: float = 0.10,
+    p: float = 0.5,
+    alfa: float = 0.05,
+    unilateral: bool = False,
+) -> float:
+    """Poder de la prueba para detectar una diferencia p̄_top − p̄ igual a `delta`."""
+    z = abs(delta) / error_estandar_top(n, k, p) - _z_alfa(alfa, unilateral)
     return float(stats.norm.cdf(z))
+
+
+# --- Poder según qué tan bien ordene el modelo (simulación, D21) ------------------------------
+#
+# Modelo probit: el score del modelo es s ~ N(0, 1) y la probabilidad verdadera de sobrevivir es
+# p = Φ(a + b·s). b fija qué tan bien ordena el modelo (su AUC) y a fija la tasa base. Es el caso
+# más favorable (el score ordena según la p verdadera, sin ruido adicional) y con muestreo
+# independiente: con bootstrap por bloques el poder real es menor.
+
+_REJILLA = np.linspace(-9, 9, 6001)
+"""Rejilla para integrar sobre s numéricamente (paso de 0.003)."""
+
+
+def _a_probit(b: float, tasa: float) -> float:
+    """El intercepto `a` tal que E[Φ(a + b·s)] = tasa (porque a + b·s + ε ~ N(a, 1 + b²))."""
+    return float(stats.norm.ppf(tasa) * np.sqrt(1 + b * b))
+
+
+def auc_probit(b: float, tasa: float = 0.5) -> float:
+    """AUC del score s para distinguir a las que sobreviven, en el modelo probit.
+
+    AUC = P(s₁ > s₀) = ∫ f₁(s)·F₀(s) ds, con f₁ la densidad de s entre las que sobreviven y F₀ la
+    distribución acumulada de s entre las que cierran. Se integra en `_REJILLA`.
+    """
+    s = _REJILLA
+    p = stats.norm.cdf(_a_probit(b, tasa) + b * s)
+    phi = stats.norm.pdf(s)
+    f1 = phi * p / np.trapezoid(phi * p, s)
+    f0 = phi * (1 - p) / np.trapezoid(phi * (1 - p), s)
+    F0 = np.concatenate([[0.0], np.cumsum((f0[1:] + f0[:-1]) / 2 * np.diff(s))])
+    return float(np.trapezoid(f1 * F0, s))
+
+
+def b_para_auc(auc: float, tasa: float = 0.5) -> float:
+    """El b del modelo probit que da el AUC pedido (entre 0.5 y 0.95)."""
+    if np.isclose(auc, 0.5):
+        return 0.0
+    return float(optimize.brentq(lambda b: auc_probit(b, tasa) - auc, 1e-6, 10))
+
+
+def mejora_top(auc: float, k: float = 0.10, tasa: float = 0.5) -> float:
+    """p̄_top k − p̄ en la población, para un modelo con ese AUC: el efecto que N1 trata de ver."""
+    b = b_para_auc(auc, tasa)
+    s = _REJILLA
+    p = stats.norm.cdf(_a_probit(b, tasa) + b * s)
+    phi = stats.norm.pdf(s)
+    arriba = s >= stats.norm.ppf(1 - k)
+    p_top = np.trapezoid((phi * p)[arriba], s[arriba]) / np.trapezoid(phi[arriba], s[arriba])
+    return float(p_top - np.trapezoid(phi * p, s))
+
+
+def simular_poder(
+    auc: float,
+    n: int,
+    k: float = 0.10,
+    tasa: float = 0.5,
+    alfa: float = 0.05,
+    reps: int = 2000,
+    semilla: int = config.SEMILLA,
+) -> dict[str, float]:
+    """Poder de tres pruebas de "el modelo es mejor que el azar", simulado con el modelo probit.
+
+    - `n1_bilateral`: N1 como estaba antes de D21 (p̄_top k − p̄, prueba z bilateral);
+    - `n1_unilateral`: N1 desde D21 (la misma prueba, unilateral);
+    - `t0_orden`: T0, el AUC del modelo > 0.5 con todo el test (Mann-Whitney unilateral).
+
+    Args:
+        auc: qué tan bien ordena el modelo.
+        n: tamaño de la muestra evaluada (test o predicciones fuera de fold).
+        k: fracción del top.
+        tasa: supervivencia media. Con 0.5 el notebook `01` no depende de la etiqueta.
+        alfa: nivel de cada prueba.
+        reps: muestras simuladas.
+        semilla: para que el resultado sea reproducible.
+    """
+    rng = np.random.default_rng(semilla)
+    b = b_para_auc(auc, tasa)
+    s = rng.standard_normal((reps, n))
+    y = rng.random((reps, n)) < stats.norm.cdf(_a_probit(b, tasa) + b * s)
+    m = round(k * n)
+    orden = np.argsort(-s, axis=1)
+    y_top = np.take_along_axis(y, orden[:, :m], axis=1).mean(axis=1)
+    y_media = y.mean(axis=1)
+    ee = np.sqrt((1 - k) ** 2 * y_media * (1 - y_media) * (1 / m + 1 / (n - m)))
+    z_top = np.divide(y_top - y_media, ee, out=np.zeros(reps), where=ee > 0)
+    n1 = y.sum(axis=1)
+    n0 = n - n1
+    rangos = stats.rankdata(s, axis=1)
+    u = (rangos * y).sum(axis=1) - n1 * (n1 + 1) / 2
+    ee_u = np.sqrt(n1 * n0 * (n + 1) / 12)
+    z_auc = np.divide(u - n1 * n0 / 2, ee_u, out=np.zeros(reps), where=ee_u > 0)
+    return {
+        "n1_bilateral": float(np.mean(z_top > _z_alfa(alfa, unilateral=False))),
+        "n1_unilateral": float(np.mean(z_top > _z_alfa(alfa, unilateral=True))),
+        "t0_orden": float(np.mean(z_auc > _z_alfa(alfa, unilateral=True))),
+    }

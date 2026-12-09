@@ -119,3 +119,18 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - El diseño de la sal de la auditoría (Gate 0) no había previsto que alguien sin la sal corriera el notebook.
     - Los PR quedaron en borrador y apilados, y eso confundió al fusionar. El PR #4 llevó todo a `main` con el correo personal como autor.
 - **Cómo lo verificamos:** clonamos la rama en una carpeta limpia, sin `.env`, y corrimos datos, `interim`, pruebas y notebooks. Las tablas de `reports/tablas/` y `data/manual/` quedaron idénticas, la cohorte tiene el mismo SHA-256 y el notebook `01` da las mismas salidas en dos corridas.
+
+## 2026-12-08: criterios de éxito (D18, D19 y D21)
+
+- **Qué pedimos:** revisar si D18 y D19 eran lo mejor para el proyecto, y decidir P6, el poder de la evaluación.
+- **Qué propuso la IA:**
+    - Confirmar D19.
+    - Cambiar N2. Al revisar D18 encontró que N2, tal como estaba en el plan, era imposible de cumplir: ni con supervivencia de 100% en el top 10% pasaba de 79.6% de la malla. Propuso medirlo con los escenarios desfavorables de la tasa y el horizonte (0.598 y 0.697) y dejar la malla como figura.
+    - Para P6: T0, N1 unilateral y CV espacial anidada, con una tabla de lectura fijada de antemano, y el backtest B → A como primera prioridad del nivel 2. Lo respaldó con una simulación de poder que quedó en `finanzas.simular_poder` y en el notebook `01`.
+- **Qué decidimos nosotros:** aprobamos las tres propuestas, (b) en el caso de P6.
+- **Dónde se equivocó la IA:**
+    - El criterio N2 imposible lo escribió la IA en el plan, y no comprobó en la Fase 1 que se pudiera cumplir.
+    - En el chat dijo que la etiqueta de la cohorte B incluía el COVID. Es al revés: B mide de 2014 a 2019 y A, de 2019 a 2024. El plan ya lo decía bien.
+- **Cómo lo verificamos:**
+    - el porcentaje de la malla se calculó con `finanzas.malla_ve` y quedó como prueba;
+    - la simulación da un nivel de 5% cuando el modelo no ordena nada (AUC 0.5), como debe ser, y es reproducible con la semilla.
