@@ -134,3 +134,15 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Cómo lo verificamos:**
     - el porcentaje de la malla se calculó con `finanzas.malla_ve` y quedó como prueba;
     - la simulación da un nivel de 5% cuando el modelo no ordena nada (AUC 0.5), como debe ser, y es reproducible con la semilla.
+
+## 2026-12-08: revisión de coherencia
+
+- **Qué pedimos:** que todos los cambios sean coherentes con `PLAN.md` y con los archivos que ya existían.
+- **Qué encontró y corrigió la IA:**
+    - **La propuesta.** El plan dice que se actualiza cuando cambian los criterios, y tenía los de antes. Pasó a la v2.3 con los mismos criterios del plan, y el PDF se regeneró.
+    - **Menciones viejas.** Se cambiaron las referencias a `just todo`, que ya no existe, por `just reproducir`, y se corrigió la descripción de `CAFES_NIVEL`.
+    - **Avances que citaban ramas y PR cerrados.**
+    - **Tres descripciones distintas de la sal.** Ahora son una sola, la de D20.
+    - **La regla de dónde se anotan las decisiones de la IA** (§1.4.5), que no coincidía con lo que hacíamos.
+    - **Tablas del plan.** Se pusieron al día las de módulos y pruebas y el checklist de la §16.
+- **Cómo lo verificamos:** con búsquedas de cada cifra, nombre o regla que cambió, en todos los archivos del repositorio. Las pruebas y el lint pasan, y el PDF de la propuesta se generó sin advertencias de citas.

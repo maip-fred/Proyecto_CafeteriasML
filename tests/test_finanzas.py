@@ -1,7 +1,8 @@
 """Pruebas del modelo financiero (PLAN.md §5.4, `test_finanzas.py`).
 
 Fórmulas de t*, VE, FA y ΔVE; cifras por unidad contra un censo de juguete calculado a mano;
-el deflactor no cambia t*; la malla de N2; el efecto mínimo detectable contra un cálculo a mano.
+el deflactor no cambia t*; los umbrales de N2 y la malla descriptiva (D18); el efecto mínimo detectable
+contra un cálculo a mano; la simulación de poder de T0 y N1 (D21), que sin señal se equivoca alfa de las veces.
 La última prueba usa el CE 2019 de `data/raw` si existe.
 """
 
