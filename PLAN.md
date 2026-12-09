@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.4: Fase 0 en curso, con el entorno y los datos listos) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.5: Fase 0 en curso; la IA hace los commits) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -235,7 +235,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D13 | Orden de los notebooks | El enlace (02) va antes del EDA (03) | El EDA necesita la etiqueta | 2026-12-08 |
 | D14 | Modelo de despliegue | Al abrir el test, el modelo se reentrena con **toda** la cohorte A (entrenamiento y test, sin banda), con los hiperparámetros congelados y el calibrador reajustado con las predicciones fuera de fold de toda A | Las métricas de test describen al modelo de entrenamiento. Sin este paso, el mapa dejaría en gris las zonas de test, porque la banda de exclusión quita las cafeterías de entrenamiento cercanas | 2026-12-08 |
 | D15 | Licencia | MIT para el código y los documentos del equipo. Excepciones: `estilos/apa.csl` (CC BY-SA 3.0) y los datos, que siguen los términos del INEGI y CC BY 4.0 | Decisión del equipo; el repositorio es público | 2026-12-08 |
-| D16 | Commits | Los commits, los push, los tags y las fusiones los hace siempre un integrante del equipo. La IA prepara los archivos y da los comandos | Decisión del equipo: controlar qué se publica | 2026-12-08 |
+| D16 | Commits | **Desde el 2026-12-09, los commits, los push y los PR los hace la IA**, con el correo privado de GitHub del equipo y la línea `Co-Authored-By`. La fusión a `main` la hace una persona del equipo después de revisar el PR. Los `push --force` necesitan autorización expresa | Decisión del equipo (antes los hacía un integrante, 2026-12-08). La revisión humana del PR cumple la política de IA del curso | 2026-12-09 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -522,7 +522,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 - [x] Recibir el link del repositorio y resolver P1: público, <https://github.com/maip-fred/Proyecto_CafeteriasML> (2026-12-08).
 - [ ] Resolver P2 (integrantes y roles).
-- [ ] Conectar la carpeta local. *(2026-12-08: `git init -b main` y `remote add` hechos; falta el primer push.)*
+- [x] Conectar la carpeta local: primer push el 2026-12-08; PR #1 (`fase-0`) fusionado el 2026-12-09. *La fusión fue antes de cumplir el criterio de salida: la fase sigue 🟡 y se cierra con el PR `fase-0-cierre`.*
     - Si el repositorio está vacío: `git init -b main`, `git remote add origin <url>` y el primer push.
     - Si GitHub ya creó un `README.md` o un `.gitignore`: primero `git pull origin main --allow-unrelated-histories` y luego se combinan.
 - [x] Escribir el `.gitignore` de la §5.1 y verificar con `git status` que no se cuelan los datos, `notas_curso/` ni el PDF del paper.
@@ -530,7 +530,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] Escribir la portada provisional de `README.md`: qué es el proyecto, más enlaces al tablero de `PLAN.md` y a `bitacora/readme.md`. No repite el estado, para que no se desactualice.
 - [x] Escribir `.github/pull_request_template.md` con la lista de la §1.2.
 - [ ] Configurar GitHub Pages desde `/docs` en `main`, con un `docs/index.html` provisional.
-- [ ] Dar acceso al profesor: público o invitación a su usuario.
+- [x] Dar acceso al profesor: el repositorio es público (D6).
 - [ ] Opcional: proteger `main` para que solo se fusione por PR con una aprobación.
 
 ### 6.2 Entorno
@@ -1595,6 +1595,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.5: D16 cambia (la IA hace los commits y los PR; una persona fusiona). Se registra el PR #1 y se corrige `LICENSE` para que GitHub la reconozca como MIT | Decisión del equipo |
 | 2026-12-08 | v1.4: Fase 0, primera parte. Se agregan el entorno, `descarga.py`, `denue.py` (con sus pruebas), `data/README.md`, el manifest, las tablas manuales, las plantillas y la licencia MIT (D15). Se agrega D16 (commits). Hallazgos de calidad nuevos en `data/README.md` | Avance de la Fase 0 |
 | 2026-12-08 | v1.3: el equipo fija la tasa base en 10% real (P5 → D4) y crea el repositorio público (P1 → D6). Cambian la §4.3 (G ≈ $690 mil, t\* ≈ 0.53), la §8.2, la §5.4, la §12.3 y los riesgos. La Fase 0 empieza | Decisión del equipo |
 | 2026-12-08 | v1.2: fuentes y citas. Se agregan `FUENTES.md`, `referencias.bib` y `estilos/apa.csl`, la regla 12 de la §1.4 y la decisión pendiente P5. Se corrige la fecha de la Línea 7 del Metrobús (2018, no 2021) | El equipo pidió citar correctamente toda cifra externa; la verificación encontró dos errores y una tasa sin fuente |
