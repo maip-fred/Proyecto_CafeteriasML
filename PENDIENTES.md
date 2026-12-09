@@ -22,7 +22,6 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ⬜ |
-| 8 | Asignar las estaciones a cada tramo en `aperturas_estaciones.csv`, con fuentes oficiales (STC Metro, Metrobús, SEMOVI) y la fecha de 2020 de la Línea 5 | IA | La Fase 3: variables de movilidad | `FUENTES.md` §5 | ⬜ |
 | 9 | **SCIAN.** Ya se sabe (2026-12-09, `03_eda_calidad` §1.1): los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero 05/2025 ya usa códigos del **SCIAN 2023** en algunos sectores; las nueve clases de 7225 no cambian. Falta: (1) confirmar con la tabla de comparación oficial del INEGI que la 722515 es la misma en 2018 y 2023; (2) la versión de 2015 (cohorte B); (3) revisar si alguna clase de las familias de demanda cambió de prefijo en el SCIAN 2023. Los cambios vistos (931410 → 931411/931412; 511 → 513; 515 → 516) quedan dentro de sus familias, porque estas usan prefijos amplios (`test_variables.py`) | IA | La Fase 3 (variables de demanda) y la Fase 6 (mapa) | `PLAN.md` §6.3 y §9.3 | 🟡 |
 | 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ |
 
@@ -39,8 +38,6 @@ Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y n
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 29 | Variables del Censo 2020 por AGEB, interpoladas por área en círculos de 500 m: `pob_500`, `p18a24_500`, `escolaridad_500`, `internet_500` y `auto_500` | IA | La selección de variables | `PLAN.md` §10.2 | ⬜ |
-| 30 | Variables de movilidad: `dist_metro`, `dist_mb` y `n_est_800` con las estaciones abiertas en t0. Necesita el #8 | IA | La selección de variables | `PLAN.md` §10.2 | ⬜ |
 | 31 | Tabla de auditoría de fugas (§10.3) y `sellar_variables()`, que escribe la X del test sin mostrarla | IA | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
@@ -71,6 +68,7 @@ Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y n
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **Fase 3:** variables del Censo 2020 (interpolación por área) y de movilidad (`04_variables`, 53 variables). El #8 (estaciones) quedó resuelto con el `AÑO` del archivo oficial de SEMOVI y `estaciones_sin_anio.csv`, con fuentes |
 | 2026-12-09 | Variables del DENUE del entrenamiento (`04_variables`, 45 variables) y diccionario de datos, primera versión. Se corrigió una fuga: la edición de t0 incluía 6,816 negocios posteriores a la fecha t0 |
 | 2026-12-09 | Fuentes y calidad de la Fase 2 (`00_datos`, `03_eda_calidad` §1 a §6): punto del Pacífico de 11/2020, puntos compartidos, duplicados en mercados y SCIAN 2023 parcial en 05/2025 |
 | 2026-12-09 | PR #9, #10 y #11 fusionados (pendientes, Gate 0 listo y test sellado); `PENDIENTES.md` con la sección de la Fase 2 |

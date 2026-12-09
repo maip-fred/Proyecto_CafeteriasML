@@ -296,23 +296,58 @@ def construir_variables(
 
 
 def diccionario() -> pd.DataFrame:
-    """Diccionario de datos, primera versión (§9.6): variable, descripción, unidad, fuente y validez en t0."""
+    """Diccionario de datos (§9.6): variable, familia, descripción, unidad, fuente y validez en t0.
+
+    Junta las variables del DENUE (este módulo), del Censo (`censo.DICCIONARIO`) y de movilidad
+    (`movilidad.DICCIONARIO`).
+    """
+    from cafes import (
+        censo,
+        movilidad,
+    )  # aquí, para que este módulo no dependa de ellos al importarse
+
+    def familia(v: str) -> str:
+        """La familia de la §10.2 a la que pertenece la variable."""
+        if v in censo.DICCIONARIO:
+            return "Residente"
+        if v in movilidad.DICCIONARIO:
+            return "Movilidad"
+        if v.startswith(("comp_", "dist_indep", "semifijos")):
+            return "Competencia"
+        if "cadena" in v:
+            return "Cadenas"
+        if v in ("delta_estab_500", "cierre_hist_500"):
+            return "Historia"
+        if v in ("estrato", "tiene_tel", "tiene_correo", "tiene_web", "subtipo", "multi_unidad"):
+            return "Del establecimiento"
+        return "Geografía" if v == "alcaldia" else "Demanda"
+
+    fuentes = {
+        "Residente": (
+            "Censo 2020 por AGEB y Marco Geoestadístico 2020",
+            "sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",
+            "censo.interpolar",
+        ),
+        "Movilidad": (
+            "SEMOVI: estaciones de Metro y Metrobús; data/manual/estaciones_sin_anio.csv",
+            "sí: solo estaciones abiertas en 2019",
+            "movilidad.variables_movilidad",
+        ),
+        "Historia": (
+            "DENUE 2015 y 11/2020",
+            "sí: solo ediciones hasta 11/2020 y nada posterior a 2019-12",
+            "variables.construir_variables",
+        ),
+    }
+    otra = (
+        "DENUE 11/2020",
+        "sí: edición de t0, sin negocios que entraron después de 2019-12",
+        "variables.construir_variables",
+    )
     filas = []
-    for v, (desc, unidad) in DICCIONARIO.items():
-        fam = (
-            "Competencia"
-            if v.startswith(("comp_", "dist_indep", "semifijos"))
-            else "Cadenas"
-            if "cadena" in v
-            else "Historia"
-            if v in ("delta_estab_500", "cierre_hist_500")
-            else "Del establecimiento"
-            if v in ("estrato", "tiene_tel", "tiene_correo", "tiene_web", "subtipo", "multi_unidad")
-            else "Geografía"
-            if v == "alcaldia"
-            else "Demanda"
-        )
-        fuente = "DENUE 2015 y 11/2020" if fam == "Historia" else "DENUE 11/2020"
+    for v, (desc, unidad) in {**DICCIONARIO, **censo.DICCIONARIO, **movilidad.DICCIONARIO}.items():
+        fam = familia(v)
+        fuente, valida, calcula = fuentes.get(fam, otra)
         filas.append(
             {
                 "variable": v,
@@ -320,8 +355,8 @@ def diccionario() -> pd.DataFrame:
                 "descripcion": desc,
                 "unidad": unidad,
                 "fuente_cohorte_a": fuente,
-                "valida_en_t0": "sí: solo usa ediciones hasta 11/2020",
-                "calcula": "variables.construir_variables",
+                "valida_en_t0": valida,
+                "calcula": calcula,
             }
         )
     return pd.DataFrame(filas)

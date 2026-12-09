@@ -1,46 +1,54 @@
 variable,familia,descripcion,unidad,fuente_cohorte_a,valida_en_t0,calcula
-comp_indep_a1,Competencia,"Cafeterías independientes fijas (722515, no cadena) a 0–250 m",conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-comp_indep_a2,Competencia,Cafeterías independientes fijas a 250–500 m,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-comp_indep_a3,Competencia,Cafeterías independientes fijas a 500–1000 m,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-dist_indep,Competencia,Distancia a la cafetería independiente fija más cercana,metros,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-semifijos_500,Competencia,Unidades semifijas de la 722515 a 500 m o menos,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-cadenas_a1,Cadenas,Cafeterías de cadena fijas a 0–250 m,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-cadenas_a2,Cadenas,Cafeterías de cadena fijas a 250–500 m,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-cadenas_a3,Cadenas,Cafeterías de cadena fijas a 500–1000 m,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-dist_cadena,Cadenas,Distancia a la cafetería de cadena fija más cercana,metros,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-cadena_250,Cadenas,1 si hay una cafetería de cadena fija a 250 m o menos,0/1,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-oficinas_a1,Demanda,Establecimientos de la familia «oficinas» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-oficinas_a2,Demanda,Establecimientos de la familia «oficinas» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-oficinas_a3,Demanda,Establecimientos de la familia «oficinas» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-educ_a1,Demanda,Establecimientos de la familia «educ» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-educ_a2,Demanda,Establecimientos de la familia «educ» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-educ_a3,Demanda,Establecimientos de la familia «educ» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-univ_a1,Demanda,Establecimientos de la familia «univ» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-univ_a2,Demanda,Establecimientos de la familia «univ» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-univ_a3,Demanda,Establecimientos de la familia «univ» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-salud_a1,Demanda,Establecimientos de la familia «salud» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-salud_a2,Demanda,Establecimientos de la familia «salud» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-salud_a3,Demanda,Establecimientos de la familia «salud» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-gimnasios_a1,Demanda,Establecimientos de la familia «gimnasios» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-gimnasios_a2,Demanda,Establecimientos de la familia «gimnasios» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-gimnasios_a3,Demanda,Establecimientos de la familia «gimnasios» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-comercio_a1,Demanda,Establecimientos de la familia «comercio» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-comercio_a2,Demanda,Establecimientos de la familia «comercio» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-comercio_a3,Demanda,Establecimientos de la familia «comercio» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-restaurantes_a1,Demanda,Establecimientos de la familia «restaurantes» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-restaurantes_a2,Demanda,Establecimientos de la familia «restaurantes» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-restaurantes_a3,Demanda,Establecimientos de la familia «restaurantes» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-hoteles_a1,Demanda,Establecimientos de la familia «hoteles» en el anillo 1,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-hoteles_a2,Demanda,Establecimientos de la familia «hoteles» en el anillo 2,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-hoteles_a3,Demanda,Establecimientos de la familia «hoteles» en el anillo 3,conteo,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-oficinas_pd_500,Demanda,Personal ocupado (marca de clase) de oficinas a 500 m o menos,personas,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-pob_diurna_500,Demanda,Personal ocupado (marca de clase) de todos los establecimientos a 500 m o menos,personas,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-delta_estab_500,Historia,Cambio anualizado de log(1 + establecimientos a 500 m) entre la edición anterior y t0,log por año,DENUE 2015 y 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-cierre_hist_500,Historia,Tasa de cierre (por id) de las cafeterías independientes fijas de la edición anterior a 500 m o menos,proporción,DENUE 2015 y 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-estrato,Del establecimiento,"Estrato de personal ocupado, ordinal (0 = 0 a 5 personas)",ordinal,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-tiene_tel,Del establecimiento,Registró teléfono,0/1,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-tiene_correo,Del establecimiento,Registró correo electrónico,0/1,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-tiene_web,Del establecimiento,Registró página web,0/1,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-subtipo,Del establecimiento,"Subtipo por nombre: café, nevería o paletería, jugos, fuente de sodas u otro",categoría,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-multi_unidad,Del establecimiento,1 si su razón social tiene 2 o más unidades en la edición de t0,0/1,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
-alcaldia,Geografía,Clave de la alcaldía (se codifica one-hot en el Pipeline),categoría,DENUE 11/2020,sí: solo usa ediciones hasta 11/2020,variables.construir_variables
+comp_indep_a1,Competencia,"Cafeterías independientes fijas (722515, no cadena) a 0–250 m",conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+comp_indep_a2,Competencia,Cafeterías independientes fijas a 250–500 m,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+comp_indep_a3,Competencia,Cafeterías independientes fijas a 500–1000 m,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+dist_indep,Competencia,Distancia a la cafetería independiente fija más cercana,metros,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+semifijos_500,Competencia,Unidades semifijas de la 722515 a 500 m o menos,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+cadenas_a1,Cadenas,Cafeterías de cadena fijas a 0–250 m,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+cadenas_a2,Cadenas,Cafeterías de cadena fijas a 250–500 m,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+cadenas_a3,Cadenas,Cafeterías de cadena fijas a 500–1000 m,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+dist_cadena,Cadenas,Distancia a la cafetería de cadena fija más cercana,metros,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+cadena_250,Cadenas,1 si hay una cafetería de cadena fija a 250 m o menos,0/1,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+oficinas_a1,Demanda,Establecimientos de la familia «oficinas» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+oficinas_a2,Demanda,Establecimientos de la familia «oficinas» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+oficinas_a3,Demanda,Establecimientos de la familia «oficinas» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+educ_a1,Demanda,Establecimientos de la familia «educ» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+educ_a2,Demanda,Establecimientos de la familia «educ» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+educ_a3,Demanda,Establecimientos de la familia «educ» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+univ_a1,Demanda,Establecimientos de la familia «univ» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+univ_a2,Demanda,Establecimientos de la familia «univ» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+univ_a3,Demanda,Establecimientos de la familia «univ» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+salud_a1,Demanda,Establecimientos de la familia «salud» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+salud_a2,Demanda,Establecimientos de la familia «salud» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+salud_a3,Demanda,Establecimientos de la familia «salud» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+gimnasios_a1,Demanda,Establecimientos de la familia «gimnasios» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+gimnasios_a2,Demanda,Establecimientos de la familia «gimnasios» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+gimnasios_a3,Demanda,Establecimientos de la familia «gimnasios» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+comercio_a1,Demanda,Establecimientos de la familia «comercio» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+comercio_a2,Demanda,Establecimientos de la familia «comercio» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+comercio_a3,Demanda,Establecimientos de la familia «comercio» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+restaurantes_a1,Demanda,Establecimientos de la familia «restaurantes» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+restaurantes_a2,Demanda,Establecimientos de la familia «restaurantes» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+restaurantes_a3,Demanda,Establecimientos de la familia «restaurantes» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+hoteles_a1,Demanda,Establecimientos de la familia «hoteles» en el anillo 1,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+hoteles_a2,Demanda,Establecimientos de la familia «hoteles» en el anillo 2,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+hoteles_a3,Demanda,Establecimientos de la familia «hoteles» en el anillo 3,conteo,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+oficinas_pd_500,Demanda,Personal ocupado (marca de clase) de oficinas a 500 m o menos,personas,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+pob_diurna_500,Demanda,Personal ocupado (marca de clase) de todos los establecimientos a 500 m o menos,personas,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+delta_estab_500,Historia,Cambio anualizado de log(1 + establecimientos a 500 m) entre la edición anterior y t0,log por año,DENUE 2015 y 11/2020,sí: solo ediciones hasta 11/2020 y nada posterior a 2019-12,variables.construir_variables
+cierre_hist_500,Historia,Tasa de cierre (por id) de las cafeterías independientes fijas de la edición anterior a 500 m o menos,proporción,DENUE 2015 y 11/2020,sí: solo ediciones hasta 11/2020 y nada posterior a 2019-12,variables.construir_variables
+estrato,Del establecimiento,"Estrato de personal ocupado, ordinal (0 = 0 a 5 personas)",ordinal,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+tiene_tel,Del establecimiento,Registró teléfono,0/1,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+tiene_correo,Del establecimiento,Registró correo electrónico,0/1,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+tiene_web,Del establecimiento,Registró página web,0/1,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+subtipo,Del establecimiento,"Subtipo por nombre: café, nevería o paletería, jugos, fuente de sodas u otro",categoría,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+multi_unidad,Del establecimiento,1 si su razón social tiene 2 o más unidades en la edición de t0,0/1,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+alcaldia,Geografía,Clave de la alcaldía (se codifica one-hot en el Pipeline),categoría,DENUE 11/2020,"sí: edición de t0, sin negocios que entraron después de 2019-12",variables.construir_variables
+pob_500,Residente,Población residente dentro del círculo de 500 m (también es su densidad),personas,Censo 2020 por AGEB y Marco Geoestadístico 2020,"sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",censo.interpolar
+p18a24_500,Residente,Porcentaje de la población de 18 a 24 años en el círculo,%,Censo 2020 por AGEB y Marco Geoestadístico 2020,"sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",censo.interpolar
+escolaridad_500,Residente,Grado promedio de escolaridad de la población de 15 años o más,años,Censo 2020 por AGEB y Marco Geoestadístico 2020,"sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",censo.interpolar
+internet_500,Residente,Porcentaje de viviendas particulares habitadas con internet,%,Censo 2020 por AGEB y Marco Geoestadístico 2020,"sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",censo.interpolar
+auto_500,Residente,Porcentaje de viviendas particulares habitadas con automóvil o camioneta,%,Censo 2020 por AGEB y Marco Geoestadístico 2020,"sí, por la regla de §1.4.1: es el censo más cercano a t0 (se levantó en marzo de 2020)",censo.interpolar
+dist_metro,Movilidad,Distancia a la estación de Metro abierta en t0 más cercana,metros,SEMOVI: estaciones de Metro y Metrobús; data/manual/estaciones_sin_anio.csv,sí: solo estaciones abiertas en 2019,movilidad.variables_movilidad
+dist_mb,Movilidad,Distancia a la estación de Metrobús abierta en t0 más cercana,metros,SEMOVI: estaciones de Metro y Metrobús; data/manual/estaciones_sin_anio.csv,sí: solo estaciones abiertas en 2019,movilidad.variables_movilidad
+n_est_800,Movilidad,Estaciones de Metro y Metrobús abiertas en t0 a 800 m o menos (transbordos una vez),conteo,SEMOVI: estaciones de Metro y Metrobús; data/manual/estaciones_sin_anio.csv,sí: solo estaciones abiertas en 2019,movilidad.variables_movilidad

@@ -69,6 +69,11 @@ Tipos:
 | Negocios de 11/2020 que entraron al directorio después de la fecha t0 de A (2019-12-31) | 6,816 (1.4% de los que están dentro de la CDMX); se quitan del universo de las variables | Propia | `inegi_denue_2020_11` | `04_variables` §1 |
 | r del enlace 2015 → 11/2020 | 110.2 m (p95 del desplazamiento de los pares confiables) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2 |
 | Cafeterías independientes fijas de 2015 que cerraron antes de 11/2020 | 44.1% de 6,186 (`y_id`) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2; `cierre_hist_500` |
+| AGEB urbanas del Censo 2020 sin polígono en el Marco 2020 (capa 09a) | 2 de 2,433 (7,108 personas, 0.08%) | Propia | `inegi_cpv2020_ageb`, `inegi_marco_geo_2020` | `censo.AGEB_SIN_POLIGONO` |
+| Estaciones abiertas en el t0 de A | 195 de Metro (todas, abiertas en 2012 o antes) y 259 filas de Metrobús; 388 estaciones físicas | Propia, con el `AÑO` de SEMOVI | `semovi_metro`, `semovi_metrobus` | `04_variables` §6 |
+| Inauguración de la Línea 4 del Metrobús, con el ramal al aeropuerto | 1 de abril de 2012 | Externa | `wikipedia_metrobus_l4` | `estaciones_sin_anio.csv` |
+| Estaciones renombradas de la Línea 4 | Puente de Alvarado → México Tenochtitlan (2021); Expo Reforma → Defensoría Pública (2021); Plaza San Juan → Mercados San Juan (2020) | Externa | `expansion2021tenochtitlan`, `quadratin2021defensoria`, `wikipedia_metrobus_l4` | `estaciones_sin_anio.csv` |
+| Inauguración de la Línea 1 y de la Línea 5 del Metrobús | 19 de junio de 2005 (desde Indios Verdes); 5 de noviembre de 2013 (con Archivo General de la Nación) | Externa | `wikipedia_metrobus_l1`, `wikipedia_metrobus_l5` | `estaciones_sin_anio.csv` |
 | Umbrales del criterio N2 | 0.598 (t\* con r = 15% real) y 0.697 (t\* con n = 3 años, expresado a 5 años) | Propia (`finanzas.umbrales_n2`) | `inegi_ce2019` y los rangos de D3 y D4 | `preregistro.md` §1; D18 |
 | Efecto mínimo detectable de N1 | 14.4 puntos con un test de 669 cafeterías (20% de A), 80% de poder y α = 0.05 unilateral (16.2 con la prueba bilateral anterior); poder de 0.53 para la meta de 10 puntos | Propia (fórmula binomial con p = 0.5) | — | `01_negocio.ipynb` §7; `preregistro.md` §2 |
 | Costo de abrir una cafetería | De $120,000 a $600,000 según el formato; con mesas, de $300,000 a $450,000 | Externa, comercial: solo como referencia | `viadas2026cafeteria` | `01_negocio.ipynb` §8 |
@@ -145,11 +150,19 @@ Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W.
 
 Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, *20*(1), 37–46. <https://doi.org/10.1177/001316446002000104>
 
+Colaboradores de Wikipedia. (s. f.-a). *Línea 1 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_1_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+
+Colaboradores de Wikipedia. (s. f.-b). *Línea 4 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_4_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+
+Colaboradores de Wikipedia. (s. f.-c). *Línea 5 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_5_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+
 Damodaran, A. (2026, 5 de enero). *Country default spreads and risk premiums*. NYU Stern School of Business. <https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html>
 
 Davies, D. L., & Bouldin, D. W. (1979). A cluster separation measure. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, *PAMI-1*(2), 224–227. <https://doi.org/10.1109/TPAMI.1979.4766909>
 
 Efron, B., & Tibshirani, R. J. (1994). *An introduction to the bootstrap*. Chapman and Hall/CRC. <https://doi.org/10.1201/9780429246593>
+
+Expansión Política. (2021). Sheinbaum renombra Puente de Alvarado, cambia a Calzada México-Tenochtitlan. *Expansión Política*. <https://politica.expansion.mx/cdmx/2021/08/19/sheinbaum-renombra-puente-de-alvarado-cambia-a-calzada-mexico-tenochtitlan>
 
 *geopandas* (Versión 1.2.1). (2026). \[Software\]. <https://pypi.org/project/geopandas/1.2.1/>
 
@@ -262,6 +275,8 @@ Pakdaman Naeini, M., Cooper, G., & Hauskrecht, M. (2015). Obtaining well calibra
 Paredes, A. (2023). Reabre la Línea 12: usuarios vuelven a usar las 9 estaciones del tramo subterráneo. *El Universal*. <https://www.eluniversal.com.mx/nacion/reabre-la-linea-12-usuarios-vuelven-usar-las-9-estaciones-del-tramo-subterraneo/>
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, *12*(85), 2825–2830. <https://jmlr.org/papers/v12/pedregosa11a.html>
+
+Quadratín. (2021). Renombran estación de Metrobús como Defensoría Pública. *Quadratín México*. <https://mexico.quadratin.com.mx/renombran-estacion-de-metrobus-como-defensoria-publica/>
 
 *RapidFuzz* (Versión 3.14.7). (2026). \[Software\]. <https://pypi.org/project/rapidfuzz/3.14.7/>
 

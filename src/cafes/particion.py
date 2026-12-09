@@ -28,7 +28,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from pyproj import Transformer
 from sklearn.cluster import KMeans
 from sklearn.model_selection import GroupKFold
 
@@ -52,7 +51,7 @@ MAX_SEMILLAS = 100
 
 ETIQUETAS_CANDIDATAS = ["y_id", "y_enlace_rs", "y_enlace_rc", "y_sitio"]
 """D22: el test se elige para que cumpla la regla con las cuatro, antes de que el Gate 0 elija una."""
-EPSG_METROS = 6372
+EPSG_METROS = geo.EPSG_METROS
 
 RUTA_BLOQUES = config.MANUAL / "bloques.csv"
 RUTA_SEMILLAS = config.MANUAL / "bloques_semillas.csv"
@@ -61,13 +60,7 @@ RUTA_TEST = config.PROCESSED / "test_sellado.parquet"
 RUTA_MODELO = config.MODELS / "modelo_final.joblib"
 TAG_MODELO = "modelo-congelado"
 
-_A_METROS = Transformer.from_crs(4326, EPSG_METROS, always_xy=True)
-
-
-def a_metros(lat, lon) -> np.ndarray:
-    """Coordenadas en grados → metros en EPSG:6372 (México ITRF2008 / LCC), como arreglo n × 2."""
-    x, y = _A_METROS.transform(np.asarray(lon, dtype=float), np.asarray(lat, dtype=float))
-    return np.column_stack([x, y])
+a_metros = geo.a_metros  # se movió a geo.py; se conserva el nombre para no romper llamadas
 
 
 def crear_bloques(lat, lon, k: int = K_BLOQUES, semilla: int = config.SEMILLA) -> pd.DataFrame:
