@@ -246,3 +246,26 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Una prueba comparaba índices después de reiniciarlos. Se corrigió para comparar los años.
 - **Qué no hizo, a propósito:** no tomó como verificado lo que solo venía en el resumen del buscador o del lector de páginas. Solo citó lo que estaba en el texto literal.
 - **Cómo lo verificamos:** pruebas con geometrías cuyo resultado se conoce, la sensibilidad de cada decisión sobre estaciones, cada cifra del notebook contra su salida y dos corridas idénticas.
+
+## 2026-12-09: auditoría de fugas y X del test sellada (Fase 3)
+
+- **Qué pedimos:** seguir con la tabla de fugas.
+- **Qué hizo la IA:**
+    - `fugas.py`: la tabla de la §10.3 (una fila por variable, con la fecha del dato, si existía en t0, si un inversionista la tiene hoy, el riesgo que queda y las pruebas que lo garantizan), tres comprobaciones con datos y una alarma de AUC por variable.
+    - `matriz.py`: una sola función (`construir`) arma la X completa, y el notebook comprueba que da lo mismo que sus partes.
+    - `particion.sellar_variables()` (`just sellar-variables`): escribe la X del test con esa misma función, sin mostrarla. `cargar_x_test()` la abre solo con el modelo congelado, y la prueba de los notebooks ahora también la vigila.
+    - La §9 de `04_variables` y 9 pruebas nuevas.
+- **Qué encontró:**
+    - La edición 11/2019 se publicó antes de t0. 11,097 negocios que estaban en ella ya no están en 11/2020: su salida es información posterior a t0, la única fuga que quedaba. Devolverlos cambia el AUC de cada variable en 0.005 como mucho, así que se conserva el diseño.
+    - En 11/2019 la clase 722515 traía cientos de clubes de nutrición, que el INEGI corrigió en 2020: 378 de las 720 "cafeterías de cadena" de 11/2019 son clubes. Es un hallazgo de calidad, no una fuga.
+- **Dónde se equivocó la IA:**
+    - Su primera comparación contra 11/2019 mezcló dos cosas: las variables de cadenas cambiaban mucho (correlación de 0.31 a 0.55), y parecía una fuga grande. Al revisar qué cadenas cambiaban, la causa resultó ser la reclasificación de los clubes. Por eso la comprobación final aísla las bajas (`universo_con_bajas`) y deja la clasificación de 11/2020.
+    - Dos cifras del plan salieron primero de corridas exploratorias y no de un notebook: la correlación de las cadenas contra 11/2019 y los clubes que quedan en 05/2025. La primera ya se calcula en `04_variables` §9.1. La segunda quedó en `PENDIENTES.md` #36 como "conteo exploratorio por verificar".
+- **Qué no hizo, a propósito:**
+    - **No eligió nada con la etiqueta.** Los AUC de cada variable sola se vieron primero en una corrida exploratoria, antes de escribir el notebook. El umbral de la alarma no se fijó después de verlos: es el aviso de fuga de la §11 (AUC > 0.85), escrito antes, y se usa solo como alarma. La selección de variables es la §10.4, dentro de la validación cruzada.
+    - No mostró ni un valor del test: `sellar_variables()` devuelve solo sus filas, sus columnas y el SHA-256 del archivo.
+- **Cómo lo verificamos:**
+    - Pruebas con datos de juguete para cada función.
+    - Una prueba que comprueba que cada prueba citada en la tabla existe.
+    - Cada cifra del texto del notebook contra su salida.
+    - Dos corridas idénticas del notebook y de la X del test (mismo SHA-256).

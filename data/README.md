@@ -60,6 +60,19 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 | `bloques.csv` | Los 60 bloques espaciales: `bloque`, centroide `x` e `y` (metros, EPSG:6372) y `es_test` | Escrito el 2026-12-09 por `just sellar` (D22). **No se edita a mano:** si existe, `sellar()` usa estos bloques y da siempre el mismo test |
 | `bloques_semillas.csv` | Cada semilla probada para elegir el test, con su fracción y el cierre del test y global de las cuatro etiquetas | Escrito el 2026-12-09: se probaron 2026, 2027 y 2028 |
 
+## Archivos derivados (`processed/`, no se suben)
+
+Se rehacen con `just notebooks` (README, "Reproducir todo"):
+
+| Archivo | Lo escribe | Quién lo lee |
+|---|---|---|
+| `cohorte_a_completa.parquet` | notebook `02` | solo `02` y `just sellar` |
+| `cohorte_a_train.parquet` y `test_sellado.parquet` | `just sellar` (D22) | el entrenamiento, con `particion.cargar_train()`; el test, solo con `cargar_test()` y el modelo congelado |
+| `X_a_train.parquet` | notebook `04` (`matriz.construir`) | la selección de variables y el modelado |
+| `X_a_test.parquet` | `just sellar-variables`, con la misma función, sin mostrarlo | solo `particion.cargar_x_test()`, con el modelo congelado (notebook `06`) |
+
+Lo que sí se sube son sus resúmenes sin datos: `reports/tablas/particion_resumen.json` (bloques, tamaños y SHA-256) y `reports/tablas/x_test_resumen.json` (filas, columnas y SHA-256 de la X del test). Si el SHA-256 cambia en un PR, cambió la X del test.
+
 ## Calidad: hallazgos de la armonización (2026-12-08)
 
 - Las nueve ediciones se leen con los conteos del inventario de `PLAN.md` §4.1; la prueba `test_edicion_real_2020_11` lo verifica con 11/2020.
@@ -67,6 +80,7 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 - En 05/2025 hay **un** establecimiento con `fecha_alta` 2026-01, posterior a la propia edición. Se revisa en el reporte de calidad (Fase 2).
 - En 2010, 509 establecimientos tienen el estrato "NO ESPECIFICADO", y quedan como vacío.
 - En 11/2019 y 04/2020 hay 16 y 6 establecimientos sin AGEB.
+- *(Fase 3, `04_variables` §9.1)* En 11/2019 la clase 722515 trae **clubes de nutrición** (Herbalife y similares) como si fueran cafeterías: en 2020 el INEGI pasó 588 de sus cafeterías a la 722519, y 481 de ellas son clubes de nutrición. Por eso las variables usan la clasificación de 11/2020.
 
 ## Auditoría del enlace: cómo se reparte
 

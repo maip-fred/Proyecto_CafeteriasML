@@ -1,0 +1,113 @@
+"""La matriz X completa, con el mismo código para el entrenamiento, el test y la malla (PLAN.md §10.5).
+
+`construir(puntos, ctx)` junta, en este orden:
+
+1. las variables del DENUE (`variables.construir_variables`);
+2. las del Censo 2020 (`censo.interpolar`, sin su diagnóstico `cobertura_500`);
+3. las de movilidad (`movilidad.variables_movilidad`).
+
+El contexto (los universos del DENUE, el cierre histórico, las AGEB y las estaciones abiertas en t0)
+es lo caro: se arma una vez y se reutiliza. Para la cohorte A lo arma `contexto_a()`, que es lo que
+usan el notebook `04_variables` (entrenamiento) y `particion.sellar_variables()` (test). Así, las dos
+matrices salen de las mismas funciones y con los mismos datos.
+
+Uso:
+
+    ctx = contexto_a()
+    X = construir(particion.cargar_train(), ctx)
+"""
+
+from dataclasses import dataclass
+
+import geopandas as gpd
+import pandas as pd
+
+from cafes import calidad, censo, config, movilidad, variables
+
+EDICION_T0_A = "2020_11"
+"""Edición del DENUE de t0 de la cohorte A (PLAN.md §1.4.1), sin las altas posteriores a t0."""
+
+EDICION_ANTERIOR_A = "2015"
+"""La edición censal anterior: historia de la zona (`delta_estab_500` y `cierre_hist_500`)."""
+
+
+@dataclass
+class Contexto:
+    """Todo lo que `construir()` necesita, además de los puntos.
+
+    Attributes:
+        t0: universo de la edición de t0 (`variables.preparar_universo`, con `hasta`).
+        anterior: universo de la edición censal anterior.
+        anios: años entre las dos ediciones (anualiza `delta_estab_500`).
+        y_hist: `y_id` de las cafeterías de la edición anterior (`variables.cierre_historico`).
+        r_hist: el radio r con el que se calculó `y_hist`, en metros (solo se reporta).
+        ageb: polígonos de AGEB con sus datos del Censo, en EPSG:6372 (`censo.ageb_con_datos`).
+        estaciones: estaciones de Metro y Metrobús abiertas en t0.
+    """
+
+    t0: pd.DataFrame
+    anterior: pd.DataFrame
+    anios: float
+    y_hist: pd.Series
+    r_hist: float
+    ageb: gpd.GeoDataFrame
+    estaciones: pd.DataFrame
+
+
+def contexto_a() -> Contexto:
+    """El contexto de la cohorte A: DENUE 11/2020 hasta t0, DENUE 2015, Censo 2020 y estaciones."""
+    t0 = variables.preparar_universo(EDICION_T0_A, hasta=config.T0["A"])
+    anterior = variables.preparar_universo(EDICION_ANTERIOR_A)
+    anios = (calidad.fecha_edicion(EDICION_T0_A) - calidad.fecha_edicion(EDICION_ANTERIOR_A)).n / 12
+    y_hist, r_hist = variables.cierre_historico(anterior, t0)
+    return Contexto(
+        t0=t0,
+        anterior=anterior,
+        anios=anios,
+        y_hist=y_hist,
+        r_hist=r_hist,
+        ageb=censo.ageb_con_datos(),
+        estaciones=movilidad.abiertas_en_t0_a(movilidad.estaciones()),
+    )
+
+
+def columnas() -> list[str]:
+    """Las columnas de la matriz, en orden: `id` y las variables del diccionario de datos."""
+    return ["id", *variables.diccionario()["variable"]]
+
+
+def verificar_columnas(X: pd.DataFrame, exigir_orden: bool = True) -> None:  # noqa: N803 (X es la notación del curso)
+    """Falla si X no tiene exactamente las columnas del diccionario (y, si se pide, en su orden).
+
+    Es la defensa contra una fuga por descuido: una columna del enlace o de la etiqueta (`y_id`,
+    `dist_m`, `sim`, …) no está en el diccionario, así que no puede colarse en X.
+
+    Raises:
+        ValueError: con las columnas que sobran o faltan, o si el orden no es el del diccionario.
+    """
+    esperadas = columnas()
+    sobran = [c for c in X.columns if c not in esperadas]
+    faltan = [c for c in esperadas if c not in X.columns]
+    if sobran or faltan:
+        raise ValueError(f"X no coincide con el diccionario: sobran {sobran}, faltan {faltan}")
+    if exigir_orden and list(X.columns) != esperadas:
+        raise ValueError("X tiene las columnas del diccionario, pero en otro orden")
+
+
+def construir(puntos: pd.DataFrame, ctx: Contexto) -> pd.DataFrame:
+    """La matriz X de los puntos: las 53 variables del diccionario, más `id`.
+
+    Args:
+        puntos: con `id`, `lat`, `lon`, `cve_mun` y, si son cafeterías, los campos de su registro
+            (`nom_estab`, `per_ocu`, `tiene_tel`, `tiene_correo`, `tiene_web`); ver
+            `variables.construir_variables`.
+        ctx: de `contexto_a()` (u otro, para el despliegue).
+
+    Returns:
+        Un DataFrame con el índice de `puntos` y las columnas de `columnas()`.
+    """
+    X = variables.construir_variables(puntos, ctx.t0, ctx.anterior, ctx.anios, ctx.y_hist)
+    X = X.join(censo.interpolar(puntos, ctx.ageb).drop(columns="cobertura_500"))
+    X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones))
+    verificar_columnas(X, exigir_orden=False)
+    return X[columnas()]

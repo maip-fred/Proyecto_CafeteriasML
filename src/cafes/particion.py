@@ -16,6 +16,9 @@ Uso, al empezar la Fase 2:
   más de 25% del entrenamiento, la banda baja a 500 m.
 - El test solo se lee con `cargar_test()`, que exige el tag `modelo-congelado` y que el SHA-256 de
   `models/modelo_final.joblib` coincida con el registrado en `preregistro.md` §13.
+- Sus variables las escribe `sellar_variables()` (`just sellar-variables`, Fase 3) con el mismo
+  código que las del entrenamiento (`matriz.construir`), sin mostrarlas. Solo se leen con
+  `cargar_x_test()`, con el mismo candado que `cargar_test()`.
 """
 
 import argparse
@@ -57,6 +60,9 @@ RUTA_BLOQUES = config.MANUAL / "bloques.csv"
 RUTA_SEMILLAS = config.MANUAL / "bloques_semillas.csv"
 RUTA_TRAIN = config.PROCESSED / "cohorte_a_train.parquet"
 RUTA_TEST = config.PROCESSED / "test_sellado.parquet"
+RUTA_X_TRAIN = config.PROCESSED / "X_a_train.parquet"
+RUTA_X_TEST = config.PROCESSED / "X_a_test.parquet"
+RUTA_RESUMEN_X_TEST = config.TABLAS / "x_test_resumen.json"
 RUTA_MODELO = config.MODELS / "modelo_final.joblib"
 TAG_MODELO = "modelo-congelado"
 
@@ -238,12 +244,8 @@ def hash_registrado(ruta: Path = config.RAIZ / "preregistro.md") -> str | None:
     return m.group(1) if m else None
 
 
-def cargar_test(
-    ruta: Path = RUTA_TEST,
-    ruta_modelo: Path = RUTA_MODELO,
-    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
-) -> pd.DataFrame:
-    """Abre el test sellado. Solo funciona con el modelo congelado (PLAN.md §1.4, regla 2).
+def _exigir_modelo_congelado(ruta_modelo: Path, ruta_preregistro: Path) -> None:
+    """El candado del test (PLAN.md §1.4, regla 2): falla salvo que el modelo ya esté congelado.
 
     Raises:
         PermissionError: si no existe el tag `modelo-congelado`, si falta el modelo o si su
@@ -258,7 +260,73 @@ def cargar_test(
         )
     if hashlib.sha256(ruta_modelo.read_bytes()).hexdigest() != registrado:
         raise PermissionError("El test sigue sellado: el modelo no es el que quedó congelado")
+
+
+def cargar_test(
+    ruta: Path = RUTA_TEST,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+) -> pd.DataFrame:
+    """Abre el test sellado. Solo funciona con el modelo congelado (PLAN.md §1.4, regla 2).
+
+    Raises:
+        PermissionError: ver `_exigir_modelo_congelado`.
+    """
+    _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
     return pd.read_parquet(ruta)
+
+
+def cargar_x_test(
+    ruta: Path = RUTA_X_TEST,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+) -> pd.DataFrame:
+    """Abre la X del test (la de `sellar_variables`), con el mismo candado que `cargar_test`.
+
+    Raises:
+        PermissionError: ver `_exigir_modelo_congelado`.
+    """
+    _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    return pd.read_parquet(ruta)
+
+
+def sellar_variables(
+    ruta_test: Path = RUTA_TEST,
+    ruta_x: Path = RUTA_X_TEST,
+    ruta_resumen: Path = RUTA_RESUMEN_X_TEST,
+    ctx=None,
+) -> dict:
+    """Escribe la X del test con el mismo código que la del entrenamiento, sin mostrarla (§10.5).
+
+    Es, con `cargar_test()`, la única función de `src/` que lee el test sellado. Construye su X con
+    `matriz.construir` y el contexto de la cohorte A, la guarda en `X_a_test.parquet` y no
+    devuelve datos: solo cuántas filas tiene, sus columnas y el SHA-256 del archivo, que también
+    quedan en `reports/tablas/x_test_resumen.json` (se sube, para ver si la X del test cambia).
+
+    Args:
+        ruta_test: el test sellado.
+        ruta_x: dónde se escribe su X.
+        ruta_resumen: dónde se escribe el resumen (filas, columnas y SHA-256).
+        ctx: un `matriz.Contexto` ya armado; si falta, se arma con `matriz.contexto_a()`.
+    """
+    from cafes import (
+        matriz,
+    )  # aquí: matriz carga geopandas y los universos, y no siempre hace falta
+
+    X = matriz.construir(pd.read_parquet(ruta_test), ctx or matriz.contexto_a())
+    matriz.verificar_columnas(X)
+    ruta_x.parent.mkdir(parents=True, exist_ok=True)
+    X.to_parquet(ruta_x, index=False)
+    resumen = {
+        "filas": len(X),
+        "columnas": list(X.columns),
+        "sha256_x_test": hashlib.sha256(ruta_x.read_bytes()).hexdigest(),
+    }
+    ruta_resumen.parent.mkdir(parents=True, exist_ok=True)
+    ruta_resumen.write_text(
+        json.dumps(resumen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return resumen
 
 
 class GroupKFoldConBanda:
@@ -317,12 +385,17 @@ class GroupKFoldConBanda:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada de `python -m cafes.particion` (receta `just sellar`).
+    """Punto de entrada de `python -m cafes.particion` (recetas `just sellar` y `just sellar-variables`).
 
-    Lee `cohorte_a_completa.parquet` (el único lugar de `src/`, además del notebook `02`, que lo
-    lee), sella el test y escribe `reports/tablas/particion_resumen.json`.
+    Sin opciones, lee `cohorte_a_completa.parquet` (el único lugar de `src/`, además del notebook
+    `02`, que lo lee), sella el test y escribe `reports/tablas/particion_resumen.json`. Con
+    `--variables`, escribe la X del test (`sellar_variables`) e imprime solo su resumen.
     """
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--variables", action="store_true", help="escribe la X del test sin mostrarla")
+    if p.parse_args(argv).variables:
+        print(json.dumps(sellar_variables(), indent=2, ensure_ascii=False))
+        return 0
     ruta = config.PROCESSED / "cohorte_a_completa.parquet"
     if not ruta.exists():
         print("Falta cohorte_a_completa.parquet: corre antes el notebook 02.")

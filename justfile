@@ -65,11 +65,16 @@ notebooks:
     just nb 00_datos
     just sellar
     just nb 04_variables
+    just sellar-variables
     just nb 03_eda_calidad
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
     uv run python -m cafes.particion
+
+# Escribe la X del test con el mismo código que la del entrenamiento, sin mostrarla (PLAN.md §10.5); imprime solo filas, columnas y SHA-256
+sellar-variables:
+    uv run python -m cafes.particion --variables
 
 # Reproduce todo desde un clon limpio: entorno, datos verificados, pruebas y notebooks
 reproducir:

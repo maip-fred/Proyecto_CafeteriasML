@@ -84,7 +84,7 @@ def interpolar(
     xy = geo.a_metros(puntos["lat"], puntos["lon"])
     circ = gpd.GeoDataFrame(
         {"punto": np.arange(len(puntos))},
-        geometry=gpd.points_from_xy(xy[:, 0], xy[:, 1]).buffer(radio, resolution=32),
+        geometry=gpd.points_from_xy(xy[:, 0], xy[:, 1]).buffer(radio, quad_segs=32),
         crs=geo.EPSG_METROS,
     )
     a = ageb.assign(area_ageb=ageb.geometry.area)
