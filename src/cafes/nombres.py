@@ -47,7 +47,7 @@ VOCABULARIO_GENERICO = set(
     """.split()
 )
 """Palabras que solo describen el giro. Un nombre hecho **solo** de estas palabras es genérico
-("puesto de jugos y licuados sin nombre", "cooperativa escolar"). Se agregó el 2026-12-09 al ver
+("puesto de jugos y licuados sin nombre", "cooperativa escolar"). Se agregó el 2026-12-08 al ver
 que esos nombres se contaban como cadena (`reports/tablas/gate0_cadenas.csv`)."""
 
 _SOCIETARIO = re.compile(

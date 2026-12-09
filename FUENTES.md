@@ -1,6 +1,6 @@
 # FUENTES.md: fuentes, citas y cifras externas del proyecto
 
-**Última actualización:** 2026-12-08.
+**Última actualización:** 2026-12-08 (Fase 1: CE 2019, boletín de esperanza de vida y referencias de costos).
 
 Todo lo que se cita aquí se verificó:
 
@@ -52,8 +52,14 @@ Tipos:
 | Tasa real libre de riesgo vía Cetes | 2.88% | Propia (Fisher: 1.0688/1.0389 − 1) | `banxico_tasas`, `banxico_encuesta_2026_11` | D4 |
 | Tasa base | 10% real, unos 14% nominales; 8% como sensibilidad | Propia: tasa real libre de riesgo (2.9–3.7%) + prima de riesgo de capital (6.69%), redondeada; la fijó el equipo el 2026-12-08 | `banxico_tasas`, `banxico_encuesta_2026_11`, `damodaran2026ctryprem` | D4 |
 | Unidades de 0 a 10 personas en la clase 722515 | 96.7% (8,323 de 8,605) | Propia | `inegi_ce2019` | D1; propuesta §13 |
-| π, I, G y t\* | π = $182,103; I = $364,787; base al 10%: FA = 3.7908, G = $690,314 y t\* = 0.528; al 8%: FA = 3.9927, G = $727,084 y t\* = 0.502 | Propia | `inegi_ce2019` | §4.3 y §8.2 |
+| π, I, G y t\* | π = $182,103; I = $364,787; base al 10%: FA = 3.7908, G = $690,312 y t\* = 0.528; al 8%: FA = 3.9927, G = $727,083 y t\* = 0.502. Calculadas con `finanzas.supuestos()` desde el archivo del censo; G se calcula con π sin redondear | Propia | `inegi_ce2019` | §4.3 y §8.2; `01_negocio.ipynb`; `supuestos_financieros.csv` |
 | Ingresos y excedente de una cafetería de 0 a 10 personas | $891,750 y $244,731 al año (pesos de 2018) | Propia | `inegi_ce2019` | §4.3; bitácora |
+| Personal de una cafetería de 0 a 10 personas | 2.73 por unidad: 1.23 remunerados, 1.25 propietarios y familiares sin remuneración, 0.25 no dependientes | Propia | `inegi_ce2019` | `01_negocio.ipynb` §1 |
+| π, I y t\* por alcaldía | π de 0.30 a 3.66 veces el de la CDMX e I de 0.29 a 2.63 veces (10 alcaldías con el estrato 0–10 publicado); correlación de 0.90 entre log π y log I; t\* de 0.38 a 0.65 en 9 de las 10 | Propia | `inegi_ce2019` | `01_negocio.ipynb` §3.1; `negocio_alcaldias.csv` |
+| Supervivencia del primer año en los servicios | 0.64 (servicios privados no financieros, nacional) | Externa | `inegi_evn2015`, cuadro 1 | `01_negocio.ipynb` §5 (cota del truncamiento) |
+| Efecto mínimo detectable de N1 | 16.2 puntos con un test de 669 cafeterías (20% de A), 80% de poder y α = 0.05; poder de 0.41 para la meta de 10 puntos | Propia (fórmula binomial con p = 0.5) | — | `01_negocio.ipynb` §7; `preregistro.md` §2 |
+| Costo de abrir una cafetería | De $120,000 a $600,000 según el formato; con mesas, de $300,000 a $450,000 | Externa, comercial: solo como referencia | `viadas2026cafeteria` | `01_negocio.ipynb` §8 |
+| Costo de abrir una cafetería pequeña | De $400,000 a $800,000 | Externa, comercial: solo como referencia | `modelosplan2025cafeteria` | `01_negocio.ipynb` §8 |
 | AGEB urbanas en la CDMX | 2,433 | Propia | `inegi_cpv2020_ageb` | Propuesta §2 |
 | Hexágonos H3 | Resolución 9: 0.1053 km² y arista de 200.8 m; resolución 8: 0.7373 km² y arista de 531.4 m | Externa | `h3_restable` | D5 |
 | Ancho de un hexágono de resolución 9 | 348–402 m (√3 y 2 veces la arista); radio equivalente de 183 m | Propia | `h3_restable` | D5; propuesta §7.1 |
@@ -69,7 +75,7 @@ Tipos:
 | Metrobús Línea 5, ampliación hasta Preparatoria 1 | 2021-05-03 | Externa | `eluniversal2021l5` | §5.4 y §6.3; propuesta §4.1 |
 | Metrobús Línea 5, tramo San Lázaro–Las Bombas | 2020, día por confirmar | Pendiente | — | §6.3 |
 | Metro Línea 12 | Cierre el 2021-05-03; tramo subterráneo reabierto el 2023-01-15; tramo elevado el 2024-01-30 | Externa | `paredes2023l12`, `nmas2024l12` | §6.3 |
-| Cohorte A del Gate 0 | 3,308 entrantes independientes; r\* = 115 m; cierre de 52.5% (`y_enlace_rs`, provisional) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `PLAN.md` §7; `reports/tablas/gate0_*.csv` |
+| Cohorte A del Gate 0 | 3,345 entrantes independientes; r\* = 120 m; cierre de 52.4% (`y_enlace_rs`, provisional) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `PLAN.md` §7; `reports/tablas/gate0_*.csv` |
 | Definición de dato personal | "Cualquier información concerniente a una persona identificada o identificable" | Externa | `lfpdppp2025`, art. 2, fr. V. El art. 9, fr. II, exime del consentimiento a los datos que figuran en fuentes de acceso público | §1.4.4; propuesta §6.6 |
 | Prohibición de descargas masivas de Google Maps | — | Externa | `google_terminos_maps`, art. 2 | §7.4; propuesta §9 |
 | GitHub Pages en repositorio privado | Requiere Pro, Team o Enterprise; Pro es gratis para estudiantes | Externa | `github_pages`, `github_student_pack` | P1 |
@@ -170,7 +176,9 @@ INEGI. (2010). *Directorio Estadístico Nacional de Unidades Económicas (DENUE)
 
 INEGI. (2013). *Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip>
 
-INEGI. (2015). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2015: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2015/denue_09_25022015_csv.zip>
+INEGI. (2015a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2015: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2015/denue_09_25022015_csv.zip>
+
+INEGI. (2015b). *Esperanza de vida de los negocios* \[Boletín de prensa 087/15\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2015/especiales/especiales2015_02_38.pdf>
 
 INEGI. (2019). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2019: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2019_11/denue_09_1119_csv.zip>
 
@@ -220,6 +228,8 @@ Meyer, H., & Pebesma, E. (2021). Predicting into unknown space? Estimating the a
 
 Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019). Model cards for model reporting. *Proceedings of the Conference on Fairness, Accountability, and Transparency*, 220–229. <https://doi.org/10.1145/3287560.3287596>
 
+ModelosDePlanDeNegocios. (2025, 14 de agosto). *¿Cuánto cuesta poner una cafetería en México?* <https://modelosdeplandenegocios.com/blogs/news/cuanto-cuesta-poner-cafeteria-mexico>
+
 Nguyen, H.-K., Nguyen, T. T. D., Pham, P., & Nguyen, L. T. T. (2025). Location recommendation system for opening a new coffee shop. *2025 RIVF International Conference on Computing and Communication Technologies (RIVF)*, 167–172. <https://doi.org/10.1109/RIVF68649.2025.11365191>
 
 Niculescu-Mizil, A., & Caruana, R. (2005). Predicting good probabilities with supervised learning. *Proceedings of the 22nd International Conference on Machine Learning (ICML ’05)*, 625–632. <https://doi.org/10.1145/1102351.1102430>
@@ -258,6 +268,8 @@ Simpson, E. H. (1951). The interpretation of interaction in contingency tables. 
 
 Story, R. (2026). *folium* (Versión 1.0.0) \[Software\]. <https://pypi.org/project/folium/1.0.0/>
 
+Viadas, V. (2026, 1 de agosto). *Cuánto cuesta abrir una cafetería en México en 2026: desglose real por escenario*. American Industrial Magazine, Editorial Viadas. <https://www.americanindustrialmagazine.com/blogs/negocios/cuanto-cuesta-abrir-una-cafeteria-en-mexico-2026-desglose>
+
 Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, *22*(158), 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 
 Yurdakul, B. (2018). *Statistical properties of population stability index* \[Tesis doctoral, Western Michigan University\]. <https://scholarworks.wmich.edu/dissertations/3208/>
@@ -289,4 +301,5 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
     - las estaciones de cada tramo (`data/manual/aperturas_estaciones.csv`);
     - citar el INPC y los Censos Económicos 2024 cuando se consigan los datos (`data/README.md`).
 - [x] Decidir la tasa base: 10% real (2026-12-08). Ya están actualizados D4, la §4.3, la §8.2, la prueba `FA(10%, 5)` de la §5.4 y la propuesta.
+- [x] **Fase 1:** boletín 087/15 del INEGI (supervivencia del primer año) y dos referencias comerciales del costo de abrir una cafetería, verificadas el 2026-12-08. Las comerciales solo se usan como comparación de cordura.
 - [ ] **Fase 8:** generar el reporte con `just pdf` (citas con pandoc) y hacer la revisión cruzada del registro de la sección 2 contra el texto.

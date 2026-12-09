@@ -41,8 +41,8 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 
 | Fuente | Qué falta | Responsable |
 |---|---|---|
-| **INPC** (`inegi_inpc`) | El INEGI no publica un zip directo. Hay dos caminos: exportar la serie mensual del índice general desde el Banco de Información Económica (BIE), o usar su API con un token gratuito, guardado en `.env` como `INEGI_TOKEN` y nunca en git. Se necesita el promedio anual de 2018, 2023 y 2024 | R1 |
-| **Censos Económicos 2024** | La URL de datos abiertos con el patrón de 2019 no existe. El INEGI publica un "Conjunto de Datos Abiertos" de los censos de 2004 a 2024, con estratos de personal ocupado por entidad y municipio, pero es un manejador en línea, sin zip directo. Hay que exportar desde ahí la clase 722515 de la CDMX con el estrato de 0 a 10 personas. Si no se puede, la base queda en el CE 2019 actualizado con el INPC | R1 |
+| **INPC** (`inegi_inpc`) | El INEGI no publica un zip directo, y su API pide un token personal. Se exporta a mano una vez, desde el Banco de Información Económica (BIE): *Índice Nacional de Precios al Consumidor, índice general, mensual, base 2a quincena de julio de 2018 = 100*, de enero de 2018 a diciembre de 2024. Se guarda como `manual/inpc_mensual.csv` con dos columnas: `periodo` (AAAA-MM) e `indice`. El notebook `01` lo usa en cuanto existe (`finanzas.deflactor()`, promedio anual de 2024 entre el de 2018). Se anota la fecha de consulta en `FUENTES.md`. *2026-12-08: se probaron las rutas de datos abiertos, la exportación de la aplicación de índices de precios y los boletines; ninguna da la serie completa sin sesión o token* | R1 |
+| **Censos Económicos 2024** (opcional, D19) | La URL de datos abiertos con el patrón de 2019 no existe. El INEGI publica un "Conjunto de Datos Abiertos" de los censos de 2004 a 2024, con estratos de personal ocupado por entidad y municipio, pero es un manejador en línea, sin zip directo (lo dice su documento de presentación, verificado el 2026-12-08). La base queda en el CE 2019 (D19). Si alguien exporta la clase 722515 de la CDMX con el estrato de 0 a 10 personas, se usa como sensibilidad | R1 |
 | **Afluencia del Metro** [Nv2] | Su URL cambia cada mes (`afluenciastc_simple_<mes>_<año>.csv`). Conviene resolverla con la API CKAN del portal al momento de bajarla | R1 |
 | **Marco Geoestadístico 2010** [Nv2] | Localizarlo; las claves de AGEB cambian respecto a 2020 | R1 |
 
@@ -52,7 +52,8 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 |---|---|---|
 | `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Primeras filas verificadas. Falta asignar a cada tramo sus estaciones y buscar fuentes oficiales |
 | `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Primera versión, con los ejemplos de `PLAN.md` §4.2 |
-| `cadenas_revisadas.csv` | Marca, si es cadena y por qué | **El equipo debe llenarlo antes de auditar**, con los casos dudosos de `reports/tablas/gate0_cadenas.csv` |
+| `cadenas_revisadas.csv` | Marca, si es cadena y por qué | Llenado el 2026-12-08: 13 marcas dudosas de `reports/tablas/gate0_cadenas.csv`, ninguna es cadena (decisión delegada a la IA, `PLAN.md` §7) |
+| `inpc_mensual.csv` | INPC mensual, índice general: `periodo` (AAAA-MM) e `indice` | **Falta exportarlo** (ver arriba) |
 | `auditoria_enlace.csv` | La muestra de 200 casos: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas. La genera el notebook `02` | **No se abre hasta terminar la auditoría**, porque es ciega |
 | `auditoria_respuestas.csv` | Lo que anota quien audita: 240 filas, 200 casos más 40 de doble revisión | Vacío. El notebook nunca lo sobrescribe |
 

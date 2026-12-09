@@ -12,6 +12,8 @@ import matplotlib.pyplot as plt
 from cafes import config
 
 SERIE = "#257de0"
+SERIE_2 = "#f47230"
+"""Segunda serie: el siguiente color del orden categórico fijo (nunca se cicla)."""
 TEXTO = "#191919"
 TEXTO_2 = "#666666"
 REJILLA = "#e7e7e7"

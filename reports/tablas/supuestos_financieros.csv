@@ -1,0 +1,10 @@
+concepto,valor_base,rango,unidad,fuente,formula,moneda
+"π, utilidad económica anual",182102.66384399182,0.5× a 2× la base,pesos/año,"CE 2019 (inegi_ce2019), estrato 0–10, clase 722515, CDMX","M000A − K000A − J000A − H020A × (J000A / H010A), por unidad",pesos de 2018
+"I, inversión inicial",364787.3963715007,0.5× a 2× la base,pesos,"CE 2019 (inegi_ce2019), estrato 0–10, clase 722515, CDMX","Q000A + 2/12 × K000A, por unidad",pesos de 2018
+"r, tasa de descuento",0.1,4% a 15% real,"anual, real","D4 (banxico_tasas, banxico_encuesta_2026_11, damodaran2026ctryprem)",tasa real libre de riesgo + prima de riesgo de capital,pesos de 2018
+"n, horizonte",5.0,"3 y 7 años, con p_n = p5^(n/5)",años,D3,la ventana que mide la etiqueta,pesos de 2018
+"FA(r, n), factor de anualidad",3.7907867694084505,—,—,Propia,(1 − (1 + r)^−n) / r,pesos de 2018
+"G, valor presente de la utilidad",690312.3687738387,"con π, r y n",pesos,Propia,"π × FA(r, n)",pesos de 2018
+"R, recuperación al cerrar",0.0,0 a 30% de I,pesos,Supuesto del equipo,—,pesos de 2018
+"V5, valor residual al año 5",0.0,"0 a $155,799",pesos,"CE 2019 (inegi_ce2019), estrato 0–10, clase 722515, CDMX","tope: Q000A − 5 × Q000B, por unidad",pesos de 2018
+"t*, umbral de decisión",0.5284381576697678,ver la sensibilidad,probabilidad,Propia,(I − R) / (G + V5 − R),pesos de 2018

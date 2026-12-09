@@ -1,6 +1,8 @@
 import numpy as np
+import pandas as pd
+import pytest
 
-from cafes import finanzas
+from cafes import config, finanzas
 
 
 def test_factor_de_anualidad():
@@ -18,3 +20,110 @@ def test_umbral_y_ve_en_el_umbral_vale_cero():
 def test_cifras_preliminares():
     assert round(finanzas.PRELIMINARES_CE2019.g) == 690_314
     assert round(finanzas.umbral(), 3) == 0.528
+
+
+def _ce_de_juguete() -> pd.DataFrame:
+    # Dos unidades; montos en millones de pesos, como en el censo.
+    return pd.DataFrame(
+        {
+            "municipio": ["total"],
+            "estrato": ["1"],
+            "UE": [2],
+            "M000A": [2.0],
+            "K000A": [1.0],
+            "J000A": [0.2],
+            "H001A": [6],
+            "H010A": [4],
+            "H020A": [2],
+            "Q000A": [0.6],
+            "Q000B": [0.06],
+        }
+    )
+
+
+def test_cifras_por_unidad_contra_un_calculo_a_mano():
+    c = finanzas.cifras_ce(_ce_de_juguete())
+    assert c.unidades == 2
+    assert np.isclose(c.ingresos, 1_000_000)
+    assert np.isclose(c.salario_medio, 50_000)  # 0.2 millones / 4 remunerados
+    assert np.isclose(c.excedente, 400_000)  # 1,000,000 − 500,000 − 100,000
+    assert np.isclose(c.trabajo_no_pagado, 50_000)  # 1 no remunerado por unidad × 50,000
+    assert np.isclose(c.pi, 350_000)
+    assert np.isclose(c.inversion, 300_000 + 500_000 * 2 / 12)
+    assert np.isclose(c.residual_max, 300_000 - 5 * 30_000)
+
+
+def test_cifras_ce_exige_una_sola_fila():
+    with pytest.raises(ValueError):
+        finanzas.cifras_ce(_ce_de_juguete(), municipio="015")
+
+
+def test_supuestos_aplica_el_deflactor_a_pi_y_a_i_y_no_cambia_el_umbral():
+    c = finanzas.cifras_ce(_ce_de_juguete())
+    s1, s2 = finanzas.supuestos(c), finanzas.supuestos(c, deflactor=1.3)
+    assert np.isclose(s2.pi, 1.3 * s1.pi) and np.isclose(s2.inversion, 1.3 * s1.inversion)
+    assert np.isclose(finanzas.umbral(s1), finanzas.umbral(s2))
+
+
+def test_deflactor_con_promedios_anuales():
+    meses = pd.period_range("2018-01", "2024-12", freq="M")
+    inpc = pd.Series(np.where(meses.year == 2024, 130.0, 100.0), index=meses)
+    assert np.isclose(finanzas.deflactor(inpc), 1.3)
+    with pytest.raises(ValueError):
+        finanzas.deflactor(inpc.iloc[1:])  # falta enero de 2018
+
+
+def test_umbral_en_p5_con_otro_horizonte():
+    base = finanzas.PRELIMINARES_CE2019
+    assert np.isclose(finanzas.umbral_en_p5(base), finanzas.umbral(base))
+    s3 = finanzas.Supuestos(pi=base.pi, inversion=base.inversion, horizonte=3)
+    assert np.isclose(finanzas.umbral_en_p5(s3), finanzas.umbral(s3) ** (5 / 3))
+
+
+def test_delta_ve_y_valor_de_la_politica():
+    s = finanzas.Supuestos(pi=100_000, inversion=200_000, tasa=0.10, horizonte=5)
+    g = s.g
+    assert np.isclose(finanzas.delta_ve(0.6, 0.5, s), 0.1 * g)
+    # Si al azar el VE es negativo, la política vale el VE del top (no abrir vale 0).
+    p_azar = 0.5 * finanzas.umbral(s)
+    assert np.isclose(finanzas.valor_politica(0.9, p_azar, s), finanzas.ve(0.9, s))
+
+
+def test_malla_simetrica_y_su_centro_es_el_escenario_base():
+    assert len(finanzas.ESCALAS_MALLA) == 7
+    assert np.isclose(finanzas.ESCALAS_MALLA[0] * finanzas.ESCALAS_MALLA[-1], 1)
+    base = finanzas.PRELIMINARES_CE2019
+    m = finanzas.malla_ve(0.6, base)
+    assert m.shape == (7, 7)
+    assert np.isclose(m.iloc[3, 3], finanzas.ve(0.6, base))
+
+
+def test_sensibilidad_r_y_v5_bajan_el_umbral():
+    c = finanzas.cifras_ce(_ce_de_juguete())
+    base = finanzas.supuestos(c)
+    tabla = finanzas.sensibilidad(c, base).set_index("supuesto")
+    assert np.allclose(tabla["t_base"], finanzas.umbral(base))
+    for fila in ("R, recuperación al cerrar", "V5, valor residual", "Trabajo no pagado"):
+        assert tabla.loc[fila, "t_extremo_alto"] < tabla.loc[fila, "t_base"]
+
+
+def test_efecto_minimo_detectable_contra_un_calculo_a_mano():
+    # n = 1,000, k = 10%, p = 0.5: Var = 0.81 · 0.25 · (10 + 1/0.9) / 1,000 = 0.00225.
+    assert np.isclose(finanzas.error_estandar_top(1000), np.sqrt(0.00225))
+    mde = finanzas.efecto_minimo_detectable(1000)
+    assert np.isclose(mde, (1.959964 + 0.841621) * np.sqrt(0.00225), atol=1e-5)
+    assert np.isclose(finanzas.poder_para(mde, 1000), 0.80, atol=1e-3)
+
+
+@pytest.mark.datos
+def test_ce2019_reproduce_las_cifras_del_plan():
+    if not (config.RAW / "ce2019" / "ce2019_cdmx_csv.zip").exists():
+        pytest.skip("Falta el CE 2019 (just datos)")
+    ce = finanzas.leer_ce2019()
+    c = finanzas.cifras_ce(ce)
+    assert c.unidades == 8_323
+    assert round(c.pi) == 182_103
+    assert round(c.inversion) == 364_787
+    assert round(c.residual_max) == 155_799
+    unidades = ce[(ce["municipio"] == "total") & (ce["estrato"] != "total")]["UE"].sum()
+    assert unidades == 8_605
