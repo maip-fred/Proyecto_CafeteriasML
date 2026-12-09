@@ -72,7 +72,7 @@ Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostra
 | `02_enlace_etiqueta` | `data/raw` y `data/interim` | La cohorte A, sus etiquetas, la muestra de auditoría y `reports/tablas/gate0_*.csv` |
 | `01_negocio` | El CE 2019 y `gate0_embudo.csv` (solo el número de entrantes) | Los supuestos financieros y `reports/tablas/negocio_*.csv` |
 | `00_datos` | `data/manifest.csv`, `data/raw`, `data/interim` y `data/manual` | La tabla de fuentes (`reports/tablas/fuentes.csv`) |
-| `04_variables` | El DENUE 2015 y 11/2020 (`data/raw`) y el entrenamiento | Las variables del entrenamiento (`data/processed/`, no se sube), su resumen y el diccionario de datos |
+| `04_variables` | El DENUE 2015 y 11/2020, el Censo 2020, el Marco Geoestadístico, las estaciones de SEMOVI con `estaciones_sin_anio.csv` y el entrenamiento | Las 53 variables del entrenamiento (`data/processed/variables_a_train.parquet`, no se sube), su resumen y el diccionario de datos |
 | `03_eda_calidad` | `data/interim`, el entrenamiento (después de `just sellar`) y `gate0_*.csv` | La calidad de los datos (`reports/tablas/calidad_*.csv`) y, con la etiqueta congelada, el EDA |
 
 Entre `00_datos` y `03_eda_calidad`, `just notebooks` corre `just sellar`, que parte la cohorte en entrenamiento y test sellado (`PLAN.md` §9.1). Usa los bloques de `data/manual/bloques.csv`, así que en cualquier máquina da el mismo test. El test solo se abre con `particion.cargar_test()`, cuando el modelo esté congelado.

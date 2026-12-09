@@ -50,7 +50,8 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 
 | Archivo | Qué tiene | Estado |
 |---|---|---|
-| `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Primeras filas verificadas. Falta asignar a cada tramo sus estaciones y buscar fuentes oficiales |
+| `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Para el t0 de A ya no hace falta: el archivo oficial de SEMOVI trae el `AÑO` de cada estación. Se usará en el despliegue (Fase 6) para los cierres temporales de la Línea 12 y de la Línea 1 |
+| `estaciones_sin_anio.csv` | Las 20 estaciones de Metrobús cuyo `AÑO` viene vacío en el archivo de SEMOVI: desde cuándo existen, si estaban abiertas en el t0 de A y su fuente | Llenado el 2026-12-09 con fuentes verificadas (`referencias.bib`). 13 abiertas en t0 (La Merced, por inferencia), 4 de la ruta sur de 2022 y 2 sin verificar, que no se cuentan |
 | `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Primera versión, con los ejemplos de `PLAN.md` §4.2 |
 | `cadenas_revisadas.csv` | Marca, si es cadena y por qué | Llenado el 2026-12-08: 13 marcas dudosas de `reports/tablas/gate0_cadenas.csv`, ninguna es cadena (decisión delegada a la IA, `PLAN.md` §7) |
 | `inpc_mensual.csv` | INPC mensual, índice general (base 2a quincena de julio de 2018 = 100): `periodo` (AAAA-MM) e `indice`, de 2018-01 a 2024-12 | Bajado el 2026-12-08 de la API del INEGI, serie 910392, con `just inpc`. Necesita `INEGI_TOKEN` en `.env` (la clave gratuita se pide en <https://www.inegi.org.mx/app/desarrolladores/generatoken/Usuarios/token_Verify>). Coincide con los boletines de diciembre de 2018 y de 2024 (`tests/test_inpc.py`). Para replicar no hace falta la clave |

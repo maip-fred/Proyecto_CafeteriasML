@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.18: variables del DENUE; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.19: Censo y movilidad; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -20,7 +20,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
-| 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
+| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: variables del Censo y de movilidad listas; siguen fugas, selección y `Pipeline` | 2026-12-09 | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-6` |
@@ -422,6 +422,8 @@ __pycache__/
 | `inpc.py` | INPC mensual de la API del INEGI (serie 910392), sin imprimir la clave | `parsear_serie()`, `recortar()`, `bajar()`, `main()` |
 | `archivos.py` | Escritura de archivos publicados que nunca los cambia en silencio | `escribir_o_verificar()` |
 | `calidad.py` | Tabla de fuentes y calidad por edición (§9.2 y §9.3); no usa la etiqueta | `tabla_fuentes()`, `calidad_edicion()`, `vacios()`, `compartidos()`, `scian_declarado()`, `esquema_edicion()` |
+| `censo.py` | Variables del Censo por AGEB, interpoladas por área en círculos de 500 m | `leer_ageb_2020()`, `poligonos_ageb_2020()`, `ageb_con_datos()`, `interpolar()` |
+| `movilidad.py` | Estaciones de Metro y Metrobús abiertas en t0, con el año del archivo oficial y `estaciones_sin_anio.csv` | `estaciones()`, `abiertas_en_t0_a()`, `unicas()`, `variables_movilidad()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
@@ -484,6 +486,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
 | `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
 | `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
+| `test_censo.py` | Con dos AGEB cuadradas y un círculo en su borde, los conteos y los cocientes ponderados dan lo esperado; una AGEB suprimida no entra en ese cociente; con los datos, faltan exactamente las 2 AGEB sin polígono |
+| `test_movilidad.py` | Solo cuentan las estaciones abiertas en t0 (ni las de 2020, ni las sin verificar, ni las de la ruta de 2022); un transbordo cuenta una vez; con los datos, las 195 de Metro están abiertas y las 26 de 2020 no |
 
 ### 5.5 Entorno
 
@@ -1091,9 +1095,13 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 **Reglas del Censo:**
 
-- [ ] **Filas.** Se usan solo las filas de AGEB (en el archivo de 2020, las de manzana "000"). Los totales de municipio y de localidad se descartan. Los valores suprimidos (`*`, `N/D`) se tratan como faltantes.
-- [ ] **Conteos** (como `POBTOT`). Se interpolan por área: cada AGEB aporta su conteo × (el área de la AGEB dentro del círculo / el área de la AGEB). Se calcula con geopandas en EPSG:6372.
-- [ ] **Porcentajes y promedios.** Se ponderan por su denominador, repartido de la misma forma:
+> **Hecho el 2026-12-09** (`censo.py`, `04_variables` §5): 2,433 AGEB urbanas; 2 sin polígono en la capa 09a (7,108 personas, 0.08%) quedan fuera. 116 círculos del entrenamiento están cubiertos en menos de 90% (junto al Estado de México o en zonas no urbanas) y 2 no tocan ninguna AGEB.
+>
+> **Movilidad** (`movilidad.py`, `04_variables` §6): abierta en t0 si su `AÑO` del archivo de SEMOVI es ≤ 2019. Las 20 estaciones de Metrobús sin `AÑO` se resolvieron en `data/manual/estaciones_sin_anio.csv`, con fuente: 13 filas abiertas desde 2012 o 2013 (renombradas, San Lázaro, aeropuerto, Archivo General y La Merced, esta última por inferencia), 4 de la ruta sur de 2022 y 2 sin verificar, que no se cuentan y no cambian ninguna distancia. Las 195 estaciones de Metro abrieron en 2012 o antes. `n_est_800` cuenta cada transbordo una vez.
+
+- [x] **Filas.** Se usan solo las filas de AGEB (en el archivo de 2020, las de manzana "000"). Los totales de municipio y de localidad se descartan. Los valores suprimidos (`*`, `N/D`) se tratan como faltantes.
+- [x] **Conteos** (como `POBTOT`). Se interpolan por área: cada AGEB aporta su conteo × (el área de la AGEB dentro del círculo / el área de la AGEB). Se calcula con geopandas en EPSG:6372.
+- [x] **Porcentajes y promedios.** Se ponderan por su denominador, repartido de la misma forma:
     - `internet_500` = Σ(VPH_INTER repartido) / Σ(TVIVPARHAB repartido); `auto_500`, igual con VPH_AUTOM.
     - `escolaridad_500` = Σ(GRAPROES × población de 15 años o más repartida) / Σ(población de 15 años o más repartida).
 - [ ] **Cohorte B [Nv2].** Usa los polígonos del Marco Geoestadístico 2010.
@@ -1589,14 +1597,14 @@ Se reporta en `robustez.csv`:
 | F1: definición del problema | `01_negocio`, reporte §F1 | 🟡 `01_negocio` listo; falta el reporte |
 | F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | 🟡 Calculados en `01_negocio` §6, en pesos de 2024; falta el reporte |
 | F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | 🟡 Escritos; se congelan con el tag `preregistro` |
-| F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ⬜ |
+| F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | 🟡 `00_datos` listo; falta el reporte |
 | F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ⬜ |
-| F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | ⬜ |
+| F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | 🟡 `03_eda_calidad` §1 a §6 listo; falta la auditoría |
 | F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ⬜ |
-| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ⬜ |
+| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | 🟡 Las 53 variables del núcleo calculadas; la normalización y el encoding van en el `Pipeline` |
 | F3: selección justificada de variables | §10.4 | ⬜ |
 | F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ⬜ |
-| F4: partición train/test | Bloques, bandas y test sellado | ⬜ |
+| F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6) |
 | F4: ajuste de hiperparámetros | Optuna con CV espacial | ⬜ |
 | F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ⬜ |
 | F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ⬜ |
@@ -1608,6 +1616,32 @@ Se reporta en `robustez.csv`:
 | Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | ⬜ |
 | Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ⬜ |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ⬜ |
+
+### 16.1 Lo que vimos en el curso y dónde lo usa el proyecto
+
+Para el reporte y la exposición. Las rutas son de `notas_curso/`, la copia local de las notas del profesor.
+
+| Tema del curso | Dónde está en las notas | Dónde lo usa el proyecto | Estado |
+|---|---|---|---|
+| "¿Cuánto dinero genera o ahorra el modelo?" y el valor para el negocio | `capitulos/01_ecosistema.md` | Fase 1: VE en pesos, t\*, ΔVE e impacto en el mercado (`01_negocio`) | ✅ |
+| Privacidad: anonimización frente a seudonimización y minimización | `capitulos/01_ecosistema.md` | La razón social solo vive en memoria; `id_cifrado` con sal (seudonimización) en la auditoría (D20) | ✅ |
+| CRISP-DM: fases iterativas, la preparación es el 60–80% del trabajo | `capitulos/03_crisp_dm.md` | La estructura del plan, del repositorio y del reporte | ✅ |
+| Calidad de los datos (el caso Online Retail) | notebook `introduccion` | `03_eda_calidad` §1 a §6 | ✅ |
+| Distancia haversine y mapas (el caso Ecobici) | notebook `eda_ecobici` | `geo.haversine_m`, `BallTree` en todas las variables por radio | ✅ |
+| Fugas: una variable que no existiría al predecir (`solicitó_baja`) | `capitulos/02_intro_ml.md` | La regla de t0 (§1.4), la prueba de `test_variables.py` y la corrección de los 6,816 negocios posteriores a t0 | ✅ |
+| Nunca elegir con el test; el test se usa una vez | notebook `intro_regresion` | Test sellado con candados (`particion.cargar_test`, D22) | ✅ |
+| K-Means | `capitulos/02_intro_ml.md`, notebook `mall_customers_kmeans` | Los 60 bloques espaciales de la partición; las zonas K-Means [Nv2] | ✅ / ⬜ |
+| Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ⬜ (espera la etiqueta) |
+| Bitácora de hipótesis, incluidas las que fallan | `tareas/` (tarea 01) | `bitacora/hipotesis.md`, H1 a H6 | 🟡 |
+| Umbral por matriz de costos; matriz de confusión como estado de resultados; curva de beneficio | `capitulos/02_intro_ml.md`, `capitulos/04_evaluacion_modelos.md` | t\* = (I − R)/(G + V5 − R) en la Fase 1; matriz en pesos y curva de beneficio en la Fase 5 | 🟡 |
+| ROC/AUC, PR-AUC, deciles, ganancia y lift | `capitulos/04_evaluacion_modelos.md` | T0 (AUC), el top 10% (N1) y la tabla de deciles (Fase 5) | 🟡 Definidos en el preregistro |
+| Baselines | `capitulos/04_evaluacion_modelos.md` | B0, B1, B2a y B2b (Fase 4) | ⬜ |
+| Regularización L1/L2 y λ por CV; estandarizar | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | Logística con `LogisticRegressionCV` dentro del `Pipeline` (Fase 4) | ⬜ |
+| Log-loss y calibración | `capitulos/02_intro_ml.md`, notebook `intro_clasificacion` | T1 (log-loss) y T3 (ECE) | 🟡 Definidos en el preregistro |
+| Árboles, bosques y boosting; early stopping; Optuna con CV dentro del objetivo | `capitulos/05_arboles.qmd` a `07_boosting.qmd` | Modelos M1 a M4 con CV espacial (Fase 4) | ⬜ |
+| Importancia por permutación frente a MDI | `capitulos/05_arboles.qmd`, notebook `arboles_cancer_seno` | Interpretación del modelo (Fase 5) | ⬜ |
+| MLOps: monitoreo y deriva | `capitulos/03_crisp_dm.md` | PSI y tabla de monitoreo (Fase 6) | ⬜ |
+| Double ML | `capitulos/09_elasticidades.qmd` | Efecto de una cadena cercana [Nv3] (Fase 7) | ⬜ |
 
 ---
 
@@ -1691,6 +1725,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.19: **Fase 3 empezada.** Variables del Censo (`censo.py`) y de movilidad (`movilidad.py`) en `04_variables`: 53 variables del núcleo. Estaciones abiertas en t0 con el `AÑO` oficial de SEMOVI y `data/manual/estaciones_sin_anio.csv`, con fuentes verificadas. §16 al día y §16.1 nueva (temas del curso y dónde se usan). `geo.a_metros` en lugar de `particion.a_metros` | Fase 3 |
 | 2026-12-09 | v1.18: variables del DENUE, primera versión (`variables.py`, notebook `04_variables`) y diccionario de datos. **Regla nueva de §10.2:** nada posterior a la fecha t0; la edición 11/2020 trae 6,816 negocios que entraron en 2020, y se quitan antes de marcar cadenas. Las familias de demanda usan prefijos amplios del SCIAN y absorben los cambios del SCIAN 2023 de 05/2025. `just notebooks`: 02, 01, 00, sellar, 04 y 03 | Fase 2 |
 | 2026-12-09 | v1.17: Fase 2, fuentes y calidad (§9.2 y §9.3): `calidad.py`, notebooks `00_datos` y `03_eda_calidad` (secciones 1 a 6; el EDA espera la etiqueta congelada). Hallazgos: el punto del Pacífico de 11/2020, los puntos compartidos, los duplicados en mercados y el **SCIAN 2023 parcial en 05/2025**, aunque el diccionario diga 2018. `just notebooks` corre 02, 01, 00, sellar y 03 | Fase 2 |
 | 2026-12-09 | v1.16: **D22 y test sellado** antes de terminar la auditoría: la regla del test se exige con las cuatro etiquetas candidatas. Test de 690 cafeterías (20.6%, semilla 2028), banda de 1 km y entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto. Receta `just sellar` (también en `just reproducir`) | Aprobación de D22 |

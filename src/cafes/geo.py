@@ -8,12 +8,25 @@ from functools import cache
 
 import geopandas as gpd
 import numpy as np
+from pyproj import Transformer
 from sklearn.neighbors import BallTree
 
 from cafes import config
 
 RADIO_TIERRA_M = 6_371_008.8
 """Radio medio de la Tierra (IUGG), en metros."""
+
+
+EPSG_METROS = 6372
+"""México ITRF2008 / LCC: la proyección en metros del proyecto (bloques, áreas y círculos)."""
+
+_A_METROS = Transformer.from_crs(4326, EPSG_METROS, always_xy=True)
+
+
+def a_metros(lat, lon) -> np.ndarray:
+    """Coordenadas en grados → metros en EPSG:6372, como arreglo n × 2 (x, y)."""
+    x, y = _A_METROS.transform(np.asarray(lon, dtype=float), np.asarray(lat, dtype=float))
+    return np.column_stack([x, y])
 
 
 def haversine_m(lat1, lon1, lat2, lon2) -> np.ndarray:

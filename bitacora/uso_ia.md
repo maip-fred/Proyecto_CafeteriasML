@@ -228,3 +228,21 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Las cadenas se marcaban antes de ese filtro, así que una marca podía contar unidades posteriores a t0. Se invirtió el orden.
     - Con `np.histogram`, un negocio a exactamente 250 m caía en el segundo anillo, y la regla dice "a 250 m o menos". Se cambió a `searchsorted`.
 - **Cómo lo verificamos:** pruebas con distancias conocidas (0.001° de latitud son unos 111 m), cada cifra del texto del notebook contra su salida, y dos corridas idénticas.
+
+## 2026-12-09: variables del Censo y de movilidad (Fase 3)
+
+- **Qué pedimos:** seguir con el Censo y el Metro.
+- **Qué hizo la IA:**
+    - `censo.py`: interpolación por área en círculos de 500 m, con las reglas de la §10.2.
+    - `movilidad.py`: estaciones abiertas en t0.
+    - Las dos secciones nuevas de `04_variables`, con 7 pruebas.
+- **Qué encontró:**
+    - El archivo oficial de SEMOVI trae el año de apertura de cada estación, y eso resolvió casi todo el pendiente de estaciones.
+    - 20 estaciones de Metrobús venían sin año. Casi todas fueron renombradas después de 2019, y se resolvieron con fuentes que un subagente leyó página por página.
+    - 2 AGEB del Censo no tienen polígono (0.08% de la población).
+- **Dónde se equivocó la IA:**
+    - En un cálculo de sensibilidad contó La Merced como verificada, y concluyó que las estaciones dudosas cambiaban una sola cafetería. Con La Merced como dudosa eran 42. Se corrigió el texto, y La Merced quedó como inferencia explícita, con su sensibilidad.
+    - Escribió la nota de La Merced en el CSV con comas y sin comillas, y la prueba lo detectó. Se reescribió con el módulo `csv`.
+    - Una prueba comparaba índices después de reiniciarlos. Se corrigió para comparar los años.
+- **Qué no hizo, a propósito:** no tomó como verificado lo que solo venía en el resumen del buscador o del lector de páginas. Solo citó lo que estaba en el texto literal.
+- **Cómo lo verificamos:** pruebas con geometrías cuyo resultado se conoce, la sensibilidad de cada decisión sobre estaciones, cada cifra del notebook contra su salida y dos corridas idénticas.
