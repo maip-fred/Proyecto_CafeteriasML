@@ -38,7 +38,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 15 | Fecha de la exposición (P3) | Equipo | El calendario de la §17 | `PLAN.md` §3.2 | ⬜ |
+| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
 
 ## Nivel 2 y 3 (no bloquean el núcleo)
 
