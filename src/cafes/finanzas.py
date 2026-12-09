@@ -251,18 +251,18 @@ def valor_politica(p_top, p_base, s: Supuestos = PRELIMINARES_CE2019):
     return np.maximum(ve(p_top, s), 0) - np.maximum(ve(p_base, s), 0)
 
 
-def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
-    """Cómo cambia t* (expresado como supervivencia a 5 años) al mover un supuesto a la vez.
-
-    Rangos de PLAN.md §8.2 y D4. Una fila por supuesto, con t* cuando el supuesto está en el
-    extremo bajo y en el alto de su rango, ordenadas de mayor a menor efecto.
+def escenarios(cifras: CifrasCE, base: Supuestos) -> list[tuple[str, str, Supuestos, Supuestos]]:
+    """Los extremos de cada supuesto (PLAN.md §8.2 y D4), moviendo uno a la vez.
 
     Args:
         cifras: las cifras del censo, para los rangos de V5 y del trabajo no pagado.
         base: el escenario base, quizá deflactado; el deflactor se infiere de I.
+
+    Returns:
+        Una tupla por supuesto: nombre, rango, el escenario en el extremo bajo y en el alto.
     """
     defl = base.inversion / cifras.inversion
-    filas = [
+    return [
         (
             "I, inversión inicial",
             "0.5× a 2× la base",
@@ -301,6 +301,15 @@ def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
             replace(base, pi=cifras.excedente * defl),
         ),
     ]
+
+
+def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
+    """Cómo cambia t* (expresado como supervivencia a 5 años) al mover un supuesto a la vez.
+
+    Rangos de PLAN.md §8.2 y D4 (`escenarios`). Una fila por supuesto, con t* cuando el supuesto
+    está en el extremo bajo y en el alto de su rango, ordenadas de mayor a menor efecto.
+    """
+    filas = escenarios(cifras, base)
     t_base = umbral_en_p5(base)
     out = pd.DataFrame(
         [
@@ -316,6 +325,90 @@ def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
     out["t_base"] = t_base
     out["efecto"] = (out["t_extremo_alto"] - out["t_extremo_bajo"]).abs()
     return out.sort_values("efecto", ascending=False, ignore_index=True)
+
+
+def ve_horizonte(p5, s: Supuestos = PRELIMINARES_CE2019):
+    """VE con una supervivencia a 5 años `p5`, pasada al horizonte de `s` con p_n = p5^(n/5) (§8.2)."""
+    return ve(np.asarray(p5, dtype=float) ** (s.horizonte / config.HORIZONTE_ANIOS), s)
+
+
+def tornado_ve(p5: float, cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
+    """VE de abrir con supervivencia `p5` (por ejemplo, la del top 10%) en los extremos de cada supuesto.
+
+    Es el tornado de la §12.3: una fila por supuesto, ordenadas de mayor a menor efecto.
+    """
+    out = pd.DataFrame(
+        [
+            {
+                "supuesto": nombre,
+                "rango": rango,
+                "ve_extremo_bajo": float(ve_horizonte(p5, bajo)),
+                "ve_extremo_alto": float(ve_horizonte(p5, alto)),
+            }
+            for nombre, rango, bajo, alto in escenarios(cifras, base)
+        ]
+    )
+    out["ve_base"] = float(ve_horizonte(p5, base))
+    out["efecto"] = (out["ve_extremo_alto"] - out["ve_extremo_bajo"]).abs()
+    return out.sort_values("efecto", ascending=False, ignore_index=True)
+
+
+def estado_resultados(y, p, umbral_p: float, s: Supuestos = PRELIMINARES_CE2019) -> pd.DataFrame:
+    """La matriz de confusión como estado de resultados (§8.2): se abre si p ≥ `umbral_p`.
+
+    Abrir y sobrevivir (TP) vale G + V5 − I; abrir y cerrar (FP), R − I; no abrir (FN y TN), 0.
+    El costo de oportunidad de los FN y la pérdida evitada de los TN se reportan aparte, sin
+    sumarlos, para no contarlos dos veces.
+
+    Returns:
+        Una fila por celda: casos, valor por caso y total, en pesos.
+    """
+    y, abrir = np.asarray(y).astype(int), np.asarray(p) >= umbral_p
+    gana, pierde = s.g + s.residual - s.inversion, s.recuperacion - s.inversion
+    celdas = [
+        ("TP", "abrir y sobrevive", abrir & (y == 1), gana, "suma"),
+        ("FP", "abrir y cierra", abrir & (y == 0), pierde, "suma"),
+        (
+            "FN",
+            "no abrir y habría sobrevivido",
+            ~abrir & (y == 1),
+            gana,
+            "costo de oportunidad (aparte)",
+        ),
+        ("TN", "no abrir y habría cerrado", ~abrir & (y == 0), -pierde, "pérdida evitada (aparte)"),
+    ]
+    out = pd.DataFrame(
+        [
+            {"celda": c, "que": q, "casos": int(m.sum()), "valor_por_caso": v, "cuenta": cuenta}
+            for c, q, m, v, cuenta in celdas
+        ]
+    )
+    out["total"] = out["casos"] * out["valor_por_caso"]
+    return out
+
+
+def curva_beneficio(y, p, s: Supuestos = PRELIMINARES_CE2019) -> pd.DataFrame:
+    """Beneficio de abrir en los k mejores puntos según p, para k = 1, …, n (§12.3).
+
+    Returns:
+        `k`, `fraccion` (k / n), `p_min` (la p del k-ésimo), `beneficio` (la suma de
+        y·(G + V5 − R) − (I − R) de los k) y `beneficio_medio` (por punto abierto). Su máximo
+        es solo descriptivo (preregistro §1).
+    """
+    y, p = np.asarray(y, dtype=float), np.asarray(p, dtype=float)
+    orden = np.argsort(-p, kind="mergesort")
+    valor = y[orden] * (s.g + s.residual - s.recuperacion) - (s.inversion - s.recuperacion)
+    k = np.arange(1, len(y) + 1)
+    beneficio = np.cumsum(valor)
+    return pd.DataFrame(
+        {
+            "k": k,
+            "fraccion": k / len(y),
+            "p_min": p[orden],
+            "beneficio": beneficio,
+            "beneficio_medio": beneficio / k,
+        }
+    )
 
 
 def umbrales_n2(base: Supuestos = PRELIMINARES_CE2019) -> dict[str, float]:

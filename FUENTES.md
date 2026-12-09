@@ -69,6 +69,8 @@ Tipos:
 | Negocios de 11/2020 que entraron al directorio después de la fecha t0 de A (2019-12-31) | 6,816 (1.4% de los que están dentro de la CDMX); se quitan del universo de las variables | Propia | `inegi_denue_2020_11` | `04_variables` §1 |
 | r del enlace 2015 → 11/2020 | 110.1 m (p95 del desplazamiento de los pares confiables) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2 |
 | Cafeterías independientes fijas de 2015 que cerraron antes de 11/2020 | 44.1% de 6,197 (`y_id`) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2; `cierre_hist_500` |
+| Cafeterías independientes fijas entrantes de 11/2020 a 05/2025 (en 05/2025 y no en 11/2020) | 3,589 | Propia | `inegi_denue_2020_11`, `inegi_denue_2025_05` | `09_monitoreo` §1 |
+| Drift de las entrantes contra el entrenamiento (PSI) | 43 de 47 variables de ubicación estables; `delta_estab_500` 0.34 (acción); `dist_mb` 0.20, `alcaldia` 0.16 y `n_est_800` 0.11 (alerta). Mediana de `delta_estab_500`: +0.7% al año en el entrenamiento y −0.6% en las entrantes | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `09_monitoreo` §1; `reports/tablas/psi.csv` |
 | AGEB urbanas del Censo 2020 sin polígono en el Marco 2020 (capa 09a) | 2 de 2,433 (7,108 personas, 0.08%) | Propia | `inegi_cpv2020_ageb`, `inegi_marco_geo_2020` | `censo.AGEB_SIN_POLIGONO` |
 | Estaciones abiertas en el t0 de A | 195 de Metro (todas, abiertas en 2012 o antes) y 259 filas de Metrobús; 388 estaciones físicas | Propia, con el `AÑO` de SEMOVI | `semovi_metro`, `semovi_metrobus` | `04_variables` §6 |
 | Inauguración de la Línea 4 del Metrobús, con el ramal al aeropuerto | 1 de abril de 2012 | Externa | `wikipedia_metrobus_l4` | `estaciones_sin_anio.csv` |

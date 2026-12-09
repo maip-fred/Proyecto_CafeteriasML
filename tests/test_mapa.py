@@ -1,0 +1,117 @@
+"""Pruebas de la Fase 6 (PLAN.md §13): calificación, dominio, razones, mapa, ficha y PSI."""
+
+import h3
+import numpy as np
+import pandas as pd
+import pytest
+from test_modelos import RAPIDO, datos_de_juguete
+
+from cafes import ficha, finanzas, mapa, modelado, modelos, monitoreo
+
+S = finanzas.PRELIMINARES_CE2019
+
+
+@pytest.fixture(scope="module", params=["M1", "M3", "M4a"])
+def final(request):
+    d = datos_de_juguete(400)
+    s = modelos.seleccionar(d, RAPIDO, modelos=(request.param,), comparar_con=())
+    return d, s.final
+
+
+def test_calificar_decide_con_t_estrella(final):
+    d, f = final
+    c = mapa.calificar(f, d.X, S)
+    assert ((c["p"] >= finanzas.umbral(S)) == c["abrir"]).all()
+    assert np.allclose(c["ve"], finanzas.ve(c["p"], S))
+
+
+def test_las_razones_de_la_variable_con_senal(final):
+    d, f = final
+    contrib, escala = mapa.contribuciones(f, d.X, d.X, d.vars_modelo)
+    assert list(contrib.columns) == sorted(d.vars_modelo) and escala in ("log-odds", "probabilidad")
+    # dist_metro es la única con señal: debe ser la que más mueve el puntaje en promedio
+    assert contrib.abs().mean().idxmax() == "dist_metro"
+    r = mapa.razones(contrib, {"dist_metro": "Distancia al Metro"})
+    assert r.str.contains("Distancia al Metro").mean() > 0.5
+    # en la logística, el valor medio del fondo tiene contribución cero
+    if escala == "log-odds" and f.clave == "M1":
+        assert np.allclose(contrib.mean(), 0, atol=1e-8)
+
+
+def test_dominio_marca_lejos_y_fuera_de_rango():
+    ref = pd.DataFrame({"lat": [19.40, 19.41], "lon": [-99.15, -99.15]})
+    X_ref = pd.DataFrame({"a": np.arange(100.0), "cat": ["x"] * 100}).iloc[:2]
+    X_ref = pd.DataFrame({"a": [0.0, 100.0], "cat": ["x", "x"]})
+    pts = pd.DataFrame(
+        {"lat": [19.405, 19.405, 19.60, 19.405], "lon": [-99.15, -99.15, -99.15, -99.15]}
+    )
+    X = pd.DataFrame({"a": [50.0, 500.0, 50.0, 50.0], "cat": ["x", "x", "x", "y"]})
+    dom = mapa.dominio(pts, X, ref, X_ref, ["a", "cat"])
+    assert dom["fuera_soporte"].tolist() == [False, True, True, True]
+    assert dom["sin_cafes_cerca"].tolist() == [False, False, True, False]
+    assert dom.loc[1, "variables_fuera"] == "a" and dom.loc[3, "variables_fuera"] == "cat"
+
+
+def test_mapa_html_deterministico_y_con_avisos(final, tmp_path):
+    d, f = final
+    centro = h3.latlng_to_cell(19.43, -99.13, 9)
+    ids = sorted(h3.grid_disk(centro, 3))
+    n = len(ids)
+    celdas = pd.DataFrame(
+        {
+            "h3": ids,
+            "p": np.linspace(0.3, 0.7, n),
+            "ve": finanzas.ve(np.linspace(0.3, 0.7, n), S),
+            "abrir": np.linspace(0.3, 0.7, n) >= finanzas.umbral(S),
+            "razones": "dist_metro (sube)",
+            "alcaldia_nombre": "Cuauhtémoc",
+            "fuera_soporte": [i % 7 == 0 for i in range(n)],
+        }
+    )
+    est = pd.DataFrame(
+        {"lat": [19.43], "lon": [-99.13], "sistema": ["Metro"], "nombre": ["Zócalo"]}
+    )
+    a, b = tmp_path / "a.html", tmp_path / "b.html"
+    mapa.mapa_html(celdas, est, a, finanzas.umbral(S))
+    mapa.mapa_html(celdas, est, b, finanzas.umbral(S))
+    assert a.read_bytes() == b.read_bytes()
+    texto = a.read_text(encoding="utf-8")
+    for aviso in mapa.AVISOS:
+        assert aviso in texto
+    assert "OpenStreetMap" in texto and "Fuera de soporte" in texto
+
+
+def test_remuestreos_dan_un_rango_por_celda(final):
+    d, f = final
+    est = modelado.estimador_fijo(f)
+    r = ficha.remuestreos(f, est, d.X, d.y, d.bloque, d.X.iloc[:20], n=5)
+    assert r.shape == (20, 5) and r.notna().all().all()
+    assert (r.max(axis=1) - r.min(axis=1) > 0).any()
+
+
+def test_psi_cero_sin_cambio_y_grande_con_cambio():
+    rng = np.random.default_rng(0)
+    a = rng.normal(size=5000)
+    assert monitoreo.psi(a, a) == pytest.approx(0, abs=1e-9)
+    assert monitoreo.psi(a, rng.normal(size=5000)) < monitoreo.ALERTA
+    assert monitoreo.psi(a, rng.normal(1, 1, size=5000)) >= monitoreo.ACCION
+    assert monitoreo.psi_categorica(
+        ["x"] * 50 + ["y"] * 50, ["x"] * 50 + ["y"] * 50
+    ) == pytest.approx(0)
+    assert monitoreo.nivel(0.3) == "acción" and monitoreo.nivel(0.12) == "alerta"
+    t = monitoreo.tabla_psi(
+        pd.DataFrame({"a": a, "c": "x"}), pd.DataFrame({"a": a + 1, "c": "x"}), ["a", "c"]
+    )
+    assert t["variable"].tolist() == ["a", "c"]
+
+
+def test_psi_cuenta_los_vacios_como_un_bin():
+    ref = pd.Series([1.0, 2, 3, 4, np.nan] * 100)
+    assert monitoreo.psi(ref, ref) == pytest.approx(0, abs=1e-9)
+    assert monitoreo.psi(ref, pd.Series([1.0, 2, 3, 4, 5] * 100)) > monitoreo.ALERTA
+
+
+def test_sin_contribuciones_no_inventa_razones():
+    c = pd.DataFrame({"a": [0.0, 0.2], "b": [0.0, -0.5]})
+    r = mapa.razones(c)
+    assert r.iloc[0].startswith("ninguna") and r.iloc[1] == "b (baja); a (sube)"

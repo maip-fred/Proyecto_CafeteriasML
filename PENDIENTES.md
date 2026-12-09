@@ -42,20 +42,22 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 32 | **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
-| 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **El código de los pasos 2 y 3 y de la tabla final ya está** (`seleccion.py`), con su regla escrita en `preregistro.md` §7; corre en cuanto se congele la etiqueta, y su lista se congela en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
+| 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **Los pasos 2 y 3 y la tabla final ya están en `04_variables` §14** (2026-12-09), con su regla en `preregistro.md` §7 (D23); corren solos en cuanto se congele la etiqueta, y `just congelar variables` escribe la lista y el SHA-256 de su tabla en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
 
-## Fase 4 (código listo; se corre con la etiqueta congelada)
+## Fases 4 a 6 (notebooks listos y ensayados; corren con la etiqueta congelada)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 37 | **Al cerrar el Gate 0, en este orden:** (1) escribir la etiqueta en `preregistro.md` §3 (`**Etiqueta principal:** \`y_…\``); (2) correr los pasos 2 y 3 de la selección y congelar la lista en §7; (3) tag `preregistro`; (4) notebook `05_modelado` con `seleccionar()` y `cv_anidada()`; (5) congelar el modelo (§11.6) | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8 y §11 | ⛔ (espera el #2) |
+| 37 | **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (4) `just evaluar-test` (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ⛔ (espera el #2) |
 
 ## Fase 6 (mapa y despliegue)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 39 | Sensibilidad del mapa con el DENUE 11/2026 (§10.6): `matriz.contexto_despliegue("2026_11", fecha=…)` y correlación de rangos con el mapa base. Necesita el modelo congelado | IA | — | `PLAN.md` §10.6 | ⛔ (espera el modelo) |
-| 40 | Dominio de aplicabilidad del mapa (`mapa.dominio()`): marcar las celdas que se alejan de lo que vio el modelo (`04_variables` §13.3: en 38% falta `cierre_hist_500`, y varias variables quedan fuera del rango p1–p99 del entrenamiento) | IA | El mapa final | `PLAN.md` §13 | ⬜ |
+| 40 | Dominio de aplicabilidad del mapa. **Programado** (`mapa.dominio()`, `08_despliegue` §2): fuera de soporte si no hay cafeterías de la cohorte a 1 km o si alguna de las 10 variables principales cae fuera de p1–p99; corre con el modelo de despliegue | IA | El mapa final | `PLAN.md` §13.1 | ⛔ (espera el modelo) |
+| 41 | **Aprobar D24** (precisiones de implementación de las Fases 4 a 6, `PLAN.md` §4): la lista de variables congelada con su SHA-256; la incertidumbre de la ficha con las p de los remuestreos por celda; las razones en la escala del modelo; los vacíos no cuentan para el dominio; la robustez sin volver a medir la etiqueta contra 11/2024 y 11/2026; el monitoreo en `09`; la alcaldía de B2b por polígono; los empates del top k con peso proporcional; la referencia del PSI (entrenamiento y, al abrir el test, toda la cohorte A) | Alfredo | Nada por ahora (el código ya las usa; si alguna no se aprueba, se cambia antes del Gate 0) | `PLAN.md` D24 | ⬜ |
+| 42 | **Pendientes del Nv1 de las Fases 5 y 6 que el código todavía no hace:** robustez con la cohorte completa (§12.5); la ficha técnica en HTML en `docs/` (hoy solo `model_card.md`); el video de respaldo del mapa (§13.2); la línea de comando de la ficha [Nv2] | IA | El cierre de las Fases 5 y 6 | `PLAN.md` §12.5, §13.2 a §13.4 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
 
@@ -85,6 +87,8 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **Fases 4 a 6 listas para correr al congelar la etiqueta:** pasos 2 y 3 de la selección (`04` §14), notebooks `05` (modelado), `06` (evaluación, con `just evaluar-test` y su registro), `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo). **Ensayo de punta a punta** con etiquetas al azar en una copia aislada (`just ensayo`). El PSI de las entrantes 11/2020 → 05/2025 ya tiene valores reales. D24 propuesta |
+| 2026-12-09 | PR #19 fusionado (malla H3 del despliegue) |
 | 2026-12-09 | **Malla H3 del despliegue** (#35; `04_variables` §13): 8,828 celdas con la información al 2025-05-31, el mismo código y el perfil típico; estaciones con los cierres del tramo poniente de la Línea 1, con fuentes. #36 resuelto: 8 clubes de nutrición en 11/2020 y 12 en 05/2025, con la clasificación del INEGI en las dos. Cinco nombres genéricos ya no cuentan como cadena (corrigió 11 unidades de 2015; la cohorte sellada no cambia). La tabla de fuentes ya incluye las tablas de estaciones |
 | 2026-12-09 | PR #18 fusionado (D23 y la revisión 2) |
 | 2026-12-09 | **D23 aprobada** (selección: sale una variable solo si la L1 y la permutación coinciden). La revisión 2 de la auditoría la hará una persona fuera del equipo. PR #17 fusionado (código de la Fase 4) |

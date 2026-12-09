@@ -130,6 +130,27 @@ def test_el_test_no_se_abre_sin_el_modelo_congelado(tmp_path, monkeypatch):
     assert len(particion.cargar_test(**kw)) == 10
 
 
+def test_la_apertura_del_test_se_registra_una_vez(tmp_path, monkeypatch):
+    modelo = tmp_path / "modelo.joblib"
+    modelo.write_bytes(b"modelo de juguete")
+    prereg = tmp_path / "preregistro.md"
+    h = hashlib.sha256(modelo.read_bytes()).hexdigest()
+    prereg.write_text(f"**SHA-256 de `models/modelo_final.joblib`:** `{h}`", encoding="utf-8")
+    registro = tmp_path / "registro_test.csv"
+    kw = {"ruta": registro, "ruta_modelo": modelo, "ruta_preregistro": prereg}
+    monkeypatch.setattr(particion, "_tag_existe", lambda tag: False)
+    with pytest.raises(PermissionError):  # sin el tag no se registra nada
+        particion.registrar_apertura(**kw)
+    assert len(particion.aperturas(registro)) == 0
+    monkeypatch.setattr(particion, "_tag_existe", lambda tag: True)
+    r = particion.registrar_apertura(**kw)
+    assert len(r) == 1 and r["sha256_modelo"].iloc[0] == h
+    with pytest.raises(PermissionError, match="ya se abrió"):
+        particion.registrar_apertura(**kw)
+    r = particion.registrar_apertura(forzar=True, **kw)
+    assert len(r) == 2 and r["motivo"].iloc[1].startswith("forzada")
+
+
 def test_cv_con_banda_por_fuerza_bruta():
     c = _cohorte(2000)
     bloque = particion.asignar_bloques(

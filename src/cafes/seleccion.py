@@ -19,6 +19,7 @@ entrenamiento, y la **tabla final** (`tabla_final`), con la regla escrita en su 
 corren con la etiqueta congelada (`etiqueta.congelada()`); las pruebas usan etiquetas de juguete.
 """
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -26,7 +27,7 @@ from sklearn.inspection import permutation_importance
 from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 from sklearn.pipeline import make_pipeline
 
-from cafes import config, pipeline
+from cafes import config, graficas, pipeline
 
 UMBRAL_R = 0.9
 
@@ -259,3 +260,36 @@ def tabla_final(
             }
         )
     return pd.DataFrame(filas)
+
+
+def figura_ruta_l1(res: dict, top: int = 12) -> plt.Figure:
+    """Coeficientes contra la penalización (§10.4): las `top` columnas de mayor |coeficiente| en el C elegido.
+
+    El eje x es C (más a la derecha, menos penalización); la línea vertical, el C que eligió la CV.
+    """
+    ruta, c = res["ruta"], res["C_elegido"]
+    fila = ruta.loc[min(ruta.index, key=lambda x: abs(x - c))]
+    cols = fila.abs().sort_values(ascending=False).index[:top]
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    for col in ruta.columns:
+        ax.plot(
+            ruta.index,
+            ruta[col],
+            color=graficas.REJILLA if col not in cols else graficas.SERIE,
+            lw=1 if col not in cols else 1.6,
+        )
+    for col in cols:
+        ax.annotate(
+            col.split("__", 1)[1],
+            (ruta.index[-1], ruta[col].iloc[-1]),
+            fontsize=7,
+            color=graficas.TEXTO_2,
+            xytext=(3, 0),
+            textcoords="offset points",
+            va="center",
+        )
+    ax.axvline(c, color=graficas.TEXTO, lw=1, ls="--")
+    ax.set_xscale("log")
+    ax.set_xlabel("C (inverso de la penalización L1)")
+    ax.set_ylabel("coeficiente (variables estandarizadas)")
+    return fig

@@ -28,6 +28,7 @@ Todos se miden en test, con IC por bootstrap de bloques (al 95%; unilateral en T
 - VE_top 10 = p̄_top 10·(G + V5 − R) − (I − R). VE_azar = p̄·(G + V5 − R) − (I − R).
 - Valor de la política con la opción de no abrir: max(VE_top 10, 0) − max(VE_azar, 0).
 - ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|, con 10 bins de igual ancho.
+- **Empates (precisión del 2026-12-09, antes de ver la etiqueta):** si el corte del top k cae dentro de un grupo de cafeterías con la misma p, ese grupo entra con un peso proporcional a los lugares que quedan, es decir, el valor esperado de desempatar al azar (`evaluacion.media_top`). Importa en modelos con pocos valores distintos de p, como el árbol M2; sin empates, es la media de las round(k·n) cafeterías con mayor p.
 - **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC.
 - **Malla de (I, G):** solo descriptiva (mapa de calor de la §12.3 del plan), con los 7 valores de `finanzas.ESCALAS_MALLA` (0.5 a 2 en escala logarítmica).
 
@@ -130,6 +131,12 @@ _(Lista final, con la regla de t0 verificada.)_
 
 La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas.csv` (PLAN.md §10.3).
 
+**Lista congelada** (la escribe `uv run python -m cafes.preregistro variables` después de correr los pasos 2 y 3 en `04_variables` §14; el notebook `05` solo entrena con esta lista y solo si la tabla conserva su SHA-256):
+
+**Variables del modelo:** _(pendiente de los pasos 2 y 3)_
+
+**SHA-256 de `reports/tablas/seleccion_variables.csv`:** _(pendiente)_
+
 ## 8. Modelos y regla de selección
 
 *Escrito el 2026-12-09, antes de entrenar con la etiqueta (`modelos.py`, `baselines.py`, PLAN.md §11). El código se probó solo con etiquetas al azar.*
@@ -165,6 +172,12 @@ Los pesos de 2018 se pasan a pesos de 2024 con el INPC del INEGI (serie 910392):
 El top 5% y el top 20% se reportan como secundarios.
 
 ## 11. Análisis principales y exploratorios
+
+*Escrito el 2026-12-09, antes de ver la etiqueta. El código (`criterios.py`, notebook `06`) se ensayó solo con etiquetas al azar (`just ensayo`).*
+
+- **Principales (confirmatorios), en el test y una sola vez:** los criterios T0 a T4 y N1 a N3 de la §1, en los puntos de operación de la §10, con bootstrap por bloques del test (1,000 réplicas); la lectura de la §1, con N1 de la CV anidada como segunda fuente; y H5 (el AUC de B1 contra el de B2a y el de B2b) en el test.
+- **Secundarios (se reportan; no deciden):** el top 5% y el 20%; PR-AUC, Brier, la curva de confiabilidad, los deciles con lift y la matriz de confusión; el estado de resultados en t\*; la curva de beneficio (su máximo es descriptivo); el mapa de calor de I y G y el tornado; el paper contra la realidad (diferencias pareadas, correlación de Spearman y el mapa agregado de desacuerdos).
+- **Exploratorios (se dicen exploratorios):** la robustez (etiquetas alternativas, solo el subtipo café, sin la alcaldía, con las coordenadas crudas); t\* por alcaldía; la interpretación (permutación en test y en CV, SHAP, dependencia parcial, razones de momios de M1 y reglas de M2); la ética por quintil de escolaridad y por alcaldía; y cualquier análisis posterior a la apertura del test que cambie el modelo.
 
 ## 12. Backtest [Nv2]
 
