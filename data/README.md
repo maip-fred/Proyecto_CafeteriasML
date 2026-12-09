@@ -85,7 +85,7 @@ Lo que sí se sube son sus resúmenes sin datos: `reports/tablas/particion_resum
 ## Auditoría del enlace: cómo se reparte
 
 1. Quien tiene la sal (`CAFES_SAL` en su `.env`, hoy Alfredo) corre `just nb 02_enlace_etiqueta` y luego `just auditoria-excel`. Así quedan en `data/processed/` dos Excel que **no se suben**: `auditoria_revision1.xlsx` (200 casos) y `auditoria_revision2.xlsx` (40). Cada uno trae una pestaña de instrucciones, listas desplegables y enlaces a Google Maps y Street View. No traen etiquetas ni estrato: la auditoría es ciega.
-2. Los archivos se comparten en privado (por ejemplo, en un Drive del equipo) y se reparten por bloques de filas. **El de la revisión 2 lo llena otra persona, sin ver el de la revisión 1.**
+2. Los archivos se comparten en privado (por ejemplo, en un Drive del equipo) y se reparten por bloques de filas. **El de la revisión 2 lo llena otra persona, sin ver el de la revisión 1.** Puede ser alguien fuera del equipo (así se hará, 2026-12-09): solo recibe la hoja de la revisión 2, con su pestaña de instrucciones, y nunca las etiquetas ni la revisión 1. Los desacuerdos los resuelve una tercera persona que no hizo ninguna de las dos.
 3. Cada caso se revisa **a mano** (`PLAN.md` §7.4). Las notas no llevan datos personales.
 4. Al terminar, o por partes, `just auditoria-importar ruta/revision1.xlsx ruta/revision2.xlsx` pasa las respuestas a `data/manual/auditoria_respuestas.csv`, que sí se publica. Solo llena las vacías y nunca borra una ya capturada. Después se corre el notebook `02` para calcular las métricas.
 
