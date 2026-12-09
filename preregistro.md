@@ -126,7 +126,7 @@ _(Lista final, con la regla de t0 verificada.)_
 1. **Paso 1 (sin la etiqueta, ya aplicado):** de cada par con |r| de Spearman > 0.9 se queda la variable que usa una hipótesis o un baseline (`seleccion.PROTEGIDAS`); si las dos o ninguna, la primera del diccionario. Salieron `cadenas_a1`, `internet_500` y `auto_500`; quedan 50 (`reports/tablas/seleccion_correlacion.csv`).
 2. **Paso 2:** ruta L1 de una logística (`l1_ratios=(1,)`, `saga`, 20 valores de C, log-loss), con los folds de `GroupKFoldConBanda` del entrenamiento.
 3. **Paso 3:** importancia por permutación (log-loss, 10 repeticiones) de un RF preliminar (500 árboles, `max_features="sqrt"`, `min_samples_leaf=10`) en los folds de validación.
-4. **Regla final:** una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la L1 la deja en cero en el C elegido **y** su importancia por permutación media es ≤ 0. Las protegidas se quedan siempre. La tabla se guarda en `reports/tablas/seleccion_variables.csv`.
+4. **Regla final (D23, aprobada por el equipo el 2026-12-09):** una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la L1 la deja en cero en el C elegido **y** su importancia por permutación media es ≤ 0. Las protegidas se quedan siempre. La tabla se guarda en `reports/tablas/seleccion_variables.csv`.
 
 La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas.csv` (PLAN.md §10.3).
 

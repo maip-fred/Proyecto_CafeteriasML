@@ -14,7 +14,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View, en las hojas de Drive (carpeta "Proyecto Cafeterías CDMX · Auditoría del Gate 0"): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (Alfredo, la revisión 1; un compañero, la 2) | Congelar la etiqueta. **Frena el proyecto a partir del tag `preregistro`, al final de la Fase 3**: el preregistro necesita la etiqueta (§3), y sin ella no se puede congelar el modelo ni abrir el test. Hasta entonces se trabaja con la etiqueta provisional (D22) | `PLAN.md` §7.4 | 🟡 En curso |
+| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View, en las hojas de Drive (carpeta "Proyecto Cafeterías CDMX · Auditoría del Gate 0"). **Revisión 1** (200 casos): Alfredo, que la termina. **Revisión 2** (40 casos): una persona fuera del equipo (2026-12-09), porque los compañeros no pueden. Se le comparte solo la hoja de la revisión 2, sin la revisión 1 ni las etiquetas (`PLAN.md` §7.4). Las respuestas se regresan con `just auditoria-importar` | Alfredo (revisión 1) y una persona fuera del equipo (revisión 2) | Congelar la etiqueta. **Frena el proyecto a partir del tag `preregistro`**: el preregistro necesita la etiqueta (§3), y sin ella no se puede congelar el modelo ni abrir el test | `PLAN.md` §7.4 | 🟡 En curso |
+| 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)
@@ -79,6 +80,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **D23 aprobada** (selección: sale una variable solo si la L1 y la permutación coinciden). La revisión 2 de la auditoría la hará una persona fuera del equipo. PR #17 fusionado (código de la Fase 4) |
 | 2026-12-09 | **Código de la Fase 4** (baselines, M1–M4, Optuna, calibración, regla de selección y CV anidada) y de los pasos 2 y 3 de la selección, probado con etiquetas al azar; sus reglas quedaron en `preregistro.md` §7 y §8 antes de entrenar |
 | 2026-12-09 | **Fase 3:** variables casi repetidas (paso 1 del #33: salen 3, entran 50), reporte de atípicos y **`Pipeline`** (#34; `pipeline.py`, ajustado dentro de cada fold), con el mapa de calor de correlaciones (`04_variables` §10 a §12) |
 | 2026-12-09 | PR #15 fusionado (auditoría de fugas y X del test sellada) |

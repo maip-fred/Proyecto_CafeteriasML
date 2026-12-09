@@ -308,3 +308,12 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **Corrió un comando desde la carpeta equivocada:** `ruff check ..` revisó la carpeta personal del usuario en lugar del proyecto. Solo leyó, porque `check` sin `--fix` no modifica nada, y el `ruff format` del mismo comando apuntaba a carpetas que no existen. Se comprobó que no se tocó nada fuera del proyecto. Desde entonces usa rutas absolutas.
     - Primero escribió el código de la Fase 4 en la rama del PR #16. Lo pasó a una rama local nueva, sin subirla, para no abrir un PR encadenado.
 - **Sesgos que declaró en lugar de esconder:** en M1 y M2, la elección de C y de `ccp_alpha` usa el preprocesamiento del fold externo completo. No afecta la evaluación fuera de fold.
+
+## 2026-12-09: D23 y la revisión 2 de la auditoría
+
+- **Qué pedimos:** entender para qué sirve combinar la L1 con la permutación antes de aprobar la regla.
+- **Qué hizo la IA:** explicó el punto ciego de cada método y comparó tres opciones (no quitar nada más, quitar con una sola señal, quitar solo si las dos coinciden). Recomendó la tercera y dijo con franqueza que la ganancia en AUC será pequeña: el beneficio es la justificación y la interpretación. También declaró el sesgo que deja hacer la selección una sola vez.
+- **Qué decidimos:**
+    - Alfredo aprobó la regla como **D23**.
+    - La revisión 2 de la auditoría la hará una persona fuera del equipo. La IA la registró como precisión del protocolo, no como decisión nueva, porque lo que exige la §7.4 es independencia, no pertenecer al equipo. Señaló que falta la tercera persona para los desacuerdos (`PENDIENTES.md` #38).
+- **Qué corrigió de lo que ya estaba escrito:** la D22 permitía entrenar con la etiqueta provisional, pero en la práctica no se hizo. El código se probó solo con etiquetas al azar, y quedó anotado en el registro de cambios del plan.
