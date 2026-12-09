@@ -73,3 +73,5 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 4. Al terminar, las columnas `id_cifrado`, `revision` y las de respuesta pasan a `data/manual/auditoria_respuestas.csv`, que sí se publica, y se corre el notebook otra vez para calcular las métricas.
 
 Los compañeros **no necesitan la sal ni el repositorio** para auditar: solo la hoja compartida. La sal solo hace falta para regenerar la hoja o para unir los resultados con la cohorte.
+
+**Para replicar tampoco hace falta la sal.** Sin ella, el notebook `02` usa los dos archivos publicados de `manual/`, que se unen por `id_cifrado`, y calcula las mismas métricas; nunca los regenera ni los sobrescribe. Al cerrar el Gate 0, la sal se publica en `manual/auditoria_sal.txt` (`PLAN.md` D20), y desde entonces cualquiera puede rehacer también la muestra.

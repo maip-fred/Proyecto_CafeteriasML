@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.9: reproducibilidad verificada en un clon limpio; P6 sobre el poder de N1; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-08 (v1.11: revisión de coherencia de todo el repositorio tras D18–D21; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -149,13 +149,13 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
     - Ningún notebook imprime razón social, datos de contacto ni nombres de personas; se muestran `id`, agregados o marcas de cadena.
     - Los resultados por establecimiento solo se publican agregados, en hexágonos de resolución 8 con al menos 10 casos.
 5. **IA como tutor, no como chofer.**
-    - Las hipótesis y decisiones sugeridas por la IA se anotan con su origen en `bitacora/hipotesis.md`.
+    - Las hipótesis sugeridas por la IA se anotan con su origen en `bitacora/hipotesis.md`. Las decisiones, en la tabla de la §3.1, con su origen (del equipo, o propuesta por la IA y aprobada por el equipo), y en `bitacora/uso_ia.md`.
     - La nota de uso (`bitacora/uso_ia.md`) es un anexo del reporte.
     - Cada integrante debe poder explicar cualquier línea del código.
 6. **Notebooks delgados.**
     - La lógica vive en `src/cafes/`. Los notebooks llaman funciones, muestran resultados e **interpretan**.
     - Cada notebook corre de arriba abajo en un kernel limpio y se sube **con sus salidas**.
-    - Los notebooks leen `CAFES_NIVEL` (`nv1`, `nv2` o `nv3`) para decidir qué secciones ejecutar.
+    - Los notebooks leen `config.CAFES_NIVEL` (1, 2 o 3; variable de entorno `CAFES_NIVEL`) para decidir qué secciones ejecutar. `just datos` también baja solo hasta ese nivel.
 7. **Cada figura lleva** título, ejes con unidades, la fuente en el pie y un párrafo de interpretación debajo. El pie sigue el formato que exigen los términos del INEGI: *Fuente: elaboración propia con datos de INEGI, DENUE 11/2020.*
 8. **Ningún número se escribe a mano en el reporte.**
     - `reporte.md` usa marcadores del tipo `{{ test.auc }}`, y `generar_pdf.py` los llena desde `reports/tablas/*.csv`.
@@ -421,7 +421,7 @@ __pycache__/
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
-| `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa | `muestra_auditoria()`, `metricas_auditoria()` |
+| `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `escribir_o_verificar()` |
 | `geo.py` | Haversine, `BallTree`, conteos por anillo, H3, proyección EPSG:6372 | `conteos_anillos()`, `mas_cercano()`, `malla_h3()` |
 | `censo.py` | Variables del Censo por AGEB con interpolación por área (§10.2) | `variables_censo(puntos, anio)` |
 | `movilidad.py` | Estaciones abiertas en t0, distancias, afluencia | `estaciones_abiertas(fecha)`, `variables_movilidad()` |
@@ -431,8 +431,8 @@ __pycache__/
 | `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
 | `evaluacion.py` | Métricas, bootstrap por bloques, deciles, ECE | `metricas()`, `bootstrap_bloques()`, `tabla_deciles()`, `ece()` |
 | `cohortes.py` | Embudo de la cohorte A (§7.1) | `embudo_cohorte_a()`, `ids_edicion()` |
-| `graficas.py` | Estilo común de las figuras y pie de fuente | `estilo()`, `pie_fuente()`, `guardar()` |
-| `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `sensibilidad()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `deflactor()`, `efecto_minimo_detectable()` |
+| `graficas.py` | Estilo común de las figuras, pie de fuente y tablas deterministas para los notebooks | `estilo()`, `pie_fuente()`, `guardar()`, `tabla()` |
+| `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable, y simulación de poder de T0 y N1 (D21) | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `sensibilidad()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `simular_poder()`, `deflactor()`, `efecto_minimo_detectable()` |
 | `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
 | `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `ajustar_zonas()`, `perfilar()`, `asignar()` |
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, folium | `calificar_malla()`, `dominio()`, `mapa_html()` |
@@ -447,7 +447,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | Notebook | Fase | Nivel | Contenido |
 |---|---|---|---|
 | `00_datos.ipynb` | 0 y 2 | Nv1 | Inventario de las fuentes, manifest, esquemas y conteos por edición |
-| `01_negocio.ipynb` | 1 | Nv1 | Cliente, pregunta, supuestos financieros (π, I, G, R, t\*) y criterios de éxito. No usa la etiqueta; la comparación de t\* con la tasa base está en `02` y en `06` |
+| `01_negocio.ipynb` | 1 | Nv1 | Cliente, pregunta, supuestos financieros (π, I, G, R, t\*), criterios de éxito y poder de la evaluación (T0 y N1). No usa la etiqueta; la comparación de t\* con la tasa base está en `02` y en `06` |
 | `02_enlace_etiqueta.ipynb` | G0 | Nv1 | Embudo de la cohorte A, enlace, r\*, las tres etiquetas, auditoría, decisión del Gate 0 y comparación de t\* con la tasa base |
 | `03_eda_calidad.ipynb` | 2 | Nv1 | Sellado del test, calidad, variables del DENUE (primera versión), EDA de H1–H4 y H6, diccionario |
 | `04_variables.ipynb` | 3 | Nv1 + Nv2 | Censo, movilidad, auditoría de fugas, selección, pipeline, malla y cohorte B [Nv2] |
@@ -468,7 +468,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_denue.py` | Los cuatro esquemas dan las mismas columnas y tipos; "JULIO 2010" → 2010-07; "2017 03" → 2017-03; con `con_pii=False` no hay columnas de datos personales |
 | `test_nombres.py` | La normalización quita acentos y sufijos societarios; los nombres genéricos no cuentan como cadena |
 | `test_enlace.py` | Un `id` que reaparece sobrevive; un cambio de `id` con el mismo nombre a r\* o menos sobrevive; una mudanza a más de r\* cuenta como cierre |
-| `test_auditoria.py` | Precision y recall ponderados contra un ejemplo hecho a mano con dos estratos |
+| `test_auditoria.py` | Precision y recall ponderados contra un ejemplo hecho a mano con dos estratos; sin la sal no se inventa una; un archivo de auditoría publicado nunca se sobrescribe |
 | `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados |
 | `test_censo.py` | Un círculo completamente dentro de una AGEB da exactamente las variables de esa AGEB; los porcentajes se ponderan por su denominador |
 | `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 |
@@ -637,7 +637,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 **Responsable sugerido:** R1, con todo el equipo en la auditoría. **Esfuerzo:** unos 3.5 días-persona, de los cuales la auditoría son unas 240 revisiones de 4 a 6 minutos (16–24 horas-persona).
 
-> **Avance al 2026-12-08** (rama `gate-0`, PR #2; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE). Las cifras ya incluyen la revisión de cadenas dudosas:
+> **Avance al 2026-12-08** (en `main` desde el PR #4; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE). Las cifras ya incluyen la revisión de cadenas dudosas:
 >
 > - **Cohorte A: 3,345 entrantes independientes** (`gate0_embudo.csv`). La cifra preliminar de la §4.2 era de unas 3,141.
 > - **r\* = 120 m**: el p95 del desplazamiento de los 1,199 pares confiables. El preliminar de unos 180 m se había calculado con todos los enlaces.
@@ -803,7 +803,7 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 
 **Responsable sugerido:** R3. **Esfuerzo:** unos 1.5 días-persona. Corre en paralelo con el Gate 0.
 
-> **Avance al 2026-12-08** (rama `fase-1`; notebook `01_negocio.ipynb`; elaboración propia con datos del CE 2019):
+> **Avance al 2026-12-08** (en `main` desde el PR #4; notebook `01_negocio.ipynb`; elaboración propia con datos del CE 2019):
 >
 > - `finanzas.supuestos()` **reproduce desde el archivo del censo** las cifras de la §4.3: π = $182,103, I = $364,787, G = $690,312 y **t\* = 0.528** (pesos de 2018).
 > - **Cliente:** 96.7% de la clase son unidades de 0 a 10 personas. La promedio tiene 2.73 personas (1.25 sin sueldo) y vende unos $74 mil al mes.
@@ -1371,7 +1371,7 @@ Se reporta en `robustez.csv`:
 ### 13.3 Ficha por ubicación
 
 - [ ] **Nv1.** `evaluar_ubicacion(lat, lon)` devuelve:
-    - p, con su "incertidumbre del modelo": el rango de 50 modelos reentrenados con remuestreos por bloques, **precalculados** por `just todo` y no en cada llamada;
+    - p, con su "incertidumbre del modelo": el rango de 50 modelos reentrenados con remuestreos por bloques, **precalculados** por `just reproducir` y no en cada llamada;
     - VE, t\* y la decisión;
     - las 3 razones principales;
     - el tipo de zona [Nv2];
@@ -1408,10 +1408,10 @@ Se reporta en `robustez.csv`:
     - cambios de esquema, como las mayúsculas y `CVEGEO` en 11/2026.
 
     Se anota que las ediciones intermedias casi no dan de baja negocios pequeños, así que no sirven para medir cierres.
-- [ ] **Flujo productivo:** nueva edición censal del DENUE → `just datos` → `just todo` → mapa en Pages. Hay que dejar escritos el responsable, la frecuencia y el costo, que es cero porque es un sitio estático.
+- [ ] **Flujo productivo:** nueva edición censal del DENUE → `just datos` → `just reproducir` → mapa en Pages. Hay que dejar escritos el responsable, la frecuencia y el costo, que es cero porque es un sitio estático.
     - **Las variables** se recalculan con cada edición. Las intermedias se marcan como "menos confiables" en la competencia.
     - **Las etiquetas** se actualizan con cada Censo Económico; el próximo es el de 2029, que permitirá armar la cohorte 2024→2029.
-- [ ] **Versionado:** tag de git por modelo, hashes en la ficha técnica, releases, y `just todo` reproduce todo.
+- [ ] **Versionado:** tag de git por modelo, hashes en la ficha técnica, releases, y `just reproducir` rehace todo.
 
 ### 13.6 Backtest: "si lo hubiéramos desplegado en 2019" [Nv2]
 
@@ -1511,7 +1511,7 @@ Se reporta en `robustez.csv`:
     3. Resultados principales en lenguaje claro, con los números de test.
     4. El mapa (enlace).
     5. Cómo funciona, fase por fase, en lenguaje natural.
-    6. Cómo reproducirlo: `uv sync`, `just datos`, `just todo`.
+    6. Cómo reproducirlo: `just reproducir` (README, "Reproducir todo").
     7. Estructura del repositorio.
     8. Datos y licencias.
     9. Limitaciones.
@@ -1535,7 +1535,7 @@ Se reporta en `robustez.csv`:
 ### 15.4 Congelamiento y verificación final
 
 - [ ] **Congelar el código en D − 3.** Desde ahí solo se corrigen errores.
-- [ ] **Prueba de reproducibilidad.** Un integrante que no escribió el código toma una carpeta nueva y corre `git clone`, `just setup`, `just datos` y `just todo`.
+- [ ] **Prueba de reproducibilidad.** Un integrante que no escribió el código toma una carpeta nueva y corre `git clone` y `just reproducir`. Después, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`. *(2026-12-08: la IA ya lo comprobó en un clon limpio sin `.env`, en la misma máquina; falta la prueba de un integrante en otra.)*
     - Las métricas deben coincidir con las del reporte, con una tolerancia de ±0.005 en el AUC.
     - Se anota cuánto tardó.
 - [ ] Revisar la checklist de la §16 completa.
@@ -1552,9 +1552,9 @@ Se reporta en `robustez.csv`:
 
 | Requisito | Evidencia | ✔ |
 |---|---|---|
-| F1: definición del problema | `01_negocio`, reporte §F1 | ⬜ |
-| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | ⬜ |
-| F1: criterios de éxito de negocio | N1–N3 en `preregistro.md` | ⬜ |
+| F1: definición del problema | `01_negocio`, reporte §F1 | 🟡 `01_negocio` listo; falta el reporte |
+| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | 🟡 Calculados en `01_negocio` §6; falta el INPC (pesos de 2024) |
+| F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | 🟡 Escritos; se congelan con el tag `preregistro` |
 | F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ⬜ |
 | F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ⬜ |
 | F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | ⬜ |
@@ -1569,8 +1569,8 @@ Se reporta en `robustez.csv`:
 | F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ⬜ |
 | F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ⬜ |
 | Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ⬜ |
-| Código 100% reproducible en `.ipynb` en GitHub | Prueba de reproducibilidad (§15.4) | ⬜ |
-| Código documentado | Docstrings, reglas `D` de ruff, notebooks con introducción y conclusiones | ⬜ |
+| Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio (2026-12-08); falta la prueba de un integrante |
+| Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | 🟡 Al día en todo lo escrito; se mantiene en cada PR |
 | Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | ⬜ |
 | Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ⬜ |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ⬜ |
@@ -1657,6 +1657,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.11: revisión de coherencia de todo el repositorio. La propuesta pasa a v2.3 (criterios y `just reproducir`), como pide la regla del encabezado del plan. Se cambian las menciones a `just todo` por `just reproducir`, se corrige `CAFES_NIVEL` (1, 2 o 3), y se aclara dónde se anotan las decisiones de la IA (§1.4.5). Se actualizan las tablas de módulos y pruebas, el checklist de la §16 y los avances que citaban ramas y PR cerrados. La sal se describe igual en todos los archivos (D20) | Pedido del equipo: que todo sea coherente con el plan |
 | 2026-12-08 | v1.10: criterios. D18 cambia: N2 se mide con los escenarios desfavorables de la tasa y el horizonte (la versión con la malla era imposible de cumplir) y la malla queda descriptiva. D19 confirmada. D21 (antes P6): T0, N1 unilateral, CV espacial anidada (§11.1) y tabla de lectura; el backtest B → A es la primera prioridad de Nv2. Simulación de poder en `finanzas.simular_poder` y en el notebook `01` §7.1 | Revisión de D18 y D19, y decisión de P6 por el equipo |
 | 2026-12-08 | v1.9: reproducibilidad. `just notebooks` y `just reproducir`; el notebook `02` ya no regenera la auditoría sin la sal; tablas deterministas en los notebooks; docstrings en todo el código y en las pruebas. Verificado en un clon limpio, sin `.env`: mismas tablas y misma cohorte (mismo SHA-256). D20 (la sal se publica al cerrar el Gate 0) y P6 (poder de N1). El PR #4 llevó a `main` el Gate 0 y la Fase 1 antes de sus cierres | El equipo pidió código documentado y 100% replicable (requisito del profesor) |
 | 2026-12-08 | v1.8: Fase 1 en curso. `finanzas.py` lee el CE 2019 y reproduce π, I y t\*; notebook `01`; preregistro §1, §2, §9 y §10; D18 (malla logarítmica) y D19 (CE 2019 como base). La supervivencia base de la §4.3, la §8.2, la §12.3 y la §18 pasa a 0.476 (Gate 0, provisional). Las fechas que decían 2026-12-09 se corrigen a 2026-12-08: se había usado la fecha UTC | Avance de la Fase 1, pedido por el equipo |
@@ -1680,15 +1681,15 @@ Se suman a los de la propuesta (§12).
 | 7 | Enlace por CLEE | Por `id` y por CLEE | Solo por `id`; la CLEE no existe en 11/2020 | Actualizada |
 | 8 | Tasa de descuento | 12% anual (8% a 20%) | 10% real (4% a 15%), en pesos constantes y con fuentes (D4) | Actualizada |
 | 9 | Resolución H3 | 8 | 9 para calificar y para el mapa, 8 para el resumen | Actualizada |
-| 10 | Decisiones pendientes (§13 de la propuesta) | Abiertas | Resueltas en D1–D7; nuevas pendientes P1–P4 | Actualizada |
+| 10 | Decisiones pendientes (§13 de la propuesta) | Abiertas | Resueltas en D1–D7; nuevas pendientes P1–P6 (quedan abiertas P2 y P3) | Actualizada |
 | 11 | Orden de los notebooks | 02 EDA, 03 enlace | 02 enlace, 03 EDA (D13) | Actualizada |
 | 12 | Alcaldía | Codificación por objetivo | One-hot (D12) | Solo plan |
 | 13 | Auditoría | 100 "sobrevivió" y 100 "cerró" | Cuatro estratos (60/40/20/80) más 40 dobles | Solo plan |
 | 14 | `y_sitio` | Radio r\* | Radio de unos 70 m (p90), solo unidades fijas | Solo plan |
 | 15 | Población residente | % de 15 a 29 años | `p18a24_500`: el Censo por AGEB no publica el grupo de 15 a 29 | Solo plan |
 | 16 | Densidad | Variable aparte | `pob_500` ya es la densidad | Solo plan |
-| 17 | Criterio N2 | ΔVE > 0 en la malla (I, G) | VE_top 10 > 0 con la tasa desfavorable (mínimo) y con el horizonte corto (meta) (D18). ΔVE no depende de I, así que el criterio original no medía nada; la versión intermedia (VE_top 10 > 0 en 80% de la malla) era imposible de cumplir | Solo plan |
-| 18 | Criterio T2 | AUC > B1 y B2 | AUC > B1, B2a y B2b, con IC pareados | Solo plan (aclaración) |
+| 17 | Criterio N2 | ΔVE > 0 en la malla (I, G) | VE_top 10 > 0 con la tasa desfavorable (mínimo) y con el horizonte corto (meta) (D18). ΔVE no depende de I, así que el criterio original no medía nada; la versión intermedia (VE_top 10 > 0 en 80% de la malla) era imposible de cumplir | Actualizada (v2.3) |
+| 18 | Criterio T2 | AUC > B1 y B2 | AUC > B1, B2a y B2b, con IC pareados | Actualizada (v2.3) |
 | 19 | Fórmulas financieras | Sin valor residual | Agrega V5 y p_n = p^(n/5) en la sensibilidad del horizonte | Solo plan |
 | 20 | Trabajo no pagado | No se trataba | Se imputa con H020A | Solo plan |
 | 21 | Modelo de despliegue | Implícito | Reentrenado con toda A (D14) | Solo plan |
@@ -1699,7 +1700,7 @@ Se suman a los de la propuesta (§12).
 | 26 | Ejemplo de estación posterior a t0 | "La Línea 7 del Metrobús abrió en 2021" (falso) | La Línea 7 empezó a operar el 28/02/2018; para la cohorte A el ejemplo es la ampliación de la Línea 5 (2021-05-03) | Actualizada |
 | 27 | Norma de la CLEE | "Norma Técnica del Registro Estadístico Nacional de Empresas" | "Norma Técnica para la incorporación y actualización de información en el Registro Estadístico de Negocios de México" (DOF 27/08/2019) | Actualizada |
 | 28 | Citas | Lista de URL al final | APA 7 dentro del texto, generada desde `referencias.bib` | Actualizada (v2.2) |
-| 29 | Criterios de éxito | N1–N3 y T1–T4 | Se agrega T0 (el modelo ordena mejor que el azar, con todo el test); N1 es unilateral; la CV espacial anidada es la segunda fuente de evidencia; N2 cambia (fila 17). Ver D18 y D21 | Solo plan |
+| 29 | Criterios de éxito | N1–N3 y T1–T4 | Se agrega T0 (el modelo ordena mejor que el azar, con todo el test); N1 es unilateral; la CV espacial anidada es la segunda fuente de evidencia; N2 cambia (fila 17). Ver D18 y D21 | Actualizada (v2.3) |
 
 ---
 

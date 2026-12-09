@@ -56,6 +56,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-08 | Revisión de coherencia de todo el repositorio (PLAN v1.11): propuesta v2.3 con los criterios del plan, `just reproducir` en lugar de `just todo`, la sal descrita igual en todos los archivos (D20), tablas de módulos y pruebas y checklist de la §16 al día |
+| 2026-12-08 | PR #6 (criterios) fusionado |
 | 2026-12-08 | P6 resuelta como D21: T0, N1 unilateral, CV espacial anidada y tabla de lectura (rama `criterios`) |
 | 2026-12-08 | D19 confirmada; N2 rediseñado (D18): la versión con malla era imposible de cumplir; ahora usa los escenarios desfavorables de la tasa y el horizonte (rama `criterios`) |
 | 2026-12-08 | PR #5 (reproducibilidad) fusionado |

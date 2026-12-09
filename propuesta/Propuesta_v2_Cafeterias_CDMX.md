@@ -2,7 +2,7 @@
 
 ## ¿Dónde sobrevive una cafetería nueva en la CDMX?
 
-Recomendación de ubicación entrenada con la supervivencia real de las cafeterías que abrieron (DENUE, INEGI), evaluada en pesos · Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Versión 2.2, 8 de diciembre de 2026: datos verificados y fuentes citadas (APA 7) · Sustituye al borrador del 7 de diciembre · El plan operativo detallado está en `PLAN.md` y las reglas de citas en `FUENTES.md`
+Recomendación de ubicación entrenada con la supervivencia real de las cafeterías que abrieron (DENUE, INEGI), evaluada en pesos · Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Versión 2.3, 8 de diciembre de 2026: datos verificados, fuentes citadas (APA 7) y criterios de éxito ajustados antes de ver el conjunto de prueba · Sustituye al borrador del 7 de diciembre · El plan operativo detallado está en `PLAN.md` y las reglas de citas en `FUENTES.md`
 
 > **La idea en una frase.** Construir un sistema que le diga a quien va a abrir una cafetería independiente en la CDMX dónde tiene más probabilidad de seguir abierta cinco años después. Lo entrenamos con lo que de verdad les pasó a las cafeterías que abrieron entre dos Censos Económicos, lo evaluamos en pesos y lo comparamos contra el método de un paper publicado y contra la intuición de un inversionista.
 
@@ -60,17 +60,20 @@ El detalle está en la sección 6.2. El impacto en el mercado tiene como cota su
 
 ### 1.3 Criterios de éxito (se fijan antes de abrir el conjunto de prueba)
 
-Los criterios se registran en `preregistro.md` con un commit fechado **antes** de evaluar en test [@nosek2018prereg]. Los intervalos de confianza son al 95%, por bootstrap sobre bloques espaciales.
+Los criterios se registran en `preregistro.md` con un commit fechado **antes** de evaluar en test [@nosek2018prereg]. Los intervalos de confianza son al 95%, por bootstrap sobre bloques espaciales, y unilaterales en T0 y N1, porque la hipótesis es que el modelo es mejor que el azar.
 
 | # | Tipo | Criterio mínimo | Meta |
 |---|---|---|---|
+| T0 | Minería | El modelo ordena mejor que el azar: AUC > 0.5, con IC que excluye 0.5, usando todo el conjunto de prueba | — |
 | N1 | Negocio | ΔVE del top 10% contra elegir sin modelo > 0, con IC que excluye el 0, en el escenario base | Al menos 20% menos cierres relativos en el top 10% |
-| N2 | Negocio | ΔVE > 0 en al menos 80% de la malla de sensibilidad de (I, G) | En toda la malla |
-| N3 | Negocio | El modelo supera en VE a la regla del inversionista (B1) | Y también al score del paper (B2) |
-| T1 | Minería | Log-loss menor que el de la tasa base (B0) | — |
-| T2 | Minería | AUC mayor que el de B1 y el de B2, con IC de la diferencia que excluye el 0 | — |
+| N2 | Negocio | Abrir en el top 10% conviene (VE > 0) aun con una tasa de 15% real | Y también con un horizonte de 3 años |
+| N3 | Negocio | VE del top 10% del modelo mayor que el de la regla del inversionista (B1) y el de las dos réplicas del paper (B2a y B2b) | IC de la diferencia con B1 que excluye el 0 |
+| T1 | Minería | Log-loss menor que el de la tasa base (B0) | IC de la diferencia que excluye el 0 |
+| T2 | Minería | AUC mayor que el de B1, B2a y B2b, con IC pareado de cada diferencia que excluye el 0 | — |
 | T3 | Minería | Calibración: ECE ≤ 0.05 | ECE ≤ 0.03 |
 | T4 | Minería | Precision y recall del enlace en la auditoría ≥ 90% | ≥ 95% |
+
+Con unas 670 cafeterías de prueba, el top 10% son solo unas 67, y N1 tiene poco poder estadístico. Por eso se agregó T0, que usa todo el conjunto de prueba. Además, una validación cruzada espacial anidada en el entrenamiento da una segunda evidencia, con una tabla de lectura fijada de antemano (`PLAN.md` D21).
 
 Si N1 o T2 no se cumplen, el proyecto **no fracasa**. El hallazgo pasa a ser "la ubicación explica poco de la supervivencia; lo que importa es X", y se reporta así (sección 6.7).
 
@@ -407,7 +410,7 @@ Esos hexágonos se muestran en gris y sin score.
 | Calidad del dato | Conteos por alcaldía, % sin coordenadas, cambios de esquema o de SCIAN | Variación mayor a 20% | Auditar el pipeline |
 | Negocio | Tasa de cierre real en las zonas recomendadas contra las no recomendadas | ΔVE ≤ 0 | Revisar los supuestos y el modelo |
 
-- **Versionado:** cada modelo lleva una etiqueta de git y su ficha técnica actualizada, y el pipeline completo corre con un solo comando (`just todo`).
+- **Versionado:** cada modelo lleva una etiqueta de git y su ficha técnica actualizada, y el pipeline completo corre con un solo comando (`just reproducir`).
 - **Costo de infraestructura:** cero, porque es un sitio estático.
 - **Frecuencia:** las variables se actualizan cada semestre y las etiquetas cada cinco años.
 
@@ -465,7 +468,7 @@ El proyecto sigue las seis fases de CRISP-DM [@chapman2000crispdm], como pide el
 | F6 Integración a producción | §7.1–7.2, notebook 08 | Mapa publicado, ficha y dominio de aplicabilidad |
 | F6 Mantenimiento y monitoreo | §7.3–7.4 | Umbrales concretos y backtest con drift real |
 | Reporte de las seis fases | `reports/reporte.pdf` | Resumen ejecutivo, limitaciones y anexos |
-| Código reproducible (.ipynb en GitHub) | Repositorio (§10.2) | `uv.lock`, semillas fijas y `just todo`, que corre todo de principio a fin |
+| Código reproducible (.ipynb en GitHub) | Repositorio (§10.2) | `uv.lock`, semillas fijas y `just reproducir`, que corre todo de principio a fin |
 | Exposición de 10 minutos | §10.3 | Guion cronometrado y video de respaldo |
 
 ### 10.1 Estructura del reporte (objetivo: 25 páginas o menos, más anexos)
@@ -484,7 +487,7 @@ El repositorio es público: <https://github.com/maip-fred/Proyecto_CafeteriasML>
 
 ```
 cafeterias-cdmx/
-├── README.md              # qué es y cómo reproducirlo (uv sync; just datos; just todo)
+├── README.md              # qué es y cómo reproducirlo (just reproducir)
 ├── pyproject.toml, uv.lock, justfile
 ├── data/README.md         # fuentes, URL, fechas y checksums (data/raw no se sube)
 ├── src/cafes/             # descarga, enlace, variables, modelos, finanzas, mapa
@@ -617,6 +620,13 @@ Siguen pendientes (`PLAN.md` §3.2):
     - Se corrigió la fecha de la Línea 7 del Metrobús, que abrió en 2018 y no en 2021, y el nombre de la norma que define la CLEE.
     - La tasa de descuento queda anclada en cifras de Banxico y Damodaran, y el equipo la fija en 10% real (antes, 8%).
     - El repositorio es público.
+18. **Versión 2.3, criterios de éxito (8 de diciembre), antes de ver el conjunto de prueba:**
+    - Se agrega T0: el modelo ordena mejor que el azar, usando todo el conjunto de prueba. N1 pasa a ser unilateral.
+    - N2 se mide con escenarios desfavorables (tasa de 15% real; horizonte de 3 años). La versión con la malla de (I, G) no se podía cumplir ni con un modelo perfecto.
+    - N3 y T2 comparan contra las dos réplicas del paper (B2a y B2b).
+    - Una validación cruzada espacial anidada es la segunda fuente de evidencia.
+    - `just reproducir` rehace todo desde un clon limpio.
+    - El primer resultado del enlace da una supervivencia base provisional de 0.476, debajo del umbral de 0.53 (`PLAN.md` §7).
 
 Esta propuesta se redactó con apoyo de un modelo de lenguaje [@anthropic2026claude]. Qué propuso la IA y qué decidió el equipo se documenta en `bitacora/uso_ia.md`.
 

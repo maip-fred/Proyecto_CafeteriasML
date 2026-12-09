@@ -28,7 +28,8 @@ SEMILLA = 2026
 """Semilla global (regla 3 de la §1.4). Todo lo aleatorio la usa."""
 
 CAFES_NIVEL = int(os.environ.get("CAFES_NIVEL", "1"))
-"""Nivel que se corre en `just todo`: 1 = núcleo, 2 = nivel 2, 3 = nivel 3."""
+"""Nivel del proyecto (PLAN.md §1.1): 1 = núcleo, 2 = nivel 2, 3 = nivel 3. `just datos` baja hasta este
+nivel, y los notebooks lo leen para decidir qué secciones de Nv2 y Nv3 corren."""
 
 # --- Licencias (FUENTES.md §1) -----------------------------------------------------------------
 

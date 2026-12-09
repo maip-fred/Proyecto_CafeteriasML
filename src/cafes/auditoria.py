@@ -69,7 +69,7 @@ def sal(ruta_env: Path | None = None, crear: bool = False) -> str | None:
     """Devuelve la sal de `CAFES_SAL`, de la variable de entorno o de `.env`.
 
     Todo el equipo debe usar **la misma** sal para que coincidan los `id_cifrado`. Mientras dure la
-    auditoría se comparte por un canal privado, nunca en el repositorio.
+    auditoría se comparte por un canal privado y no se sube; al cerrar el Gate 0 se publica (D20).
 
     Args:
         ruta_env: el archivo `.env`; por omisión, el de la raíz del proyecto.
