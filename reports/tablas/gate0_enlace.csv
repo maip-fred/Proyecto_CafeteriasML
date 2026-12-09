@@ -1,0 +1,10 @@
+etiqueta,descripcion,tasa_cierre,tipo,estrato,n,r_estrella
+y_id,id a r* o menos,0.5495767835550182,etiqueta,,,114.56042876539705
+y_enlace_rs,id + rescate; posible reemplazo = sobrevive,0.5250906892382103,etiqueta,,,114.56042876539705
+y_enlace_rc,id + rescate; posible reemplazo = cierra,0.5940145102781136,etiqueta,,,114.56042876539705
+y_sitio,cafetería fija a 70 m o menos,0.3225513905683193,etiqueta,,,114.56042876539705
+,,,estrato,E1,1184.0,114.56042876539705
+,,,estrato,E2a,248.0,114.56042876539705
+,,,estrato,E2b,148.0,114.56042876539705
+,,,estrato,E3,81.0,114.56042876539705
+,,,estrato,E4,1647.0,114.56042876539705

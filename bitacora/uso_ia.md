@@ -59,3 +59,19 @@ Política del curso: la IA es tutora, no chofer. Aquí registramos qué le pedim
 - **Cómo lo verificamos:**
     - 20 pruebas en verde;
     - los conteos de las nueve ediciones del DENUE coinciden con el inventario de `PLAN.md` §4.1, por ejemplo 9,226 cafeterías de la clase 722515 en 11/2020.
+
+## 2026-12-09: Gate 0, enlace y muestra de auditoría
+
+- **Qué pedimos:** el código del Gate 0 y los commits.
+- **Qué propuso la IA:**
+    - los módulos `nombres.py`, `geo.py`, `enlace.py`, `auditoria.py`, `cohortes.py`, `finanzas.py` y `graficas.py`, con sus pruebas (41);
+    - el notebook `02_enlace_etiqueta.ipynb`;
+    - cuatro desviaciones del plan: genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` corto (`PLAN.md` §7).
+- **Qué decidimos nosotros:** _(pendiente: los casos dudosos de cadenas, P4 y la propia auditoría)._
+- **Dónde se equivocó la IA:**
+    - La regla de cadenas, tal como estaba en el plan, contaba como "marca" nombres que solo describen el giro ("jugos y licuados sin nombre", 168 unidades). Se vio al revisar la tabla de cadenas, y se agregó la regla de vocabulario.
+    - Las primeras figuras tenían el pie de fuente encimado y un título que chocaba con otro; se corrigieron al revisarlas.
+- **Cómo lo verificamos:**
+    - las pruebas con datos de juguete;
+    - la robustez contra 11/2024 y 11/2026;
+    - la revisión de que ninguna salida del notebook muestre razón social ni datos de contacto.

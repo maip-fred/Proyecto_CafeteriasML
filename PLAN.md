@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.5: Fase 0 en curso; la IA hace los commits) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.6: Fase 0 y Gate 0 en curso) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -17,7 +17,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|---|---|---|---|
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
-| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ⬜ Pendiente (cifras preliminares favorables, §4.2) | — | — | — | `gate-0` |
+| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-09 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ⬜ Pendiente | — | — | — | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ⬜ Pendiente | — | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
@@ -425,6 +425,8 @@ __pycache__/
 | `baselines.py` | B0, B1 (y B1b), B2a y B2b | `b0()`, `b1()`, `b2a_ahp()`, `b2b_cadena()` |
 | `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
 | `evaluacion.py` | Métricas, bootstrap por bloques, deciles, ECE | `metricas()`, `bootstrap_bloques()`, `tabla_deciles()`, `ece()` |
+| `cohortes.py` | Embudo de la cohorte A (§7.1) | `embudo_cohorte_a()`, `ids_edicion()` |
+| `graficas.py` | Estilo común de las figuras y pie de fuente | `estilo()`, `pie_fuente()`, `guardar()` |
 | `finanzas.py` | π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad | `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `sensibilidad()` |
 | `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
 | `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `ajustar_zonas()`, `perfilar()`, `asignar()` |
@@ -629,53 +631,76 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 **Responsable sugerido:** R1, con todo el equipo en la auditoría. **Esfuerzo:** unos 3.5 días-persona, de los cuales la auditoría son unas 240 revisiones de 4 a 6 minutos (16–24 horas-persona).
 
+> **Avance al 2026-12-09** (rama `gate-0`; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE):
+>
+> - **Cohorte A: 3,308 entrantes independientes** (`gate0_embudo.csv`). La cifra preliminar de la §4.2 era de unas 3,141.
+> - **r\* = 115 m**: el p95 del desplazamiento de los 1,184 pares confiables. El preliminar de unos 180 m se había calculado con todos los enlaces, no solo con los confiables.
+> - **Estratos:** E1 1,184 · E2a (posible reemplazo) 248 · E2b 148 · E3 (rescatadas) 81 · E4 (sin enlace) 1,647.
+> - **Tasa de cierre:** `y_id` 55.0% · `y_enlace_rs` 52.5% · `y_enlace_rc` 59.4% · `y_sitio` 32.3%.
+> - **`y_sitio` mide densidad:** su cierre baja de 46% en el decil menos denso a 7% en el más denso (`gate0_sitio_densidad.csv`). Se confirma la preocupación de la §7.3.
+> - **Robustez:** `y_enlace_rs` coincide en 98.9% de los casos contra 11/2024 y en 99.7% contra 11/2026. Solo 3 cafeterías faltan en 05/2025 y reaparecen en 11/2026.
+> - **t\* = 0.528 contra una supervivencia base de 0.475** (`y_enlace_rs`, provisional): abrir al azar tiene VE negativo.
+> - **Condiciones 2 y 3 del Gate 0: se cumplen.** La 1 espera la auditoría.
+>
+> **Desviaciones del plan, decididas antes de auditar:**
+>
+> 1. **Nombres genéricos por vocabulario.** Es genérico un nombre hecho solo de palabras del giro: "puesto de jugos y licuados sin nombre", "cooperativa escolar". Sin esta regla, 696 cafeterías más se contaban como cadena (`nombres.VOCABULARIO_GENERICO`).
+> 2. **Auditoría ciega con dos archivos publicados.** Las etiquetas y los estratos van en `auditoria_enlace.csv`, y las respuestas en `auditoria_respuestas.csv`. La hoja con coordenadas no se publica.
+> 3. **Equivalencias de `estado_real`:**
+>     - opera o cambió de nombre → sobrevivió;
+>     - local vacío, otro negocio o se mudó → cerró, porque la pregunta es por la ubicación;
+>     - no verificable → cotas.
+> 4. **`id_cifrado`** usa los primeros 16 caracteres hexadecimales del SHA-256.
+>
+> **Pendiente antes de auditar:** decidir los casos dudosos de `gate0_cadenas.csv` en `cadenas_revisadas.csv`, porque cambian la cohorte y la muestra; resolver P4; y compartir la sal (`CAFES_SAL`) por un canal privado.
+
 ### 7.1 Cohorte A: embudo de selección
 
-- [ ] Aplicar los filtros en este orden y reportar cuántas cafeterías quedan en cada paso, en una tabla y en una figura de embudo:
+- [x] Aplicar los filtros en este orden y reportar cuántas cafeterías quedan en cada paso, en una tabla y en una figura de embudo:
     1. Clase 722515 en el DENUE 11/2020.
     2. Unidad fija; se excluyen los semifijos.
     3. Coordenadas válidas dentro del contorno de la CDMX.
     4. No es cadena (§7.2).
     5. Entrante: su `id` no está en el DENUE 2015 en ninguna clase.
     6. 2016-01 ≤ `fecha_alta` ≤ 2019-11. Las que no cumplen se reportan aparte, en especial las de 2020-04 y 2020-11.
-- [ ] Declarar la **población real**:
+- [x] Declarar la **población real**:
     - Son las cafeterías independientes que abrieron entre el levantamiento de 2014 y el de 2019 **y que seguían abiertas en 2019**.
     - Las que abrieron y cerraron antes de 2019 nunca se observan (truncamiento).
     - Por eso la etiqueta es la supervivencia de 2019 a 2024 de una cafetería de 0 a 5 años de edad. Sus consecuencias financieras se tratan en la §8.2.
-- [ ] Guardar `data/processed/cohorte_a_completa.parquet`. Solo lo leen `02` y `particion.sellar()`.
+- [x] Guardar `data/processed/cohorte_a_completa.parquet`. Solo lo leen `02` y `particion.sellar()`.
 
 ### 7.2 Definición operativa de cadena
 
 Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025 para el despliegue):
 
-- [ ] **Marca:** un nombre normalizado con 5 o más unidades de la 722515 en la CDMX en esa edición, **sin contar** los nombres de `nombres_genericos.csv`.
+- [x] **Marca:** un nombre normalizado con 5 o más unidades de la 722515 en la CDMX en esa edición, **sin contar** los nombres de `nombres_genericos.csv`.
     - Genéricos: "cafeteria", "cafeteria sin nombre", "jugos y licuados", "fuente de sodas", "neveria", "paleteria", "sin nombre", el nombre de la propia clase, etc.
-- [ ] **O razón social:** una persona moral con 5 o más unidades de la 722515 en la CDMX.
-- [ ] **O lista manual:** Starbucks, Cielito Querido, Punta del Cielo, The Italian Coffee Company, Finca Santa Veracruz, etc. Solo cuentan las marcas presentes en esa edición; la lista se completa al revisar las marcas detectadas.
+- [x] **O razón social:** una persona moral con 5 o más unidades de la 722515 en la CDMX.
+- [x] **O lista manual:** Starbucks, Cielito Querido, Punta del Cielo, The Italian Coffee Company, Finca Santa Veracruz, etc. Solo cuentan las marcas presentes en esa edición; la lista se completa al revisar las marcas detectadas.
 - [ ] Decidir los casos dudosos y anotar el motivo en `cadenas_revisadas.csv`. Por ejemplo, "La Michoacana": un mismo nombre usado por muchos dueños independientes, ¿es o no cadena?
 
 ### 7.3 Enlace y etiquetas
 
 **Valores fijados antes de ver la auditoría:** s\* = 85, y el umbral de "posible reemplazo" es una similitud menor que 50.
 
-- [ ] **Paso 1, enlace por `id`.** Se busca el `id` de cada cafetería de 11/2020 en **todo** el DENUE 05/2025, en cualquier clase. Se calcula la distancia entre las dos coordenadas.
-- [ ] **Paso 2, similitud de nombre** en los pares enlazados.
+- [x] **Paso 1, enlace por `id`.** Se busca el `id` de cada cafetería de 11/2020 en **todo** el DENUE 05/2025, en cualquier clase. Se calcula la distancia entre las dos coordenadas.
+- [x] **Paso 2, similitud de nombre** en los pares enlazados.
     - Medida: `rapidfuzz.fuzz.token_set_ratio` sobre los nombres normalizados, y la coincidencia de razón social.
     - Se grafica su distribución.
-- [ ] **Paso 3, r\*.** Es el percentil 95 del desplazamiento entre los pares enlazados por `id` con similitud ≥ s\* o con la misma razón social. El valor preliminar es de unos 180 m.
-- [ ] **Paso 4, rescate.** Para los `id` que se perdieron, se buscan `id` nuevos del 05/2025 (que no existían en 11/2020) a r\* o menos.
+- [x] **Paso 3, r\*.** Es el percentil 95 del desplazamiento entre los pares enlazados por `id` con similitud ≥ s\* o con la misma razón social. El valor preliminar es de unos 180 m.
+- [x] **Paso 4, rescate.** Para los `id` que se perdieron, se buscan `id` nuevos del 05/2025 (que no existían en 11/2020) a r\* o menos.
     - Condición: similitud ≥ s\* o la misma razón social.
     - Si se cumple, sobrevivió con otra clave.
 - [ ] **Paso 5, posible reemplazo.** Son los enlaces por `id` con similitud < 50 **y** distinta razón social, haya o no cambio de clase.
     - La regla para tratarlos (¿cierre o supervivencia?) se decide con la mitad de la auditoría (§7.4).
     - Los que no se auditan se etiquetan **con la regla**, no con la auditoría.
-- [ ] **Tres etiquetas** en `cohorte_a_completa.parquet`:
+- [x] **Tres etiquetas** en `cohorte_a_completa.parquet` (`y_enlace` en sus dos variantes, `_rs` y `_rc`, hasta decidir la regla):
     - **`y_id`**: el `id` está en 05/2025 a r\* o menos.
     - **`y_enlace`**: `y_id` más el rescate, con los posibles reemplazos tratados según la regla.
     - **`y_sitio`**: hay alguna unidad **fija** de la 722515 (cadenas incluidas) a 70 m o menos en 05/2025, sea o no la misma. 70 m es aproximadamente el p90 del desplazamiento.
         - Se usa un radio menor que r\* porque un círculo de 182 m en una zona densa casi siempre contiene otra cafetería; con ese radio, `y_sitio` mediría densidad.
         - Se reporta su tasa base por decil de densidad.
-- [ ] **Robustez.** Se calcula `y_enlace` contra 05/2025, contra 11/2024 y contra 11/2026, y se reporta en qué porcentaje coinciden.
+- [x] **Robustez.** Se calcula `y_enlace` contra 05/2025, contra 11/2024 y contra 11/2026, y se reporta en qué porcentaje coinciden.
     - Una cafetería que falta en 05/2025 pero aparece en 11/2026 indica ruido de cobertura; esos casos se cuentan.
 
 ### 7.4 Auditoría manual (200 casos, más 40 de doble revisión)
@@ -1595,6 +1620,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.6: Gate 0 en curso. Se agregan el enlace, las etiquetas, la muestra de auditoría y el notebook `02`. Cuatro desviaciones, decididas antes de auditar (§7): genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` de 16 caracteres | Resultados del enlace con los datos reales |
 | 2026-12-09 | v1.5: D16 cambia (la IA hace los commits y los PR; una persona fusiona). Se registra el PR #1 y se corrige `LICENSE` para que GitHub la reconozca como MIT | Decisión del equipo |
 | 2026-12-08 | v1.4: Fase 0, primera parte. Se agregan el entorno, `descarga.py`, `denue.py` (con sus pruebas), `data/README.md`, el manifest, las tablas manuales, las plantillas y la licencia MIT (D15). Se agrega D16 (commits). Hallazgos de calidad nuevos en `data/README.md` | Avance de la Fase 0 |
 | 2026-12-08 | v1.3: el equipo fija la tasa base en 10% real (P5 → D4) y crea el repositorio público (P1 → D6). Cambian la §4.3 (G ≈ $690 mil, t\* ≈ 0.53), la §8.2, la §5.4, la §12.3 y los riesgos. La Fase 0 empieza | Decisión del equipo |

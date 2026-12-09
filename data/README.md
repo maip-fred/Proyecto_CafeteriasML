@@ -52,7 +52,9 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 |---|---|---|
 | `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Primeras filas verificadas. Falta asignar a cada tramo sus estaciones y buscar fuentes oficiales |
 | `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Primera versión, con los ejemplos de `PLAN.md` §4.2 |
-| `cadenas_revisadas.csv` | Marca, si es cadena y por qué | Se llena en el Gate 0 (§7.2) |
+| `cadenas_revisadas.csv` | Marca, si es cadena y por qué | **El equipo debe llenarlo antes de auditar**, con los casos dudosos de `reports/tablas/gate0_cadenas.csv` |
+| `auditoria_enlace.csv` | La muestra de 200 casos: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas. La genera el notebook `02` | **No se abre hasta terminar la auditoría**, porque es ciega |
+| `auditoria_respuestas.csv` | Lo que anota quien audita: 240 filas, 200 casos más 40 de doble revisión | Vacío. El notebook nunca lo sobrescribe |
 
 ## Calidad: hallazgos de la armonización (2026-12-08)
 
@@ -61,3 +63,9 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 - En 05/2025 hay **un** establecimiento con `fecha_alta` 2026-01, posterior a la propia edición. Se revisa en el reporte de calidad (Fase 2).
 - En 2010, 509 establecimientos tienen el estrato "NO ESPECIFICADO", y quedan como vacío.
 - En 11/2019 y 04/2020 hay 16 y 6 establecimientos sin AGEB.
+
+## Auditoría del enlace: cómo se prepara cada integrante
+
+1. Pedir la sal del equipo por un canal privado y ponerla en `.env` como `CAFES_SAL=...`. **Nunca va en git.** Sin la misma sal, los `id_cifrado` no coinciden entre computadoras.
+2. Correr `just nb 02_enlace_etiqueta`. Se genera `data/processed/auditoria_hoja.csv` (no se sube), con coordenadas, nombre y un enlace a Google Maps por caso, sin etiquetas.
+3. Revisar **a mano** cada caso asignado y anotar la respuesta en `data/manual/auditoria_respuestas.csv` (`PLAN.md` §7.4). Las notas no llevan datos personales.

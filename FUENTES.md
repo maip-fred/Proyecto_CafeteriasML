@@ -69,6 +69,7 @@ Tipos:
 | Metrobús Línea 5, ampliación hasta Preparatoria 1 | 2021-05-03 | Externa | `eluniversal2021l5` | §5.4 y §6.3; propuesta §4.1 |
 | Metrobús Línea 5, tramo San Lázaro–Las Bombas | 2020, día por confirmar | Pendiente | — | §6.3 |
 | Metro Línea 12 | Cierre el 2021-05-03; tramo subterráneo reabierto el 2023-01-15; tramo elevado el 2024-01-30 | Externa | `paredes2023l12`, `nmas2024l12` | §6.3 |
+| Cohorte A del Gate 0 | 3,308 entrantes independientes; r\* = 115 m; cierre de 52.5% (`y_enlace_rs`, provisional) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `PLAN.md` §7; `reports/tablas/gate0_*.csv` |
 | Definición de dato personal | "Cualquier información concerniente a una persona identificada o identificable" | Externa | `lfpdppp2025`, art. 2, fr. V. El art. 9, fr. II, exime del consentimiento a los datos que figuran en fuentes de acceso público | §1.4.4; propuesta §6.6 |
 | Prohibición de descargas masivas de Google Maps | — | Externa | `google_terminos_maps`, art. 2 | §7.4; propuesta §9 |
 | GitHub Pages en repositorio privado | Requiere Pro, Team o Enterprise; Pro es gratis para estudiantes | Externa | `github_pages`, `github_student_pack` | P1 |

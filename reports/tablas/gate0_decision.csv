@@ -1,0 +1,6 @@
+condicion,valor,cumple
+1. Precision y recall ≥ 0.90 (las cuatro cifras),pendiente de la auditoría,pendiente
+"2. Al menos 1,000 entrantes independientes","3,308",sí
+3. Tasa de cierre entre 20% y 80%,"52.5% (y_enlace_rs, provisional)",sí
+Referencia: t* contra la supervivencia base,t* = 0.528; supervivencia = 0.475,—
+Referencia: sha256 de cohorte_a_completa.parquet,0ca0331597b2def41531cd6fb16429845ad8072053abf13a0b950e6b9e82e97e,—
