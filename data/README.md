@@ -64,8 +64,11 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 - En 2010, 509 establecimientos tienen el estrato "NO ESPECIFICADO", y quedan como vacío.
 - En 11/2019 y 04/2020 hay 16 y 6 establecimientos sin AGEB.
 
-## Auditoría del enlace: cómo se prepara cada integrante
+## Auditoría del enlace: cómo se reparte
 
-1. Pedir la sal del equipo por un canal privado y ponerla en `.env` como `CAFES_SAL=...`. **Nunca va en git.** Sin la misma sal, los `id_cifrado` no coinciden entre computadoras.
-2. Correr `just nb 02_enlace_etiqueta`. Se genera `data/processed/auditoria_hoja.csv` (no se sube), con coordenadas, nombre y un enlace a Google Maps por caso, sin etiquetas.
-3. Revisar **a mano** cada caso asignado y anotar la respuesta en `data/manual/auditoria_respuestas.csv` (`PLAN.md` §7.4). Las notas no llevan datos personales.
+1. Quien tiene la sal (`CAFES_SAL` en su `.env`, hoy Alfredo) corre `just nb 02_enlace_etiqueta`. Así se genera `data/processed/auditoria_hoja.csv`, que **no se sube**: tiene 240 filas, una por revisión, con nombre, coordenadas, un enlace a Google Maps y las columnas de respuesta vacías. No trae etiquetas ni estrato: la auditoría es ciega.
+2. Esa hoja se comparte con el equipo como **hoja de cálculo privada** (Google Sheets o Excel en un Drive del equipo) y se reparte por bloques de filas. Las dos revisiones de un mismo caso las hacen **personas distintas**, sin ver la respuesta de la otra.
+3. Cada caso se revisa **a mano** (`PLAN.md` §7.4). Las notas no llevan datos personales.
+4. Al terminar, las columnas `id_cifrado`, `revision` y las de respuesta pasan a `data/manual/auditoria_respuestas.csv`, que sí se publica, y se corre el notebook otra vez para calcular las métricas.
+
+Los compañeros **no necesitan la sal ni el repositorio** para auditar: solo la hoja compartida. La sal solo hace falta para regenerar la hoja o para unir los resultados con la cohorte.

@@ -133,8 +133,10 @@ def archivos_auditoria(
 
     Returns:
         - `etiquetas_pub`: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas (se publica).
-        - `hoja`: lo que ve quien audita: orden, `id_cifrado`, coordenadas, nombres y un enlace a
-          Google Maps para abrirlo **a mano**. Sin etiquetas ni estrato. No se publica.
+        - `hoja`: lo que ve quien audita, una fila por revisión (240): orden, `id_cifrado`,
+          revisión, nombre y coordenadas de 2020, un enlace a Google Maps para abrirlo **a mano**
+          y las columnas de respuesta vacías. Sin etiquetas ni estrato. No se publica: se comparte
+          con el equipo en una hoja de cálculo privada.
         - `respuestas`: la plantilla vacía de respuestas, una fila por revisión (se publica).
     """
     idc = cifrar_id(muestra["id"], la_sal)
@@ -150,25 +152,30 @@ def archivos_auditoria(
         }
     ).sort_values("id_cifrado")
     c = cohorte.loc[muestra.index]
-    hoja = pd.DataFrame(
+    casos = pd.DataFrame(
         {
-            "orden": muestra["orden"],
-            "id_cifrado": idc,
-            "doble_revision": muestra["doble_revision"],
-            "nombre_2020": c["nom_estab"],
-            "lat_2020": c["lat"].round(6),
-            "lon_2020": c["lon"].round(6),
-            "maps_2020": [
-                f"https://www.google.com/maps/search/?api=1&query={la:.6f},{lo:.6f}"
-                for la, lo in zip(c["lat"], c["lon"], strict=True)
-            ],
+            "orden": muestra["orden"].to_numpy(),
+            "id_cifrado": idc.to_numpy(),
+            "doble_revision": muestra["doble_revision"].to_numpy(),
+            "nombre_2020": c["nom_estab"].to_numpy(),
+            "lat_2020": c["lat"].round(6).to_numpy(),
+            "lon_2020": c["lon"].round(6).to_numpy(),
         }
     ).sort_values("orden")
     filas = []
-    for _, f in hoja.iterrows():
+    for _, f in casos.iterrows():
         for rev in (1, 2) if f["doble_revision"] else (1,):
-            filas.append({"id_cifrado": f["id_cifrado"], "revision": rev})
-    respuestas = pd.DataFrame(filas).reindex(columns=COLUMNAS_RESPUESTA)
+            filas.append({**f.to_dict(), "revision": rev})
+    hoja = pd.DataFrame(filas)
+    hoja["maps_2020"] = [
+        f"https://www.google.com/maps/search/?api=1&query={la:.6f},{lo:.6f}"
+        for la, lo in zip(hoja["lat_2020"], hoja["lon_2020"], strict=True)
+    ]
+    for col in COLUMNAS_RESPUESTA:
+        if col not in hoja:
+            hoja[col] = pd.NA
+    hoja = hoja.drop(columns=["doble_revision"])
+    respuestas = hoja[["id_cifrado", "revision"]].reindex(columns=COLUMNAS_RESPUESTA)
     return etiquetas_pub, hoja, respuestas
 
 

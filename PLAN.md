@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.6: Fase 0 y Gate 0 en curso) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.7: Fase 0 y Gate 0 en curso; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -88,7 +88,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
     - cada cifra nueva de la fase está en el registro de `FUENTES.md` §2;
     - cada fuente externa nueva tiene su entrada verificada en `referencias.bib`;
     - `just pdf` corre sin advertencias de citas.
-7. **§19 de este plan**, si algo cambió.
+7. **§19 de este plan**, si algo cambió, y **`PENDIENTES.md`**: se cierra lo que se terminó y se agrega lo nuevo.
 8. **Tablero:** estado ✅, fecha de cierre (la de la fusión), nombre de la entrada y tag. También la línea "Última actualización".
 9. **Fusión** con *squash* y el mensaje `fase N: cierre`. Después: `git tag -a fase-N -m "…"` y `git push origin fase-N`. Un `git push` normal no sube los tags.
 
@@ -236,6 +236,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D14 | Modelo de despliegue | Al abrir el test, el modelo se reentrena con **toda** la cohorte A (entrenamiento y test, sin banda), con los hiperparámetros congelados y el calibrador reajustado con las predicciones fuera de fold de toda A | Las métricas de test describen al modelo de entrenamiento. Sin este paso, el mapa dejaría en gris las zonas de test, porque la banda de exclusión quita las cafeterías de entrenamiento cercanas | 2026-12-08 |
 | D15 | Licencia | MIT para el código y los documentos del equipo. Excepciones: `estilos/apa.csl` (CC BY-SA 3.0) y los datos, que siguen los términos del INEGI y CC BY 4.0 | Decisión del equipo; el repositorio es público | 2026-12-08 |
 | D16 | Commits | **Desde el 2026-12-09, los commits, los push y los PR los hace la IA**, con el correo privado de GitHub del equipo y la línea `Co-Authored-By`. La fusión a `main` la hace una persona del equipo después de revisar el PR. Los `push --force` necesitan autorización expresa | Decisión del equipo (antes los hacía un integrante, 2026-12-08). La revisión humana del PR cumple la política de IA del curso | 2026-12-09 |
+| D17 | Criterio de la condición 1 del Gate 0 (P4) | Se decide con la **estimación puntual ≥ 0.90** de las cuatro cifras. El IC al 95% y las cotas de los no verificables se reportan siempre. Si el límite inferior de alguna cifra queda debajo de 0.85, se declara como limitación y en la Fase 5 se agrega un análisis de sensibilidad al ruido de la etiqueta | Con 200 casos ponderados, el IC de cada cifra mide unos ±5 a 8 puntos. Exigir su límite inferior podría mandar al Plan B por pura falta de muestra, y el Plan B (`y_sitio`) resultó medir densidad (§7, avance). Reportar el IC y la sensibilidad conserva la transparencia sin cambiar a una etiqueta peor. Decisión delegada a la IA por el equipo | 2026-12-09 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -243,9 +244,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
 | P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17 |
-| P4 | ¿Se exige el límite inferior del IC en el Gate 0? | (a) Solo la estimación puntual ≥ 0.90. (b) Además, el límite inferior del IC ≥ 0.85 | Antes de ver la auditoría (§7.5) |
 
-Resueltas el 2026-12-08: **P1** (repositorio público, ver D6) y **P5** (tasa base de 10% real, ver D4).
+Resueltas el 2026-12-08: **P1** (repositorio público, ver D6) y **P5** (tasa base de 10% real, ver D4). Resuelta el 2026-12-09: **P4** (criterio del Gate 0, ver D17).
 
 ---
 
@@ -350,6 +350,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 <repo>/                         # el nombre lo define el equipo
 ├── README.md                   # portada provisional que enlaza al tablero de PLAN.md; en la Fase 8 pasa a ser el README final
 ├── PLAN.md                     # este documento
+├── PENDIENTES.md              # lista viva de lo que falta, con responsable y qué bloquea
 ├── FUENTES.md                  # reglas de citas, registro de cifras externas y referencias verificadas
 ├── referencias.bib             # única fuente de las referencias (APA 7)
 ├── estilos/apa.csl             # estilo APA 7 (CSL, CC BY-SA 3.0) con dos ajustes para español documentados
@@ -531,9 +532,9 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] Mover el borrador v1 (`Propuesta proyecto final - Cafeterias CDMX.pdf`) a `propuesta/v1/` y subirlo; es trabajo del equipo. El PDF del paper se queda local.
 - [x] Escribir la portada provisional de `README.md`: qué es el proyecto, más enlaces al tablero de `PLAN.md` y a `bitacora/readme.md`. No repite el estado, para que no se desactualice.
 - [x] Escribir `.github/pull_request_template.md` con la lista de la §1.2.
-- [ ] Configurar GitHub Pages desde `/docs` en `main`, con un `docs/index.html` provisional.
+- [x] Configurar GitHub Pages desde `/docs` en `main`, con un `docs/index.html` provisional: <https://maip-fred.github.io/Proyecto_CafeteriasML/> (2026-12-09).
 - [x] Dar acceso al profesor: el repositorio es público (D6).
-- [ ] Opcional: proteger `main` para que solo se fusione por PR con una aprobación.
+- [x] Configurar el repo: solo *squash merge* y borrado automático de las ramas fusionadas (2026-12-09). La protección de `main` con aprobación obligatoria espera a que haya más integrantes.
 
 ### 6.2 Entorno
 
@@ -631,28 +632,29 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 **Responsable sugerido:** R1, con todo el equipo en la auditoría. **Esfuerzo:** unos 3.5 días-persona, de los cuales la auditoría son unas 240 revisiones de 4 a 6 minutos (16–24 horas-persona).
 
-> **Avance al 2026-12-09** (rama `gate-0`; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE):
+> **Avance al 2026-12-09** (rama `gate-0`, PR #2; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE). Las cifras ya incluyen la revisión de cadenas dudosas:
 >
-> - **Cohorte A: 3,308 entrantes independientes** (`gate0_embudo.csv`). La cifra preliminar de la §4.2 era de unas 3,141.
-> - **r\* = 115 m**: el p95 del desplazamiento de los 1,184 pares confiables. El preliminar de unos 180 m se había calculado con todos los enlaces, no solo con los confiables.
-> - **Estratos:** E1 1,184 · E2a (posible reemplazo) 248 · E2b 148 · E3 (rescatadas) 81 · E4 (sin enlace) 1,647.
-> - **Tasa de cierre:** `y_id` 55.0% · `y_enlace_rs` 52.5% · `y_enlace_rc` 59.4% · `y_sitio` 32.3%.
-> - **`y_sitio` mide densidad:** su cierre baja de 46% en el decil menos denso a 7% en el más denso (`gate0_sitio_densidad.csv`). Se confirma la preocupación de la §7.3.
-> - **Robustez:** `y_enlace_rs` coincide en 98.9% de los casos contra 11/2024 y en 99.7% contra 11/2026. Solo 3 cafeterías faltan en 05/2025 y reaparecen en 11/2026.
-> - **t\* = 0.528 contra una supervivencia base de 0.475** (`y_enlace_rs`, provisional): abrir al azar tiene VE negativo.
+> - **Cohorte A: 3,345 entrantes independientes** (`gate0_embudo.csv`). La cifra preliminar de la §4.2 era de unas 3,141.
+> - **r\* = 120 m**: el p95 del desplazamiento de los 1,199 pares confiables. El preliminar de unos 180 m se había calculado con todos los enlaces.
+> - **Estratos:** E1 1,199 · E2a (posible reemplazo) 248 · E2b 152 · E3 (rescatadas) 83 · E4 (sin enlace) 1,663.
+> - **Tasa de cierre:** `y_id` 54.9% · `y_enlace_rs` 52.4% · `y_enlace_rc` 59.2% · `y_sitio` 32.6%.
+> - **`y_sitio` mide densidad:** su cierre baja de 47% en el decil menos denso a 6% en el más denso (`gate0_sitio_densidad.csv`).
+> - **Robustez:** `y_enlace_rs` coincide en 98.9% de los casos contra 11/2024 y en 99.7% contra 11/2026.
+> - **t\* = 0.528 contra una supervivencia base de 0.476** (`y_enlace_rs`, provisional): abrir al azar tiene VE negativo.
 > - **Condiciones 2 y 3 del Gate 0: se cumplen.** La 1 espera la auditoría.
 >
 > **Desviaciones del plan, decididas antes de auditar:**
 >
-> 1. **Nombres genéricos por vocabulario.** Es genérico un nombre hecho solo de palabras del giro: "puesto de jugos y licuados sin nombre", "cooperativa escolar". Sin esta regla, 696 cafeterías más se contaban como cadena (`nombres.VOCABULARIO_GENERICO`).
-> 2. **Auditoría ciega con dos archivos publicados.** Las etiquetas y los estratos van en `auditoria_enlace.csv`, y las respuestas en `auditoria_respuestas.csv`. La hoja con coordenadas no se publica.
+> 1. **Nombres genéricos por vocabulario** (`nombres.VOCABULARIO_GENERICO`). Sin esta regla, unas 700 cafeterías se contaban como cadena.
+> 2. **Auditoría ciega con dos archivos publicados.** Las etiquetas van en `auditoria_enlace.csv` y las respuestas en `auditoria_respuestas.csv`. La hoja con coordenadas no se publica.
 > 3. **Equivalencias de `estado_real`:**
 >     - opera o cambió de nombre → sobrevivió;
 >     - local vacío, otro negocio o se mudó → cerró, porque la pregunta es por la ubicación;
 >     - no verificable → cotas.
 > 4. **`id_cifrado`** usa los primeros 16 caracteres hexadecimales del SHA-256.
+> 5. **Cadenas dudosas** (13 marcas: "La Michoacana" y sus variantes, "Jugos y licuados" más un nombre de pila, "El Oasis", "Cafetería El Cafecito"): **no son cadena** (`cadenas_revisadas.csv`). Son nombres compartidos por dueños independientes, sin franquiciante común.
 >
-> **Pendiente antes de auditar:** decidir los casos dudosos de `gate0_cadenas.csv` en `cadenas_revisadas.csv`, porque cambian la cohorte y la muestra; resolver P4; y compartir la sal (`CAFES_SAL`) por un canal privado.
+> **Pendiente:** la auditoría manual (ver `PENDIENTES.md`).
 
 ### 7.1 Cohorte A: embudo de selección
 
@@ -677,7 +679,7 @@ Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025
     - Genéricos: "cafeteria", "cafeteria sin nombre", "jugos y licuados", "fuente de sodas", "neveria", "paleteria", "sin nombre", el nombre de la propia clase, etc.
 - [x] **O razón social:** una persona moral con 5 o más unidades de la 722515 en la CDMX.
 - [x] **O lista manual:** Starbucks, Cielito Querido, Punta del Cielo, The Italian Coffee Company, Finca Santa Veracruz, etc. Solo cuentan las marcas presentes en esa edición; la lista se completa al revisar las marcas detectadas.
-- [ ] Decidir los casos dudosos y anotar el motivo en `cadenas_revisadas.csv`. Por ejemplo, "La Michoacana": un mismo nombre usado por muchos dueños independientes, ¿es o no cadena?
+- [x] Decidir los casos dudosos y anotar el motivo en `cadenas_revisadas.csv`. Por ejemplo, "La Michoacana": un mismo nombre usado por muchos dueños independientes, ¿es o no cadena?
 
 ### 7.3 Enlace y etiquetas
 
@@ -754,7 +756,7 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 
 ### 7.5 Decisión del Gate 0
 
-- [ ] Resolver P4 **antes** de calcular las métricas.
+- [x] Resolver P4 **antes** de calcular las métricas (D17).
 - [ ] Evaluar las tres condiciones:
     1. Las **cuatro** cifras de la etiqueta principal (precision y recall de "cerró" y de "sobrevivió") son ≥ 0.90 en su estimación puntual, más el requisito del IC si así se decidió en P4. Es el criterio T4.
     2. Al menos 1,000 entrantes independientes.
@@ -1620,6 +1622,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.7: el equipo delega a la IA tres decisiones: las cadenas dudosas (no son cadena), P4 (D17: estimación puntual, con IC y sensibilidad) y la configuración del repo (solo squash, borrado de ramas, Pages). Se agrega `PENDIENTES.md`. La cohorte A queda en 3,345 | Decisión del equipo |
 | 2026-12-09 | v1.6: Gate 0 en curso. Se agregan el enlace, las etiquetas, la muestra de auditoría y el notebook `02`. Cuatro desviaciones, decididas antes de auditar (§7): genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` de 16 caracteres | Resultados del enlace con los datos reales |
 | 2026-12-09 | v1.5: D16 cambia (la IA hace los commits y los PR; una persona fusiona). Se registra el PR #1 y se corrige `LICENSE` para que GitHub la reconozca como MIT | Decisión del equipo |
 | 2026-12-08 | v1.4: Fase 0, primera parte. Se agregan el entorno, `descarga.py`, `denue.py` (con sus pruebas), `data/README.md`, el manifest, las tablas manuales, las plantillas y la licencia MIT (D15). Se agrega D16 (commits). Hallazgos de calidad nuevos en `data/README.md` | Avance de la Fase 0 |

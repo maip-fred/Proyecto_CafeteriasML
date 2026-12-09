@@ -1,132 +1,119 @@
 nombre_norm,unidades,es_cadena,motivo
 cielito querido cafe,45,True,"lista,razon_social"
-paleteria la michoacana,29,True,marca
-la michoacana,18,True,marca
 finca santa veracruz,17,True,lista
 cafe punta del cielo,12,True,lista
-paleteria y neveria la michoacana,12,True,marca
 cafe emir,9,True,marca
 cassava roots,9,True,"marca,razon_social"
 starbucks,9,True,"lista,razon_social"
-cafe el jarocho,7,True,marca
+esquimos,7,True,marca
+desayunador hgc,7,True,marca
 cafeteria finca santa veracruz,7,True,lista
 crepe corner,7,True,marca
-desayunador hgc,7,True,marca
-esquimos,7,True,marca
-jugos y licuados lupita,7,True,marca
 starbucks coffee,7,True,"lista,razon_social"
-cafe el silo,6,True,marca
+cafe el jarocho,7,True,marca
 cafe society,6,True,"marca,razon_social"
-cafeteria el cafecito,6,True,marca
-el oasis,6,True,marca
+cafe el silo,6,True,marca
 eskimos,6,True,marca
-fuente de sodas el oasis,6,True,marca
-jugos y licuados gaby,6,True,marca
 kepacrepa,6,True,marca
-day light salads,5,True,marca
-jugos mary,5,True,marca
-jugos y licuados alex,5,True,marca
-jugos y licuados la guera,5,True,marca
-jugos y licuados mary,5,True,marca
 la creperia le peche gourmet,5,True,marca
-nutrisa,5,True,"marca,razon_social"
-paleteria michoacana,5,True,marca
 santa clara,5,True,"marca,razon_social"
+nutrisa,5,True,"marca,razon_social"
 tiendas tierra garat,5,True,marca
-cafe cafe,4,False,
-cafe del angel,4,False,
-cafe jekemir,4,False,
-cafeteria lupita,4,False,
-cafeteria sabor a mi,4,False,
+day light salads,5,True,marca
 crepas,4,False,
-el cafecito,4,False,
 finca kafeto,4,False,
-fuente de sodas dany,4,False,
-fuente de sodas lupita,4,False,
-fuentes de sodas,4,False,
+el cafecito,4,False,
 helados santa clara,4,False,
-jugos el guero,4,False,
+fuentes de sodas,4,False,
 jugos maria cristina,4,False,
+local de jugos y licuados,4,False,
+mas cafe,4,False,
+mi cafe,4,False,
+jugos el guero,4,False,
+cafeteria sabor a mi,4,False,
+venta de jugo,4,False,
+venta de cafe y pan,4,False,
+paleteria sin nombre,4,False,
+sal y dulce artesanos,4,False,
+loncheria sin nombre,4,False,
+super jugos curativos,4,False,
+starbucks coffe,4,True,"lista,razon_social"
 jugos y licuados el gallo,4,False,
 jugos y licuados moran,4,False,
 jugos y tortas sin nombre,4,False,
-local de jugos y licuados,4,False,
-loncheria sin nombre,4,False,
-mas cafe,4,False,
-mi cafe,4,False,
-paleteria sin nombre,4,False,
-sal y dulce artesanos,4,False,
-starbucks coffe,4,True,"lista,razon_social"
-super jugos curativos,4,False,
-venta de cafe y pan,4,False,
-venta de jugo,4,False,
-aguas jugos y licuados,3,False,
+cafe cafe,4,False,
+cafe del angel,4,False,
+fuente de sodas dany,4,False,
+fuente de sodas lupita,4,False,
+cafeteria lupita,4,False,
+cafe jekemir,4,False,
 cafe 10 gourmet,3,False,
+aguas jugos y licuados,3,False,
+fuente de sodas oasis,3,False,
+establecimiento de consumo escolar,3,False,
 cafe aroma,3,False,
 cafe del parque,3,False,
-cafe organico,3,False,
-cafeteria amore,3,False,
-cafeteria huitzi,3,False,
-cocina economica,3,False,
-cocina sin nombre,3,False,
-comida corrida,3,False,
-cooperativa escolar cuitlahuac,3,False,
-cooperativa escolar sin nombre,3,False,
-cortao pan y cafe,3,False,
-establecimiento de consumo escolar,3,False,
-exito con aroma,3,False,
-frutos prohibidos y otros placeres,3,True,razon_social
-fuente de sodas entre el cielo y el infierno,3,False,
-fuente de sodas oasis,3,False,
-fuentes de sodas sin nombre,3,False,
-hawaiian paradise,3,False,
-jugeria sin nombre,3,False,
-jugos de naranja sin nombre,3,False,
-jugos licuados y cocteles,3,False,
-jugos licuados y esquimos,3,False,
-jugos luis,3,False,
-jugos lupita,3,False,
-jugos naturales,3,False,
-jugos y cocteles,3,False,
-jugos y licuados ale,3,False,
-jugos y licuados dany,3,False,
-jugos y licuados diana,3,False,
-jugos y licuados el cunado,3,False,
-jugos y licuados el guero,3,False,
-jugos y licuados estrella,3,False,
-jugos y licuados la fuente de la vida,3,False,
-jugos y licuados los amigos,3,False,
-jugos y licuados lulu,3,False,
-jugos y licuados martinez,3,False,
-jugos y licuados miguel,3,False,
-jugos y licuados oasis,3,False,
-jugos y licuados paty,3,False,
-jugos y licuados reyna,3,False,
+la casa del cafe,3,False,
 jugos y licuados rosy,3,False,
 jugos y licuados tonita,3,False,
 jugos y licuados yolis,3,False,
-la casa del cafe,3,False,
-la jugueria,3,False,
-la ventanita,3,False,
-licuados sin nombre,3,False,
-modulo de alimentos,3,False,
-paleteria y neveria,3,False,
-pasteleria maque,3,False,
-postres,3,False,
-super jugos,3,False,
-sweet bit,3,False,
-tepoznieves,3,False,
-tierra garat,3,False,
+jugos y licuados reyna,3,False,
+jugos y licuados miguel,3,False,
+jugos y licuados oasis,3,False,
+fuente de sodas entre el cielo y el infierno,3,False,
+exito con aroma,3,False,
+frutos prohibidos y otros placeres,3,True,razon_social
+cooperativa escolar cuitlahuac,3,False,
+cooperativa escolar sin nombre,3,False,
+cocina economica,3,False,
+hawaiian paradise,3,False,
+fuentes de sodas sin nombre,3,False,
+jugeria sin nombre,3,False,
+cortao pan y cafe,3,False,
+comida corrida,3,False,
+cafeteria amore,3,False,
+cafe organico,3,False,
+cafeteria huitzi,3,False,
+cocina sin nombre,3,False,
+jugos y licuados estrella,3,False,
+jugos licuados y cocteles,3,False,
+jugos naturales,3,False,
+jugos y cocteles,3,False,
+jugos y licuados dany,3,False,
+jugos y licuados ale,3,False,
+jugos licuados y esquimos,3,False,
+jugos luis,3,False,
+jugos lupita,3,False,
+jugos de naranja sin nombre,3,False,
 tortas jugos y licuados,3,False,
+sweet bit,3,False,
+postres,3,False,
+pasteleria maque,3,False,
+paleteria y neveria,3,False,
+la ventanita,3,False,
+la jugueria,3,False,
+jugos y licuados paty,3,False,
+jugos y licuados los amigos,3,False,
+jugos y licuados lulu,3,False,
+jugos y licuados la fuente de la vida,3,False,
+jugos y licuados martinez,3,False,
+jugos y licuados diana,3,False,
+jugos y licuados el cunado,3,False,
+jugos y licuados el guero,3,False,
+licuados sin nombre,3,False,
 tortas y jugos,3,False,
+tierra garat,3,False,
+super jugos,3,False,
+tepoznieves,3,False,
 venta de jugos de naranja,3,False,
-cafe punta del cielo alta extraccion,1,True,lista
+modulo de alimentos,3,False,
 cafeteria cafe punta del cielo el gran cafe de mexico,1,True,lista
-cafeteria finca santa veracruz anexo de ingenieria,1,True,lista
-cielito querido dakota,1,True,lista
+cafe punta del cielo alta extraccion,1,True,lista
+finca santa veracruz medicina,1,True,lista
 finca santa veracruz cafeteria,1,True,lista
 finca santa veracruz ferreria,1,True,lista
-finca santa veracruz medicina,1,True,lista
+cielito querido dakota,1,True,lista
+cafeteria finca santa veracruz anexo de ingenieria,1,True,lista
 punta del cielo,1,True,lista
 punta del cielo cafeteria,1,True,lista
 sucursal cardiologia finca santa veracruz,1,True,lista

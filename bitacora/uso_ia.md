@@ -75,3 +75,14 @@ Política del curso: la IA es tutora, no chofer. Aquí registramos qué le pedim
     - las pruebas con datos de juguete;
     - la robustez contra 11/2024 y 11/2026;
     - la revisión de que ninguna salida del notebook muestre razón social ni datos de contacto.
+
+## 2026-12-09: decisiones que el equipo delegó a la IA
+
+El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres temas. Las decisiones quedan aquí con su justificación, para que el equipo pueda revisarlas.
+
+1. **Cadenas dudosas** (13 marcas): ninguna se cuenta como cadena (`cadenas_revisadas.csv`). Son nombres que comparten dueños independientes, sin un franquiciante común, como "La Michoacana" o "Jugos y licuados" más un nombre de pila. Son el tipo de negocio de nuestro cliente. Efecto: la cohorte pasa de 3,308 a 3,345.
+2. **P4** (D17): el Gate 0 se decide con la estimación puntual ≥ 0.90, y siempre se reportan el IC y las cotas. Exigir el límite inferior del IC, con 200 casos, podría mandar el proyecto al Plan B por falta de muestra, y el Plan B (`y_sitio`) resultó medir densidad.
+3. **Configuración del repositorio:** solo *squash merge*, borrado automático de las ramas fusionadas y GitHub Pages desde `main/docs`.
+
+- **Qué hizo además la IA:** cambió la hoja de auditoría para que se comparta como hoja de cálculo privada, sin que los compañeros necesiten la sal ni el repositorio. También creó `PENDIENTES.md`, a pedido del equipo.
+- **Dónde se equivocó la IA:** la plantilla de respuestas no se regeneró al cambiar la muestra y quedó con identificadores viejos. Estaba vacía; se detectó al comparar sus `id_cifrado` con la hoja y se regeneró.
