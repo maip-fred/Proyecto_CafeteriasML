@@ -269,3 +269,23 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Una prueba que comprueba que cada prueba citada en la tabla existe.
     - Cada cifra del texto del notebook contra su salida.
     - Dos corridas idénticas del notebook y de la X del test (mismo SHA-256).
+
+## 2026-12-09: variables casi repetidas, atípicos y `Pipeline` (Fase 3)
+
+- **Qué pedimos:** seguir con lo de la Fase 3 que no necesita la auditoría.
+- **Qué hizo la IA:**
+    - `seleccion.py`: primer paso de la selección (§10.4), los pares con \|r\| > 0.9.
+    - `pipeline.py`: el preprocesamiento de la §10.5 y el reporte de atípicos de la §10.1.
+    - El mapa de calor de correlaciones y las secciones 10 a 12 de `04_variables`.
+    - 9 pruebas nuevas, entre ellas una que comprueba, con la CV espacial del proyecto, que cada fold aprende sus propios percentiles.
+- **Qué decidió y por qué** (el plan no lo fijaba):
+    - **El r de Spearman**, porque no cambia con log(1 + x) y no lo dominan los atípicos. Antes de decidir comparó tres medidas. Con el Pearson sin transformar, la competencia, el comercio y los restaurantes a 250 m parecían repetidos. La IA comprobó que eso lo producen las cafeterías que comparten el punto con un mercado entero: sin ellas, la correlación baja a 0.47–0.72.
+    - **"La más interpretable"** se volvió una regla escrita antes de aplicarla: la que usa una hipótesis o un baseline y, si no, la primera del diccionario.
+    - **`auto_500` sale en el límite** (0.903 con Spearman, 0.86 con Pearson). Se dejó la regla como estaba, en lugar de ajustar el umbral a mano.
+    - **El indicador de faltante va en una rama aparte**, y las binarias no se winsorizan. Si no, el recorte en p1–p99 borraría una binaria con menos de 1% de unos.
+- **Dónde se equivocó la IA:**
+    - El primer `Winsorizador` no guardaba los nombres de las columnas, y el `ColumnTransformer` falló al pedir la salida en pandas. Se arregló con las herramientas de scikit-learn (`validate_data`, `OneToOneFeatureMixin`).
+    - Escribió una prueba de atípicos que no comprobaba nada, y la reescribió antes del commit.
+    - Una prueba esperaba los percentiles sin imputar, y el `Pipeline` imputa primero. Se corrigió la prueba, y el orden quedó explicado en el módulo.
+    - En el notebook decía que los atípicos "son reales", sin haberlo verificado. Se cambió por lo que sí se sabe: cerca de 1% por variable, y no hay forma de distinguir un valor extremo real de un error.
+- **Cómo lo verificamos:** pruebas con resultados conocidos, cada cifra del notebook contra su salida, la figura revisada a ojo y dos corridas idénticas (notebook y figura).

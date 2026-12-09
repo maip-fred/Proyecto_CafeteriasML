@@ -17,6 +17,8 @@ SERIE_2 = "#f47230"
 """Segunda serie: el siguiente color del orden categórico fijo (nunca se cicla)."""
 TEXTO = "#191919"
 TEXTO_2 = "#666666"
+DIVERGENTE = ("#257de0", "#efefef", "#ec4647")
+"""Polos azul y rojo con punto medio gris (la paleta divergente de la guía): para correlaciones."""
 REJILLA = "#e7e7e7"
 EJE = "#c2c2c2"
 
@@ -44,6 +46,13 @@ def estilo() -> None:
             "axes.titleweight": "bold",
             "axes.titlelocation": "left",
         }
+    )
+
+
+def mapa_divergente() -> mpl.colors.LinearSegmentedColormap:
+    """El mapa de color divergente: rojo (negativo), gris (cero) y azul (positivo)."""
+    return mpl.colors.LinearSegmentedColormap.from_list(
+        "divergente", [DIVERGENTE[2], DIVERGENTE[1], DIVERGENTE[0]]
     )
 
 
