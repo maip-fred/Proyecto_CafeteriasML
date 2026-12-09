@@ -2,7 +2,7 @@
 
 Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza en cada sesión de trabajo y en cada cierre de fase (`PLAN.md` §1.2, paso 7). El orden general lo da el tablero de `PLAN.md`; aquí está **lo accionable**.
 
-**Última actualización:** 2026-12-08.
+**Última actualización:** 2026-12-09.
 
 **Leyenda:**
 
@@ -16,7 +16,6 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 |---|---|---|---|---|---|
 | 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
-| 4 | Guardar una copia privada de `.env`, que tiene la sal de la auditoría (`CAFES_SAL`). Si se pierde, los archivos publicados de la auditoría ya no se pueden unir con la cohorte | Alfredo | La reproducibilidad de la auditoría | `auditoria.sal()` | ⬜ |
 
 ## Fase 0 (para cerrarla)
 
@@ -39,8 +38,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 19 | Después de fusionar el PR `fase-1-cierre`: crear y subir el tag `fase-1` | IA | — | `PLAN.md` §1.2, paso 9 | ⬜ |
-| 15 | Fecha de la exposición (P3) | Equipo | El calendario de la §17 | `PLAN.md` §3.2 | ⬜ |
+| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
 
 ## Nivel 2 y 3 (no bloquean el núcleo)
 
@@ -54,6 +52,9 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | Respaldo privado de `.env` (sal de la auditoría y clave del INEGI), guardado por Alfredo fuera del repositorio |
+| 2026-12-09 | P2 (integrantes y roles) se deja para después por decisión del equipo; sigue pendiente (#3) |
+| 2026-12-09 | PR #8 fusionado (00:04) y tag `fase-1`; la fecha de cierre del tablero se corrige al 2026-12-09 (la de la fusión) |
 | 2026-12-08 | **Fase 1 cerrada** (PR `fase-1-cierre`): INPC de la API del INEGI (serie 910392, `just inpc`), comprobado contra los boletines; todo en pesos de 2024 (deflactor 1.3504); entrada en la bitácora |
 | 2026-12-08 | PR #7 (coherencia) fusionado |
 | 2026-12-08 | Revisión de coherencia de todo el repositorio (PLAN v1.11): propuesta v2.3 con los criterios del plan, `just reproducir` en lugar de `just todo`, la sal descrita igual en todos los archivos (D20), tablas de módulos y pruebas y checklist de la §16 al día |

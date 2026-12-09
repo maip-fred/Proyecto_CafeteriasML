@@ -18,7 +18,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
-| 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-08 | "Fase 1: entendimiento del negocio" | `fase-1` |
+| 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ⬜ Pendiente | — | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
@@ -247,7 +247,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | # | Decisión | Opciones | Cuándo |
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
-| P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17 |
+| P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* |
 
 Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17). Resuelta el 2026-12-08: **P6** (poder de la evaluación, ver D21).
 
@@ -817,7 +817,7 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 > - **Efecto mínimo detectable de N1:** 16.2 puntos con un test de 669 (80% de poder, bilateral); la meta de 10 puntos se detectaría con poder de 0.41. Con D21 (N1 unilateral, T0 y CV anidada) mejora: 14.4 puntos en N1, y T0 detecta un modelo moderado (AUC 0.58) con poder de 0.97 (`01_negocio.ipynb` §7.1).
 > - **Cordura:** I = $365 mil (pesos de 2018) cae en los rangos de dos sitios comerciales (de $120 mil a $600 mil; con mesas, de $300 mil a $450 mil), y algo debajo de otro (de $400 mil a $800 mil).
 > - **Pesos de 2024** con el INPC del INEGI (deflactor 1.3504): π = $245,911, I = $492,608, G = $932,196. t\*, los criterios y el poder no cambian.
-> - **Cerrada el 2026-12-08** (PR `fase-1-cierre`; entrada "Fase 1: entendimiento del negocio" en la bitácora).
+> - **Cerrada el 2026-12-09** (PR #8, `fase-1-cierre`, fusionado a las 00:04; tag `fase-1`; entrada "Fase 1: entendimiento del negocio" en la bitácora).
 
 ### 8.1 Cliente, decisión, pregunta e impacto
 

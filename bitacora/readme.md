@@ -94,7 +94,7 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
     - En promedio sobreviven 51%. Abrir en un lugar cualquiera deja, en promedio, una pequeña pérdida (unos $15 mil), y elegir bien el lugar es lo que hace la diferencia.
 - Ya tenemos repositorio público en GitHub: https://github.com/maip-fred/Proyecto_CafeteriasML
 
-## Fase 1: entendimiento del negocio (2026-12-08 a 2026-12-08)
+## Fase 1: entendimiento del negocio (2026-12-08 a 2026-12-09)
 
 **En una frase:** calculamos con datos oficiales cuánto vende, cuánto cuesta abrir y cuánto gana una cafetería pequeña de la CDMX. También dejamos escrito, antes de ver los resultados, qué tendría que lograr el modelo para que valga la pena.
 
