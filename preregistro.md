@@ -82,6 +82,10 @@ La meta de N1 equivale a un AUC de apenas unos 0.56. Con bootstrap por bloques, 
 
 _(Principal y alternativas; resultado del Gate 0.)_
 
+**Etiqueta principal:** _(pendiente del Gate 0)_
+
+*`etiqueta.congelada()` lee esta línea: la selección con la etiqueta (§7) y el modelado solo corren cuando aquí aparezca la etiqueta elegida por la regla del Gate 0, entre comillas invertidas.*
+
 ## 4. Cohorte
 
 _(Embudo de la cohorte A, con los conteos de cada paso.)_
@@ -117,7 +121,25 @@ _(Embudo de la cohorte A, con los conteos de cada paso.)_
 
 _(Lista final, con la regla de t0 verificada.)_
 
+*Reglas escritas el 2026-12-09, antes de correr los pasos que usan la etiqueta (`seleccion.py`, PLAN.md §10.4):*
+
+1. **Paso 1 (sin la etiqueta, ya aplicado):** de cada par con |r| de Spearman > 0.9 se queda la variable que usa una hipótesis o un baseline (`seleccion.PROTEGIDAS`); si las dos o ninguna, la primera del diccionario. Salieron `cadenas_a1`, `internet_500` y `auto_500`; quedan 50 (`reports/tablas/seleccion_correlacion.csv`).
+2. **Paso 2:** ruta L1 de una logística (`l1_ratios=(1,)`, `saga`, 20 valores de C, log-loss), con los folds de `GroupKFoldConBanda` del entrenamiento.
+3. **Paso 3:** importancia por permutación (log-loss, 10 repeticiones) de un RF preliminar (500 árboles, `max_features="sqrt"`, `min_samples_leaf=10`) en los folds de validación.
+4. **Regla final:** una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la L1 la deja en cero en el C elegido **y** su importancia por permutación media es ≤ 0. Las protegidas se quedan siempre. La tabla se guarda en `reports/tablas/seleccion_variables.csv`.
+
+La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas.csv` (PLAN.md §10.3).
+
 ## 8. Modelos y regla de selección
+
+*Escrito el 2026-12-09, antes de entrenar con la etiqueta (`modelos.py`, `baselines.py`, PLAN.md §11). El código se probó solo con etiquetas al azar.*
+
+- **Validación:** `GroupKFoldConBanda(n_splits=5)` de la §6; los mismos folds para modelos y baselines. **Aviso de fuga:** si un modelo da AUC > 0.85 en la CV, se detiene el trabajo.
+- **Baselines** (no compiten en la regla): B0, la tasa del entrenamiento del fold; B1, logística sobre `pob_diurna_500` con su preprocesamiento de M1 (log(1 + x) y estandarización, que no cambian el AUC); B2a, el score AHP del paper (pesos 41.9 / 26.3 / 16.0 / 9.7 / 6.2, signos de la p. 170, z-scores del fold); B2b, logística sobre la probabilidad fuera de fold de "aquí hay una cadena" de un LightGBM de hiperparámetros fijos (`baselines.PARAMS_B2B`), entrenado con todas las cafeterías fijas de t0 de los bloques de entrenamiento de los otros folds y solo con variables de ubicación.
+- **Modelos y espacios:** los de la §11.3 del plan, con los valores de `modelos.Ajustes()` (100 trials de Optuna con `TPESampler(seed=2026)` y `MedianPruner`; 500 árboles en M3; hasta 2,000 en M4 con early stopping de 50 en el 15% de los bloques del entrenamiento del fold). M2: profundidad máxima 5 y `ccp_alpha` elegido entre 20 cuantiles de su ruta de poda. Los estudios se guardan en `reports/optuna/` y, si existen, se cargan sin volver a optimizar.
+- **Calibración:** para cada modelo, sin calibrar, Platt o isotónica, la de menor log-loss con el calibrador ajustado en 4 folds y medido en el quinto. Las probabilidades se acotan a [0.001, 0.999].
+- **Regla de selección:** gana el menor log-loss medio; si uno más simple queda a menos de un error estándar, gana el más simple (M1 < M2 < M3 < M4a < M4b). El modelo final se reentrena con todo el entrenamiento (en boosting, con la mediana de los árboles de los 5 folds) y el calibrador con todas las predicciones fuera de fold.
+- **CV anidada (D21):** en cada fold externo se repite toda la selección, sin baselines, y el elegido predice ese fold.
 
 ## 9. Escenario financiero base
 

@@ -44,3 +44,48 @@ def test_las_protegidas_existen_en_el_diccionario():
     from cafes import variables
 
     assert set(seleccion.PROTEGIDAS) <= set(variables.diccionario()["variable"])
+
+
+def test_pasos_2_y_3_encuentran_la_variable_con_senal():
+    """Con la cohorte de juguete, solo `dist_metro` tiene señal: L1 y permutación la ven."""
+    import test_modelos as tm
+
+    from cafes import modelos
+
+    d = tm.datos_de_juguete(500)
+    cv, _ = modelos.folds(d)
+    l1 = seleccion.ruta_l1(d.X, d.y, d.vars_modelo, cv, cs=6, n_jobs=1)
+    assert l1["por_variable"].loc["dist_metro", "l1_la_conserva"]
+    assert set(l1["por_variable"].index) == set(
+        d.vars_modelo
+    )  # one-hot e indicadores, a su variable
+    assert l1["ruta"].shape[0] == 6
+    perm = seleccion.permutacion_rf(d.X, d.y, d.vars_modelo, cv, n_jobs=1, arboles=50)
+    assert (
+        perm["importancia"].idxmax() == "dist_metro"
+        and perm.loc["dist_metro", "folds_positiva"] == 5
+    )
+
+
+def test_tabla_final_sale_solo_si_las_dos_senales_coinciden():
+    l1 = pd.DataFrame({"l1_la_conserva": [False, False, True, False]}, index=list("abcd"))
+    perm = pd.DataFrame({"importancia": [-0.01, 0.02, -0.01, 0.0]}, index=list("abcd"))
+    paso1 = pd.DataFrame(
+        [{"a": "x", "b": "e", "r": 0.95, "se_queda": "e", "sale": "x", "motivo": ""}]
+    )
+    t = seleccion.tabla_final(
+        list("abcd") + ["e"], l1, perm, paso1, protegidas={"d": "H1"}
+    ).set_index("variable")
+    assert not t.loc["a", "entra"]  # L1 en cero y permutación ≤ 0
+    assert t.loc["b", "entra"] and t.loc["c", "entra"]  # basta una señal
+    assert t.loc["d", "entra"] and t.loc["d", "motivo"] == "la usa H1"  # protegida
+    assert not t.loc["x", "entra"] and t.loc["x", "motivo"].startswith("paso 1")
+
+
+def test_columna_a_variable():
+    vs = ["comp_indep_a1", "alcaldia", "dist_metro"]
+    assert seleccion._variable_de_columna("conteo__comp_indep_a1", vs) == "comp_indep_a1"
+    assert seleccion._variable_de_columna("categorica__alcaldia_015", vs) == "alcaldia"
+    assert (
+        seleccion._variable_de_columna("faltante__missingindicator_dist_metro", vs) == "dist_metro"
+    )
