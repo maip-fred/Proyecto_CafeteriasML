@@ -14,7 +14,7 @@ from cafes import auditoria, hoja_auditoria
 def _hoja():
     """Hoja de juguete: 3 casos, el segundo con doble revisión."""
     filas = []
-    for orden, idc, doble in [(1, "aaaa", False), (2, "bbbb", True), (3, "cccc", False)]:
+    for orden, idc, doble in [(1, "a" * 16, False), (2, "b" * 16, True), (3, "c" * 16, False)]:
         for rev in (1, 2) if doble else (1,):
             filas.append(
                 {
@@ -57,7 +57,7 @@ def test_un_archivo_por_revision_con_listas_y_enlaces(tmp_path):
     assert any("opera_mismo_negocio" in f for f in listas)
     assert "Instrucciones" in wb.sheetnames
     r2 = load_workbook(tmp_path / "r2.xlsx")["Revisiones"]
-    assert r2.cell(row=2, column=2).value == "bbbb"  # solo el caso de doble revisión
+    assert r2.cell(row=2, column=2).value == "b" * 16  # solo el caso de doble revisión
 
 
 def test_importar_llena_vacias_y_no_borra_capturadas(tmp_path):
@@ -93,5 +93,51 @@ def test_rechaza_categorias_que_no_son_de_la_lista(tmp_path):
     ruta = tmp_path / "r1.xlsx"
     hoja_auditoria.exportar(_hoja(), ruta, 1)
     _llenar(ruta, {2: {"estado_real": "abierto"}})
+    with pytest.raises(ValueError):
+        hoja_auditoria.leer_excel(ruta)
+
+
+def test_lee_filas_recortadas_como_las_exporta_google(tmp_path):
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    wb.active.title = "Instrucciones"
+    ws = wb.create_sheet("Revisiones")
+    ws.append(hoja_auditoria.COLUMNAS)
+    ws.append([1, "aaaaaaaaaaaaaaaa", 1, "CAFE 1"])  # sin respuestas: fila recortada
+    ws.append(
+        [
+            2,
+            "bbbbbbbbbbbbbbbb",
+            1,
+            "CAFE 2",
+            "Mapa",
+            "Street View",
+            "A",
+            None,
+            2019,
+            2024,
+            "cerro_local_vacio",
+            "no",
+            "alta",
+        ]
+    )
+    ruta = tmp_path / "google.xlsx"
+    wb.save(ruta)
+    df = hoja_auditoria.leer_excel(ruta)
+    assert len(df) == 2 and df["estado_real"].isna().iat[0]
+    assert df["estado_real"].iat[1] == "cerro_local_vacio"
+
+
+def test_un_id_convertido_en_numero_es_error(tmp_path):
+    from openpyxl import Workbook
+
+    wb = Workbook()
+    wb.active.title = "Instrucciones"
+    ws = wb.create_sheet("Revisiones")
+    ws.append(hoja_auditoria.COLUMNAS)
+    ws.append([1, 1.2e40, 1, "CAFE 1"])
+    ruta = tmp_path / "danado.xlsx"
+    wb.save(ruta)
     with pytest.raises(ValueError):
         hoja_auditoria.leer_excel(ruta)

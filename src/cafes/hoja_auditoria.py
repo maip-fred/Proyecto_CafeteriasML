@@ -246,6 +246,17 @@ def exportar(hoja: pd.DataFrame, ruta: Path, revision: int) -> int:
     return len(filas)
 
 
+def _id_como_texto(v) -> str:
+    """`id_cifrado` como texto de 16 caracteres, aunque una hoja de cálculo lo haya leído como número.
+
+    Raises:
+        ValueError: si el valor no se puede recuperar sin ambigüedad.
+    """
+    if isinstance(v, str) and len(v) == 16:
+        return v
+    raise ValueError(f"id_cifrado dañado por la hoja de cálculo: {v!r}")
+
+
 def leer_excel(ruta: Path) -> pd.DataFrame:
     """Lee la pestaña de revisiones de un Excel llenado y devuelve las columnas de respuesta.
 
@@ -254,7 +265,12 @@ def leer_excel(ruta: Path) -> pd.DataFrame:
     """
     wb = load_workbook(ruta, read_only=True, data_only=True)
     filas = list(wb["Revisiones"].iter_rows(values_only=True))
-    df = pd.DataFrame(filas[1:], columns=filas[0])
+    encabezado = [c for c in filas[0] if c is not None]
+    # Google Sheets exporta las filas sin sus celdas vacías del final: se rellenan.
+    datos = [list(f[: len(encabezado)]) + [None] * (len(encabezado) - len(f)) for f in filas[1:]]
+    df = pd.DataFrame(datos, columns=encabezado)
+    df = df[df["id_cifrado"].notna()]
+    df["id_cifrado"] = df["id_cifrado"].map(_id_como_texto)
     faltan = set(auditoria.COLUMNAS_RESPUESTA) - set(df.columns)
     if faltan:
         raise ValueError(f"{ruta.name}: faltan columnas {sorted(faltan)}")
