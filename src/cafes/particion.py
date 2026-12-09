@@ -1,0 +1,317 @@
+"""Partición espacial de la cohorte A y candados del test (PLAN.md §1.4 regla 2, §9.1 y §11.1).
+
+Uso, en la Fase 2 y **solo después de congelar la etiqueta en el Gate 0**:
+
+    resumen = sellar(cohorte, etiqueta="y_...")  # bloques, 12 de test, banda; escribe los archivos
+    train = cargar_train()                       # todo lo demás trabaja con esto
+
+- Los bloques son un K-Means con K = 60 sobre las coordenadas de toda la cohorte, en metros
+  (EPSG:6372), con la `SEMILLA`. Sus centroides se guardan en `data/manual/bloques.csv`, que sí se
+  sube, para que el test sea el mismo en cualquier máquina.
+- Se eligen 12 bloques de test al azar. Regla fijada de antemano: el test tiene entre 15% y 25% de
+  las cafeterías y una tasa de cierre a ±5 puntos de la global. Si no se cumple, se prueba con la
+  semilla siguiente, y todas las semillas probadas quedan anotadas.
+- Banda: se quitan del entrenamiento las cafeterías a menos de 1 km de una de test; si eso quita
+  más de 25% del entrenamiento, la banda baja a 500 m.
+- El test solo se lee con `cargar_test()`, que exige el tag `modelo-congelado` y que el SHA-256 de
+  `models/modelo_final.joblib` coincida con el registrado en `preregistro.md` §13.
+"""
+
+import hashlib
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from pyproj import Transformer
+from sklearn.cluster import KMeans
+from sklearn.model_selection import GroupKFold
+
+from cafes import archivos, config, geo
+
+K_BLOQUES = 60
+N_BLOQUES_TEST = 12
+FRACCION_TEST = (0.15, 0.25)
+TOLERANCIA_CIERRE = 0.05
+"""El cierre del test debe quedar a ±5 puntos del cierre global."""
+
+BANDA_M = 1000.0
+BANDA_RESPALDO_M = 500.0
+MAX_QUITADO = 0.25
+"""Si la banda de 1 km quita más que esto del entrenamiento, se usa la de 500 m."""
+
+MIN_FRACCION_FOLD = 0.60
+"""CV (§11.1): si la banda deja menos que esto del entrenamiento de un fold, ahí baja a 500 m."""
+
+MAX_SEMILLAS = 100
+EPSG_METROS = 6372
+
+RUTA_BLOQUES = config.MANUAL / "bloques.csv"
+RUTA_SEMILLAS = config.MANUAL / "bloques_semillas.csv"
+RUTA_TRAIN = config.PROCESSED / "cohorte_a_train.parquet"
+RUTA_TEST = config.PROCESSED / "test_sellado.parquet"
+RUTA_MODELO = config.MODELS / "modelo_final.joblib"
+TAG_MODELO = "modelo-congelado"
+
+_A_METROS = Transformer.from_crs(4326, EPSG_METROS, always_xy=True)
+
+
+def a_metros(lat, lon) -> np.ndarray:
+    """Coordenadas en grados → metros en EPSG:6372 (México ITRF2008 / LCC), como arreglo n × 2."""
+    x, y = _A_METROS.transform(np.asarray(lon, dtype=float), np.asarray(lat, dtype=float))
+    return np.column_stack([x, y])
+
+
+def crear_bloques(lat, lon, k: int = K_BLOQUES, semilla: int = config.SEMILLA) -> pd.DataFrame:
+    """Centroides de los `k` bloques espaciales (K-Means en metros, con la semilla).
+
+    Returns:
+        Columnas `bloque` (0 a k − 1), `x` e `y` (metros, EPSG:6372).
+    """
+    km = KMeans(n_clusters=k, n_init=10, random_state=semilla).fit(a_metros(lat, lon))
+    c = km.cluster_centers_
+    return pd.DataFrame({"bloque": np.arange(k), "x": c[:, 0], "y": c[:, 1]})
+
+
+def asignar_bloques(lat, lon, centroides: pd.DataFrame) -> np.ndarray:
+    """El bloque de cada punto: el del centroide más cercano."""
+    xy = a_metros(lat, lon)
+    c = centroides[["x", "y"]].to_numpy()
+    d2 = ((xy[:, None, :] - c[None, :, :]) ** 2).sum(axis=2)
+    return centroides["bloque"].to_numpy()[d2.argmin(axis=1)]
+
+
+def elegir_test(
+    bloque: np.ndarray,
+    sobrevivio: np.ndarray,
+    k: int = K_BLOQUES,
+    n_test: int = N_BLOQUES_TEST,
+    semilla: int = config.SEMILLA,
+) -> tuple[list[int], pd.DataFrame]:
+    """Elige los bloques de test con la regla fijada de antemano, probando semillas en orden.
+
+    Args:
+        bloque: el bloque de cada cafetería.
+        sobrevivio: la etiqueta principal (1 = sobrevivió, 0 = cerró).
+        k: número de bloques.
+        n_test: cuántos bloques van al test.
+        semilla: la primera semilla que se prueba; después, la siguiente, y así.
+
+    Returns:
+        Los bloques de test (ordenados) y una fila por semilla probada, con su resultado.
+
+    Raises:
+        RuntimeError: si ninguna de `MAX_SEMILLAS` semillas cumple la regla.
+    """
+    bloque, sobrevivio = np.asarray(bloque), np.asarray(sobrevivio, dtype=float)
+    cierre_global = 1 - sobrevivio.mean()
+    intentos = []
+    for s in range(semilla, semilla + MAX_SEMILLAS):
+        test = sorted(np.random.default_rng(s).choice(k, size=n_test, replace=False).tolist())
+        es_test = np.isin(bloque, test)
+        frac = es_test.mean()
+        cierre_test = 1 - sobrevivio[es_test].mean() if es_test.any() else np.nan
+        cumple = bool(
+            FRACCION_TEST[0] <= frac <= FRACCION_TEST[1]
+            and abs(cierre_test - cierre_global) <= TOLERANCIA_CIERRE
+        )
+        intentos.append(
+            {
+                "semilla": s,
+                "bloques_test": " ".join(map(str, test)),
+                "fraccion_test": frac,
+                "cierre_test": cierre_test,
+                "cierre_global": cierre_global,
+                "cumple": cumple,
+            }
+        )
+        if cumple:
+            return test, pd.DataFrame(intentos)
+    raise RuntimeError(f"Ninguna de {MAX_SEMILLAS} semillas cumple la regla del test")
+
+
+def cerca_de(lat, lon, lat_ref, lon_ref, radio_m: float) -> np.ndarray:
+    """Indica qué puntos están a menos de `radio_m` de algún punto de referencia."""
+    if len(lat_ref) == 0:
+        return np.zeros(len(lat), dtype=bool)
+    tree = geo.arbol(lat_ref, lon_ref)
+    consulta = np.radians(np.column_stack([lat, lon]))
+    n = tree.query_radius(consulta, r=radio_m / geo.RADIO_TIERRA_M, count_only=True)
+    return n > 0
+
+
+def aplicar_banda(lat, lon, es_test: np.ndarray) -> tuple[np.ndarray, float]:
+    """Cafeterías de entrenamiento que se quitan por estar cerca del test, y el radio usado.
+
+    Returns:
+        Una máscara (True = se quita; nunca marca una de test) y el radio en metros.
+    """
+    lat, lon, es_test = np.asarray(lat), np.asarray(lon), np.asarray(es_test)
+    for radio in (BANDA_M, BANDA_RESPALDO_M):
+        quitar = ~es_test & cerca_de(lat, lon, lat[es_test], lon[es_test], radio)
+        if quitar.sum() / (~es_test).sum() <= MAX_QUITADO or radio == BANDA_RESPALDO_M:
+            return quitar, radio
+    raise AssertionError("inalcanzable")
+
+
+def sellar(
+    cohorte: pd.DataFrame,
+    etiqueta: str,
+    ruta_bloques: Path = RUTA_BLOQUES,
+    ruta_semillas: Path = RUTA_SEMILLAS,
+    ruta_train: Path = RUTA_TRAIN,
+    ruta_test: Path = RUTA_TEST,
+) -> dict:
+    """Parte la cohorte en entrenamiento y test sellado, y escribe los archivos de la §9.1.
+
+    La primera vez crea los bloques, elige el test y escribe `bloques.csv` y `bloques_semillas.csv`.
+    Si `bloques.csv` ya existe, **usa sus centroides y sus bloques de test** sin volver a ajustar
+    nada: así el test es el mismo en cualquier máquina, aunque el K-Means diera decimales
+    distintos, y nunca cambia en silencio.
+
+    Args:
+        cohorte: la cohorte A completa, con `id`, `lat`, `lon` y la etiqueta principal.
+        etiqueta: la columna de la etiqueta principal, ya congelada en el Gate 0.
+        ruta_bloques: centroides y bloques de test (`data/manual/bloques.csv`, se sube).
+        ruta_semillas: las semillas probadas para elegir el test (se sube).
+        ruta_train: el entrenamiento sin el test ni la banda.
+        ruta_test: el test sellado; solo lo abre `cargar_test()`.
+
+    Returns:
+        Tamaños, radio de la banda, fracción y cierre del test, y las semillas probadas.
+    """
+    lat, lon = cohorte["lat"].to_numpy(), cohorte["lon"].to_numpy()
+    if ruta_bloques.exists():
+        tabla = pd.read_csv(ruta_bloques)
+        centroides = tabla[["bloque", "x", "y"]]
+        test = sorted(tabla.loc[tabla["es_test"], "bloque"].tolist())
+        intentos = pd.read_csv(ruta_semillas)
+        bloque = asignar_bloques(lat, lon, centroides)
+    else:
+        centroides = crear_bloques(lat, lon)
+        bloque = asignar_bloques(lat, lon, centroides)
+        test, intentos = elegir_test(bloque, cohorte[etiqueta].to_numpy())
+        tabla = centroides.assign(es_test=centroides["bloque"].isin(test))
+        archivos.escribir_o_verificar(tabla, ruta_bloques, float_format="%.3f")
+        archivos.escribir_o_verificar(intentos, ruta_semillas, float_format="%.6f")
+    es_test = np.isin(bloque, test)
+    quitar, radio = aplicar_banda(lat, lon, es_test)
+    con_bloque = cohorte.assign(bloque=bloque)
+    con_bloque[~es_test & ~quitar].to_parquet(ruta_train, index=False)
+    con_bloque[es_test].to_parquet(ruta_test, index=False)
+    return {
+        "etiqueta": etiqueta,
+        "n_cohorte": len(cohorte),
+        "n_test": int(es_test.sum()),
+        "n_banda": int(quitar.sum()),
+        "n_train": int((~es_test & ~quitar).sum()),
+        "radio_banda_m": radio,
+        "fraccion_test": float(es_test.mean()),
+        "cierre_test": float(1 - cohorte.loc[es_test, etiqueta].mean()),
+        "cierre_global": float(1 - cohorte[etiqueta].mean()),
+        "bloques_test": test,
+        "semillas_probadas": intentos["semilla"].tolist(),
+    }
+
+
+def cargar_train(ruta: Path = RUTA_TRAIN) -> pd.DataFrame:
+    """El entrenamiento (sin el test ni la banda). Desde la Fase 2, todo el trabajo usa esto."""
+    if not ruta.exists():
+        raise FileNotFoundError("Falta cohorte_a_train.parquet: primero se sella el test (§9.1)")
+    return pd.read_parquet(ruta)
+
+
+def _tag_existe(tag: str) -> bool:
+    """Indica si el repositorio tiene el tag."""
+    r = subprocess.run(
+        ["git", "tag", "--list", tag], cwd=config.RAIZ, capture_output=True, text=True, check=False
+    )
+    return r.stdout.strip() == tag
+
+
+def hash_registrado(ruta: Path = config.RAIZ / "preregistro.md") -> str | None:
+    """El SHA-256 del modelo congelado que quedó escrito en `preregistro.md` §13, o None."""
+    m = re.search(
+        r"SHA-256 de `models/modelo_final\.joblib`:\*\*\s*`([0-9a-f]{64})`",
+        ruta.read_text(encoding="utf-8"),
+    )
+    return m.group(1) if m else None
+
+
+def cargar_test(
+    ruta: Path = RUTA_TEST,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+) -> pd.DataFrame:
+    """Abre el test sellado. Solo funciona con el modelo congelado (PLAN.md §1.4, regla 2).
+
+    Raises:
+        PermissionError: si no existe el tag `modelo-congelado`, si falta el modelo o si su
+            SHA-256 no coincide con el de `preregistro.md` §13.
+    """
+    if not _tag_existe(TAG_MODELO):
+        raise PermissionError(f"El test sigue sellado: falta el tag `{TAG_MODELO}`")
+    registrado = hash_registrado(ruta_preregistro)
+    if registrado is None or not ruta_modelo.exists():
+        raise PermissionError(
+            "El test sigue sellado: falta el modelo o su SHA-256 en el preregistro"
+        )
+    if hashlib.sha256(ruta_modelo.read_bytes()).hexdigest() != registrado:
+        raise PermissionError("El test sigue sellado: el modelo no es el que quedó congelado")
+    return pd.read_parquet(ruta)
+
+
+class GroupKFoldConBanda:
+    """Validación cruzada por bloques que quita del entrenamiento lo que está cerca de la validación.
+
+    En cada fold se quitan del entrenamiento las cafeterías a menos de `banda_m` de alguna de
+    validación. Si eso deja menos de `MIN_FRACCION_FOLD` del entrenamiento del fold, en ese fold la
+    banda baja a `BANDA_RESPALDO_M` (§11.1). Los folds se fijan con la `SEMILLA`, así que son los
+    mismos para todos los modelos. Es compatible con `cv=` de scikit-learn.
+
+    Attributes:
+        tamanos_: después de `split`, una fila por fold con sus tamaños y el radio usado.
+    """
+
+    def __init__(
+        self, lat, lon, n_splits: int = 5, banda_m: float = BANDA_M, semilla: int = config.SEMILLA
+    ):
+        """Guarda las coordenadas del entrenamiento (en el mismo orden que X) y los parámetros."""
+        self.lat, self.lon = np.asarray(lat, dtype=float), np.asarray(lon, dtype=float)
+        self.n_splits, self.banda_m, self.semilla = n_splits, banda_m, semilla
+        self.tamanos_: list[dict] = []
+
+    def get_n_splits(self, X=None, y=None, groups=None) -> int:  # noqa: N803 (firma de scikit-learn)
+        """Número de folds."""
+        return self.n_splits
+
+    def split(self, X, y=None, groups=None):  # noqa: N803 (firma de scikit-learn)
+        """Genera (índices de entrenamiento, índices de validación) para cada fold.
+
+        Args:
+            X: los datos, en el mismo orden que las coordenadas del constructor.
+            y: no se usa.
+            groups: el bloque de cada fila (obligatorio).
+        """
+        if groups is None:
+            raise ValueError("GroupKFoldConBanda necesita groups (el bloque de cada cafetería)")
+        if len(X) != len(self.lat):
+            raise ValueError("X y las coordenadas no tienen el mismo número de filas")
+        gkf = GroupKFold(n_splits=self.n_splits, shuffle=True, random_state=self.semilla)
+        self.tamanos_ = []
+        for i, (tr, va) in enumerate(gkf.split(X, y, groups)):
+            for radio in (self.banda_m, BANDA_RESPALDO_M):
+                cerca = cerca_de(self.lat[tr], self.lon[tr], self.lat[va], self.lon[va], radio)
+                if (~cerca).mean() >= MIN_FRACCION_FOLD or radio == BANDA_RESPALDO_M:
+                    break
+            self.tamanos_.append(
+                {
+                    "fold": i,
+                    "n_validacion": len(va),
+                    "n_entrenamiento": int((~cerca).sum()),
+                    "n_banda": int(cerca.sum()),
+                    "radio_m": radio,
+                }
+            )
+            yield tr[~cerca], va

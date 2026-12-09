@@ -14,7 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
+| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View. Ya están los dos Excel (`just auditoria-excel`, en `data/processed/`): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (para empezar, Alfredo con la revisión 1) | La condición 1 del Gate 0 y, con ella, sellar el test y todas las fases que usan la etiqueta | `PLAN.md` §7.4 | 🟡 Lista para empezar |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)
@@ -30,7 +30,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0 | IA | La Fase 2: sellar el test con la etiqueta congelada | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
+| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | La Fase 2: sellar el test con la etiqueta congelada | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
 | 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
 
@@ -39,6 +39,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
+| 20 | **Puntos aproximados en el DENUE:** 25.9% de la cohorte A comparte el punto exacto con 3 o más negocios (muchos en mercados o plazas). En la Fase 2, reportarlo en la calidad de los datos (§9.3). En la Fase 3, evaluar `en_plaza_o_mercado` (del DENUE 11/2020, válida en t0) como variable candidata y si las variables por radio necesitan un ajuste | IA | — | Revisión de la hoja de auditoría (2026-12-09) | ⬜ |
+| 22 | Cohorte B, embudo preliminar [Nv2]: no necesita la auditoría (su etiqueta no se audita) | IA | El backtest B → A (D21) | `PLAN.md` §7.5 | ⬜ |
 
 ## Nivel 2 y 3 (no bloquean el núcleo)
 
@@ -52,6 +54,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | `particion.py` programado y probado, sin correrlo con datos (espera la etiqueta congelada) |
+| 2026-12-09 | Decisión del Gate 0 programada y ensayada con respuestas inventadas; hojas de auditoría con la dirección del INEGI, en Drive (las primeras, sin dirección, a la papelera) |
 | 2026-12-09 | Respaldo privado de `.env` (sal de la auditoría y clave del INEGI), guardado por Alfredo fuera del repositorio |
 | 2026-12-09 | P2 (integrantes y roles) se deja para después por decisión del equipo; sigue pendiente (#3) |
 | 2026-12-09 | PR #8 fusionado (00:04) y tag `fase-1`; la fecha de cierre del tablero se corrige al 2026-12-09 (la de la fusión) |

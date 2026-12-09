@@ -67,10 +67,10 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 
 ## Auditoría del enlace: cómo se reparte
 
-1. Quien tiene la sal (`CAFES_SAL` en su `.env`, hoy Alfredo) corre `just nb 02_enlace_etiqueta`. Así se genera `data/processed/auditoria_hoja.csv`, que **no se sube**: tiene 240 filas, una por revisión, con nombre, coordenadas, un enlace a Google Maps y las columnas de respuesta vacías. No trae etiquetas ni estrato: la auditoría es ciega.
-2. Esa hoja se comparte con el equipo como **hoja de cálculo privada** (Google Sheets o Excel en un Drive del equipo) y se reparte por bloques de filas. Las dos revisiones de un mismo caso las hacen **personas distintas**, sin ver la respuesta de la otra.
+1. Quien tiene la sal (`CAFES_SAL` en su `.env`, hoy Alfredo) corre `just nb 02_enlace_etiqueta` y luego `just auditoria-excel`. Así quedan en `data/processed/` dos Excel que **no se suben**: `auditoria_revision1.xlsx` (200 casos) y `auditoria_revision2.xlsx` (40). Cada uno trae una pestaña de instrucciones, listas desplegables y enlaces a Google Maps y Street View. No traen etiquetas ni estrato: la auditoría es ciega.
+2. Los archivos se comparten en privado (por ejemplo, en un Drive del equipo) y se reparten por bloques de filas. **El de la revisión 2 lo llena otra persona, sin ver el de la revisión 1.**
 3. Cada caso se revisa **a mano** (`PLAN.md` §7.4). Las notas no llevan datos personales.
-4. Al terminar, las columnas `id_cifrado`, `revision` y las de respuesta pasan a `data/manual/auditoria_respuestas.csv`, que sí se publica, y se corre el notebook otra vez para calcular las métricas.
+4. Al terminar, o por partes, `just auditoria-importar ruta/revision1.xlsx ruta/revision2.xlsx` pasa las respuestas a `data/manual/auditoria_respuestas.csv`, que sí se publica. Solo llena las vacías y nunca borra una ya capturada. Después se corre el notebook `02` para calcular las métricas.
 
 Los compañeros **no necesitan la sal ni el repositorio** para auditar: solo la hoja compartida. La sal solo hace falta para regenerar la hoja o para unir los resultados con la cohorte.
 

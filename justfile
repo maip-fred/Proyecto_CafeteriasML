@@ -20,6 +20,14 @@ datos *args:
 inpc:
     uv run python -m cafes.inpc
 
+# Arma los dos Excel de la auditoría (uno por revisión) en data/processed/, desde la hoja del notebook 02
+auditoria-excel:
+    uv run python -m cafes.hoja_auditoria excel
+
+# Pasa las respuestas de los Excel llenados a data/manual/auditoria_respuestas.csv (sin borrar las capturadas)
+auditoria-importar *archivos:
+    uv run python -m cafes.hoja_auditoria importar {{archivos}}
+
 # Revisa que cada archivo de data/raw coincida con su SHA-256 del manifest
 verificar:
     uv run python -m cafes.descarga --verificar
@@ -46,9 +54,9 @@ formato:
     uv run ruff format .
     uv run ruff check --fix .
 
-# Ejecuta un notebook en su lugar (ej.: just nb 00_datos)
+# Ejecuta un notebook en su lugar (ej.: just nb 00_datos), sin guardar marcas de hora, para que dos corridas den el mismo archivo
 nb nombre:
-    uv run jupyter nbconvert --to notebook --execute --inplace notebooks/{{nombre}}.ipynb
+    uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.record_timing=False notebooks/{{nombre}}.ipynb
 
 # Ejecuta todos los notebooks en el orden en que dependen unos de otros (README, "Reproducir todo")
 notebooks:

@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.12: Fase 1 cerrada; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0 y Gate 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.15: decisión del Gate 0 y sellado del test programados; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0 y Gate 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -424,6 +424,7 @@ __pycache__/
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
 | `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `escribir_o_verificar()` |
+| `hoja_auditoria.py` | Excel de la auditoría, uno por revisión, con instrucciones, listas y enlaces; importación de respuestas sin borrar las capturadas | `exportar()`, `leer_excel()`, `combinar()` |
 | `geo.py` | Haversine, `BallTree`, conteos por anillo, H3, proyección EPSG:6372 | `conteos_anillos()`, `mas_cercano()`, `malla_h3()` |
 | `censo.py` | Variables del Censo por AGEB con interpolación por área (§10.2) | `variables_censo(puntos, anio)` |
 | `movilidad.py` | Estaciones abiertas en t0, distancias, afluencia | `estaciones_abiertas(fecha)`, `variables_movilidad()` |
@@ -471,7 +472,9 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_nombres.py` | La normalización quita acentos y sufijos societarios; los nombres genéricos no cuentan como cadena |
 | `test_enlace.py` | Un `id` que reaparece sobrevive; un cambio de `id` con el mismo nombre a r\* o menos sobrevive; una mudanza a más de r\* cuenta como cierre |
 | `test_auditoria.py` | Precision y recall ponderados contra un ejemplo hecho a mano con dos estratos; sin la sal no se inventa una; un archivo de auditoría publicado nunca se sobrescribe |
-| `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados |
+| `test_hoja_auditoria.py` | Un Excel por revisión, con listas y enlaces; las respuestas se importan sin borrar nunca una ya capturada; una categoría fuera de la lista es error |
+| `test_gate0.py` | Desacuerdos y resoluciones; la regla de posible reemplazo sigue a la mitad que decide, y en empate es "cierre"; la etiqueta principal y su empate de F1; con una auditoría de juguete sin errores, la condición 1 se cumple |
+| `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados; las distancias se comprueban por fuerza bruta, par por par |
 | `test_censo.py` | Un círculo completamente dentro de una AGEB da exactamente las variables de esa AGEB; los porcentajes se ponderan por su denominador |
 | `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 |
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento |
@@ -511,6 +514,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just interim` | Armoniza el DENUE, el Censo y las estaciones a parquet |
 | `just verificar` | Revisa los SHA-256 de `data/raw` contra el manifest |
 | `just inpc` | Baja el INPC de la API del INEGI (necesita `INEGI_TOKEN` en `.env`) y escribe o comprueba `data/manual/inpc_mensual.csv`. Para replicar no hace falta: el CSV está en el repositorio |
+| `just auditoria-excel` / `just auditoria-importar <archivos>` | Arman los dos Excel de la auditoría (§7.4) y pasan sus respuestas a `data/manual/auditoria_respuestas.csv` |
 | `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
 | `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
 | `just nb <nombre>` | Ejecuta un notebook en su lugar (`jupyter nbconvert --execute --inplace`) |
@@ -705,6 +709,11 @@ Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025
 - [ ] **Paso 5, posible reemplazo.** Son los enlaces por `id` con similitud < 50 **y** distinta razón social, haya o no cambio de clase.
     - La regla para tratarlos (¿cierre o supervivencia?) se decide con la mitad de la auditoría (§7.4).
     - Los que no se auditan se etiquetan **con la regla**, no con la auditoría.
+    - *Fijado el 2026-12-09, antes de ver respuestas* (`auditoria.regla_reemplazo`):
+        - Los posibles reemplazos de la muestra son los casos en que `y_enlace_rs` e `y_enlace_rc` difieren: 18 de los 20 del estrato E2a.
+        - Si en la mitad que decide, sin los no verificables, sobrevivió más de la mitad, la regla es "supervivencia" (`y_enlace_rs`); si sobrevivió menos, "cierre" (`y_enlace_rc`).
+        - **En empate, "cierre"**: un enlace por `id` con otro nombre y otra razón social se lee por omisión como otro negocio, y la auditoría tiene que mostrar que la mayoría sobrevivió para cambiarlo.
+        - La regla se aplica a **toda** la cohorte, auditados incluidos, para que la etiqueta se genere igual en todos los casos. La otra mitad solo mide su acierto.
 - [x] **Tres etiquetas** en `cohorte_a_completa.parquet` (`y_enlace` en sus dos variantes, `_rs` y `_rc`, hasta decidir la regla):
     - **`y_id`**: el `id` está en 05/2025 a r\* o menos.
     - **`y_enlace`**: `y_id` más el rescate, con los posibles reemplazos tratados según la regla.
@@ -730,32 +739,35 @@ Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025
 
 **Procedimiento por caso.** Es manual, sin automatizar ni hacer scraping de Google, para respetar sus términos de uso:
 
-1. Abrir las coordenadas en Google Maps y Street View.
-2. Con "Ver más fechas", tomar la imagen más cercana a 2019 y la más cercana a 2024–2025.
-3. Buscar el nombre del negocio.
-4. Anotar el caso en `data/manual/auditoria_enlace.csv`:
+1. `just auditoria-excel` arma **dos Excel**, uno por revisión, en `data/processed/` (no se suben): `auditoria_revision1.xlsx` (200 casos) y `auditoria_revision2.xlsx` (los 40 de doble revisión). Cada uno trae una pestaña de instrucciones, listas desplegables y enlaces para abrir cada punto en Google Maps y en Street View. Cada caso trae el nombre, el punto y la **dirección** que registró el INEGI en el DENUE 11/2020, y si está dentro de un mercado o plaza: el punto puede estar corrido, y la dirección ayuda a encontrar el local. La segunda revisión de un caso la hace **otra persona, sin ver el archivo de la primera**.
+2. Abrir el punto en Street View y revisar alrededor (las coordenadas pueden estar corridas decenas de metros).
+3. Con "Ver más fechas", tomar la imagen más cercana a 2019 y la más cercana a 2024–2025.
+4. Buscar el nombre del negocio y anotar el caso en el Excel. **La hoja no muestra ni estrato ni etiquetas**: la auditoría es ciega.
+5. `just auditoria-importar <archivos>` pasa las respuestas a `data/manual/auditoria_respuestas.csv` (se publica). Solo llena las vacías, nunca borra una respuesta ya capturada, y rechaza categorías que no sean de las listas. Se puede importar por partes.
+
+**Columnas de respuesta** (`auditoria.COLUMNAS_RESPUESTA`). Se unen con las etiquetas de `data/manual/auditoria_enlace.csv` por `id_cifrado`:
 
 | Columna | Contenido |
 |---|---|
-| `id_cifrado` | SHA-256 del `id` con una sal guardada en `.env`; así el archivo publicado no se enlaza con el DENUE |
-| `estrato` | E1 a E4 |
-| `etiqueta_asignada` | Las tres etiquetas |
+| `id_cifrado` | SHA-256 del `id` con la sal de `.env`, recortado a 16 caracteres. El archivo publicado no se enlaza con el DENUE mientras la sal sea privada (D20) |
+| `revision` | 1 o 2 |
 | `revisor` | Quién lo revisó |
 | `fecha_revision` | Cuándo |
 | `anio_imagen_inicial` | Año de la imagen cercana a 2019 |
 | `anio_imagen_final` | Año de la imagen cercana a 2024–2025 |
 | `estado_real` | `opera_mismo_negocio`, `cambio_nombre_mismo_negocio`, `cerro_local_vacio`, `otro_negocio_en_el_local`, `se_mudo` o `no_verificable` |
-| `cafeteria_en_sitio_final` | Sí, no o no verificable (sirve para validar `y_sitio`) |
-| `confianza` | Alta, media o baja |
+| `cafeteria_en_sitio_final` | `si`, `no` o `no_verificable` (sirve para validar `y_sitio`) |
+| `confianza` | `alta`, `media` o `baja` |
 | `nota` | Sin datos personales |
 
-Las métricas se pueden recalcular **solo con este archivo**, sin el `id` original.
+Las métricas se pueden recalcular **solo con los dos archivos publicados** (`auditoria_enlace.csv` y `auditoria_respuestas.csv`), sin el `id` original y sin la sal.
 
 **Cálculo:**
 
 - [ ] **Concordancia.** 40 casos, repartidos en proporción a los estratos, los revisan dos personas por separado.
     - Se calcula el **kappa de Cohen** sobre sobrevivió/cerró; las 6 categorías se reportan como dato secundario.
     - La meta es 0.7 o más. Los desacuerdos los resuelve una tercera persona.
+    - *Precisión del 2026-12-09:* hay desacuerdo cuando las dos revisiones no coinciden en sobrevivió/cerró. Que una diga `no_verificable` y la otra no también cuenta. La resolución va en `data/manual/auditoria_resoluciones.csv` (mismas columnas, `revision` = 3). Las métricas usan la revisión 1 o, si hubo desacuerdo, la resolución, y no se calculan mientras falte alguna (`auditoria.casos_resueltos`).
 - [ ] **Precision y recall** de "cerró" y de "sobrevivió", para cada etiqueta.
     - Cada estrato se pondera por su tamaño en la población.
     - Intervalos por **bootstrap estratificado** con 2,000 réplicas.
@@ -918,6 +930,8 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
 **Responsable sugerido:** R1, con R2 en las variables. **Esfuerzo:** unos 2.5 días-persona.
 
 ### 9.1 Sellar el test (primera tarea de la fase)
+
+*Código listo el 2026-12-09, antes de la auditoría (`particion.py` y `tests/test_particion.py`): bloques, elección del test con sus semillas, banda, `sellar()`, `cargar_train()`, `cargar_test()` con sus candados y `GroupKFoldConBanda`. **No se ha corrido con datos reales**: la elección del test usa la etiqueta, y se corre una sola vez, con la etiqueta congelada en el Gate 0. Si `bloques.csv` ya existe, `sellar()` usa esos bloques sin volver a ajustar nada.*
 
 - [ ] **Bloques.** `crear_bloques()` ajusta un K-Means con **K = 60** sobre las coordenadas de toda la cohorte A, en EPSG:6372 y con la `SEMILLA`.
     - Los centroides se guardan en `data/manual/bloques.csv`, que sí se sube, para que el test sea el mismo en cualquier máquina.
@@ -1662,6 +1676,10 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.15: `particion.py` programado y probado (8 pruebas, con distancias comprobadas par por par), sin correrlo con datos: la elección del test espera la etiqueta congelada. `preregistro.md` §13 tiene la línea del SHA-256 que lee `cargar_test()`. `GroupKFold` usa `shuffle=True` con la `SEMILLA` | Preparación de la Fase 2 |
+| 2026-12-09 | v1.14: **la decisión del Gate 0 queda programada antes de ver respuestas** (`auditoria.decidir_gate0`): kappa, desacuerdos y resoluciones, regla de posible reemplazo (en empate, "cierre"), métricas, etiqueta principal y condición 1. Ensayada con respuestas inventadas sobre la muestra real: corre en unos 20 s. Hallazgo de calidad: 866 de las 3,345 cafeterías de la cohorte A (25.9%) comparten el punto exacto con 3 o más negocios del DENUE (puntos aproximados, muchos en mercados o plazas); se revisa en la Fase 2 | Preparación del Gate 0 |
+| 2026-12-09 | v1.13 (cont.): la hoja de auditoría agrega la dirección del DENUE 11/2020 y la marca de mercado o plaza (`denue.direcciones()`); 55 de los 200 puntos comparten coordenadas exactas con 3 o más negocios, señal de un punto aproximado. Se corrige el notebook `02`, que con la sal llamaba a `auditoria.escribir_o_verificar` (movida a `archivos` en la Fase 1), y `just nb` deja de guardar marcas de hora | Revisión de la hoja antes de auditar |
+| 2026-12-09 | v1.13: auditoría lista para hacerse. `hoja_auditoria.py` y las recetas `auditoria-excel` y `auditoria-importar`: un Excel por revisión, porque en la hoja anterior la segunda revisión de un caso quedaba junto a la primera y no habría sido independiente. Se corrige la tabla de columnas de la §7.4, que todavía ponía estrato y etiquetas en el archivo de respuestas (contra la auditoría ciega) | Preparación de la auditoría |
 | 2026-12-08 | v1.12: **Fase 1 cerrada.** INPC de la API del INEGI (serie 910392; módulo `inpc.py`, receta `just inpc`), comprobado contra los boletines 7/25 y 004/19; el notebook `01` queda en pesos de 2024 (deflactor 1.3504). Nuevo módulo `archivos.py` (`escribir_o_verificar`, que ahora usan la auditoría y el INPC) y `config.variable_entorno()` | Cierre de la Fase 1 |
 | 2026-12-08 | v1.11: revisión de coherencia de todo el repositorio. La propuesta pasa a v2.3 (criterios y `just reproducir`), como pide la regla del encabezado del plan. Se cambian las menciones a `just todo` por `just reproducir`, se corrige `CAFES_NIVEL` (1, 2 o 3), y se aclara dónde se anotan las decisiones de la IA (§1.4.5). Se actualizan las tablas de módulos y pruebas, el checklist de la §16 y los avances que citaban ramas y PR cerrados. La sal se describe igual en todos los archivos (D20) | Pedido del equipo: que todo sea coherente con el plan |
 | 2026-12-08 | v1.10: criterios. D18 cambia: N2 se mide con los escenarios desfavorables de la tasa y el horizonte (la versión con la malla era imposible de cumplir) y la malla queda descriptiva. D19 confirmada. D21 (antes P6): T0, N1 unilateral, CV espacial anidada (§11.1) y tabla de lectura; el backtest B → A es la primera prioridad de Nv2. Simulación de poder en `finanzas.simular_poder` y en el notebook `01` §7.1 | Revisión de D18 y D19, y decisión de P6 por el equipo |

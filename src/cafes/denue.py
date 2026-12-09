@@ -309,6 +309,75 @@ def ruta_zip(edicion: str) -> Path:
     return zips[0]
 
 
+def _limpio(v: str) -> str:
+    """Texto de un campo de dirección, vacío si el INEGI lo dejó en blanco, en 0 o como "SN"."""
+    v = str(v).strip()
+    return "" if v.upper() in ("", "0", "SN", "S/N", "NINGUNO") else v
+
+
+def armar_direccion(fila: pd.Series) -> str:
+    """Dirección legible a partir de las columnas del DENUE (una fila del CSV en minúsculas).
+
+    Ejemplo: "CALLE MORELOS 12 A, int. 3, COLONIA CENTRO, C.P. 06000, Cuauhtémoc". Si el negocio
+    está en un centro comercial, mercado o plaza, se agrega al final con su número de local.
+    """
+    calle = " ".join(
+        x for x in (_limpio(fila.get("tipo_vial", "")), _limpio(fila.get("nom_vial", ""))) if x
+    )
+    numero = _limpio(fila.get("numero_ext", "")) + _limpio(fila.get("letra_ext", ""))
+    partes = [" ".join(x for x in (calle, numero or "s/n") if x)]
+    interior = _limpio(fila.get("numero_int", "")) + _limpio(fila.get("letra_int", ""))
+    if interior:
+        partes.append(f"int. {interior}")
+    asentamiento = " ".join(
+        x for x in (_limpio(fila.get("tipo_asent", "")), _limpio(fila.get("nomb_asent", ""))) if x
+    )
+    if asentamiento:
+        partes.append(asentamiento)
+    if _limpio(fila.get("cod_postal", "")):
+        partes.append(f"C.P. {_limpio(fila['cod_postal'])}")
+    if _limpio(fila.get("municipio", "")):
+        partes.append(_limpio(fila["municipio"]))
+    centro = " ".join(
+        x for x in (_limpio(fila.get("tipocencom", "")), _limpio(fila.get("nom_cencom", ""))) if x
+    )
+    if centro:
+        local = _limpio(fila.get("num_local", ""))
+        partes.append(f"en {centro}" + (f", local {local}" if local else ""))
+    return ", ".join(partes)
+
+
+def direcciones(edicion: str, ids=None) -> pd.DataFrame:
+    """Dirección de cada negocio de una edición, como la registró el INEGI (no se guarda en disco).
+
+    Solo sirve para la hoja privada de la auditoría: ayuda a encontrar el local cuando las
+    coordenadas están corridas. Las ediciones 2010 y 2015 tienen otro esquema y no se usan aquí.
+
+    Args:
+        edicion: por ejemplo "2020_11".
+        ids: si se da, solo esos `id` (armar las 474 mil direcciones tarda más de un minuto).
+
+    Returns:
+        Columnas `id` (texto, como en `leer_edicion`), `direccion` y `en_plaza_o_mercado` (si el INEGI registró un
+        centro comercial, mercado o plaza).
+    """
+    ed = config.EDICIONES_DENUE[edicion]
+    df = leer_csv_zip(ruta_zip(edicion), ed.codificacion)
+    df.columns = [c.strip().lower() for c in df.columns]
+    df["id"] = df["id"].str.strip()
+    if ids is not None:
+        df = df[df["id"].isin({str(i).strip() for i in ids})]
+    return pd.DataFrame(
+        {
+            "id": df["id"],
+            "direccion": df.apply(armar_direccion, axis=1),
+            "en_plaza_o_mercado": df.get("nom_cencom", pd.Series("", index=df.index))
+            .map(_limpio)
+            .ne(""),
+        }
+    )
+
+
 def leer_edicion(edicion: str, con_pii: bool = False) -> pd.DataFrame:
     """Lee una edición del DENUE desde `data/raw/` y la devuelve armonizada.
 

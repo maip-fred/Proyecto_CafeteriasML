@@ -163,3 +163,31 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - en el catálogo de la API, la serie 910392 es mensual y tiene base 2018 = 100;
     - sus valores coinciden con los boletines del INEGI: diciembre de 2024 = 137.949, con 0.38% mensual y 4.21% anual; diciembre de 2018, con 0.70% mensual y 4.83% anual. Quedó como prueba con datos;
     - volver a bajarla da exactamente el mismo archivo.
+
+## 2026-12-09: preparación de la auditoría
+
+- **Qué pedimos:** todo lo necesario para hacer la auditoría.
+- **Qué hizo la IA:**
+    - Armó dos Excel, uno por revisión, con una pestaña de instrucciones, listas desplegables, validación de años y enlaces a Google Maps y Street View. Están en el módulo `hoja_auditoria.py` y las recetas `auditoria-excel` y `auditoria-importar`.
+    - El importador solo llena respuestas vacías y nunca borra las capturadas.
+- **Dónde se equivocó la IA:**
+    - En la hoja del Gate 0, la segunda revisión de cada caso quedaba en la fila de junto a la primera, así que quien revisaba la segunda veía la primera. Por eso ahora hay dos archivos.
+    - La tabla de columnas de la §7.4 del plan seguía poniendo el estrato y las etiquetas en el archivo de respuestas, contra la auditoría ciega. Ya se corrigió.
+    - Al cerrar la Fase 1 movió `escribir_o_verificar` de módulo y no actualizó el notebook `02`: con la sal, el notebook fallaba. Las pruebas no lo vieron porque el clon limpio corre sin la sal. Lo encontró al preparar el ensayo del Gate 0.
+    - La primera hoja no traía la dirección. Cuando Alfredo preguntó de dónde salían los datos, la IA comparó la hoja contra el DENUE original: nombres y coordenadas idénticos, pero 55 de los 200 puntos comparten coordenadas exactas con 3 o más negocios (puntos aproximados, muchos en mercados o plazas). Se agregaron la dirección del INEGI, con su enlace de búsqueda, y la marca de mercado o plaza.
+- **Cómo lo verificamos:** con pruebas automáticas que llenan un Excel como lo haría una persona, lo importan dos veces y comprueban que una respuesta ya capturada no se puede cambiar sin `--forzar`.
+
+## 2026-12-09: la decisión del Gate 0, programada antes de ver respuestas
+
+- **Qué pedimos:** avanzar en todo lo que no necesite la auditoría.
+- **Qué hizo la IA:**
+    - Programó todo el cálculo de la condición 1 del Gate 0 (`auditoria.decidir_gate0`): kappa, desacuerdos y resoluciones, regla de posible reemplazo, métricas, etiqueta principal y condición 1. Lo conectó al notebook `02`.
+    - Lo ensayó con 240 respuestas inventadas sobre la muestra real; ese ensayo no se guarda en el proyecto. Corre en unos 20 segundos.
+- **Qué fijó antes de ver respuestas, y por qué:**
+    - En empate, la regla de posible reemplazo es "cierre".
+    - La regla se aplica a toda la cohorte, auditados incluidos.
+    - Desacuerdo quiere decir que las revisiones no coinciden en sobrevivió/cerró; también cuenta que solo una diga no verificable.
+    - El plan no decía qué hacer en estos casos, y con unos 10 casos para decidir, el empate es posible.
+- **Qué encontró:** en el ensayo, una etiqueta que acierta 92% de las veces deja la condición 1 justo en el límite del 90%. El umbral es exigente para el tamaño de la muestra; la D17 ya lo anticipaba.
+- **Cómo lo verificamos:** con `tests/test_gate0.py`, auditorías de juguete en las que se sabe qué debe salir, incluidos los dos empates.
+- **2026-12-09, sellado del test:** la IA programó `particion.py` y sus pruebas, pero **no lo corrió con datos reales**. La elección de los bloques de test usa la etiqueta, y correrla con la provisional sería escoger el test dos veces. Se corre una sola vez, con la etiqueta congelada.

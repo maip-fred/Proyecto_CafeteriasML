@@ -135,9 +135,19 @@ def muestra_auditoria(etiquetas: pd.DataFrame, semilla: int = config.SEMILLA) ->
 
 
 def archivos_auditoria(
-    muestra: pd.DataFrame, cohorte: pd.DataFrame, la_sal: str
+    muestra: pd.DataFrame,
+    cohorte: pd.DataFrame,
+    la_sal: str,
+    direcciones: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Arma los tres archivos de la auditoría.
+
+    Args:
+        muestra: la de `muestra_auditoria`.
+        cohorte: la cohorte A completa (con nombre y coordenadas de 2020).
+        la_sal: la sal de `CAFES_SAL`.
+        direcciones: opcional, la de `denue.direcciones("2020_11")`. Solo va a la hoja privada:
+            ayuda a encontrar el local cuando las coordenadas están corridas.
 
     Returns:
         - `etiquetas_pub`: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas (se publica).
@@ -169,7 +179,17 @@ def archivos_auditoria(
             "lat_2020": c["lat"].round(6).to_numpy(),
             "lon_2020": c["lon"].round(6).to_numpy(),
         }
-    ).sort_values("orden")
+    )
+    if direcciones is not None:  # antes de ordenar: las columnas siguen el orden de `muestra`
+        d = direcciones.assign(id=direcciones["id"].astype(str)).drop_duplicates("id")
+        d = d.set_index("id").reindex(muestra["id"].astype(str).to_numpy())
+        if d["direccion"].isna().any():  # una unión fallida no debe dejar la hoja sin direcciones
+            raise ValueError(f"Faltan direcciones de {int(d['direccion'].isna().sum())} casos")
+        casos["direccion_2020"] = d["direccion"].to_numpy()
+        casos["en_plaza_o_mercado"] = (
+            d["en_plaza_o_mercado"].map({True: "si", False: "no"}).to_numpy()
+        )
+    casos = casos.sort_values("orden")
     filas = []
     for _, f in casos.iterrows():
         for rev in (1, 2) if f["doble_revision"] else (1,):
@@ -294,3 +314,181 @@ def mitades(casos: pd.DataFrame, semilla: int = config.SEMILLA) -> pd.Series:
         elegidos = rng.choice(g.index, size=len(g) // 2, replace=False)
         mitad.loc[elegidos] = "decidir"
     return mitad
+
+
+# --- Decisión del Gate 0 (PLAN.md §7.4 y §7.5), fijada antes de ver las respuestas -------------
+
+KAPPA_META = 0.7
+"""Concordancia mínima esperada entre las dos revisiones (kappa de Cohen sobre sobrevivió/cerró)."""
+
+UMBRAL_CONDICION_1 = 0.90
+"""Condición 1 (D17): las cuatro cifras de la etiqueta principal, en estimación puntual."""
+
+UMBRAL_LIMITACION = 0.85
+"""D17: si el límite inferior del IC de alguna cifra queda debajo, se declara como limitación."""
+
+EMPATE_F1 = 0.02
+"""Etiqueta principal: hay empate si |ΔF1| en "cerró" es menor que esto."""
+
+ORDEN_SIMPLICIDAD = ["y_id", "y_enlace", "y_sitio"]
+"""En empate gana la más simple, en este orden."""
+
+REGLA_EN_EMPATE = "cierre"
+"""Regla de "posible reemplazo" si en la mitad que decide sobrevive exactamente la mitad. Un enlace
+por `id` con otro nombre y otra razón social se lee por omisión como otro negocio; la auditoría
+tiene que mostrar que la mayoría sobrevivió para tratarlos como supervivencia."""
+
+
+def desacuerdos(respuestas: pd.DataFrame) -> pd.Index:
+    """`id_cifrado` de los casos dobles cuyas dos revisiones no coinciden en sobrevivió/cerró.
+
+    Que una diga `no_verificable` y la otra no también es desacuerdo.
+    """
+    r = respuestas.assign(v=respuestas["estado_real"].map(VERDAD))
+    r1 = r[r["revision"] == 1].set_index("id_cifrado")["v"]
+    r2 = r[r["revision"] == 2].set_index("id_cifrado")["v"]
+    comunes = r1.index.intersection(r2.index)
+    a, b = r1.loc[comunes], r2.loc[comunes]
+    distintos = ~((a == b) | (a.isna() & b.isna()))
+    return comunes[distintos.to_numpy()]
+
+
+def casos_resueltos(
+    respuestas: pd.DataFrame, resoluciones: pd.DataFrame | None = None
+) -> pd.DataFrame:
+    """Una respuesta por caso: la de la revisión 1, o la de la tercera persona si hubo desacuerdo.
+
+    Args:
+        respuestas: las 240 filas de `auditoria_respuestas.csv`, completas.
+        resoluciones: `data/manual/auditoria_resoluciones.csv` (mismas columnas, `revision` = 3),
+            con un caso por cada desacuerdo.
+
+    Raises:
+        ValueError: si falta la resolución de algún desacuerdo.
+    """
+    faltan = desacuerdos(respuestas)
+    if resoluciones is not None and len(resoluciones):
+        faltan = faltan.difference(pd.Index(resoluciones["id_cifrado"]))
+    if len(faltan):
+        raise ValueError(f"Faltan {len(faltan)} resoluciones de desacuerdos (tercera persona)")
+    casos = respuestas[respuestas["revision"] == 1].set_index("id_cifrado")
+    if resoluciones is not None and len(resoluciones):
+        res = resoluciones.set_index("id_cifrado")
+        casos.loc[res.index, res.columns.intersection(casos.columns)] = res[
+            res.columns.intersection(casos.columns)
+        ]
+    return casos.reset_index()
+
+
+def regla_reemplazo(casos: pd.DataFrame, semilla: int = config.SEMILLA) -> dict:
+    """Decide con una mitad de la auditoría cómo tratar los "posibles reemplazos" y la mide con la otra.
+
+    Los posibles reemplazos son los casos en que `y_enlace_rs` y `y_enlace_rc` difieren. Si en la
+    mitad que decide (sin los no verificables) sobrevivió más de la mitad, la regla es
+    "supervivencia" (`y_enlace_rs`); si sobrevivió menos, "cierre" (`y_enlace_rc`); en empate,
+    `REGLA_EN_EMPATE`.
+
+    Args:
+        casos: una fila por caso, con `estrato`, `estado_real`, `y_enlace_rs` e `y_enlace_rc`.
+        semilla: la de `mitades`.
+
+    Returns:
+        La regla, la variante elegida y los conteos de cada mitad, incluido el acierto de la regla
+        en la mitad que mide.
+    """
+    casos = casos.sort_values("id_cifrado").reset_index(drop=True)
+    mitad = mitades(casos, semilla)
+    v = casos["estado_real"].map(VERDAD)
+    pr = casos["y_enlace_rs"] != casos["y_enlace_rc"]
+    dec = pr & (mitad == "decidir") & v.notna()
+    med = pr & (mitad == "medir") & v.notna()
+    sobrevive = v[dec].mean() if dec.any() else np.nan
+    if np.isnan(sobrevive) or sobrevive == 0.5:
+        regla = REGLA_EN_EMPATE
+    else:
+        regla = "supervivencia" if sobrevive > 0.5 else "cierre"
+    variante = "y_enlace_rs" if regla == "supervivencia" else "y_enlace_rc"
+    return {
+        "regla": regla,
+        "variante": variante,
+        "n_decidir": int(dec.sum()),
+        "sobrevivio_decidir": float(sobrevive),
+        "n_medir": int(med.sum()),
+        "acierto_medir": float((casos.loc[med, variante] == v[med]).mean())
+        if med.any()
+        else np.nan,
+        "no_verificables": int((pr & v.isna()).sum()),
+    }
+
+
+def elegir_etiqueta(metricas: pd.DataFrame) -> str:
+    """Etiqueta principal: la de mayor F1 en "cerró"; en empate (< `EMPATE_F1`), la más simple.
+
+    Args:
+        metricas: la tabla de `metricas_auditoria` para `y_id`, `y_enlace` e `y_sitio`.
+    """
+    f1 = metricas[metricas["metrica"] == "f1_cerro"].set_index("etiqueta")["estimacion"]
+    f1 = f1.reindex(ORDEN_SIMPLICIDAD)
+    mejor = f1.max()
+    return next(e for e in ORDEN_SIMPLICIDAD if f1[e] > mejor - EMPATE_F1)
+
+
+def condicion_1(metricas: pd.DataFrame, etiqueta: str) -> pd.DataFrame:
+    """Las cuatro cifras de la condición 1 (D17) para la etiqueta principal, con su IC y sus cotas."""
+    cifras = ["precision_cerro", "recall_cerro", "precision_sobrevivio", "recall_sobrevivio"]
+    t = metricas[(metricas["etiqueta"] == etiqueta) & metricas["metrica"].isin(cifras)].copy()
+    t["cumple"] = t["estimacion"] >= UMBRAL_CONDICION_1
+    t["limitacion"] = t["ic_inf"] < UMBRAL_LIMITACION
+    return t.set_index("metrica").loc[cifras].reset_index()
+
+
+def validar_y_sitio(casos: pd.DataFrame) -> dict:
+    """Plan B: cuánto coincide `y_sitio` con lo que vio quien audita (`cafeteria_en_sitio_final`)."""
+    visto = casos["cafeteria_en_sitio_final"].map({"si": 1, "no": 0})
+    ok = visto.notna()
+    return {
+        "n": int(ok.sum()),
+        "coincide": float((casos.loc[ok, "y_sitio"] == visto[ok]).mean()) if ok.any() else np.nan,
+    }
+
+
+def decidir_gate0(
+    respuestas: pd.DataFrame,
+    etiquetas_pub: pd.DataFrame,
+    poblacion: pd.Series,
+    resoluciones: pd.DataFrame | None = None,
+    n_boot: int = 2000,
+) -> dict:
+    """Todo el cálculo de la condición 1 del Gate 0, en el orden de la §7.4.
+
+    1. Concordancia (kappa) de los 40 casos dobles.
+    2. Una respuesta por caso (la de la tercera persona en los desacuerdos).
+    3. Regla de "posible reemplazo" con una mitad, medida con la otra; con ella queda `y_enlace`.
+    4. Precision, recall y F1 de cada etiqueta, ponderados por estrato, con IC y cotas.
+    5. Etiqueta principal y las cuatro cifras de la condición 1.
+
+    Returns:
+        `kappa`, `regla`, `metricas`, `etiqueta`, `condicion_1`, `cumple` y `y_sitio`.
+    """
+    kappa = kappa_concordancia(respuestas)
+    casos = casos_resueltos(respuestas, resoluciones).merge(etiquetas_pub, on="id_cifrado")
+    regla = regla_reemplazo(casos)
+    casos["y_enlace"] = casos[regla["variante"]]
+    metricas = pd.concat(
+        [
+            metricas_auditoria(casos, y, poblacion, n_boot=n_boot)
+            for y in ["y_id", "y_enlace", "y_sitio", "y_enlace_rs", "y_enlace_rc"]
+        ],
+        ignore_index=True,
+    )
+    etiqueta = elegir_etiqueta(metricas[metricas["etiqueta"].isin(ORDEN_SIMPLICIDAD)])
+    c1 = condicion_1(metricas, etiqueta)
+    return {
+        "kappa": kappa,
+        "regla": regla,
+        "metricas": metricas,
+        "etiqueta": etiqueta,
+        "condicion_1": c1,
+        "cumple": bool(c1["cumple"].all()),
+        "y_sitio": validar_y_sitio(casos),
+    }
