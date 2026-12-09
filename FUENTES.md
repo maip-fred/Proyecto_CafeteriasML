@@ -57,6 +57,7 @@ Tipos:
 | Personal de una cafetería de 0 a 10 personas | 2.73 por unidad: 1.23 remunerados, 1.25 propietarios y familiares sin remuneración, 0.25 no dependientes | Propia | `inegi_ce2019` | `01_negocio.ipynb` §1 |
 | π, I y t\* por alcaldía | π de 0.30 a 3.66 veces el de la CDMX e I de 0.29 a 2.63 veces (10 alcaldías con el estrato 0–10 publicado); correlación de 0.90 entre log π y log I; t\* de 0.38 a 0.65 en 9 de las 10 | Propia | `inegi_ce2019` | `01_negocio.ipynb` §3.1; `negocio_alcaldias.csv` |
 | Supervivencia del primer año en los servicios | 0.64 (servicios privados no financieros, nacional) | Externa | `inegi_evn2015`, cuadro 1 | `01_negocio.ipynb` §5 (cota del truncamiento) |
+| Umbrales del criterio N2 | 0.598 (t\* con r = 15% real) y 0.697 (t\* con n = 3 años, expresado a 5 años) | Propia (`finanzas.umbrales_n2`) | `inegi_ce2019` y los rangos de D3 y D4 | `preregistro.md` §1; D18 |
 | Efecto mínimo detectable de N1 | 16.2 puntos con un test de 669 cafeterías (20% de A), 80% de poder y α = 0.05; poder de 0.41 para la meta de 10 puntos | Propia (fórmula binomial con p = 0.5) | — | `01_negocio.ipynb` §7; `preregistro.md` §2 |
 | Costo de abrir una cafetería | De $120,000 a $600,000 según el formato; con mesas, de $300,000 a $450,000 | Externa, comercial: solo como referencia | `viadas2026cafeteria` | `01_negocio.ipynb` §8 |
 | Costo de abrir una cafetería pequeña | De $400,000 a $800,000 | Externa, comercial: solo como referencia | `modelosplan2025cafeteria` | `01_negocio.ipynb` §8 |

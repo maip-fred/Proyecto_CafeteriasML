@@ -30,8 +30,16 @@ FRACCION_R_MAX = 0.30
 """R (lo que recupera quien cierra) va de 0 al 30% de I (PLAN.md §8.2)."""
 
 ESCALAS_MALLA = tuple(float(x) for x in np.geomspace(0.5, 2, 7))
-"""Multiplicadores de I y de G para la malla de 7 × 7 del criterio N2: de 0.5 a 2 veces la base,
-espaciados en escala logarítmica para que 0.5× y 2× queden a la misma distancia de la base."""
+"""Multiplicadores de I y de G para el mapa de calor descriptivo de la §12.3 (D18): de 0.5 a 2
+veces la base, espaciados en escala logarítmica para que 0.5× y 2× queden a la misma distancia de
+la base. Ya no es un criterio: ni con supervivencia de 100% en el top 10% se llega a 80% de la
+malla, porque supone que I y π se equivocan por separado y el censo muestra que se mueven juntos."""
+
+TASA_DESFAVORABLE = 0.15
+"""Extremo alto del rango de la tasa real (D4). Define el mínimo del criterio N2."""
+
+HORIZONTE_DESFAVORABLE = 3
+"""Extremo corto del rango del horizonte (D3). Define la meta del criterio N2."""
 
 SUPERVIVENCIA_PRIMER_ANIO = 0.64
 """Probabilidad de sobrevivir el primer año de vida en los servicios privados no financieros,
@@ -310,8 +318,27 @@ def sensibilidad(cifras: CifrasCE, base: Supuestos) -> pd.DataFrame:
     return out.sort_values("efecto", ascending=False, ignore_index=True)
 
 
+def umbrales_n2(base: Supuestos = PRELIMINARES_CE2019) -> dict[str, float]:
+    """Umbrales del criterio N2 (D18): t* en los escenarios desfavorables ya fijados en D3 y D4.
+
+    N2 pide que abrir en el top 10% siga conviniendo si la tasa o el horizonte resultan peores que
+    en la base: el mínimo es p̄_top 10 > t* con r = 15% real; la meta, p̄_top 10 > t* con n = 3
+    años, expresado como supervivencia a 5 años (`umbral_en_p5`) para compararlo con la etiqueta.
+
+    Returns:
+        `{"minimo": ..., "meta": ...}`.
+    """
+    return {
+        "minimo": umbral_en_p5(replace(base, tasa=TASA_DESFAVORABLE)),
+        "meta": umbral_en_p5(replace(base, horizonte=HORIZONTE_DESFAVORABLE)),
+    }
+
+
 def malla_ve(p, base: Supuestos, escalas: tuple[float, ...] = ESCALAS_MALLA) -> pd.DataFrame:
-    """VE con probabilidad p en la malla de escalas de I (filas) y de G (columnas), criterio N2."""
+    """VE con probabilidad p en la malla de escalas de I (filas) y de G (columnas).
+
+    Es el mapa de calor descriptivo de la §12.3 (D18), no un criterio de éxito.
+    """
     valores = [
         [ve(p, replace(base, inversion=base.inversion * ei, pi=base.pi * eg)) for eg in escalas]
         for ei in escalas

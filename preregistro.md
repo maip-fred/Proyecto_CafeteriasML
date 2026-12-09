@@ -13,7 +13,7 @@ Todos se miden en test, con IC al 95% por bootstrap de bloques, en los **puntos 
 | # | Criterio mínimo | Meta |
 |---|---|---|
 | N1 | ΔVE_10 > 0 con un IC que excluye el 0, en el escenario base | Cierre del top 10% ≤ 0.8 × el cierre del test |
-| N2 | VE_top 10 > 0 en al menos 80% de la malla de 7 × 7 valores de (I, G) | En toda la malla |
+| N2 | VE_top 10 > 0 con la tasa desfavorable (r = 15% real): p̄_top 10 > 0.598 | VE_top 10 > 0 también con el horizonte corto (n = 3 años): p̄_top 10 > 0.697 |
 | N3 | VE_top 10 del modelo > VE_top 10 de B1, de B2a y de B2b (estimación puntual) | IC de la diferencia con B1 que excluye el 0 |
 | T1 | Log-loss del modelo < log-loss de B0 | IC de la diferencia que excluye el 0 |
 | T2 | AUC del modelo mayor que el de B1, el de B2a **y** el de B2b, cada diferencia con un IC pareado por bloques que excluye el 0 | — |
@@ -27,7 +27,8 @@ Todos se miden en test, con IC al 95% por bootstrap de bloques, en los **puntos 
 - VE_top 10 = p̄_top 10·(G + V5 − R) − (I − R). VE_azar = p̄·(G + V5 − R) − (I − R).
 - Valor de la política con la opción de no abrir: max(VE_top 10, 0) − max(VE_azar, 0).
 - ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|, con 10 bins de igual ancho.
-- **Malla de N2 (D18):** I y G se multiplican, cada uno, por los 7 valores de `finanzas.ESCALAS_MALLA` = 0.500, 0.630, 0.794, 1.000, 1.260, 1.587 y 2.000 (de 0.5 a 2 en escala logarítmica). Son 49 combinaciones; N2 cuenta en cuántas VE_top 10 > 0.
+- **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC.
+- **Malla de (I, G):** solo descriptiva (mapa de calor de la §12.3 del plan), con los 7 valores de `finanzas.ESCALAS_MALLA` (0.5 a 2 en escala logarítmica).
 
 **Cómo se lee un resultado no concluyente:**
 

@@ -57,6 +57,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-08 | D19 confirmada; N2 rediseñado (D18): la versión con malla era imposible de cumplir; ahora usa los escenarios desfavorables de la tasa y el horizonte (rama `criterios`) |
+| 2026-12-08 | PR #5 (reproducibilidad) fusionado |
 | 2026-12-08 | Privacidad del correo activada en GitHub; `main` reescrito sin el Gmail (force push, mismo contenido); PR #2 y #3 cerrados y ramas `gate-0` y `fase-1` borradas |
 | 2026-12-08 | Reproducibilidad verificada en un clon limpio, sin `.env`: mismas tablas y misma cohorte. `just reproducir`; docstrings en todo el código (rama `reproducibilidad`) |
 | 2026-12-08 | PR #4: el Gate 0 y la Fase 1 entraron a `main` (antes de sus cierres) |

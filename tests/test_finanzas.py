@@ -96,6 +96,23 @@ def test_delta_ve_y_valor_de_la_politica():
     assert np.isclose(finanzas.valor_politica(0.9, p_azar, s), finanzas.ve(0.9, s))
 
 
+def test_umbrales_de_n2_salen_de_los_escenarios_desfavorables():
+    base = finanzas.PRELIMINARES_CE2019
+    u = finanzas.umbrales_n2(base)
+    # r = 15%: t* = I / (π · FA(15%, 5)); n = 3: t*_3 elevado a 5/3.
+    assert np.isclose(u["minimo"], base.inversion / (base.pi * finanzas.factor_anualidad(0.15, 5)))
+    t3 = base.inversion / (base.pi * finanzas.factor_anualidad(0.10, 3))
+    assert np.isclose(u["meta"], t3 ** (5 / 3))
+    assert finanzas.umbral(base) < u["minimo"] < u["meta"] < 1
+    assert round(u["minimo"], 3) == 0.598 and round(u["meta"], 3) == 0.697
+
+
+def test_ni_un_modelo_perfecto_cumplia_la_malla_como_criterio():
+    # Por esto la malla dejó de ser criterio (D18): con p̄_top 10 = 1 solo pasa 79.6%.
+    m = finanzas.malla_ve(1.0, finanzas.PRELIMINARES_CE2019)
+    assert np.isclose((m > 0).to_numpy().mean(), 39 / 49)
+
+
 def test_malla_simetrica_y_su_centro_es_el_escenario_base():
     assert len(finanzas.ESCALAS_MALLA) == 7
     assert np.isclose(finanzas.ESCALAS_MALLA[0] * finanzas.ESCALAS_MALLA[-1], 1)
