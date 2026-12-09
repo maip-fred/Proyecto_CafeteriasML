@@ -99,6 +99,7 @@ def escribir_manifest(filas: dict[str, dict[str, str]], ruta: Path = config.MANI
 
 
 def _relativa(ruta: Path) -> str:
+    """Ruta relativa a la raíz del proyecto, con `/`, para que el manifest sea igual en cualquier sistema."""
     try:
         return ruta.resolve().relative_to(config.RAIZ).as_posix()
     except ValueError:
@@ -106,6 +107,7 @@ def _relativa(ruta: Path) -> str:
 
 
 def _fila(fuente: config.Fuente, url: str, ruta: Path, fecha: str) -> dict[str, str]:
+    """Fila de `manifest.csv` para un archivo descargado: origen, tamaño, SHA-256, licencia y cita."""
     return {
         "fuente": fuente.clave,
         "edicion": fuente.edicion,

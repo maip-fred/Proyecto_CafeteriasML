@@ -47,6 +47,37 @@ just test         # corre las pruebas
 
 `just` sin argumentos muestra todas las recetas.
 
+## Reproducir todo
+
+Desde un clon limpio, un solo comando rehace todos los resultados:
+
+```bash
+just reproducir   # setup, datos, verificar, interim, test y notebooks, en ese orden
+```
+
+Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+
+**Por qué es reproducible:**
+
+- **Datos.** Se bajan de su fuente oficial. Cada archivo se compara con el SHA-256 de `data/manifest.csv`: si el INEGI cambiara un archivo, `just verificar` falla en lugar de dar otros números.
+- **Entorno.** Python 3.13 y todas las versiones están fijadas en `uv.lock`.
+- **Azar.** Todo usa la semilla `config.SEMILLA` (2026).
+- **Código.** La lógica vive en `src/cafes/`, documentada y con pruebas (`tests/`). Los notebooks solo la llaman y explican los resultados.
+- **Lo que se hizo a mano** está en `data/manual/` y sí se sube, con su fuente y fecha (`data/README.md`): la revisión de cadenas, las fechas de apertura de las estaciones, las respuestas de la auditoría en Street View y la serie del INPC.
+
+**Orden de los notebooks** (`just notebooks`). Van en el orden de sus dependencias, no en el de su número:
+
+| Notebook | Necesita | Produce |
+|---|---|---|
+| `02_enlace_etiqueta` | `data/raw` y `data/interim` | La cohorte A, sus etiquetas, la muestra de auditoría y `reports/tablas/gate0_*.csv` |
+| `01_negocio` | El CE 2019 y `gate0_embudo.csv` (solo el número de entrantes) | Los supuestos financieros y `reports/tablas/negocio_*.csv` |
+
+**La sal de la auditoría** (`CAFES_SAL`) **no hace falta para replicar.** Solo sirve para que la auditoría sea ciega.
+
+- Sin la sal, el notebook `02` usa los archivos de auditoría publicados en `data/manual/` y calcula las mismas métricas.
+- Con la sal, vuelve a generar la muestra y comprueba que coincida con la publicada; nunca la sobrescribe.
+- Al cerrar el Gate 0, la sal se publica (`PLAN.md` D20), para que cualquiera pueda rehacer también la muestra.
+
 **Notas por sistema:**
 
 - **macOS:** LightGBM y XGBoost necesitan `brew install libomp`.

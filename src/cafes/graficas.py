@@ -8,6 +8,7 @@ from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import pandas as pd
 
 from cafes import config
 
@@ -57,3 +58,20 @@ def guardar(fig: plt.Figure, nombre: str) -> Path:
     ruta = config.FIGURAS / f"{nombre}.png"
     fig.savefig(ruta)
     return ruta
+
+
+def tabla(df: pd.DataFrame, formatos: dict[str, str], indice: str | None = None) -> pd.DataFrame:
+    """Copia de `df` para mostrar en un notebook, con las columnas de `formatos` como texto.
+
+    Se usa en lugar del `Styler` de pandas, cuya salida cambia en cada corrida (le pone un id al
+    azar a la tabla): así, volver a ejecutar un notebook no cambia sus salidas.
+
+    Args:
+        df: la tabla original, que no se modifica.
+        formatos: columna → formato de `str.format`, por ejemplo `"${:,.0f}"` o `"{:.3f}"`.
+        indice: columna que se usa como índice al mostrarla (por omisión, el índice de `df`).
+    """
+    out = df.copy()
+    for col, fmt in formatos.items():
+        out[col] = out[col].map(lambda v, fmt=fmt: "" if pd.isna(v) else fmt.format(v))
+    return out.set_index(indice) if indice else out

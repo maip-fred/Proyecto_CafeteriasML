@@ -1,3 +1,10 @@
+"""Pruebas del modelo financiero (PLAN.md §5.4, `test_finanzas.py`).
+
+Fórmulas de t*, VE, FA y ΔVE; cifras por unidad contra un censo de juguete calculado a mano;
+el deflactor no cambia t*; la malla de N2; el efecto mínimo detectable contra un cálculo a mano.
+La última prueba usa el CE 2019 de `data/raw` si existe.
+"""
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -23,7 +30,7 @@ def test_cifras_preliminares():
 
 
 def _ce_de_juguete() -> pd.DataFrame:
-    # Dos unidades; montos en millones de pesos, como en el censo.
+    """Una fila del censo con dos unidades; montos en millones de pesos, como en el original."""
     return pd.DataFrame(
         {
             "municipio": ["total"],

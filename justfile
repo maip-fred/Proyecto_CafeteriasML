@@ -46,6 +46,20 @@ formato:
 nb nombre:
     uv run jupyter nbconvert --to notebook --execute --inplace notebooks/{{nombre}}.ipynb
 
+# Ejecuta todos los notebooks en el orden en que dependen unos de otros (README, "Reproducir todo")
+notebooks:
+    just nb 02_enlace_etiqueta
+    just nb 01_negocio
+
+# Reproduce todo desde un clon limpio: entorno, datos verificados, pruebas y notebooks
+reproducir:
+    just setup
+    just datos
+    just verificar
+    just interim
+    just test
+    just notebooks
+
 # Regenera el PDF de la propuesta con sus citas
 propuesta:
     uv run python propuesta/generar_pdf.py

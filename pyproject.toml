@@ -61,5 +61,5 @@ ignore = ["E501"]  # el largo de línea lo maneja `ruff format`
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D"]
+"tests/*" = ["D103"]  # cada prueba se documenta con su nombre; módulos y ayudantes, con docstring
 "notebooks/*" = ["D"]

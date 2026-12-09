@@ -1,3 +1,9 @@
+"""Pruebas de nombres y cadenas (PLAN.md §5.4, `test_nombres.py`).
+
+La normalización quita acentos, puntuación y sufijos societarios; los nombres genéricos no cuentan
+como cadena; la revisión manual manda sobre las reglas automáticas.
+"""
+
 import pandas as pd
 
 from cafes import nombres
