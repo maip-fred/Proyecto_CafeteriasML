@@ -50,9 +50,10 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 
 | Archivo | Qué tiene | Estado |
 |---|---|---|
-| `aperturas_estaciones.csv` | Aperturas, cierres y reaperturas posteriores a 2014, con su fuente | Para el t0 de A ya no hace falta: el archivo oficial de SEMOVI trae el `AÑO` de cada estación. Se usará en el despliegue (Fase 6) para los cierres temporales de la Línea 12 y de la Línea 1 |
+| `aperturas_estaciones.csv` | Borrador de la Fase 0: aperturas, cierres y reaperturas por tramo, con su fuente | **Reemplazado; el código ya no lo usa.** Las aperturas salen del `AÑO` del archivo de SEMOVI y de `estaciones_sin_anio.csv`; los cierres, de `cierres_temporales.csv`. Se conserva por sus fuentes |
+| `cierres_temporales.csv` | Estaciones cerradas temporalmente: sistema, línea, nombre, `cerrada_desde`, `reabierta`, fuente y nota. Hoy, el tramo poniente de la Línea 1 (Juanacatlán, Tacubaya y Observatorio), del 2023-11-09 al 2025-11-16 | Lo usa `movilidad.abiertas_en()` en el despliegue (t0 = 2025-05-31). En Tacubaya solo cierra el andén de la Línea 1 |
 | `estaciones_sin_anio.csv` | Las 20 estaciones de Metrobús cuyo `AÑO` viene vacío en el archivo de SEMOVI: desde cuándo existen, si estaban abiertas en el t0 de A y su fuente | Llenado el 2026-12-09 con fuentes verificadas (`referencias.bib`). 13 abiertas en t0 (La Merced, por inferencia), 4 de la ruta sur de 2022 y 2 sin verificar, que no se cuentan |
-| `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Primera versión, con los ejemplos de `PLAN.md` §4.2 |
+| `nombres_genericos.csv` | Nombres que no son marca ("jugos y licuados") y no deben contar como cadena | Los ejemplos de `PLAN.md` §4.2, más cinco que aparecieron como cadena en 05/2025 (2026-12-09, `04_variables` §13.1). No cambian la marca de 11/2020 ni la cohorte sellada |
 | `cadenas_revisadas.csv` | Marca, si es cadena y por qué | Llenado el 2026-12-08: 13 marcas dudosas de `reports/tablas/gate0_cadenas.csv`, ninguna es cadena (decisión delegada a la IA, `PLAN.md` §7) |
 | `inpc_mensual.csv` | INPC mensual, índice general (base 2a quincena de julio de 2018 = 100): `periodo` (AAAA-MM) e `indice`, de 2018-01 a 2024-12 | Bajado el 2026-12-08 de la API del INEGI, serie 910392, con `just inpc`. Necesita `INEGI_TOKEN` en `.env` (la clave gratuita se pide en <https://www.inegi.org.mx/app/desarrolladores/generatoken/Usuarios/token_Verify>). Coincide con los boletines de diciembre de 2018 y de 2024 (`tests/test_inpc.py`). Para replicar no hace falta la clave |
 | `auditoria_enlace.csv` | La muestra de 200 casos: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas. La genera el notebook `02` | **No se abre hasta terminar la auditoría**, porque es ciega |
@@ -70,6 +71,7 @@ Se rehacen con `just notebooks` (README, "Reproducir todo"):
 | `cohorte_a_train.parquet` y `test_sellado.parquet` | `just sellar` (D22) | el entrenamiento, con `particion.cargar_train()`; el test, solo con `cargar_test()` y el modelo congelado |
 | `X_a_train.parquet` | notebook `04` (`matriz.construir`) | la selección de variables y el modelado |
 | `X_a_test.parquet` | `just sellar-variables`, con la misma función, sin mostrarlo | solo `particion.cargar_x_test()`, con el modelo congelado (notebook `06`) |
+| `malla_r9.parquet` | notebook `04` §13 (`malla.construir`), con la información al 2025-05-31 | el mapa y la ficha de la Fase 6 |
 
 Lo que sí se sube son sus resúmenes sin datos: `reports/tablas/particion_resumen.json` (bloques, tamaños y SHA-256) y `reports/tablas/x_test_resumen.json` (filas, columnas y SHA-256 de la X del test). Si el SHA-256 cambia en un PR, cambió la X del test.
 

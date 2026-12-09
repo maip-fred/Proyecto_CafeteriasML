@@ -23,7 +23,9 @@ import pyogrio
 from cafes import config, denue, geo
 
 MANUALES = {
-    "aperturas_estaciones.csv": "Revisión del equipo con fuentes oficiales (STC Metro, Metrobús, SEMOVI)",
+    "aperturas_estaciones.csv": "Borrador de la Fase 0, reemplazado: el código ya no lo usa",
+    "estaciones_sin_anio.csv": "Estaciones sin AÑO en el archivo de SEMOVI, resueltas con fuentes",
+    "cierres_temporales.csv": "Cierres temporales de estaciones, con fuentes (despliegue)",
     "nombres_genericos.csv": "Lista del equipo: nombres que no son marca",
     "cadenas_revisadas.csv": "Revisión del equipo de las 13 marcas dudosas (Gate 0)",
     "inpc_mensual.csv": "API de indicadores del INEGI, serie 910392 (`just inpc`)",

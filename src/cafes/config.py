@@ -239,7 +239,7 @@ FUENTES: list[Fuente] = [
         LICENCIA_CDMX,
         "semovi_metro",
         "2026-09-01",
-        notas="No trae fecha de apertura: ver data/manual/aperturas_estaciones.csv",
+        notas="Trae el año de apertura (AÑO); las que no lo traen, en data/manual/estaciones_sin_anio.csv",
     ),
     Fuente(
         "metrobus_estaciones",
@@ -251,7 +251,7 @@ FUENTES: list[Fuente] = [
         LICENCIA_CDMX,
         "semovi_metrobus",
         "2026-09-01",
-        notas="No trae fecha de apertura: ver data/manual/aperturas_estaciones.csv",
+        notas="Trae el año de apertura (AÑO); las que no lo traen, en data/manual/estaciones_sin_anio.csv",
     ),
 ]
 """Todo lo que baja `just datos`. Pendientes sin descarga automática: INPC y CE 2024 (data/README.md)."""

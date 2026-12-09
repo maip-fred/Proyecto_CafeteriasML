@@ -67,13 +67,15 @@ Tipos:
 | Códigos de 05/2025 que no existen en 11/2020 | 40 códigos, 1,618 negocios (SCIAN 2023 parcial; 7225 sin cambios) | Propia | `inegi_denue_2020_11`, `inegi_denue_2025_05` | `03_eda_calidad` §1.1; `calidad_clases_7225.csv` |
 | `fecha_alta` censurada (2010-07) en 11/2020 | 42.9% de la edición | Propia | `inegi_denue_2020_11` | `03_eda_calidad` §4 |
 | Negocios de 11/2020 que entraron al directorio después de la fecha t0 de A (2019-12-31) | 6,816 (1.4% de los que están dentro de la CDMX); se quitan del universo de las variables | Propia | `inegi_denue_2020_11` | `04_variables` §1 |
-| r del enlace 2015 → 11/2020 | 110.2 m (p95 del desplazamiento de los pares confiables) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2 |
-| Cafeterías independientes fijas de 2015 que cerraron antes de 11/2020 | 44.1% de 6,186 (`y_id`) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2; `cierre_hist_500` |
+| r del enlace 2015 → 11/2020 | 110.1 m (p95 del desplazamiento de los pares confiables) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2 |
+| Cafeterías independientes fijas de 2015 que cerraron antes de 11/2020 | 44.1% de 6,197 (`y_id`) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2; `cierre_hist_500` |
 | AGEB urbanas del Censo 2020 sin polígono en el Marco 2020 (capa 09a) | 2 de 2,433 (7,108 personas, 0.08%) | Propia | `inegi_cpv2020_ageb`, `inegi_marco_geo_2020` | `censo.AGEB_SIN_POLIGONO` |
 | Estaciones abiertas en el t0 de A | 195 de Metro (todas, abiertas en 2012 o antes) y 259 filas de Metrobús; 388 estaciones físicas | Propia, con el `AÑO` de SEMOVI | `semovi_metro`, `semovi_metrobus` | `04_variables` §6 |
 | Inauguración de la Línea 4 del Metrobús, con el ramal al aeropuerto | 1 de abril de 2012 | Externa | `wikipedia_metrobus_l4` | `estaciones_sin_anio.csv` |
 | Estaciones renombradas de la Línea 4 | Puente de Alvarado → México Tenochtitlan (2021); Expo Reforma → Defensoría Pública (2021); Plaza San Juan → Mercados San Juan (2020) | Externa | `expansion2021tenochtitlan`, `quadratin2021defensoria`, `wikipedia_metrobus_l4` | `estaciones_sin_anio.csv` |
 | Inauguración de la Línea 1 y de la Línea 5 del Metrobús | 19 de junio de 2005 (desde Indios Verdes); 5 de noviembre de 2013 (con Archivo General de la Nación) | Externa | `wikipedia_metrobus_l1`, `wikipedia_metrobus_l5` | `estaciones_sin_anio.csv` |
+| Cierre del tramo poniente de la Línea 1 del Metro (modernización) | Cerró el 9 de noviembre de 2023; el 23 de abril de 2025 Juanacatlán, Tacubaya y Observatorio «permanecen sin servicio»; el tramo Observatorio–Juanacatlán reabrió el 16 de noviembre de 2025 | Externa | `wikipedia_metro_l1`, `proceso2025l1`, `poresto2025l1` | `cierres_temporales.csv` |
+| Reapertura completa de la Línea 12 del Metro | 30 de enero de 2024 (Tezonco–Tláhuac, la última etapa); la ampliación a Observatorio seguía en construcción | Externa | `wikipedia_metro_l12` | `movilidad.py` (no hay cierre en 2025) |
 | Umbrales del criterio N2 | 0.598 (t\* con r = 15% real) y 0.697 (t\* con n = 3 años, expresado a 5 años) | Propia (`finanzas.umbrales_n2`) | `inegi_ce2019` y los rangos de D3 y D4 | `preregistro.md` §1; D18 |
 | Efecto mínimo detectable de N1 | 14.4 puntos con un test de 669 cafeterías (20% de A), 80% de poder y α = 0.05 unilateral (16.2 con la prueba bilateral anterior); poder de 0.53 para la meta de 10 puntos | Propia (fórmula binomial con p = 0.5) | — | `01_negocio.ipynb` §7; `preregistro.md` §2 |
 | Costo de abrir una cafetería | De $120,000 a $600,000 según el formato; con mesas, de $300,000 a $450,000 | Externa, comercial: solo como referencia | `viadas2026cafeteria` | `01_negocio.ipynb` §8 |
@@ -150,11 +152,15 @@ Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W.
 
 Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement*, *20*(1), 37–46. <https://doi.org/10.1177/001316446002000104>
 
-Colaboradores de Wikipedia. (s. f.-a). *Línea 1 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_1_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+Colaboradores de Wikipedia. (s. f.-a). *Línea 1 del Metro de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_1_del_Metro_de_la_Ciudad_de_M%C3%A9xico>
 
-Colaboradores de Wikipedia. (s. f.-b). *Línea 4 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_4_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+Colaboradores de Wikipedia. (s. f.-b). *Línea 1 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_1_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
 
-Colaboradores de Wikipedia. (s. f.-c). *Línea 5 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_5_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+Colaboradores de Wikipedia. (s. f.-c). *Línea 12 del Metro de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_12_del_Metro_de_la_Ciudad_de_M%C3%A9xico>
+
+Colaboradores de Wikipedia. (s. f.-d). *Línea 4 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_4_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
+
+Colaboradores de Wikipedia. (s. f.-e). *Línea 5 del Metrobús de la Ciudad de México*. Recuperado el 9 de diciembre de 2026, de <https://es.wikipedia.org/wiki/L%C3%ADnea_5_del_Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico>
 
 Damodaran, A. (2026, 5 de enero). *Country default spreads and risk premiums*. NYU Stern School of Business. <https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html>
 
@@ -246,6 +252,8 @@ James, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J. (2023). *An intr
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. <https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html>
 
+La Redacción. (2025). Sheinbaum y Brugada reabren cuatro estaciones de la Línea 1 del Metro. *Proceso*. <https://www.proceso.com.mx/nacional/2025/4/23/sheinbaum-brugada-reabren-cuatro-estaciones-de-la-linea-del-metro-349968.html>
+
 Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025). <https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf>
 
 Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N., & Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, *2*(1), 56–67. <https://doi.org/10.1038/s42256-019-0138-9>
@@ -300,6 +308,8 @@ Simpson, E. H. (1951). The interpretation of interaction in contingency tables. 
 
 Story, R. (2026). *folium* (Versión 1.0.0) \[Software\]. <https://pypi.org/project/folium/1.0.0/>
 
+Vega, E. (2025). Reabren en su totalidad la nueva Línea 1 del Metro en CDMX, tras más de tres años de remodelaciones. *Por Esto*. <https://www.poresto.com/mexico/sucesos/2025/11/16/reabren-en-su-totalidad-la-nueva-linea-1-del-metro-en-cdmx-tras-mas-de-tres-anos-de-remodelaciones.html>
+
 Viadas, V. (2026, 1 de agosto). *Cuánto cuesta abrir una cafetería en México en 2026: desglose real por escenario*. American Industrial Magazine, Editorial Viadas. <https://www.americanindustrialmagazine.com/blogs/negocios/cuanto-cuesta-abrir-una-cafeteria-en-mexico-2026-desglose>
 
 Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, *22*(158), 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
@@ -330,7 +340,7 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
 - [ ] **Fase 0:**
     - buscar fuentes oficiales (STC Metro, Metrobús, SEMOVI) para las fechas de las líneas, que hoy son de prensa;
     - la fecha de 2020 de la Línea 5;
-    - las estaciones de cada tramo (`data/manual/aperturas_estaciones.csv`);
+    - las estaciones de cada tramo: *resuelto el 2026-12-09 con el `AÑO` del archivo de SEMOVI, `estaciones_sin_anio.csv` y `cierres_temporales.csv`, con fuentes; `aperturas_estaciones.csv` queda como borrador*;
     - citar los Censos Económicos 2024 si alguien los exporta (opcional, D19). *El INPC ya se citó (`inegi_inpc`), el 2026-12-08.*
 - [x] Decidir la tasa base: 10% real (2026-12-08). Ya están actualizados D4, la §4.3, la §8.2, la prueba `FA(10%, 5)` de la §5.4 y la propuesta.
 - [x] **Fase 1:** boletín 087/15 del INEGI (supervivencia del primer año) y dos referencias comerciales del costo de abrir una cafetería, verificadas el 2026-12-08. Las comerciales solo se usan como comparación de cordura.
