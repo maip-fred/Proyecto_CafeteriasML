@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.21: variables casi repetidas, atípicos y `Pipeline`; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.22: código de la Fase 4 y de los pasos 2 y 3 de la selección, probado con etiquetas al azar; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -21,7 +21,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos y `Pipeline` listos; siguen la revisión de la tabla de fugas por otra persona, la ruta L1 y la permutación (esperan la etiqueta) y la malla H3 | 2026-12-09 | — | — | `fase-3`, `preregistro` |
-| 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
+| 4 | Modelado | Nv1 | 🟡 Código listo y probado con etiquetas al azar (baselines, M1–M4, Optuna, calibración, regla de selección, CV anidada); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | ⬜ Pendiente | — | — | — | `fase-7` |
@@ -434,12 +434,13 @@ __pycache__/
 | `variables.py` | Variables del DENUE; nada posterior a t0 | `preparar_universo(edicion, hasta)`, `hasta_t0()`, `marcar_cadenas_universo()`, `cierre_historico()`, `construir_variables(puntos, t0, anterior, anios)`, `diccionario()` |
 | `matriz.py` | La **misma** función arma la X completa (DENUE, Censo y movilidad) para el entrenamiento, el test, B y la malla; falla si X trae una columna fuera del diccionario | `contexto_a()`, `construir(puntos, ctx)`, `columnas()`, `verificar_columnas()` |
 | `fugas.py` | Auditoría de fugas (§10.3): la tabla por variable, las bajas posteriores a t0, el registro previo, las estaciones dudosas y la alarma de AUC de cada variable sola | `tabla()`, `universo_con_bajas()`, `registro_previo()`, `estaciones_alternativas()`, `comparar()`, `auc_univariada()`, `alarma()` |
-| `seleccion.py` | Selección de variables (§10.4): paso 1, pares con \|r\| de Spearman > 0.9, sin la etiqueta; los pasos 2 y 3 (L1 y permutación) se agregan después del Gate 0 | `pares_correlacionados()`, `quitar_correlacionadas()` |
+| `seleccion.py` | Selección de variables (§10.4): paso 1, pares con \|r\| de Spearman > 0.9, sin la etiqueta; pasos 2 y 3 (ruta L1 y permutación de un RF preliminar en los folds de validación) y la tabla final, que corren con la etiqueta congelada | `pares_correlacionados()`, `quitar_correlacionadas()`, `ruta_l1()`, `permutacion_rf()`, `tabla_final()` |
 | `pipeline.py` | Preprocesamiento dentro del `Pipeline` (§10.1 y §10.5): imputación, indicador de faltante, winsorizador, log(1 + x), escala y one-hot; el tipo sale de la unidad del diccionario | `preprocesador(variables, modelo)`, `tipos()`, `Winsorizador`, `atipicos()` |
 | `particion.py` | Bloques, sellado del test, `GroupKFold` con banda, candados, X del test sellada | `crear_bloques()`, `sellar()`, `cargar_train()`, `cargar_test()`, `sellar_variables()`, `cargar_x_test()`, `GroupKFoldConBanda` |
-| `baselines.py` | B0, B1 (y B1b), B2a y B2b | `b0()`, `b1()`, `b2a_ahp()`, `b2b_cadena()` |
-| `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
-| `evaluacion.py` | Métricas, bootstrap por bloques, deciles, ECE | `metricas()`, `bootstrap_bloques()`, `tabla_deciles()`, `ece()` |
+| `baselines.py` | B0, B1, B2a y B2b como estimadores de scikit-learn, para que pasen por la misma CV que los modelos; B1b [Nv2] cuando exista `afluencia_metro` | `b0()`, `b1()`, `b2a()`, `ScoreAHP`, `b2b()`, `entrenar_cadena()`, `score_cadena_oof()` |
+| `modelos.py` | Folds, M1–M4, Optuna con estudios guardados, calibración, regla de un error estándar, modelo final y CV anidada (D21) | `Datos`, `Ajustes`, `folds()`, `ajustar_m1()` … `ajustar_boosting()`, `estudio()`, `elegir_calibrador()`, `seleccionar()`, `cv_anidada()`, `ModeloFinal` |
+| `evaluacion.py` | Métricas de la §11.6 (log-loss, AUC, PR-AUC de cierre, Brier, ECE) por fold y su resumen; el bootstrap por bloques y los deciles se agregan en la Fase 5 | `metricas()`, `ece()`, `por_fold()`, `resumen()` |
+| `etiqueta.py` | La etiqueta congelada del Gate 0, leída del preregistro §3; mientras no exista, nada corre con la etiqueta real | `congelada()` |
 | `cohortes.py` | Embudo de la cohorte A (§7.1) | `embudo_cohorte_a()`, `ids_edicion()` |
 | `graficas.py` | Estilo común de las figuras, pie de fuente y tablas deterministas para los notebooks | `estilo()`, `pie_fuente()`, `guardar()`, `tabla()` |
 | `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable, y simulación de poder de T0 y N1 (D21) | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `sensibilidad()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `simular_poder()`, `deflactor()`, `efecto_minimo_detectable()` |
@@ -486,8 +487,11 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_censo.py` | Un círculo completamente dentro de una AGEB da exactamente las variables de esa AGEB; los porcentajes se ponderan por su denominador |
 | `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 (y sin el filtro sí cambiaría); en un barrio de juguete, cada anillo, familia, distancia, suma de personal, historia y variable del establecimiento da lo esperado; 250 m exactos van al primer anillo; los códigos del SCIAN 2023 caen en su familia |
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento, y con la CV espacial cada fold aprende los suyos; la binaria rara no se recorta; una categoría nueva da ceros; los árboles no recortan ni transforman; el reporte de atípicos cuenta bien |
-| `test_seleccion.py` | Los pares se miden por rangos; de cada par se queda la protegida o, si no, la primera del diccionario; un par ya resuelto no quita otra variable; las protegidas existen en el diccionario |
-| `test_evaluacion.py` | ECE y PSI contra valores calculados a mano |
+| `test_seleccion.py` | Los pares se miden por rangos; de cada par se queda la protegida o, si no, la primera del diccionario; un par ya resuelto no quita otra variable; las protegidas existen en el diccionario; con datos de juguete, la L1 y la permutación encuentran la variable con señal; en la tabla final una variable sale solo si las dos señales coinciden |
+| `test_evaluacion.py` | El ECE contra un valor calculado a mano; la PR-AUC usa "cierra" como clase positiva; el error estándar entre folds. *El PSI se agrega en la Fase 6* |
+| `test_etiqueta.py` | La etiqueta se lee del preregistro, y una que no es candidata es error |
+| `test_baselines.py` | B0 es la tasa del entrenamiento; POI suma todas las familias a 1 km; el score AHP respeta pesos y signos con la escala del entrenamiento; B2b califica cada cafetería con un modelo que no vio su zona y sin variables de cadenas |
+| `test_modelos.py` | Con una cohorte de juguete: los folds son siempre los mismos; el early stopping aparta bloques completos; la regla de un error estándar; el calibrador corrige una probabilidad exagerada; toda la selección de punta a punta aprende una señal conocida y, con una etiqueta al azar, ningún modelo parece bueno; el estudio de Optuna se carga sin reoptimizar; el modelo final se guarda y predice igual; la CV anidada valida cada fila una vez |
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
 | `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
 | `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
@@ -1145,6 +1149,8 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 - [ ] **Ruta L1** con `LogisticRegressionCV` (`solver="saga"`, `scoring="neg_log_loss"`, `Cs=20`), validada con los folds de `GroupKFoldConBanda` (§11.1). Figura de coeficientes contra la penalización.
     - Se usa la API de la versión fijada en `uv.lock`. En scikit-learn ≥ 1.8, `penalty` está en desuso: se usa `l1_ratios=(1,)` para L1 y `(0, 1)` para que elija entre L1 y L2. En versiones anteriores, `penalty="elasticnet"` con los mismos `l1_ratios`.
 - [ ] Importancia por permutación en los folds de validación de un RF preliminar (**nunca** en test).
+
+    > **Código listo el 2026-12-09** (`seleccion.ruta_l1`, `seleccion.permutacion_rf`, `seleccion.tabla_final`), probado con etiquetas de juguete. Corre en cuanto se congele la etiqueta. **Regla de la tabla final, fijada antes de correrla** (`preregistro.md` §7): una variable sale solo si la L1 la deja en cero **y** su permutación media es ≤ 0; las protegidas se quedan siempre. El RF preliminar usa el centro de la rejilla de M3 (`max_features="sqrt"`, `min_samples_leaf=10`, 500 árboles).
 - [ ] Tabla final: variable, entra o no, por qué, y su verificación de fuga.
 - [ ] Congelar la lista de variables en `preregistro.md`.
 
@@ -1194,6 +1200,15 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 ## 11. Fase 4: modelado (`05_modelado.ipynb`)
 
 **Objetivo.** Elegir y congelar el mejor modelo usando solo la validación cruzada espacial del entrenamiento.
+
+> **Código listo el 2026-12-09** (`baselines.py`, `modelos.py`, `evaluacion.py`, `etiqueta.py`), con 22 pruebas en datos de juguete y un ensayo con la X real y una **etiqueta al azar** (sin información; no se guardó nada). Las reglas quedaron escritas en `preregistro.md` §8 antes de entrenar. Precisiones:
+>
+> - **B1** usa el mismo preprocesamiento que M1 para su variable (log(1 + x) y estandarización): no cambia su AUC y hace justa la comparación en log-loss.
+> - **B2b:** la X de ubicación de las 7,669 cafeterías fijas de t0 sale de `matriz.construir(…, solo_ubicacion=True)`. El LightGBM de hiperparámetros fijos califica a cada cafetería con un modelo entrenado sin los bloques de su fold.
+> - **M2:** profundidad máxima 5 y `ccp_alpha` entre 20 cuantiles de la ruta de poda.
+> - **Calibración:** las probabilidades se acotan a [0.001, 0.999].
+> - **Sesgos menores, declarados:** en M1, la CV interna de `LogisticRegressionCV` usa la escala del fold externo; en M2, la ruta de poda también. Solo afectan la elección de C o de `ccp_alpha`, nunca la evaluación fuera de fold.
+> - **Cómputo medido en el ensayo** (X real, etiqueta al azar, 16 núcleos): las OOF de M1 tardaron 4 min; M2, 13 s; M3, 15 min (5 folds × 12 combinaciones × 5 folds internos de 500 árboles); M4a y M4b, segundos con 4 trials. Con la etiqueta al azar el early stopping corta pronto, así que el boosting tardará más con la real. Estimación: **una hora para la selección completa y de 3 a 4 horas para la CV anidada** (5 veces la selección, sin baselines), que se puede dejar corriendo de noche.
 
 **Entradas:** `X_a_train.parquet` con su etiqueta, los bloques y `preregistro.md` (con su tag).
 
@@ -1755,6 +1770,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.22: **código de la Fase 4** (`baselines.py`, `modelos.py`, `evaluacion.py`, `etiqueta.py`) y de los **pasos 2 y 3 de la selección**, con sus reglas escritas en `preregistro.md` §7 y §8 antes de entrenar. Probado con datos de juguete y con la X real y una etiqueta al azar. La etiqueta congelada se lee de `preregistro.md` §3 | Fase 4 |
 | 2026-12-09 | v1.21: **variables casi repetidas** (§10.4, paso 1: Spearman, salen 3 y entran 50), **atípicos** (§10.1, `atipicos.csv`) y **`Pipeline`** (§10.5, `pipeline.py`), con el mapa de calor de correlaciones. Precisiones: el r es el de Spearman, "la más interpretable" es la que usa una hipótesis o un baseline, y el indicador de faltante va en su propia rama | Fase 3 |
 | 2026-12-09 | v1.20: **auditoría de fugas** (§10.3, `fugas.py`, `04_variables` §9, `auditoria_fugas.csv`): ninguna variable enciende la alarma; las bajas de 2020, el registro propio y las estaciones dudosas cambian el AUC en milésimas. `matriz.construir` arma la X completa con el mismo código para el entrenamiento y el test; `sellar_variables()` escribe la X del test sin mostrarla (`just sellar-variables`) y `cargar_x_test()` la guarda con el mismo candado. Hallazgo de calidad: clubes de nutrición en la 722515 de 11/2019 (§9.3). Se quitaron dos filas viejas y duplicadas de la tabla de módulos | Fase 3 |
 | 2026-12-09 | v1.19: **Fase 3 empezada.** Variables del Censo (`censo.py`) y de movilidad (`movilidad.py`) en `04_variables`: 53 variables del núcleo. Estaciones abiertas en t0 con el `AÑO` oficial de SEMOVI y `data/manual/estaciones_sin_anio.csv`, con fuentes verificadas. §16 al día y §16.1 nueva (temas del curso y dónde se usan). `geo.a_metros` en lugar de `particion.a_metros` | Fase 3 |

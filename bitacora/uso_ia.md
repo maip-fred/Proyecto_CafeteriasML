@@ -289,3 +289,22 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Una prueba esperaba los percentiles sin imputar, y el `Pipeline` imputa primero. Se corrigió la prueba, y el orden quedó explicado en el módulo.
     - En el notebook decía que los atípicos "son reales", sin haberlo verificado. Se cambió por lo que sí se sabe: cerca de 1% por variable, y no hay forma de distinguir un valor extremo real de un error.
 - **Cómo lo verificamos:** pruebas con resultados conocidos, cada cifra del notebook contra su salida, la figura revisada a ojo y dos corridas idénticas (notebook y figura).
+
+## 2026-12-09: código de la Fase 4 y pasos 2 y 3 de la selección, sin la etiqueta real
+
+- **Qué pedimos:** avanzar en todo lo que no necesita la auditoría, mientras Alfredo termina los 200 casos.
+- **Qué hizo la IA:**
+    - `baselines.py` (B0, B1, B2a y B2b), `modelos.py` (folds, M1–M4, Optuna, calibración, regla de un error estándar, modelo final y CV anidada), `evaluacion.py` (métricas y ECE) y `etiqueta.py`.
+    - Los pasos 2 y 3 de la selección en `seleccion.py`.
+    - 25 pruebas nuevas con datos de juguete.
+- **Cómo evitó ver resultados antes de tiempo:**
+    - Nada corre con la etiqueta real hasta que el Gate 0 la escriba en `preregistro.md` §3 (`etiqueta.congelada()`).
+    - Las pruebas usan datos de juguete con una señal conocida, para comprobar que los modelos aprenden, y con una etiqueta al azar, para comprobar que la alarma de fuga no se dispara sin motivo.
+    - El ensayo con la X real usó una **etiqueta al azar**: solo midió que todo funcione y cuánto tarda, y no se guardó nada.
+    - Las reglas que el plan no fijaba quedaron escritas en `preregistro.md` §7 y §8 **antes** de entrenar. Son tres: cómo se combinan la L1 y la permutación, el preprocesamiento de B1 y la rejilla de poda de M2.
+- **Dónde se equivocó la IA:**
+    - Calculó mal a mano la PR-AUC de un caso de prueba (0.5 en lugar de 0.417), y la prueba lo detectó.
+    - Las pruebas de modelos tardaban más de 3 minutos, por la rejilla completa de M2 y de M3. Se hicieron configurables: los valores del plan siguen siendo los de `Ajustes()`, y una prueba lo verifica.
+    - **Corrió un comando desde la carpeta equivocada:** `ruff check ..` revisó la carpeta personal del usuario en lugar del proyecto. Solo leyó, porque `check` sin `--fix` no modifica nada, y el `ruff format` del mismo comando apuntaba a carpetas que no existen. Se comprobó que no se tocó nada fuera del proyecto. Desde entonces usa rutas absolutas.
+    - Primero escribió el código de la Fase 4 en la rama del PR #16. Lo pasó a una rama local nueva, sin subirla, para no abrir un PR encadenado.
+- **Sesgos que declaró en lugar de esconder:** en M1 y M2, la elección de C y de `ccp_alpha` usa el preprocesamiento del fold externo completo. No afecta la evaluación fuera de fold.

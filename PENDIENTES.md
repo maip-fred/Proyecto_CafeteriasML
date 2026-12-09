@@ -41,9 +41,15 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 32 | **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
-| 33 | Selección de variables (§10.4). **Paso 1 hecho** (2026-12-09): con \|r\| de Spearman > 0.9 salen `cadenas_a1`, `internet_500` y `auto_500`; entran 50. Faltan la ruta L1 y la permutación de un RF preliminar, que usan la etiqueta, y la tabla final | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
+| 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **El código de los pasos 2 y 3 y de la tabla final ya está** (`seleccion.py`), con su regla escrita en `preregistro.md` §7; corre en cuanto se congele la etiqueta, y su lista se congela en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
 | 35 | Malla H3 de resolución 9 para el despliegue (§10.6), con el contexto de 05/2025 | IA | La Fase 6 | `PLAN.md` §10.6 | ⬜ |
 | 36 | **Clubes de nutrición en la 722515 del despliegue:** en 11/2019 había cientos, y el INEGI los corrigió en 2020 (`04_variables` §9.1). Un conteo exploratorio encontró 12 fijos en la 722515 de 05/2025: verificarlo y decidir si se quitan de la competencia del mapa | IA | La Fase 6 (mapa) | `PLAN.md` §9.3 | ⬜ |
+
+## Fase 4 (código listo; se corre con la etiqueta congelada)
+
+| # | Pendiente | Responsable | Bloquea | Origen | Estado |
+|---|---|---|---|---|---|
+| 37 | **Al cerrar el Gate 0, en este orden:** (1) escribir la etiqueta en `preregistro.md` §3 (`**Etiqueta principal:** \`y_…\``); (2) correr los pasos 2 y 3 de la selección y congelar la lista en §7; (3) tag `preregistro`; (4) notebook `05_modelado` con `seleccionar()` y `cv_anidada()`; (5) congelar el modelo (§11.6) | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8 y §11 | ⛔ (espera el #2) |
 
 ## Gate 0 (después de la auditoría)
 
@@ -73,6 +79,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **Código de la Fase 4** (baselines, M1–M4, Optuna, calibración, regla de selección y CV anidada) y de los pasos 2 y 3 de la selección, probado con etiquetas al azar; sus reglas quedaron en `preregistro.md` §7 y §8 antes de entrenar |
 | 2026-12-09 | **Fase 3:** variables casi repetidas (paso 1 del #33: salen 3, entran 50), reporte de atípicos y **`Pipeline`** (#34; `pipeline.py`, ajustado dentro de cada fold), con el mapa de calor de correlaciones (`04_variables` §10 a §12) |
 | 2026-12-09 | PR #15 fusionado (auditoría de fugas y X del test sellada) |
 | 2026-12-09 | **Fase 3: auditoría de fugas** (#31; `04_variables` §9, `reports/tablas/auditoria_fugas.csv`). Ninguna variable enciende la alarma de AUC; las bajas del directorio en 2020, el registro propio y las estaciones dudosas cambian el AUC en milésimas. `just sellar-variables` escribe la X del test (690 filas) con el mismo código que la del entrenamiento, sin mostrarla. Hallazgo: clubes de nutrición en la 722515 de 11/2019 |

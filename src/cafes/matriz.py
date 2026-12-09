@@ -30,6 +30,9 @@ EDICION_T0_A = "2020_11"
 EDICION_ANTERIOR_A = "2015"
 """La edición censal anterior: historia de la zona (`delta_estab_500` y `cierre_hist_500`)."""
 
+PROPIAS = ("estrato", "tiene_tel", "tiene_correo", "tiene_web", "subtipo", "multi_unidad")
+"""Las variables del registro de la propia cafetería; las demás son de ubicación."""
+
 
 @dataclass
 class Contexto:
@@ -71,12 +74,21 @@ def contexto_a() -> Contexto:
     )
 
 
-def columnas() -> list[str]:
-    """Las columnas de la matriz, en orden: `id` y las variables del diccionario de datos."""
-    return ["id", *variables.diccionario()["variable"]]
+def columnas(solo_ubicacion: bool = False) -> list[str]:
+    """Las columnas de la matriz, en orden: `id` y las variables del diccionario de datos.
+
+    Con `solo_ubicacion`, sin las del registro de la propia cafetería (`PROPIAS`): es la matriz de
+    un punto que no es una cafetería de la cohorte, como las cafeterías de B2b o la malla.
+    """
+    todas = ["id", *variables.diccionario()["variable"]]
+    return [c for c in todas if not (solo_ubicacion and c in PROPIAS)]
 
 
-def verificar_columnas(X: pd.DataFrame, exigir_orden: bool = True) -> None:  # noqa: N803 (X es la notación del curso)
+def verificar_columnas(
+    X: pd.DataFrame,  # noqa: N803 (X es la notación del curso)
+    exigir_orden: bool = True,
+    solo_ubicacion: bool = False,
+) -> None:
     """Falla si X no tiene exactamente las columnas del diccionario (y, si se pide, en su orden).
 
     Es la defensa contra una fuga por descuido: una columna del enlace o de la etiqueta (`y_id`,
@@ -85,7 +97,7 @@ def verificar_columnas(X: pd.DataFrame, exigir_orden: bool = True) -> None:  # n
     Raises:
         ValueError: con las columnas que sobran o faltan, o si el orden no es el del diccionario.
     """
-    esperadas = columnas()
+    esperadas = columnas(solo_ubicacion)
     sobran = [c for c in X.columns if c not in esperadas]
     faltan = [c for c in esperadas if c not in X.columns]
     if sobran or faltan:
@@ -94,7 +106,7 @@ def verificar_columnas(X: pd.DataFrame, exigir_orden: bool = True) -> None:  # n
         raise ValueError("X tiene las columnas del diccionario, pero en otro orden")
 
 
-def construir(puntos: pd.DataFrame, ctx: Contexto) -> pd.DataFrame:
+def construir(puntos: pd.DataFrame, ctx: Contexto, solo_ubicacion: bool = False) -> pd.DataFrame:
     """La matriz X de los puntos: las 53 variables del diccionario, más `id`.
 
     Args:
@@ -102,6 +114,7 @@ def construir(puntos: pd.DataFrame, ctx: Contexto) -> pd.DataFrame:
             (`nom_estab`, `per_ocu`, `tiene_tel`, `tiene_correo`, `tiene_web`); ver
             `variables.construir_variables`.
         ctx: de `contexto_a()` (u otro, para el despliegue).
+        solo_ubicacion: si los puntos no traen los campos del registro (`PROPIAS` no se calculan).
 
     Returns:
         Un DataFrame con el índice de `puntos` y las columnas de `columnas()`.
@@ -109,5 +122,5 @@ def construir(puntos: pd.DataFrame, ctx: Contexto) -> pd.DataFrame:
     X = variables.construir_variables(puntos, ctx.t0, ctx.anterior, ctx.anios, ctx.y_hist)
     X = X.join(censo.interpolar(puntos, ctx.ageb).drop(columns="cobertura_500"))
     X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones))
-    verificar_columnas(X, exigir_orden=False)
-    return X[columnas()]
+    verificar_columnas(X, exigir_orden=False, solo_ubicacion=solo_ubicacion)
+    return X[columnas(solo_ubicacion)]
