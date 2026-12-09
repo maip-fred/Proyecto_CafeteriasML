@@ -14,7 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View. Ya están los dos Excel (`just auditoria-excel`, en `data/processed/`): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (para empezar, Alfredo con la revisión 1) | La condición 1 del Gate 0 y congelar la etiqueta. El test ya está sellado (D22): mientras, se trabaja con la etiqueta provisional | `PLAN.md` §7.4 | 🟡 Lista para empezar |
+| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View, en las hojas de Drive (carpeta "Proyecto Cafeterías CDMX · Auditoría del Gate 0"): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (Alfredo, la revisión 1; un compañero, la 2) | Congelar la etiqueta. **Frena el proyecto a partir del tag `preregistro`, al final de la Fase 3**: el preregistro necesita la etiqueta (§3), y sin ella no se puede congelar el modelo ni abrir el test. Hasta entonces se trabaja con la etiqueta provisional (D22) | `PLAN.md` §7.4 | 🟡 En curso |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)
@@ -25,6 +25,19 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 | 8 | Asignar las estaciones a cada tramo en `aperturas_estaciones.csv`, con fuentes oficiales (STC Metro, Metrobús, SEMOVI) y la fecha de 2020 de la Línea 5 | IA | La Fase 3: variables de movilidad | `FUENTES.md` §5 | ⬜ |
 | 9 | Verificar con las tablas de comparación del INEGI que la 722515 tiene el mismo contenido en SCIAN 2013, 2018 y 2023, y los códigos de las familias de demanda | IA | La Fase 3 | `PLAN.md` §6.3 | ⬜ |
 | 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ |
+
+## Fase 2 (en curso desde el 2026-12-09)
+
+Con la etiqueta provisional `y_enlace_rs` (D22). Todo lleva la etiqueta como parámetro y se vuelve a correr cuando se congele.
+
+| # | Pendiente | Responsable | Bloquea | Origen | Estado |
+|---|---|---|---|---|---|
+| 23 | `00_datos.ipynb`: tabla de fuentes desde `manifest.csv` (origen, fecha, edición, tamaño, filas, licencia y checksum) | IA | El requisito de fuentes de la F2 | `PLAN.md` §9.2 | ⬜ |
+| 24 | Reporte de calidad por edición (duplicados, coordenadas, vacíos, semifijos, estrato, SCIAN, esquema), con los puntos aproximados (#20) y la censura de `fecha_alta` | IA | — | `PLAN.md` §9.3 | ⬜ |
+| 25 | `construir_variables()`, primera versión: competencia, cadenas, demanda, población diurna e historia de la zona, sobre el entrenamiento | IA | El EDA | `PLAN.md` §9.4 | ⬜ |
+| 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen) | IA | — | `PLAN.md` §9.5 | ⬜ |
+| 27 | Diccionario de datos, primera versión (`reports/tablas/diccionario.csv`) | IA | — | `PLAN.md` §9.6 | ⬜ |
+| 28 | Cierre de la Fase 2: se cierra **con la etiqueta congelada**, después de volver a correr el EDA con ella (unos minutos) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #2) |
 
 ## Gate 0 (después de la auditoría)
 
@@ -54,6 +67,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | PR #9, #10 y #11 fusionados (pendientes, Gate 0 listo y test sellado); `PENDIENTES.md` con la sección de la Fase 2 |
 | 2026-12-09 | **D22 aprobada y test sellado** (`just sellar`): 690 cafeterías en 12 bloques (semilla 2028), banda de 1 km, entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto |
 | 2026-12-09 | `particion.py` programado y probado, sin correrlo con datos (espera la etiqueta congelada) |
 | 2026-12-09 | Decisión del Gate 0 programada y ensayada con respuestas inventadas; hojas de auditoría con la dirección del INEGI, en Drive (las primeras, sin dirección, a la papelera) |
