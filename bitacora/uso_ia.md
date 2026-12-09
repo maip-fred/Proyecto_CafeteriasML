@@ -204,3 +204,17 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Cómo lo verificamos:**
     - Por fuerza bruta con los datos reales: no hay cafeterías repetidas, ningún bloque de test está en el entrenamiento y la distancia mínima entre entrenamiento y test es de 1,001 m.
     - Dos corridas más de `just sellar` dan el mismo test y el mismo entrenamiento (SHA-256 de los `id`), y no cambian `bloques.csv`.
+
+## 2026-12-09: fuentes y calidad de los datos (Fase 2)
+
+- **Qué pedimos:** avanzar en la Fase 2 con lo que no usa la etiqueta.
+- **Qué hizo la IA:** `calidad.py`, los notebooks `00_datos` (tabla de fuentes) y `03_eda_calidad` (calidad por edición, vacíos, coordenadas, `fecha_alta`, puntos aproximados, enlace y decisiones de limpieza), con pruebas.
+- **Qué encontró:**
+    - 550 negocios de 11/2020 con una coordenada en el océano Pacífico; no afectan la cohorte ni la etiqueta.
+    - Una de cada cuatro cafeterías del entrenamiento está en un punto compartido.
+    - 05/2025 ya usa el SCIAN 2023 en algunos sectores, aunque su diccionario diga 2018.
+- **Dónde se equivocó la IA:**
+    - Escribió que los "duplicados" por nombre y coordenadas eran negocios distintos sin comprobarlo. Al comprobarlo, resultó cierto en 90% de los grupos, y el 10% restante quedó como limitación.
+    - Por el diccionario de datos, concluyó que la clasificación no cambió entre 11/2020 y 05/2025. Los códigos mostraron cambios del SCIAN 2023 en otros sectores, y se corrigió: la clase 7225 no cambia, pero el mapa de despliegue necesita una equivalencia.
+    - Un primer texto decía que el punto del Pacífico solo estaba en 11/2020, pero también aparece en 11/2024.
+- **Cómo lo verificamos:** cada afirmación del notebook tiene una celda que la calcula, y los conteos del DENUE se comparan contra el inventario de la verificación de datos (`assert` en `00_datos`).

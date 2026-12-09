@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.16: D22 y test sellado; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.17: fuentes y calidad de la Fase 2; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -19,7 +19,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
-| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22); siguen fuentes, calidad y EDA | 2026-12-09 | — | — | `fase-2` |
+| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes y calidad listos; siguen las variables del DENUE y el EDA | 2026-12-09 | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
@@ -421,6 +421,7 @@ __pycache__/
 | `descarga.py` | Descargar sin repetir lo ya descargado; verificar que sea un zip; escribir `manifest.csv` con el SHA-256 | `descargar_todo()`, `verificar_manifest()` |
 | `inpc.py` | INPC mensual de la API del INEGI (serie 910392), sin imprimir la clave | `parsear_serie()`, `recortar()`, `bajar()`, `main()` |
 | `archivos.py` | Escritura de archivos publicados que nunca los cambia en silencio | `escribir_o_verificar()` |
+| `calidad.py` | Tabla de fuentes y calidad por edición (§9.2 y §9.3); no usa la etiqueta | `tabla_fuentes()`, `calidad_edicion()`, `vacios()`, `compartidos()`, `scian_declarado()`, `esquema_edicion()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
@@ -482,6 +483,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_evaluacion.py` | ECE y PSI contra valores calculados a mano |
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
 | `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
+| `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
 
 ### 5.5 Entorno
 
@@ -952,11 +954,11 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
 
 ### 9.2 Fuentes (requisito de la F2)
 
-- [ ] `00_datos.ipynb`: una tabla por fuente con origen, cómo se obtuvo, fecha, edición, tamaño, filas, licencia y checksum. Se genera desde `manifest.csv`.
+- [x] `00_datos.ipynb`: una tabla por fuente con origen, cómo se obtuvo, fecha, edición, tamaño, filas, licencia y checksum. Se genera desde `manifest.csv`.
 
 ### 9.3 Calidad de los datos
 
-- [ ] Reporte por edición:
+- [x] Reporte por edición (`03_eda_calidad` §1 a §5, `reports/tablas/calidad_*.csv`):
     - duplicados por `id` y por la combinación nombre + coordenadas;
     - coordenadas faltantes o fuera de la CDMX;
     - porcentaje de vacíos por columna;
@@ -964,9 +966,16 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
     - estrato de personal;
     - versión del SCIAN;
     - cambios de esquema.
-- [ ] Explicar la **censura de `fecha_alta`**: "2010-07" quiere decir "ya existía en 2010", no que abrió ese mes.
-- [ ] Resumen de la calidad del enlace, que viene del Gate 0.
-- [ ] Decisiones de limpieza con su justificación: qué se excluye y qué se imputa. La imputación ocurre dentro del `Pipeline` (Fase 3).
+- [x] Explicar la **censura de `fecha_alta`**: "2010-07" quiere decir "ya existía en 2010", no que abrió ese mes.
+- [x] Resumen de la calidad del enlace, que viene del Gate 0. *La precisión, cuando termine la auditoría.*
+- [x] Decisiones de limpieza con su justificación: qué se excluye y qué se imputa. La imputación ocurre dentro del `Pipeline` (Fase 3).
+
+> **Hallazgos de calidad (2026-12-09, `03_eda_calidad`):**
+> - En 11/2020, **550 establecimientos tienen una misma coordenada en el océano Pacífico** (10.26° N, 124.45° O), un error del INEGI que reaparece en 11/2024. No afecta la cohorte: el embudo del Gate 0 ya quitó las 14 cafeterías de afuera, y las que siguen en 05/2025 tienen todas coordenadas dentro de la ciudad. Se quitan del universo de las variables.
+> - **Una de cada cuatro cafeterías del entrenamiento comparte el punto exacto con 3 o más negocios**; 58% de esas están en un mercado o plaza.
+> - Los ~21 mil "duplicados" por nombre y coordenadas de 11/2020 son, en 90% de los grupos, negocios distintos (otro número de local, casi siempre en mercados); 595 grupos con la misma dirección completa podrían ser duplicados reales y se declaran como limitación.
+> - **SCIAN:** los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero **05/2025 ya usa códigos del SCIAN 2023 en algunos sectores** (931410 → 931411 y 931412; 511 → 513; 515 → 516). Las nueve clases de 7225 no cambian. Las variables del mapa de despliegue necesitan una equivalencia de códigos (`PENDIENTES.md` #9).
+> - `fecha_alta` se amontona en 2010, 2014 y 2019, los años de los levantamientos censales: mide cuándo el INEGI registró el negocio, no cuándo abrió.
 
 ### 9.4 Variables del DENUE, primera versión (para el EDA)
 
@@ -1681,6 +1690,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.17: Fase 2, fuentes y calidad (§9.2 y §9.3): `calidad.py`, notebooks `00_datos` y `03_eda_calidad` (secciones 1 a 6; el EDA espera la etiqueta congelada). Hallazgos: el punto del Pacífico de 11/2020, los puntos compartidos, los duplicados en mercados y el **SCIAN 2023 parcial en 05/2025**, aunque el diccionario diga 2018. `just notebooks` corre 02, 01, 00, sellar y 03 | Fase 2 |
 | 2026-12-09 | v1.16: **D22 y test sellado** antes de terminar la auditoría: la regla del test se exige con las cuatro etiquetas candidatas. Test de 690 cafeterías (20.6%, semilla 2028), banda de 1 km y entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto. Receta `just sellar` (también en `just reproducir`) | Aprobación de D22 |
 | 2026-12-09 | v1.15: `particion.py` programado y probado (8 pruebas, con distancias comprobadas par por par), sin correrlo con datos: la elección del test espera la etiqueta congelada. `preregistro.md` §13 tiene la línea del SHA-256 que lee `cargar_test()`. `GroupKFold` usa `shuffle=True` con la `SEMILLA` | Preparación de la Fase 2 |
 | 2026-12-09 | v1.14: **la decisión del Gate 0 queda programada antes de ver respuestas** (`auditoria.decidir_gate0`): kappa, desacuerdos y resoluciones, regla de posible reemplazo (en empate, "cierre"), métricas, etiqueta principal y condición 1. Ensayada con respuestas inventadas sobre la muestra real: corre en unos 20 s. Hallazgo de calidad: 866 de las 3,345 cafeterías de la cohorte A (25.9%) comparten el punto exacto con 3 o más negocios del DENUE (puntos aproximados, muchos en mercados o plazas); se revisa en la Fase 2 | Preparación del Gate 0 |
