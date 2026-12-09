@@ -1,0 +1,55 @@
+# Recetas del proyecto (PLAN.md §5.6). Corre `just` sin argumentos para ver la lista.
+
+set dotenv-load := true
+set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
+
+# Muestra las recetas disponibles
+default:
+    @just --list
+
+# Instala el entorno (uv sync) y registra el kernel `cafes` para Jupyter
+setup:
+    uv sync
+    uv run python -m ipykernel install --user --name cafes --display-name "Python (cafes)"
+
+# Descarga las fuentes que faltan y actualiza data/manifest.csv (ej.: just datos --solo denue_2020_11)
+datos *args:
+    uv run python -m cafes.descarga {{args}}
+
+# Revisa que cada archivo de data/raw coincida con su SHA-256 del manifest
+verificar:
+    uv run python -m cafes.descarga --verificar
+
+# Armoniza las ediciones del DENUE a data/interim/denue_<edicion>.parquet
+interim:
+    uv run python -m cafes.denue
+
+# Corre todas las pruebas (ej.: just test -k fecha)
+test *args:
+    uv run pytest {{args}}
+
+# Corre solo las pruebas que no necesitan data/raw (las que corre cualquiera recién clonado)
+test-rapido:
+    uv run pytest -m "not datos"
+
+# Revisa el estilo sin cambiar nada
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+# Corrige el formato y lo que ruff pueda arreglar solo
+formato:
+    uv run ruff format .
+    uv run ruff check --fix .
+
+# Ejecuta un notebook en su lugar (ej.: just nb 00_datos)
+nb nombre:
+    uv run jupyter nbconvert --to notebook --execute --inplace notebooks/{{nombre}}.ipynb
+
+# Regenera el PDF de la propuesta con sus citas
+propuesta:
+    uv run python propuesta/generar_pdf.py
+
+# Regenera la lista de referencias de FUENTES.md desde referencias.bib
+referencias:
+    uv run python estilos/listar_referencias.py

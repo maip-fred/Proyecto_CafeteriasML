@@ -75,9 +75,17 @@ def a_html(md: Path) -> str:
     """Convierte el Markdown a un fragmento HTML con las citas resueltas (falla ante cualquier advertencia)."""
     pandoc = pypandoc.get_pandoc_path()
     cmd = [
-        pandoc, str(md), "-f", FORMATO, "-t", "html5",
-        "--citeproc", f"--bibliography={BIB}", f"--csl={CSL}",
-        "--metadata=lang:es-MX", "--metadata=link-citations:true",
+        pandoc,
+        str(md),
+        "-f",
+        FORMATO,
+        "-t",
+        "html5",
+        "--citeproc",
+        f"--bibliography={BIB}",
+        f"--csl={CSL}",
+        "--metadata=lang:es-MX",
+        "--metadata=link-citations:true",
         "--columns=100000",  # sin esto pandoc reparte los anchos de las tablas según los guiones
         "--fail-if-warnings",
     ]
@@ -98,6 +106,7 @@ def indice(cuerpo: str) -> str:
 
 
 def main():
+    """Genera el PDF de la propuesta con su índice y sus referencias."""
     cuerpo = a_html(MD)
     if "<!-- TOC -->" not in cuerpo:
         raise SystemExit("Falta el marcador <!-- TOC --> en el Markdown")
@@ -106,7 +115,9 @@ def main():
         '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
         f"<title>Propuesta de proyecto final (v2)</title></head><body>{cuerpo}</body></html>"
     )
-    weasyprint.HTML(string=html, base_url=str(AQUI)).write_pdf(PDF, stylesheets=[weasyprint.CSS(string=CSS)])
+    weasyprint.HTML(string=html, base_url=str(AQUI)).write_pdf(
+        PDF, stylesheets=[weasyprint.CSS(string=CSS)]
+    )
     print(f"PDF generado: {PDF}")
 
 

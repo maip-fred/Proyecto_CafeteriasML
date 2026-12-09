@@ -1,0 +1,61 @@
+# Uso de IA en el proyecto
+
+Política del curso: la IA es tutora, no chofer. Aquí registramos qué le pedimos, qué propuso, qué aceptamos, qué rechazamos, **dónde se equivocó** y cómo lo verificamos. Va como anexo del reporte (PLAN.md §1.2, paso 5).
+
+**Herramienta:** Claude (Anthropic), modelo Opus 5.5, en Claude Code (`anthropic2026claude` en `referencias.bib`).
+
+---
+
+## 2026-12-07 a 2026-12-08: revisión de la propuesta y verificación de los datos
+
+- **Qué pedimos:** revisar el borrador v1 de la propuesta y verificar que los datos existieran.
+- **Qué propuso la IA:**
+    - el rediseño de la propuesta (v2): cafeterías independientes nuevas, etiqueta por enlace entre censos, CV espacial, evaluación en pesos y crítica del paper;
+    - descargar y revisar las ediciones del DENUE.
+- **Qué aceptamos:**
+    - la propuesta v2;
+    - las hipótesis H1–H6, que no estaban en el v1 (ver `hipotesis.md`).
+- **Qué decidimos nosotros:**
+    - el cliente: inversionista independiente de 0 a 10 personas;
+    - conservar los tres niveles;
+    - un horizonte de 5 años;
+    - el repositorio lo crea el equipo.
+- **Dónde se equivocó y cómo lo vimos:** la ubicación de las ediciones 2010 y 2015 en el portal no era la que suponía. Se resolvió consultando la lista oficial de archivos del INEGI.
+- **Cómo lo verificamos:** cada cifra de `PLAN.md` §4 sale de archivos descargados del INEGI, no de memoria.
+
+## 2026-12-08: plan del proyecto y revisión independiente
+
+- **Qué pedimos:** un plan fase por fase (`PLAN.md`) y una revisión independiente del plan.
+- **Qué propuso la IA:** el plan, y una segunda instancia de IA lo revisó.
+- **Qué aceptamos:** los 43 hallazgos de la revisión, entre ellos cuatro graves; todos se corrigieron (`PLAN.md` §19).
+- **Dónde se equivocó:** el plan original tenía errores que la revisión encontró. El detalle está en la tabla de cambios de la §19.
+
+## 2026-12-08: fuentes y citas
+
+- **Qué pedimos:** que toda cifra, dato o porcentaje externo tuviera su cita correcta.
+- **Qué propuso la IA:** el sistema de citas (APA 7 con pandoc y `referencias.bib`), el registro de cifras de `FUENTES.md` y una tasa de descuento con fuentes.
+- **Qué decidimos nosotros:** la tasa base de 10% real (P5).
+- **Dónde se equivocó la IA** (lo encontró ella misma al verificar):
+    1. Había escrito que la Línea 7 del Metrobús abrió en 2021; abrió el 28 de febrero de 2018.
+    2. Había escrito mal el nombre de la norma de la CLEE.
+    3. La prima de "unos 5 puntos" de la tasa del 8% no tenía fuente.
+- **Cómo lo verificamos:** cada referencia se verificó con su DOI, los metadatos del archivo o la página consultada, con su fecha.
+
+## 2026-12-08: Fase 0, entorno y datos
+
+- **Qué pedimos:** preparar el entorno, la descarga de datos y las plantillas.
+- **Qué propuso la IA:**
+    - `pyproject.toml`, `uv.lock` y el `justfile`;
+    - los módulos `descarga.py` y `denue.py`, con sus pruebas;
+    - `data/README.md` y las plantillas;
+    - la licencia MIT.
+- **Qué decidimos nosotros:**
+    - repositorio público;
+    - licencia MIT;
+    - los commits los hace siempre un integrante del equipo, no la IA.
+- **Dónde se equivocó la IA:**
+    - En la primera versión de la receta `just test`, un argumento con espacios (`-m "not datos"`) se rompía. Se detectó al correrla y se agregó la receta `just test-rapido`.
+    - Un aviso de pandas sobre las categorías se detectó al correr las pruebas, y se corrigió.
+- **Cómo lo verificamos:**
+    - 20 pruebas en verde;
+    - los conteos de las nueve ediciones del DENUE coinciden con el inventario de `PLAN.md` §4.1, por ejemplo 9,226 cafeterías de la clase 722515 en 11/2020.
