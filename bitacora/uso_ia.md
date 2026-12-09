@@ -59,3 +59,49 @@ Política del curso: la IA es tutora, no chofer. Aquí registramos qué le pedim
 - **Cómo lo verificamos:**
     - 20 pruebas en verde;
     - los conteos de las nueve ediciones del DENUE coinciden con el inventario de `PLAN.md` §4.1, por ejemplo 9,226 cafeterías de la clase 722515 en 11/2020.
+
+## 2026-12-08: Gate 0, enlace y muestra de auditoría
+
+- **Qué pedimos:** el código del Gate 0 y los commits.
+- **Qué propuso la IA:**
+    - los módulos `nombres.py`, `geo.py`, `enlace.py`, `auditoria.py`, `cohortes.py`, `finanzas.py` y `graficas.py`, con sus pruebas (41);
+    - el notebook `02_enlace_etiqueta.ipynb`;
+    - cuatro desviaciones del plan: genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` corto (`PLAN.md` §7).
+- **Qué decidimos nosotros:** _(pendiente: los casos dudosos de cadenas, P4 y la propia auditoría)._
+- **Dónde se equivocó la IA:**
+    - La regla de cadenas, tal como estaba en el plan, contaba como "marca" nombres que solo describen el giro ("jugos y licuados sin nombre", 168 unidades). Se vio al revisar la tabla de cadenas, y se agregó la regla de vocabulario.
+    - Las primeras figuras tenían el pie de fuente encimado y un título que chocaba con otro; se corrigieron al revisarlas.
+- **Cómo lo verificamos:**
+    - las pruebas con datos de juguete;
+    - la robustez contra 11/2024 y 11/2026;
+    - la revisión de que ninguna salida del notebook muestre razón social ni datos de contacto.
+
+## 2026-12-08: decisiones que el equipo delegó a la IA
+
+El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres temas. Las decisiones quedan aquí con su justificación, para que el equipo pueda revisarlas.
+
+1. **Cadenas dudosas** (13 marcas): ninguna se cuenta como cadena (`cadenas_revisadas.csv`). Son nombres que comparten dueños independientes, sin un franquiciante común, como "La Michoacana" o "Jugos y licuados" más un nombre de pila. Son el tipo de negocio de nuestro cliente. Efecto: la cohorte pasa de 3,308 a 3,345.
+2. **P4** (D17): el Gate 0 se decide con la estimación puntual ≥ 0.90, y siempre se reportan el IC y las cotas. Exigir el límite inferior del IC, con 200 casos, podría mandar el proyecto al Plan B por falta de muestra, y el Plan B (`y_sitio`) resultó medir densidad.
+3. **Configuración del repositorio:** solo *squash merge*, borrado automático de las ramas fusionadas y GitHub Pages desde `main/docs`.
+
+- **Qué hizo además la IA:** cambió la hoja de auditoría para que se comparta como hoja de cálculo privada, sin que los compañeros necesiten la sal ni el repositorio. También creó `PENDIENTES.md`, a pedido del equipo.
+- **Dónde se equivocó la IA:** la plantilla de respuestas no se regeneró al cambiar la muestra y quedó con identificadores viejos. Estaba vacía; se detectó al comparar sus `id_cifrado` con la hoja y se regeneró.
+
+## 2026-12-08: Fase 1, entendimiento del negocio
+
+- **Qué pedimos:** arrancar la Fase 1 en paralelo a la auditoría.
+- **Qué propuso la IA:**
+    - `finanzas.py` lee el CE 2019 y calcula π, I, G, t\*, la sensibilidad, la malla de N2, el deflactor del INPC y el efecto mínimo detectable, con sus pruebas;
+    - el notebook `01_negocio.ipynb`, la tabla `supuestos_financieros.csv` y las secciones 1, 2, 9 y 10 de `preregistro.md`;
+    - dos decisiones para que el equipo las revise en el PR: D18 (malla de N2 en escala logarítmica) y D19 (el CE 2019 como base, porque el CE 2024 no tiene archivo descargable);
+    - mostrar π, I y t\* por alcaldía. Así se ve que π e I se mueven juntos y que t\* es más estable de lo que sugiere la sensibilidad de un supuesto a la vez.
+- **Qué decidimos nosotros:** _(pendiente: revisar D18 y D19 en el PR y exportar el INPC)._
+- **Dónde se equivocó la IA:**
+    - La primera versión del texto del notebook decía que el rango de 0.5 a 2 veces cubría a casi todas las alcaldías. No era así: en 5 de 10, π es menos de la mitad del de la ciudad.
+    - También decía que I caía dentro de los dos rangos comerciales, y queda algo por debajo de uno de ellos. Las dos afirmaciones se corrigieron al cotejar el texto con las tablas.
+    - Varias entradas del proyecto estaban fechadas el 2026-12-09, porque se tomó la fecha UTC. Se corrigieron a la fecha local.
+- **Qué no hizo la IA, a propósito:** no usó la API interna de la calculadora de inflación del INEGI. Funciona con un token incrustado en la página y no es una vía pública documentada, así que el INPC se exporta a mano.
+- **Cómo lo verificamos:**
+    - `finanzas.supuestos()` reproduce desde el archivo del censo las cifras de la propuesta (π = $182,103, I = $364,787, t\* = 0.528);
+    - el efecto mínimo detectable y las cifras por unidad se comprobaron contra cálculos a mano;
+    - las citas nuevas (boletín 087/15 del INEGI y dos sitios comerciales) se leyeron en la fuente antes de agregarlas al `.bib`.

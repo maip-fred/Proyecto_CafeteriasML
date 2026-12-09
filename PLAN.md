@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.4: Fase 0 en curso, con el entorno y los datos listos) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-08 (v1.8: Fase 1 en curso, solo falta el INPC; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -17,8 +17,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|---|---|---|---|
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
-| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ⬜ Pendiente (cifras preliminares favorables, §4.2) | — | — | — | `gate-0` |
-| 1 | Entendimiento del negocio | Nv1 | ⬜ Pendiente | — | — | — | `fase-1` |
+| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
+| 1 | Entendimiento del negocio | Nv1 | 🟡 En curso: todo listo salvo el INPC (pesos de 2024) | 2026-12-08 | — | — | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ⬜ Pendiente | — | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
@@ -88,7 +88,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
     - cada cifra nueva de la fase está en el registro de `FUENTES.md` §2;
     - cada fuente externa nueva tiene su entrada verificada en `referencias.bib`;
     - `just pdf` corre sin advertencias de citas.
-7. **§19 de este plan**, si algo cambió.
+7. **§19 de este plan**, si algo cambió, y **`PENDIENTES.md`**: se cierra lo que se terminó y se agrega lo nuevo.
 8. **Tablero:** estado ✅, fecha de cierre (la de la fusión), nombre de la entrada y tag. También la línea "Última actualización".
 9. **Fusión** con *squash* y el mensaje `fase N: cierre`. Después: `git tag -a fase-N -m "…"` y `git push origin fase-N`. Un `git push` normal no sube los tags.
 
@@ -235,7 +235,10 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D13 | Orden de los notebooks | El enlace (02) va antes del EDA (03) | El EDA necesita la etiqueta | 2026-12-08 |
 | D14 | Modelo de despliegue | Al abrir el test, el modelo se reentrena con **toda** la cohorte A (entrenamiento y test, sin banda), con los hiperparámetros congelados y el calibrador reajustado con las predicciones fuera de fold de toda A | Las métricas de test describen al modelo de entrenamiento. Sin este paso, el mapa dejaría en gris las zonas de test, porque la banda de exclusión quita las cafeterías de entrenamiento cercanas | 2026-12-08 |
 | D15 | Licencia | MIT para el código y los documentos del equipo. Excepciones: `estilos/apa.csl` (CC BY-SA 3.0) y los datos, que siguen los términos del INEGI y CC BY 4.0 | Decisión del equipo; el repositorio es público | 2026-12-08 |
-| D16 | Commits | Los commits, los push, los tags y las fusiones los hace siempre un integrante del equipo. La IA prepara los archivos y da los comandos | Decisión del equipo: controlar qué se publica | 2026-12-08 |
+| D16 | Commits | **Desde el 2026-12-08, los commits, los push y los PR los hace la IA**, con el correo privado de GitHub del equipo y la línea `Co-Authored-By`. La fusión a `main` la hace una persona del equipo después de revisar el PR. Los `push --force` necesitan autorización expresa | Decisión del equipo (antes los hacía un integrante, 2026-12-08). La revisión humana del PR cumple la política de IA del curso | 2026-12-08 |
+| D17 | Criterio de la condición 1 del Gate 0 (P4) | Se decide con la **estimación puntual ≥ 0.90** de las cuatro cifras. El IC al 95% y las cotas de los no verificables se reportan siempre. Si el límite inferior de alguna cifra queda debajo de 0.85, se declara como limitación y en la Fase 5 se agrega un análisis de sensibilidad al ruido de la etiqueta | Con 200 casos ponderados, el IC de cada cifra mide unos ±5 a 8 puntos. Exigir su límite inferior podría mandar al Plan B por pura falta de muestra, y el Plan B (`y_sitio`) resultó medir densidad (§7, avance). Reportar el IC y la sensibilidad conserva la transparencia sin cambiar a una etiqueta peor. Decisión delegada a la IA por el equipo | 2026-12-08 |
+| D18 | Malla de (I, G) del criterio N2 | Los 7 valores de cada eje van de 0.5 a 2 veces la base **en escala logarítmica** (`np.geomspace(0.5, 2, 7)`: 0.50, 0.63, 0.79, 1, 1.26, 1.59, 2) | La incertidumbre de I y π es multiplicativa: 0.5× y 2× deben quedar a la misma distancia de la base, y la base queda al centro. Con pasos lineales, 4 de los 7 valores serían mayores que la base. Decisión de la IA en la Fase 1; el equipo la revisa en el PR | 2026-12-08 |
+| D19 | Censo para π, I y V5 | **CE 2019** (año de referencia 2018), pasado a pesos de 2024 con el INPC. El CE 2024 queda como sensibilidad si alguien exporta la clase 722515 del manejador en línea del INEGI | (1) Los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable (INEGI, documento de datos abiertos del CE 2024, verificado el 2026-12-08), así que no serían reproducibles con `just datos`. (2) La cohorte A abrió de 2015 a 2019: el CE 2019 describe la economía de esa época. (3) t\* no depende del deflactor. Decisión de la IA en la Fase 1; el equipo la revisa en el PR | 2026-12-08 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -243,9 +246,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
 | P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17 |
-| P4 | ¿Se exige el límite inferior del IC en el Gate 0? | (a) Solo la estimación puntual ≥ 0.90. (b) Además, el límite inferior del IC ≥ 0.85 | Antes de ver la auditoría (§7.5) |
 
-Resueltas el 2026-12-08: **P1** (repositorio público, ver D6) y **P5** (tasa base de 10% real, ver D4).
+Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17).
 
 ---
 
@@ -334,10 +336,10 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 | Activos fijos (Q000A) | $267,232 |
 | Activos fijos menos 5 años de depreciación (Q000A − 5·Q000B) | $155,799 |
 
-**Lo que se sigue de estas cifras.** Con I ≈ activos fijos + 2 meses de gastos ≈ $364,787, G = π × FA(10%, 5) = π × 3.7908 ≈ $690,314 y R = 0:
+**Lo que se sigue de estas cifras.** Con I ≈ activos fijos + 2 meses de gastos ≈ $364,787, G = π × FA(10%, 5) = π × 3.7908 ≈ $690,312 y R = 0 (con π sin redondear; `finanzas.supuestos()` las reproduce desde el archivo del censo):
 
-- **t\* ≈ 0.53.** Queda apenas por encima de la tasa base de supervivencia de la cohorte A, que es de unos 0.507. Con 8% real sería 0.50.
-- En promedio, abrir una cafetería pequeña en un punto cualquiera no recupera su inversión: VE_azar ≈ 0.507 × $690,314 − $364,787 ≈ −$15 mil. El valor del modelo está en **distinguir los puntos que sí convienen**, y por eso la sensibilidad (§12.3) es un resultado central.
+- **t\* ≈ 0.53.** Queda por encima de la tasa base de supervivencia de la cohorte A: 0.476 con la etiqueta provisional del Gate 0 (`y_enlace_rs`; la estimación de la verificación era de unos 0.507). Con 8% real sería 0.50.
+- En promedio, abrir una cafetería pequeña en un punto cualquiera no recupera su inversión: VE_azar ≈ 0.476 × $690,312 − $364,787 ≈ −$36 mil (con la estimación de la verificación, unos −$15 mil). El valor del modelo está en **distinguir los puntos que sí convienen**, y por eso la sensibilidad (§12.3) es un resultado central.
 - t\* no depende del deflactor: I y G se deflactan igual.
 
 ---
@@ -350,6 +352,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 <repo>/                         # el nombre lo define el equipo
 ├── README.md                   # portada provisional que enlaza al tablero de PLAN.md; en la Fase 8 pasa a ser el README final
 ├── PLAN.md                     # este documento
+├── PENDIENTES.md              # lista viva de lo que falta, con responsable y qué bloquea
 ├── FUENTES.md                  # reglas de citas, registro de cifras externas y referencias verificadas
 ├── referencias.bib             # única fuente de las referencias (APA 7)
 ├── estilos/apa.csl             # estilo APA 7 (CSL, CC BY-SA 3.0) con dos ajustes para español documentados
@@ -425,7 +428,9 @@ __pycache__/
 | `baselines.py` | B0, B1 (y B1b), B2a y B2b | `b0()`, `b1()`, `b2a_ahp()`, `b2b_cadena()` |
 | `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
 | `evaluacion.py` | Métricas, bootstrap por bloques, deciles, ECE | `metricas()`, `bootstrap_bloques()`, `tabla_deciles()`, `ece()` |
-| `finanzas.py` | π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad | `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `sensibilidad()` |
+| `cohortes.py` | Embudo de la cohorte A (§7.1) | `embudo_cohorte_a()`, `ids_edicion()` |
+| `graficas.py` | Estilo común de las figuras y pie de fuente | `estilo()`, `pie_fuente()`, `guardar()` |
+| `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, malla de N2, deflactor del INPC y efecto mínimo detectable | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `sensibilidad()`, `malla_ve()`, `por_alcaldia()`, `deflactor()`, `efecto_minimo_detectable()` |
 | `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
 | `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `ajustar_zonas()`, `perfilar()`, `asignar()` |
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, folium | `calificar_malla()`, `dominio()`, `mapa_html()` |
@@ -467,7 +472,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 |
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento |
 | `test_evaluacion.py` | ECE y PSI contra valores calculados a mano |
-| `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927 |
+| `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
 
 ### 5.5 Entorno
 
@@ -522,16 +527,16 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 - [x] Recibir el link del repositorio y resolver P1: público, <https://github.com/maip-fred/Proyecto_CafeteriasML> (2026-12-08).
 - [ ] Resolver P2 (integrantes y roles).
-- [ ] Conectar la carpeta local. *(2026-12-08: `git init -b main` y `remote add` hechos; falta el primer push.)*
+- [x] Conectar la carpeta local: primer push el 2026-12-08; PR #1 (`fase-0`) fusionado el 2026-12-08. *La fusión fue antes de cumplir el criterio de salida: la fase sigue 🟡 y se cierra con el PR `fase-0-cierre`.*
     - Si el repositorio está vacío: `git init -b main`, `git remote add origin <url>` y el primer push.
     - Si GitHub ya creó un `README.md` o un `.gitignore`: primero `git pull origin main --allow-unrelated-histories` y luego se combinan.
 - [x] Escribir el `.gitignore` de la §5.1 y verificar con `git status` que no se cuelan los datos, `notas_curso/` ni el PDF del paper.
 - [x] Mover el borrador v1 (`Propuesta proyecto final - Cafeterias CDMX.pdf`) a `propuesta/v1/` y subirlo; es trabajo del equipo. El PDF del paper se queda local.
 - [x] Escribir la portada provisional de `README.md`: qué es el proyecto, más enlaces al tablero de `PLAN.md` y a `bitacora/readme.md`. No repite el estado, para que no se desactualice.
 - [x] Escribir `.github/pull_request_template.md` con la lista de la §1.2.
-- [ ] Configurar GitHub Pages desde `/docs` en `main`, con un `docs/index.html` provisional.
-- [ ] Dar acceso al profesor: público o invitación a su usuario.
-- [ ] Opcional: proteger `main` para que solo se fusione por PR con una aprobación.
+- [x] Configurar GitHub Pages desde `/docs` en `main`, con un `docs/index.html` provisional: <https://maip-fred.github.io/Proyecto_CafeteriasML/> (2026-12-08).
+- [x] Dar acceso al profesor: el repositorio es público (D6).
+- [x] Configurar el repo: solo *squash merge* y borrado automático de las ramas fusionadas (2026-12-08). La protección de `main` con aprobación obligatoria espera a que haya más integrantes.
 
 ### 6.2 Entorno
 
@@ -558,7 +563,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - CE 2019.
     - INPC.
     - Afluencia [Nv2].
-- [ ] **Localizar el CE 2024** de la clase 722515 en la CDMX por estrato: primero en datos abiertos, luego en el SAIC. Si no existe con ese detalle, se anota y la base queda en CE 2019 actualizada con el INPC.
+- [x] **Localizar el CE 2024** de la clase 722515 en la CDMX por estrato: primero en datos abiertos, luego en el SAIC. Si no existe con ese detalle, se anota y la base queda en CE 2019 actualizada con el INPC. *(2026-12-08: los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable. La base queda en el CE 2019 (D19); el CE 2024 es sensibilidad opcional.)*
 - [x] `manifest.csv` con `fuente`, `edicion`, `url`, `fecha_descarga`, `bytes`, `sha256`, `licencia` (y `archivo` y `cita`): 15 fuentes.
 - [x] `data/README.md` con el origen de cada fuente, cómo se obtuvo, su licencia y cómo se cita: la clave de `referencias.bib` y la frase de atribución ("Fuente: INEGI, …" o CC BY 4.0 para la CDMX).
 - [ ] **Referencias pendientes** (`FUENTES.md` §5):
@@ -629,53 +634,77 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 **Responsable sugerido:** R1, con todo el equipo en la auditoría. **Esfuerzo:** unos 3.5 días-persona, de los cuales la auditoría son unas 240 revisiones de 4 a 6 minutos (16–24 horas-persona).
 
+> **Avance al 2026-12-08** (rama `gate-0`, PR #2; notebook `02_enlace_etiqueta.ipynb`; todo es elaboración propia con datos del DENUE). Las cifras ya incluyen la revisión de cadenas dudosas:
+>
+> - **Cohorte A: 3,345 entrantes independientes** (`gate0_embudo.csv`). La cifra preliminar de la §4.2 era de unas 3,141.
+> - **r\* = 120 m**: el p95 del desplazamiento de los 1,199 pares confiables. El preliminar de unos 180 m se había calculado con todos los enlaces.
+> - **Estratos:** E1 1,199 · E2a (posible reemplazo) 248 · E2b 152 · E3 (rescatadas) 83 · E4 (sin enlace) 1,663.
+> - **Tasa de cierre:** `y_id` 54.9% · `y_enlace_rs` 52.4% · `y_enlace_rc` 59.2% · `y_sitio` 32.6%.
+> - **`y_sitio` mide densidad:** su cierre baja de 47% en el decil menos denso a 6% en el más denso (`gate0_sitio_densidad.csv`).
+> - **Robustez:** `y_enlace_rs` coincide en 98.9% de los casos contra 11/2024 y en 99.7% contra 11/2026.
+> - **t\* = 0.528 contra una supervivencia base de 0.476** (`y_enlace_rs`, provisional): abrir al azar tiene VE negativo.
+> - **Condiciones 2 y 3 del Gate 0: se cumplen.** La 1 espera la auditoría.
+>
+> **Desviaciones del plan, decididas antes de auditar:**
+>
+> 1. **Nombres genéricos por vocabulario** (`nombres.VOCABULARIO_GENERICO`). Sin esta regla, unas 700 cafeterías se contaban como cadena.
+> 2. **Auditoría ciega con dos archivos publicados.** Las etiquetas van en `auditoria_enlace.csv` y las respuestas en `auditoria_respuestas.csv`. La hoja con coordenadas no se publica.
+> 3. **Equivalencias de `estado_real`:**
+>     - opera o cambió de nombre → sobrevivió;
+>     - local vacío, otro negocio o se mudó → cerró, porque la pregunta es por la ubicación;
+>     - no verificable → cotas.
+> 4. **`id_cifrado`** usa los primeros 16 caracteres hexadecimales del SHA-256.
+> 5. **Cadenas dudosas** (13 marcas: "La Michoacana" y sus variantes, "Jugos y licuados" más un nombre de pila, "El Oasis", "Cafetería El Cafecito"): **no son cadena** (`cadenas_revisadas.csv`). Son nombres compartidos por dueños independientes, sin franquiciante común.
+>
+> **Pendiente:** la auditoría manual (ver `PENDIENTES.md`).
+
 ### 7.1 Cohorte A: embudo de selección
 
-- [ ] Aplicar los filtros en este orden y reportar cuántas cafeterías quedan en cada paso, en una tabla y en una figura de embudo:
+- [x] Aplicar los filtros en este orden y reportar cuántas cafeterías quedan en cada paso, en una tabla y en una figura de embudo:
     1. Clase 722515 en el DENUE 11/2020.
     2. Unidad fija; se excluyen los semifijos.
     3. Coordenadas válidas dentro del contorno de la CDMX.
     4. No es cadena (§7.2).
     5. Entrante: su `id` no está en el DENUE 2015 en ninguna clase.
     6. 2016-01 ≤ `fecha_alta` ≤ 2019-11. Las que no cumplen se reportan aparte, en especial las de 2020-04 y 2020-11.
-- [ ] Declarar la **población real**:
+- [x] Declarar la **población real**:
     - Son las cafeterías independientes que abrieron entre el levantamiento de 2014 y el de 2019 **y que seguían abiertas en 2019**.
     - Las que abrieron y cerraron antes de 2019 nunca se observan (truncamiento).
     - Por eso la etiqueta es la supervivencia de 2019 a 2024 de una cafetería de 0 a 5 años de edad. Sus consecuencias financieras se tratan en la §8.2.
-- [ ] Guardar `data/processed/cohorte_a_completa.parquet`. Solo lo leen `02` y `particion.sellar()`.
+- [x] Guardar `data/processed/cohorte_a_completa.parquet`. Solo lo leen `02` y `particion.sellar()`.
 
 ### 7.2 Definición operativa de cadena
 
 Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025 para el despliegue):
 
-- [ ] **Marca:** un nombre normalizado con 5 o más unidades de la 722515 en la CDMX en esa edición, **sin contar** los nombres de `nombres_genericos.csv`.
+- [x] **Marca:** un nombre normalizado con 5 o más unidades de la 722515 en la CDMX en esa edición, **sin contar** los nombres de `nombres_genericos.csv`.
     - Genéricos: "cafeteria", "cafeteria sin nombre", "jugos y licuados", "fuente de sodas", "neveria", "paleteria", "sin nombre", el nombre de la propia clase, etc.
-- [ ] **O razón social:** una persona moral con 5 o más unidades de la 722515 en la CDMX.
-- [ ] **O lista manual:** Starbucks, Cielito Querido, Punta del Cielo, The Italian Coffee Company, Finca Santa Veracruz, etc. Solo cuentan las marcas presentes en esa edición; la lista se completa al revisar las marcas detectadas.
-- [ ] Decidir los casos dudosos y anotar el motivo en `cadenas_revisadas.csv`. Por ejemplo, "La Michoacana": un mismo nombre usado por muchos dueños independientes, ¿es o no cadena?
+- [x] **O razón social:** una persona moral con 5 o más unidades de la 722515 en la CDMX.
+- [x] **O lista manual:** Starbucks, Cielito Querido, Punta del Cielo, The Italian Coffee Company, Finca Santa Veracruz, etc. Solo cuentan las marcas presentes en esa edición; la lista se completa al revisar las marcas detectadas.
+- [x] Decidir los casos dudosos y anotar el motivo en `cadenas_revisadas.csv`. Por ejemplo, "La Michoacana": un mismo nombre usado por muchos dueños independientes, ¿es o no cadena?
 
 ### 7.3 Enlace y etiquetas
 
 **Valores fijados antes de ver la auditoría:** s\* = 85, y el umbral de "posible reemplazo" es una similitud menor que 50.
 
-- [ ] **Paso 1, enlace por `id`.** Se busca el `id` de cada cafetería de 11/2020 en **todo** el DENUE 05/2025, en cualquier clase. Se calcula la distancia entre las dos coordenadas.
-- [ ] **Paso 2, similitud de nombre** en los pares enlazados.
+- [x] **Paso 1, enlace por `id`.** Se busca el `id` de cada cafetería de 11/2020 en **todo** el DENUE 05/2025, en cualquier clase. Se calcula la distancia entre las dos coordenadas.
+- [x] **Paso 2, similitud de nombre** en los pares enlazados.
     - Medida: `rapidfuzz.fuzz.token_set_ratio` sobre los nombres normalizados, y la coincidencia de razón social.
     - Se grafica su distribución.
-- [ ] **Paso 3, r\*.** Es el percentil 95 del desplazamiento entre los pares enlazados por `id` con similitud ≥ s\* o con la misma razón social. El valor preliminar es de unos 180 m.
-- [ ] **Paso 4, rescate.** Para los `id` que se perdieron, se buscan `id` nuevos del 05/2025 (que no existían en 11/2020) a r\* o menos.
+- [x] **Paso 3, r\*.** Es el percentil 95 del desplazamiento entre los pares enlazados por `id` con similitud ≥ s\* o con la misma razón social. El valor preliminar es de unos 180 m.
+- [x] **Paso 4, rescate.** Para los `id` que se perdieron, se buscan `id` nuevos del 05/2025 (que no existían en 11/2020) a r\* o menos.
     - Condición: similitud ≥ s\* o la misma razón social.
     - Si se cumple, sobrevivió con otra clave.
 - [ ] **Paso 5, posible reemplazo.** Son los enlaces por `id` con similitud < 50 **y** distinta razón social, haya o no cambio de clase.
     - La regla para tratarlos (¿cierre o supervivencia?) se decide con la mitad de la auditoría (§7.4).
     - Los que no se auditan se etiquetan **con la regla**, no con la auditoría.
-- [ ] **Tres etiquetas** en `cohorte_a_completa.parquet`:
+- [x] **Tres etiquetas** en `cohorte_a_completa.parquet` (`y_enlace` en sus dos variantes, `_rs` y `_rc`, hasta decidir la regla):
     - **`y_id`**: el `id` está en 05/2025 a r\* o menos.
     - **`y_enlace`**: `y_id` más el rescate, con los posibles reemplazos tratados según la regla.
     - **`y_sitio`**: hay alguna unidad **fija** de la 722515 (cadenas incluidas) a 70 m o menos en 05/2025, sea o no la misma. 70 m es aproximadamente el p90 del desplazamiento.
         - Se usa un radio menor que r\* porque un círculo de 182 m en una zona densa casi siempre contiene otra cafetería; con ese radio, `y_sitio` mediría densidad.
         - Se reporta su tasa base por decil de densidad.
-- [ ] **Robustez.** Se calcula `y_enlace` contra 05/2025, contra 11/2024 y contra 11/2026, y se reporta en qué porcentaje coinciden.
+- [x] **Robustez.** Se calcula `y_enlace` contra 05/2025, contra 11/2024 y contra 11/2026, y se reporta en qué porcentaje coinciden.
     - Una cafetería que falta en 05/2025 pero aparece en 11/2026 indica ruido de cobertura; esos casos se cuentan.
 
 ### 7.4 Auditoría manual (200 casos, más 40 de doble revisión)
@@ -729,7 +758,7 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 
 ### 7.5 Decisión del Gate 0
 
-- [ ] Resolver P4 **antes** de calcular las métricas.
+- [x] Resolver P4 **antes** de calcular las métricas (D17).
 - [ ] Evaluar las tres condiciones:
     1. Las **cuatro** cifras de la etiqueta principal (precision y recall de "cerró" y de "sobrevivió") son ≥ 0.90 en su estimación puntual, más el requisito del IC si así se decidió en P4. Es el criterio T4.
     2. Al menos 1,000 entrantes independientes.
@@ -771,12 +800,23 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 
 **Responsable sugerido:** R3. **Esfuerzo:** unos 1.5 días-persona. Corre en paralelo con el Gate 0.
 
+> **Avance al 2026-12-08** (rama `fase-1`; notebook `01_negocio.ipynb`; elaboración propia con datos del CE 2019):
+>
+> - `finanzas.supuestos()` **reproduce desde el archivo del censo** las cifras de la §4.3: π = $182,103, I = $364,787, G = $690,312 y **t\* = 0.528** (pesos de 2018).
+> - **Cliente:** 96.7% de la clase son unidades de 0 a 10 personas. La promedio tiene 2.73 personas (1.25 sin sueldo) y vende unos $74 mil al mes.
+> - **Heterogeneidad por alcaldía** (`negocio_alcaldias.csv`): π va de 0.30 a 3.66 veces el de la CDMX e I de 0.29 a 2.63 veces, pero se mueven juntos (correlación de 0.90 entre sus logaritmos). t\* queda entre 0.38 y 0.65 en 9 de las 10 alcaldías con el estrato publicado. La sensibilidad de un supuesto a la vez exagera la incertidumbre de t\*; la malla de N2 es la prueba adecuada (D18).
+> - **Sensibilidad de t\*:** de 0.26 a 1.06 con I o π de 0.5× a 2×; de 0.45 a 0.60 con la tasa; de 0.53 a 0.70 con el horizonte. R, V5 y no imputar el trabajo del dueño solo lo bajan.
+> - **Truncamiento:** no se calcula una versión ajustada, porque no sabemos la edad de cada cafetería en t0 (`fecha_alta` es la fecha de alta en el DENUE). El VE se declara **cota superior**; como orden de magnitud, con la supervivencia del primer año en los servicios (0.64, INEGI, boletín 087/15) el umbral sobre p subiría a 0.83.
+> - **Efecto mínimo detectable de N1:** 16.2 puntos con un test de 669 (80% de poder); la meta de 10 puntos se detectaría con poder de 0.41. Con las predicciones fuera de fold (unas 2,500), 8.4 puntos.
+> - **Cordura:** I = $365 mil (pesos de 2018) cae en los rangos de dos sitios comerciales (de $120 mil a $600 mil; con mesas, de $300 mil a $450 mil), y algo debajo de otro (de $400 mil a $800 mil).
+> - **Falta:** el INPC para pasar a pesos de 2024 (`PENDIENTES.md`). No cambia t\*, los criterios ni el poder.
+
 ### 8.1 Cliente, decisión, pregunta e impacto
 
-- [ ] Describir al cliente con datos (D1): tamaño, personal, ingresos y activos según el CE. Se arma una persona ilustrativa para la exposición, presentada como tal.
-- [ ] Describir la decisión y sus alternativas: elegir entre varios locales y, para un local, abrir o no.
-- [ ] Escribir la pregunta (§2).
-- [ ] **Cota del impacto en el mercado:** aperturas por año en la CDMX × ΔVE por inversionista. Las aperturas por año salen de los entrantes de A dividido entre 5 años.
+- [x] Describir al cliente con datos (D1): tamaño, personal, ingresos y activos según el CE. Se arma una persona ilustrativa para la exposición, presentada como tal.
+- [x] Describir la decisión y sus alternativas: elegir entre varios locales y, para un local, abrir o no.
+- [x] Escribir la pregunta (§2).
+- [x] **Cota del impacto en el mercado:** aperturas por año en la CDMX × ΔVE por inversionista. Las aperturas por año salen de los entrantes de A dividido entre 5 años.
 
 ### 8.2 Modelo financiero (lo calcula `finanzas.py`)
 
@@ -799,25 +839,26 @@ No se suma el falso negativo como pérdida, para no contarlo dos veces; es la er
 
 **Supuestos:**
 
-- [ ] **π, la utilidad económica anual** por unidad del estrato 0–10:
+- [x] **π, la utilidad económica anual** por unidad del estrato 0–10:
     - π = M000A − K000A − J000A − H020A × (J000A / H010A), todo por unidad y **del mismo estrato**.
     - H020A son los propietarios y familiares sin remuneración. El personal no dependiente (I000A) **no** se imputa, porque su costo ya está en K000A.
     - **Por qué se imputa el trabajo no pagado:** sin ese ajuste, la "utilidad" incluye el sueldo que el dueño dejaría de ganar en otro trabajo, y el negocio parecería mejor de lo que es.
     - Preliminar: π ≈ $182,103 en pesos de 2018.
-- [ ] **Deflactar** a pesos de 2024 con el INPC (promedio anual). El año de referencia es 2018 para el CE 2019 y 2023 para el CE 2024.
-- [ ] **I, la inversión inicial:** activos fijos por unidad (Q000A) más un capital de trabajo de 2 meses de K000A.
+- [ ] ⛔ **Deflactar** a pesos de 2024 con el INPC (promedio anual). Espera `data/manual/inpc_mensual.csv` (`PENDIENTES.md`); `finanzas.deflactor()` y el notebook ya lo aplican en cuanto existe. El año de referencia es 2018 para el CE 2019 y 2023 para el CE 2024.
+- [x] **I, la inversión inicial:** activos fijos por unidad (Q000A) más un capital de trabajo de 2 meses de K000A.
     - Rango: de 0.5 a 2 veces la base.
     - Limitación: el acervo del censo es de negocios en marcha (ya depreciado), no de una inversión nueva.
-- [ ] **G = π × FA(r, n)**, con FA(r, n) = (1 − (1 + r)^−n) / r. Base: r = 10% real (D4) y n = 5, así que FA = 3.7908.
-- [ ] **R**, lo que recupera quien cierra: base 0, rango de 0 a 30% de I.
-- [ ] **V5**, el valor residual de quien sobrevive: base 0, rango de 0 a Q000A − 5·Q000B (≈ $156 mil en pesos de 2018). Con la base en 0 es conservador.
-- [ ] **Horizonte en la sensibilidad:** para n = 3 o 7 se usa p_n = p^(n/5), que supone un riesgo de cierre constante (el mismo supuesto de la §12.6), y G_n = π·FA(r, n).
-- [ ] **Truncamiento.** p excluye la mortalidad de los primeros meses de vida, así que el VE está sesgado a favor de abrir.
+- [x] **G = π × FA(r, n)**, con FA(r, n) = (1 − (1 + r)^−n) / r. Base: r = 10% real (D4) y n = 5, así que FA = 3.7908.
+- [x] **R**, lo que recupera quien cierra: base 0, rango de 0 a 30% de I.
+- [x] **V5**, el valor residual de quien sobrevive: base 0, rango de 0 a Q000A − 5·Q000B (≈ $156 mil en pesos de 2018). Con la base en 0 es conservador.
+- [x] **Horizonte en la sensibilidad:** para n = 3 o 7 se usa p_n = p^(n/5), que supone un riesgo de cierre constante (el mismo supuesto de la §12.6), y G_n = π·FA(r, n).
+- [x] **Truncamiento.** p excluye la mortalidad de los primeros meses de vida, así que el VE está sesgado a favor de abrir.
     - Si el simulador de esperanza de vida del INEGI da la supervivencia por edad para servicios en la CDMX, se calcula una versión ajustada.
     - Si no, se declara que el VE es **una cota superior**.
-- [ ] **Resultado preliminar: t\* ≈ 0.53, apenas arriba de la tasa base de ≈ 0.51** (§4.3). Se anota como hallazgo de negocio: abrir al azar tiene VE negativo, y el valor del modelo es encontrar los puntos con p ≥ t\*.
-- [ ] Tabla `reports/tablas/supuestos_financieros.csv`: concepto, valor base, rango, fuente y fórmula.
-- [ ] Una comparación de cordura contra referencias públicas de lo que cuesta abrir una cafetería, si existen. Se presentan como referencia y no como dato.
+    - **Hecho:** se declara cota superior. El simulador sí da tablas por sector y entidad, pero no sabemos la edad de cada cafetería en t0.
+- [x] **Resultado preliminar: t\* = 0.528, arriba de la tasa base provisional de 0.476** (Gate 0, §7). Se anota como hallazgo de negocio: abrir al azar tiene VE negativo, y el valor del modelo es encontrar los puntos con p ≥ t\*.
+- [x] Tabla `reports/tablas/supuestos_financieros.csv`: concepto, valor base, rango, fuente y fórmula.
+- [x] Una comparación de cordura contra referencias públicas de lo que cuesta abrir una cafetería, si existen. Se presentan como referencia y no como dato.
 
 ### 8.3 Criterios de éxito (van al preregistro)
 
@@ -834,15 +875,15 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques, y en los
 | T4 | Las cuatro cifras de precision y recall de la etiqueta ≥ 0.90 (Gate 0) | ≥ 0.95 |
 
 - **ECE:** 10 bins de igual ancho; ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|.
-- [ ] **Efecto mínimo detectable.** Habrá unas 630 cafeterías de test, así que el top 10% tendrá unas 63.
+- [x] **Efecto mínimo detectable.** Habrá unas 630 cafeterías de test, así que el top 10% tendrá unas 63.
     - Con 80% de poder, solo se detecta una reducción del cierre de unos **17–18 puntos**. La meta de N1 es de unos 10 puntos.
     - El bootstrap por bloques ensancha todavía más los intervalos.
     - Se escribe en el preregistro.
-- [ ] **Cómo se lee un resultado no concluyente**, fijado de antemano:
+- [x] **Cómo se lee un resultado no concluyente**, fijado de antemano:
     - Si la estimación puntual de N1 alcanza la meta pero el IC del test incluye el 0, y el IC de las predicciones fuera de fold de la CV (unas 2,500 cafeterías) excluye el 0, se reporta como "evidencia sugerente, no concluyente".
     - Si ninguna de las dos excluye el 0, como "no concluyente".
     - También se reporta el top 20%.
-- [ ] Escribir todo en `preregistro.md`, con un commit fechado.
+- [x] Escribir todo en `preregistro.md`, con un commit fechado.
 
 ### 8.4 Salidas y criterio de salida
 
@@ -1188,9 +1229,10 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 - [ ] La matriz de confusión como estado de resultados (§8.2), en pesos, en t\*.
 - [ ] VE por decil, y curva de beneficio con t\* y el top 10% marcados. El máximo empírico es solo descriptivo.
 - [ ] ΔVE del top 5%, 10% y 20% frente a elegir al azar, con su intervalo, y el valor con la opción de no abrir. Criterios N1 y N3.
-- [ ] **Sensibilidad (resultado central, porque t\* ≈ 0.53 queda muy cerca de la tasa base ≈ 0.51):**
+- [ ] **Sensibilidad (resultado central, porque t\* ≈ 0.53 queda muy cerca de la tasa base, 0.476 provisional):**
     - **Mapa de calor de VE_top 10** sobre la malla de 7 × 7 valores de (I, G), cada uno de 0.5 a 2 veces la base, con la curva de equilibrio p̄_top 10 = t\*(I, G). Como referencia, la curva de VE_azar = 0. Criterio N2.
     - **Tornado:** I, G, R, V5, la tasa (4% a 15% real), el horizonte (3, 5 y 7 años, con p_n = p^(n/5)), la sensibilidad de "251 y más" con 500, y el ajuste por truncamiento.
+- [ ] **Exploratorio:** t\* por alcaldía con las cifras del CE (`negocio_alcaldias.csv`), en lugar del de toda la ciudad. No sustituye al análisis principal.
 - [ ] Una oración para el cliente: "Si eliges entre los puntos del top 10%, en promedio…".
 
 ### 12.4 El paper contra la realidad
@@ -1575,7 +1617,7 @@ Se suman a los de la propuesta (§12).
 | Las ediciones intermedias casi no dan de baja negocios pequeños | El despliegue usa la edición censal más reciente (05/2025); 11/2026 solo para monitoreo y sensibilidad (D8) |
 | Truncamiento: no vemos a las que abrieron y cerraron antes de 2019 | Se declara la población real (§7.1) y el VE es una cota superior o se ajusta (§8.2) |
 | El excedente de los micronegocios incluye el trabajo del dueño | Imputación con H020A (§8.2) |
-| **t\* (≈ 0.53) muy cerca de la tasa base (≈ 0.51):** la conclusión "¿conviene abrir?" depende de los supuestos | Sensibilidad como resultado central (§12.3); la conclusión se reporta en rangos |
+| **t\* (≈ 0.53) muy cerca de la tasa base (0.476 provisional):** la conclusión "¿conviene abrir?" depende de los supuestos | Sensibilidad como resultado central (§12.3); la conclusión se reporta en rangos |
 | Poco poder estadístico en test (unas 63 cafeterías en el top 10%) | Efecto mínimo detectable y lectura de "no concluyente" fijados de antemano; evidencia de la CV como respaldo (§8.3) |
 | Solo 12 bloques de test, así que los intervalos son anchos | Se reportan también los intervalos de la CV, y se dice explícitamente |
 | La banda de exclusión puede dejar poco entrenamiento en el centro | Regla de respaldo de 500 m (§9.1 y §11.1) |
@@ -1595,6 +1637,10 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.8: Fase 1 en curso. `finanzas.py` lee el CE 2019 y reproduce π, I y t\*; notebook `01`; preregistro §1, §2, §9 y §10; D18 (malla logarítmica) y D19 (CE 2019 como base). La supervivencia base de la §4.3, la §8.2, la §12.3 y la §18 pasa a 0.476 (Gate 0, provisional). Las fechas que decían 2026-12-09 se corrigen a 2026-12-08: se había usado la fecha UTC | Avance de la Fase 1, pedido por el equipo |
+| 2026-12-08 | v1.7: el equipo delega a la IA tres decisiones: las cadenas dudosas (no son cadena), P4 (D17: estimación puntual, con IC y sensibilidad) y la configuración del repo (solo squash, borrado de ramas, Pages). Se agrega `PENDIENTES.md`. La cohorte A queda en 3,345 | Decisión del equipo |
+| 2026-12-08 | v1.6: Gate 0 en curso. Se agregan el enlace, las etiquetas, la muestra de auditoría y el notebook `02`. Cuatro desviaciones, decididas antes de auditar (§7): genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` de 16 caracteres | Resultados del enlace con los datos reales |
+| 2026-12-08 | v1.5: D16 cambia (la IA hace los commits y los PR; una persona fusiona). Se registra el PR #1 y se corrige `LICENSE` para que GitHub la reconozca como MIT | Decisión del equipo |
 | 2026-12-08 | v1.4: Fase 0, primera parte. Se agregan el entorno, `descarga.py`, `denue.py` (con sus pruebas), `data/README.md`, el manifest, las tablas manuales, las plantillas y la licencia MIT (D15). Se agrega D16 (commits). Hallazgos de calidad nuevos en `data/README.md` | Avance de la Fase 0 |
 | 2026-12-08 | v1.3: el equipo fija la tasa base en 10% real (P5 → D4) y crea el repositorio público (P1 → D6). Cambian la §4.3 (G ≈ $690 mil, t\* ≈ 0.53), la §8.2, la §5.4, la §12.3 y los riesgos. La Fase 0 empieza | Decisión del equipo |
 | 2026-12-08 | v1.2: fuentes y citas. Se agregan `FUENTES.md`, `referencias.bib` y `estilos/apa.csl`, la regla 12 de la §1.4 y la decisión pendiente P5. Se corrige la fecha de la Línea 7 del Metrobús (2018, no 2021) | El equipo pidió citar correctamente toda cifra externa; la verificación encontró dos errores y una tasa sin fuente |

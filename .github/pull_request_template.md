@@ -19,6 +19,7 @@
     - [ ] cada fuente nueva tiene su entrada verificada en `referencias.bib`;
     - [ ] `just pdf` corre sin advertencias de citas.
 - [ ] **§19 del plan**, si algo cambió.
+- [ ] **`PENDIENTES.md`**: se cierra lo terminado y se agrega lo nuevo.
 - [ ] **Tablero:** estado ✅, fecha de cierre (la de la fusión), nombre de la entrada, tag y "Última actualización".
 - [ ] **Pruebas:** `just test` y `just lint` en verde.
 

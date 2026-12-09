@@ -13,6 +13,7 @@ Construimos un modelo que estima la probabilidad de que una cafetería independi
 | [`PLAN.md`](PLAN.md) | El plan fase por fase (CRISP-DM). Su [tablero de estado](PLAN.md#tablero-de-estado) dice qué fases ya terminaron |
 | [`bitacora/readme.md`](bitacora/readme.md) | Qué hicimos en cada fase y por qué, en lenguaje sencillo |
 | [`propuesta/`](propuesta/) | La propuesta v2 (Markdown y PDF) y el borrador v1 |
+| [`PENDIENTES.md`](PENDIENTES.md) | Lo que falta hacer, quién lo tiene y qué bloquea |
 | [`FUENTES.md`](FUENTES.md) | Reglas de citas, registro de cada cifra externa y la lista completa de referencias (APA 7) |
 
 ## Datos
