@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-08 (v1.8: Fase 1 en curso, solo falta el INPC; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-08 (v1.9: reproducibilidad verificada en un clon limpio; P6 sobre el poder de N1; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta y verificación de datos terminadas; Fase 0, Gate 0 y Fase 1 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -239,6 +239,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D17 | Criterio de la condición 1 del Gate 0 (P4) | Se decide con la **estimación puntual ≥ 0.90** de las cuatro cifras. El IC al 95% y las cotas de los no verificables se reportan siempre. Si el límite inferior de alguna cifra queda debajo de 0.85, se declara como limitación y en la Fase 5 se agrega un análisis de sensibilidad al ruido de la etiqueta | Con 200 casos ponderados, el IC de cada cifra mide unos ±5 a 8 puntos. Exigir su límite inferior podría mandar al Plan B por pura falta de muestra, y el Plan B (`y_sitio`) resultó medir densidad (§7, avance). Reportar el IC y la sensibilidad conserva la transparencia sin cambiar a una etiqueta peor. Decisión delegada a la IA por el equipo | 2026-12-08 |
 | D18 | Malla de (I, G) del criterio N2 | Los 7 valores de cada eje van de 0.5 a 2 veces la base **en escala logarítmica** (`np.geomspace(0.5, 2, 7)`: 0.50, 0.63, 0.79, 1, 1.26, 1.59, 2) | La incertidumbre de I y π es multiplicativa: 0.5× y 2× deben quedar a la misma distancia de la base, y la base queda al centro. Con pasos lineales, 4 de los 7 valores serían mayores que la base. Decisión de la IA en la Fase 1; el equipo la revisa en el PR | 2026-12-08 |
 | D19 | Censo para π, I y V5 | **CE 2019** (año de referencia 2018), pasado a pesos de 2024 con el INPC. El CE 2024 queda como sensibilidad si alguien exporta la clase 722515 del manejador en línea del INEGI | (1) Los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable (INEGI, documento de datos abiertos del CE 2024, verificado el 2026-12-08), así que no serían reproducibles con `just datos`. (2) La cohorte A abrió de 2015 a 2019: el CE 2019 describe la economía de esa época. (3) t\* no depende del deflactor. Decisión de la IA en la Fase 1; el equipo la revisa en el PR | 2026-12-08 |
+| D20 | Sal de la auditoría | Se **publica al cerrar el Gate 0**, en `data/manual/auditoria_sal.txt`. Mientras dure la auditoría sigue privada. Sin la sal, el notebook `02` usa los archivos publicados y no los regenera | La sal solo protege que la auditoría sea ciega. Los `id` del DENUE son públicos y no son datos personales. Publicarla permite que cualquiera rehaga la muestra, como pide el profesor (código 100% reproducible). Decisión de la IA; el equipo la revisa en el PR | 2026-12-08 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -246,6 +247,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
 | P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17 |
+| P6 | Cómo darle poder a la evaluación del modelo. Con el test de 669, N1 (top 10%, bilateral) solo detecta mejoras de unos 16 puntos (`preregistro.md` §2) | (a) Dejar N1 como está. (b) **Propuesta de la IA:** N1 unilateral; una prueba nueva de ordenamiento con todo el test (AUC > 0.5, unilateral); CV espacial anidada para la lectura fuera de fold; y N1 se reporta además como estimación de ΔVE con su IC. (c) Además de (b), subir de prioridad el backtest B → A [Nv2], que evalúa en las 3,345 cafeterías de A | Antes del tag `preregistro` (Fase 3) y siempre antes de abrir el test |
 
 Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17).
 
@@ -508,7 +510,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
 | `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
 | `just nb <nombre>` | Ejecuta un notebook en su lugar (`jupyter nbconvert --execute --inplace`) |
-| `just todo` | `interim`, luego los notebooks de `CAFES_NIVEL` en orden, luego `pdf`. Al volver a correr `06` con el mismo modelo (mismo hash) **se reproducen** los resultados del test, no se hace una evaluación nueva |
+| `just notebooks` | Ejecuta los notebooks en el orden de sus dependencias (hoy: `02` y luego `01`, porque `01` usa el número de entrantes de `02`). Al volver a correr `06` con el mismo modelo (mismo hash) **se reproducen** los resultados del test, no se hace una evaluación nueva |
+| `just reproducir` | Desde un clon limpio: `setup`, `datos`, `verificar`, `interim`, `test` y `notebooks`. En la Fase 8 se le agrega `pdf`. Sustituye a la receta `todo` de versiones anteriores del plan |
 | `just evaluar-test` | Abre el test por primera vez. Exige el tag `modelo-congelado` y el hash correcto. Después se niega a correr otra vez salvo con `--forzar`, y ese uso queda registrado en `reports/tablas/registro_test.csv` |
 | `just mapa` | Regenera `docs/index.html` |
 | `just pdf` | Genera `reports/reporte.pdf`: llena los marcadores con las tablas y resuelve las citas con pandoc. Falla ante cualquier cita sin entrada |
@@ -1637,6 +1640,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.9: reproducibilidad. `just notebooks` y `just reproducir`; el notebook `02` ya no regenera la auditoría sin la sal; tablas deterministas en los notebooks; docstrings en todo el código y en las pruebas. Verificado en un clon limpio, sin `.env`: mismas tablas y misma cohorte (mismo SHA-256). D20 (la sal se publica al cerrar el Gate 0) y P6 (poder de N1). El PR #4 llevó a `main` el Gate 0 y la Fase 1 antes de sus cierres | El equipo pidió código documentado y 100% replicable (requisito del profesor) |
 | 2026-12-08 | v1.8: Fase 1 en curso. `finanzas.py` lee el CE 2019 y reproduce π, I y t\*; notebook `01`; preregistro §1, §2, §9 y §10; D18 (malla logarítmica) y D19 (CE 2019 como base). La supervivencia base de la §4.3, la §8.2, la §12.3 y la §18 pasa a 0.476 (Gate 0, provisional). Las fechas que decían 2026-12-09 se corrigen a 2026-12-08: se había usado la fecha UTC | Avance de la Fase 1, pedido por el equipo |
 | 2026-12-08 | v1.7: el equipo delega a la IA tres decisiones: las cadenas dudosas (no son cadena), P4 (D17: estimación puntual, con IC y sensibilidad) y la configuración del repo (solo squash, borrado de ramas, Pages). Se agrega `PENDIENTES.md`. La cohorte A queda en 3,345 | Decisión del equipo |
 | 2026-12-08 | v1.6: Gate 0 en curso. Se agregan el enlace, las etiquetas, la muestra de auditoría y el notebook `02`. Cuatro desviaciones, decididas antes de auditar (§7): genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` de 16 caracteres | Resultados del enlace con los datos reales |

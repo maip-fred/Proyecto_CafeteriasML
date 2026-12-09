@@ -14,6 +14,9 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
+| 20 | **El Gmail volvió a quedar en `main`:** el commit del PR #4 (fusionado desde la web) lo tiene como autor. Primero el #1; luego correr el `push --force` que prepara la IA (mismo contenido, autor con el correo privado) | Alfredo | Que el correo deje de estar en el historial público | Fusión del PR #4 (2026-12-08) | ⬜ |
+| 21 | Cerrar los PR #2 y #3 (su contenido ya entró a `main` con el PR #4) y borrar las ramas `gate-0` y `fase-1` | IA, con permiso de Alfredo | Evitar confusiones | PR #4 | ⬜ |
+| 22 | **Decidir P6:** cómo darle poder a la evaluación del modelo (`PLAN.md` §3.2) | Equipo | El preregistro (Fase 3) | Fase 1 | ⬜ |
 | 1 | Activar en GitHub *Settings → Emails*: "Keep my email addresses private" y "Block command line pushes that expose my email" | Alfredo | Fusionar PR desde la web sin publicar el Gmail | Merge del PR #1 (2026-12-08) | 🟡 |
 | 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
@@ -35,15 +38,14 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 |---|---|---|---|---|---|
 | 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0 | IA | La Fase 2: sellar el test con la etiqueta congelada | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
 | 12 | Cohorte B, embudo preliminar [Nv2] | IA | — | `PLAN.md` §7.5 | ⬜ |
-| 13 | Cerrar el Gate 0: entrada en la bitácora, tablero, tag `gate-0` y fusión del PR #2 | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
+| 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
 
 ## Puede avanzar ya, en paralelo a la auditoría
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 14 | **Fase 1:** `finanzas.supuestos()` desde el CE 2019, `01_negocio.ipynb`, criterios de éxito y efecto mínimo detectable en `preregistro.md` | IA | El preregistro (Fase 3) | `PLAN.md` §8 | 🟡 Todo listo salvo el INPC (#6); PR de `fase-1` |
-| 18 | **Fusionar el PR #2 (Gate 0) antes de la auditoría.** El PR de la Fase 1 depende de él, porque ahí nacieron `finanzas.py` y `graficas.py`. Fusionarlo además deja la muestra de auditoría fija en `main` antes de auditar. El Gate 0 se cierra después, con otro PR | Alfredo (revisar y fusionar) | Fusionar la Fase 1 | Fase 1 | ⬜ |
-| 19 | Cerrar la Fase 1: volver a correr `01` con el INPC, entrada en la bitácora, tablero y tag `fase-1` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #6 y el #18) |
+| 19 | Cerrar la Fase 1 con un PR `fase-1-cierre` desde `main`: volver a correr `01` con el INPC, entrada en la bitácora, tablero y tag `fase-1` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #6) |
 | 15 | Fecha de la exposición (P3) | Equipo | El calendario de la §17 | `PLAN.md` §3.2 | ⬜ |
 
 ## Nivel 2 y 3 (no bloquean el núcleo)
@@ -58,6 +60,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-08 | Reproducibilidad verificada en un clon limpio, sin `.env`: mismas tablas y misma cohorte. `just reproducir`; docstrings en todo el código (rama `reproducibilidad`) |
+| 2026-12-08 | PR #4: el Gate 0 y la Fase 1 entraron a `main` (antes de sus cierres) |
 | 2026-12-08 | Fase 1 casi completa: π, I y t\* desde el CE 2019, notebook `01`, preregistro §1, §2, §9 y §10, D18 y D19 |
 | 2026-12-08 | Fechas corregidas: las entradas con 2026-12-09 usaban la fecha UTC; todo fue el 2026-12-08 en hora local |
 | 2026-12-08 | Cadenas dudosas decididas: 13 marcas, ninguna es cadena (`cadenas_revisadas.csv`) |

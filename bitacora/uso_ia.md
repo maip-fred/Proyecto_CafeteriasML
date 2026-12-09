@@ -105,3 +105,17 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - `finanzas.supuestos()` reproduce desde el archivo del censo las cifras de la propuesta (π = $182,103, I = $364,787, t\* = 0.528);
     - el efecto mínimo detectable y las cifras por unidad se comprobaron contra cálculos a mano;
     - las citas nuevas (boletín 087/15 del INEGI y dos sitios comerciales) se leyeron en la fuente antes de agregarlas al `.bib`.
+
+## 2026-12-08: documentación y reproducibilidad
+
+- **Qué pedimos:** que todo el código esté documentado y que el proyecto se pueda replicar completo, como pide el profesor. También preguntamos si se puede ganar poder en la evaluación.
+- **Qué hizo la IA:**
+    - Corrigió un riesgo que encontró: sin la sal privada, el notebook `02` inventaba una sal nueva y sobrescribía `auditoria_enlace.csv`, y con eso rompía la unión con las respuestas. Ahora usa los archivos publicados y nunca los sobrescribe. Propuso publicar la sal al cerrar el Gate 0 (D20).
+    - Cambió las tablas del notebook `01`, que usaban el `Styler` de pandas (su salida cambiaba en cada corrida), por una salida determinista.
+    - Agregó `just notebooks`, `just reproducir` y la sección "Reproducir todo" del README.
+    - Documentó las funciones privadas y los módulos de prueba; ruff ahora lo exige.
+    - Simuló el poder de varias pruebas posibles para N1 y propuso P6, que decide el equipo.
+- **Dónde se equivocó la IA:**
+    - El diseño de la sal de la auditoría (Gate 0) no había previsto que alguien sin la sal corriera el notebook.
+    - Los PR quedaron en borrador y apilados, y eso confundió al fusionar. El PR #4 llevó todo a `main` con el correo personal como autor.
+- **Cómo lo verificamos:** clonamos la rama en una carpeta limpia, sin `.env`, y corrimos datos, `interim`, pruebas y notebooks. Las tablas de `reports/tablas/` y `data/manual/` quedaron idénticas, la cohorte tiene el mismo SHA-256 y el notebook `01` da las mismas salidas en dos corridas.
