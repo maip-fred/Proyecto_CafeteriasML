@@ -1208,6 +1208,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 > - **M2:** profundidad máxima 5 y `ccp_alpha` entre 20 cuantiles de la ruta de poda.
 > - **Calibración:** las probabilidades se acotan a [0.001, 0.999].
 > - **Sesgos menores, declarados:** en M1, la CV interna de `LogisticRegressionCV` usa la escala del fold externo; en M2, la ruta de poda también. Solo afectan la elección de C o de `ccp_alpha`, nunca la evaluación fuera de fold.
+> - **Cómputo medido en el ensayo** (X real, etiqueta al azar, 16 núcleos): las OOF de M1 tardaron 4 min; M2, 13 s; M3, 15 min (5 folds × 12 combinaciones × 5 folds internos de 500 árboles); M4a y M4b, segundos con 4 trials. Con la etiqueta al azar el early stopping corta pronto, así que el boosting tardará más con la real. Estimación: **una hora para la selección completa y de 3 a 4 horas para la CV anidada** (5 veces la selección, sin baselines), que se puede dejar corriendo de noche.
 
 **Entradas:** `X_a_train.parquet` con su etiqueta, los bloques y `preregistro.md` (con su tag).
 
