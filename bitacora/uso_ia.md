@@ -163,3 +163,14 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - en el catálogo de la API, la serie 910392 es mensual y tiene base 2018 = 100;
     - sus valores coinciden con los boletines del INEGI: diciembre de 2024 = 137.949, con 0.38% mensual y 4.21% anual; diciembre de 2018, con 0.70% mensual y 4.83% anual. Quedó como prueba con datos;
     - volver a bajarla da exactamente el mismo archivo.
+
+## 2026-12-09: preparación de la auditoría
+
+- **Qué pedimos:** todo lo necesario para hacer la auditoría.
+- **Qué hizo la IA:**
+    - Armó dos Excel, uno por revisión, con una pestaña de instrucciones, listas desplegables, validación de años y enlaces a Google Maps y Street View. Están en el módulo `hoja_auditoria.py` y las recetas `auditoria-excel` y `auditoria-importar`.
+    - El importador solo llena respuestas vacías y nunca borra las capturadas.
+- **Dónde se equivocó la IA:**
+    - En la hoja del Gate 0, la segunda revisión de cada caso quedaba en la fila de junto a la primera, así que quien revisaba la segunda veía la primera. Por eso ahora hay dos archivos.
+    - La tabla de columnas de la §7.4 del plan seguía poniendo el estrato y las etiquetas en el archivo de respuestas, contra la auditoría ciega. Ya se corrigió.
+- **Cómo lo verificamos:** con pruebas automáticas que llenan un Excel como lo haría una persona, lo importan dos veces y comprueban que una respuesta ya capturada no se puede cambiar sin `--forzar`.

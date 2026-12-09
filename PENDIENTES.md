@@ -14,7 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
+| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View. Ya están los dos Excel (`just auditoria-excel`, en `data/processed/`): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (para empezar, Alfredo con la revisión 1) | La condición 1 del Gate 0 y, con ella, sellar el test y todas las fases que usan la etiqueta | `PLAN.md` §7.4 | 🟡 Lista para empezar |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)

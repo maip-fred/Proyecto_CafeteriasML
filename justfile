@@ -20,6 +20,14 @@ datos *args:
 inpc:
     uv run python -m cafes.inpc
 
+# Arma los dos Excel de la auditoría (uno por revisión) en data/processed/, desde la hoja del notebook 02
+auditoria-excel:
+    uv run python -m cafes.hoja_auditoria excel
+
+# Pasa las respuestas de los Excel llenados a data/manual/auditoria_respuestas.csv (sin borrar las capturadas)
+auditoria-importar *archivos:
+    uv run python -m cafes.hoja_auditoria importar {{archivos}}
+
 # Revisa que cada archivo de data/raw coincida con su SHA-256 del manifest
 verificar:
     uv run python -m cafes.descarga --verificar
