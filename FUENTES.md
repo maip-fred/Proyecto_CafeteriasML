@@ -66,6 +66,9 @@ Tipos:
 | Cafeterías del entrenamiento en un punto compartido con 3 o más negocios | 25.2% (58% de ellas en un mercado o plaza) | Propia | `inegi_denue_2020_11` | `03_eda_calidad` §5; `calidad_puntos_aproximados.csv` |
 | Códigos de 05/2025 que no existen en 11/2020 | 40 códigos, 1,618 negocios (SCIAN 2023 parcial; 7225 sin cambios) | Propia | `inegi_denue_2020_11`, `inegi_denue_2025_05` | `03_eda_calidad` §1.1; `calidad_clases_7225.csv` |
 | `fecha_alta` censurada (2010-07) en 11/2020 | 42.9% de la edición | Propia | `inegi_denue_2020_11` | `03_eda_calidad` §4 |
+| Negocios de 11/2020 que entraron al directorio después de la fecha t0 de A (2019-12-31) | 6,816 (1.4% de los que están dentro de la CDMX); se quitan del universo de las variables | Propia | `inegi_denue_2020_11` | `04_variables` §1 |
+| r del enlace 2015 → 11/2020 | 110.2 m (p95 del desplazamiento de los pares confiables) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2 |
+| Cafeterías independientes fijas de 2015 que cerraron antes de 11/2020 | 44.1% de 6,186 (`y_id`) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11` | `04_variables` §2; `cierre_hist_500` |
 | Umbrales del criterio N2 | 0.598 (t\* con r = 15% real) y 0.697 (t\* con n = 3 años, expresado a 5 años) | Propia (`finanzas.umbrales_n2`) | `inegi_ce2019` y los rangos de D3 y D4 | `preregistro.md` §1; D18 |
 | Efecto mínimo detectable de N1 | 14.4 puntos con un test de 669 cafeterías (20% de A), 80% de poder y α = 0.05 unilateral (16.2 con la prueba bilateral anterior); poder de 0.53 para la meta de 10 puntos | Propia (fórmula binomial con p = 0.5) | — | `01_negocio.ipynb` §7; `preregistro.md` §2 |
 | Costo de abrir una cafetería | De $120,000 a $600,000 según el formato; con mesas, de $300,000 a $450,000 | Externa, comercial: solo como referencia | `viadas2026cafeteria` | `01_negocio.ipynb` §8 |
