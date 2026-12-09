@@ -56,9 +56,13 @@ def mapa_divergente() -> mpl.colors.LinearSegmentedColormap:
     )
 
 
-def pie_fuente(fig: plt.Figure, texto: str) -> None:
-    """Agrega el pie de fuente que exigen los términos del INEGI (FUENTES.md §1)."""
-    fig.text(0.0, -0.09, texto, ha="left", va="top", fontsize=8, color=TEXTO_2)
+def pie_fuente(fig: plt.Figure, texto: str, y: float = -0.09) -> None:
+    """Agrega el pie de fuente que exigen los términos del INEGI (FUENTES.md §1).
+
+    `y` es la altura del pie en coordenadas de la figura: por defecto queda debajo de los ejes y
+    sus etiquetas; un mapa sin ejes lo puede subir.
+    """
+    fig.text(0.0, y, texto, ha="left", va="top", fontsize=8, color=TEXTO_2)
 
 
 def guardar(fig: plt.Figure, nombre: str) -> Path:

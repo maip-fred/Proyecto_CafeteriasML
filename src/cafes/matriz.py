@@ -30,6 +30,12 @@ EDICION_T0_A = "2020_11"
 EDICION_ANTERIOR_A = "2015"
 """La edición censal anterior: historia de la zona (`delta_estab_500` y `cierre_hist_500`)."""
 
+EDICION_DESPLIEGUE = "2025_05"
+"""Edición del DENUE de t0 del despliegue (§1.4.1), hasta la fecha t0 del despliegue."""
+
+EDICION_ANTERIOR_DESPLIEGUE = "2020_11"
+"""La edición censal anterior del despliegue: historia de la zona 11/2020 → 05/2025."""
+
 PROPIAS = ("estrato", "tiene_tel", "tiene_correo", "tiene_web", "subtipo", "multi_unidad")
 """Las variables del registro de la propia cafetería; las demás son de ubicación."""
 
@@ -71,6 +77,38 @@ def contexto_a() -> Contexto:
         r_hist=r_hist,
         ageb=censo.ageb_con_datos(),
         estaciones=movilidad.abiertas_en_t0_a(movilidad.estaciones()),
+    )
+
+
+def contexto_despliegue(
+    edicion: str = EDICION_DESPLIEGUE,
+    anterior: str = EDICION_ANTERIOR_DESPLIEGUE,
+    fecha: str = config.T0["despliegue"],
+) -> Contexto:
+    """El contexto del mapa (§10.6), con el mismo armado que `contexto_a()`.
+
+    DENUE de t0 hasta `fecha`, la historia desde `anterior`, el Censo 2020 y las estaciones abiertas
+    en `fecha`, sin las cerradas temporalmente.
+
+    Con otra `edicion` y `fecha` sirve para la sensibilidad con el DENUE 11/2026 (§10.6).
+
+    **Ojo:** la historia 11/2020 → 05/2025 (`cierre_hist_500`) incluye el desenlace de cafeterías
+    de la cohorte A, también las del test. No es una fuga, porque el mapa no se usa para evaluar,
+    pero ese dato no se muestra por zona antes de congelar el modelo.
+    """
+    t0 = variables.preparar_universo(edicion, hasta=fecha)
+    ant = variables.preparar_universo(anterior)
+    anios = (calidad.fecha_edicion(edicion) - calidad.fecha_edicion(anterior)).n / 12
+    y_hist, r_hist = variables.cierre_historico(ant, t0)
+    e = movilidad.estaciones()
+    return Contexto(
+        t0=t0,
+        anterior=ant,
+        anios=anios,
+        y_hist=y_hist,
+        r_hist=r_hist,
+        ageb=censo.ageb_con_datos(),
+        estaciones=movilidad.abiertas_en(e, fecha, movilidad.cierres()),
     )
 
 

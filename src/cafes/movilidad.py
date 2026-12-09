@@ -11,8 +11,12 @@ Abiertos de la CDMX) traen el año de apertura de cada estación (`AÑO`):
   `data/manual/estaciones_sin_anio.csv`, con su fuente; las que no tienen una fuente verificada
   no se cuentan.
 
-Para el despliegue (t0 = 05/2025) faltan los cierres temporales (Línea 12 de 2021 a 2024 y los
-tramos de la Línea 1): se agregan en la Fase 6.
+**En otra fecha** (`abiertas_en`, para el despliegue): cuenta lo que ya había abierto en esa fecha
+y quita los **cierres temporales** de `data/manual/cierres_temporales.csv`, con su fuente. Al
+2025-05-31 (t0 del despliegue) seguían cerradas Juanacatlán, Tacubaya (solo el andén de la Línea 1)
+y Observatorio, por la modernización de la Línea 1. La Línea 12 ya estaba completa desde el
+2024-01-30. Las estaciones de la ruta sur de 2022 de la Línea 4 del Metrobús sí cuentan. El archivo
+de SEMOVI llega hasta estaciones de 2023: una estación abierta en 2024 o 2025 no aparece.
 
 Una estación de transbordo aparece una vez por línea. Para `n_est_800` se cuenta una sola vez: se
 juntan las filas con el mismo sistema y nombre a 300 m o menos.
@@ -91,6 +95,42 @@ def estaciones() -> pd.DataFrame:
 def abiertas_en_t0_a(e: pd.DataFrame, anio_t0: int = int(config.T0["A"][:4])) -> pd.DataFrame:
     """Estaciones abiertas en el t0 de la cohorte A: `anio` ≤ año de t0, o "manual: si"."""
     ok = (e["anio"] <= anio_t0) | e["regla_t0_a"].eq("manual: si")
+    return e[ok].reset_index(drop=True)
+
+
+def cierres() -> pd.DataFrame:
+    """Los cierres temporales con su fuente (`data/manual/cierres_temporales.csv`)."""
+    c = pd.read_csv(config.MANUAL / "cierres_temporales.csv", dtype=str)
+    c["linea"] = c["linea"].str.zfill(2)
+    return c
+
+
+def abiertas_en(e: pd.DataFrame, fecha: str, cerradas: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Estaciones abiertas en `fecha` (AAAA-MM-DD), sin las cerradas temporalmente ese día.
+
+    - Con `AÑO` del archivo (solo trae el año): abierta si `AÑO` < el año de `fecha`, o si es el
+      mismo año y `fecha` es el 31 de diciembre. Si no, no se sabe y no se cuenta.
+    - Las de `estaciones_sin_anio.csv`: abierta si su `abierta_desde` es ≤ `fecha`. Sin fecha
+      verificada, no se cuenta.
+    - Se quitan las que en `fecha` están dentro de un cierre temporal (`cerrada_desde` ≤ `fecha` <
+      `reabierta`), por sistema, línea y nombre.
+
+    Con `fecha` = 2019-12-31 y sin cierres da lo mismo que `abiertas_en_t0_a` (`test_movilidad.py`).
+    """
+    f = pd.Timestamp(fecha)
+    fin_de_anio = f.month == 12 and f.day == 31
+    por_anio = (e["anio"] < f.year) | ((e["anio"] == f.year) & fin_de_anio)
+    desde = pd.to_datetime(e["abierta_desde"], errors="coerce")
+    por_fecha = e["anio"].isna() & desde.notna() & (desde <= f)
+    ok = por_anio | por_fecha
+    if cerradas is not None and len(cerradas):
+        c = cerradas[
+            (pd.to_datetime(cerradas["cerrada_desde"]) <= f)
+            & (f < pd.to_datetime(cerradas["reabierta"]))
+        ]
+        clave = ["sistema", "linea", "nombre"]
+        cerrada = e[clave].merge(c[clave].drop_duplicates(), how="left", indicator=True)["_merge"]
+        ok &= ~cerrada.eq("both").to_numpy()
     return e[ok].reset_index(drop=True)
 
 

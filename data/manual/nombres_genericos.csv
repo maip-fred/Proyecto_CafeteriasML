@@ -2,3 +2,8 @@ nombre_normalizado,motivo,origen
 jugos y licuados,Describe el giro y no es marca,PLAN.md §4.2 (verificación de datos 2026-12-08)
 cafeteria sin nombre,No es marca,PLAN.md §4.2 (verificación de datos 2026-12-08)
 fuente de sodas,Describe el giro y no es marca,PLAN.md §4.2 (verificación de datos 2026-12-08)
+cocina sin nombre,Describe el giro y no tiene nombre: no es marca,"Revisión de las cadenas de 05/2025 (04_variables §13, 2026-12-09)"
+modulo de desayunos sin nombre,Describe el giro y no tiene nombre: no es marca,"Revisión de las cadenas de 05/2025 (04_variables §13, 2026-12-09)"
+snacks sin nombre,Describe el giro y no tiene nombre: no es marca,"Revisión de las cadenas de 05/2025 (04_variables §13, 2026-12-09)"
+antojitos mexicanos,Describe el giro: no es marca,"Revisión de las cadenas de 05/2025 (04_variables §13, 2026-12-09)"
+el cafecito,"Nombre común sin marca identificable, como cafeteria el cafecito (cadenas_revisadas.csv)","Revisión de las cadenas de 05/2025 (04_variables §13, 2026-12-09)"

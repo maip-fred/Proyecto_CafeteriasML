@@ -317,3 +317,26 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Alfredo aprobó la regla como **D23**.
     - La revisión 2 de la auditoría la hará una persona fuera del equipo. La IA la registró como precisión del protocolo, no como decisión nueva, porque lo que exige la §7.4 es independencia, no pertenecer al equipo. Señaló que falta la tercera persona para los desacuerdos (`PENDIENTES.md` #38).
 - **Qué corrigió de lo que ya estaba escrito:** la D22 permitía entrenar con la etiqueta provisional, pero en la práctica no se hizo. El código se probó solo con etiquetas al azar, y quedó anotado en el registro de cambios del plan.
+
+## 2026-12-09: malla H3 del despliegue (Fase 3)
+
+- **Qué pedimos:** seguir con la malla del mapa.
+- **Qué hizo la IA:**
+    - `malla.py`, `matriz.contexto_despliegue()`, `movilidad.abiertas_en()` y `data/manual/cierres_temporales.csv`.
+    - La §13 de `04_variables`: 8,828 celdas con la información al 2025-05-31, el mismo código del entrenamiento y el perfil típico.
+    - 6 pruebas nuevas.
+- **Cómo verificó las estaciones cerradas en 2025:**
+    - Un subagente leyó completas las páginas de las Líneas 1 y 12 en Wikipedia, y luego las dos notas de prensa que esas páginas citan.
+    - La IA solo usó lo que dicen literalmente: Proceso, el 23 de abril de 2025, dice que Juanacatlán, Tacubaya y Observatorio «permanecen sin servicio», y Por Esto, el 16 de noviembre de 2025, dice que ese tramo reabrió.
+    - En Tacubaya solo quitó el andén de la Línea 1, porque ninguna fuente dice que cerraran las Líneas 7 y 9.
+- **Qué encontró:**
+    - En 05/2025, cinco nombres que no son marcas contaban como cadena. Dos de ellos ya estaban mal marcados en 2015, con 11 unidades.
+    - El archivo de SEMOVI llega hasta estaciones de 2023.
+    - La malla tiene zonas mucho más vacías que las que vio el modelo.
+- **Dónde se equivocó la IA:**
+    - **Primero puso los nombres genéricos en `cadenas_revisadas.csv`, y eso cambió el SHA-256 del archivo de la cohorte sellada.** Solo cambiaba una columna informativa (`motivo_cadena` de una cafetería); la marca de cadena, las filas y las etiquetas eran las mismas. Lo detectó al volver a correr el notebook 02, deshizo el cambio y puso los nombres en `nombres_genericos.csv`, que da la misma marca sin tocar ese archivo. Comprobó que la cohorte y el notebook 02 quedaran idénticos byte por byte.
+    - Escribió que en Xochimilco quedaban celdas fuera del mapa leyendo la figura a ojo. Al contarlas, solo eran 58 (6%): las que quedan fuera están sobre todo en Milpa Alta y Tlalpan. La tabla quedó en el notebook y el texto se corrigió.
+    - El texto del notebook nombraba el archivo de la cohorte sellada, y la prueba que lo prohíbe lo detectó. Se cambió la frase.
+    - **Un descuido anterior:** al agregar `estaciones_sin_anio.csv` hace dos PR no volvió a correr el notebook `00`, así que la tabla de fuentes no la incluía. Ya se corrigió.
+    - Estimó mal el tamaño de una celda H3 (0.1 km²): en la latitud de la CDMX mide 0.12 km² en promedio. Lo comprobó contra la superficie de la ciudad.
+- **Qué cuidó a propósito:** la historia 11/2020 → 05/2025 del mapa incluye el desenlace de cafeterías del test. No es una fuga, porque el mapa no evalúa, pero no muestra ese dato por zona ni como tasa antes de congelar el modelo.

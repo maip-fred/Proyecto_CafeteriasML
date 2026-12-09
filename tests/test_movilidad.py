@@ -71,3 +71,36 @@ def test_estaciones_reales():
         "Buenavista II",
     }
     assert {"La Merced", "Archivo General", "Terminal San Lázaro"} <= set(a["nombre"])
+
+
+def test_abiertas_en_una_fecha_con_cierres():
+    e = _estaciones()
+    e["abierta_desde"] = [None, None, None, None, "2012-04-01", None, "2022-12-01"]
+    cerradas = pd.DataFrame(
+        {
+            "sistema": ["Metro"],
+            "linea": ["01"],
+            "nombre": ["Centro"],
+            "cerrada_desde": ["2023-11-09"],
+            "reabierta": ["2025-11-16"],
+        }
+    )
+    a = movilidad.abiertas_en(e, "2025-05-31", cerradas)
+    # La de 2020 y la de 2022 ya abrieron; Centro está cerrada; la dudosa no cuenta.
+    assert set(a["nombre"]) == {"Norte", "Nueva", "Renombrada", "Plan 2022"}
+    assert "Centro" in set(movilidad.abiertas_en(e, "2025-11-16", cerradas)["nombre"])  # ya reabrió
+    # Un año del archivo igual al de la fecha solo cuenta si la fecha es el 31 de diciembre.
+    assert "Nueva" not in set(movilidad.abiertas_en(e, "2020-06-30")["nombre"])
+    assert "Nueva" in set(movilidad.abiertas_en(e, "2020-12-31")["nombre"])
+
+
+@pytest.mark.datos
+def test_abiertas_en_coincide_con_la_regla_de_la_cohorte_a():
+    e = movilidad.estaciones()
+    a = movilidad.abiertas_en(e, "2019-12-31", movilidad.cierres())
+    b = movilidad.abiertas_en_t0_a(e)
+    pd.testing.assert_frame_equal(a, b)
+    d = movilidad.abiertas_en(e, "2025-05-31", movilidad.cierres())
+    linea1 = set(d.loc[(d["sistema"] == "Metro") & (d["linea"] == "01"), "nombre"])
+    assert {"Juanacatlán", "Tacubaya", "Observatorio"}.isdisjoint(linea1) and len(linea1) == 17
+    assert ((d["sistema"] == "Metro") & (d["nombre"] == "Tacubaya")).sum() == 2  # Líneas 7 y 9

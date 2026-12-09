@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.23: D23 aprobada y revisión 2 de la auditoría asignada; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.24: malla H3 del despliegue, con las estaciones cerradas en 2025; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -20,7 +20,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
-| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos y `Pipeline` listos; siguen la revisión de la tabla de fugas por otra persona, la ruta L1 y la permutación (esperan la etiqueta) y la malla H3 | 2026-12-09 | — | — | `fase-3`, `preregistro` |
+| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos, `Pipeline` y malla H3 del despliegue listos; siguen la revisión de la tabla de fugas por otra persona y la ruta L1 y la permutación (esperan la etiqueta) | 2026-12-09 | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | 🟡 Código listo y probado con etiquetas al azar (baselines, M1–M4, Optuna, calibración, regla de selección, CV anidada); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-6` |
@@ -376,7 +376,8 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 │   ├── interim/                # NO se sube: parquet armonizados
 │   ├── processed/              # NO se sube: cohortes, test sellado, matrices de variables, malla
 │   └── manual/                 # SÍ se sube: tablas hechas a mano, sin datos personales
-│       ├── aperturas_estaciones.csv   # sistema, línea, estación, fecha de apertura y fuente
+│       ├── estaciones_sin_anio.csv    # estaciones sin AÑO en SEMOVI, con fecha y fuente
+│       ├── cierres_temporales.csv     # cierres temporales de estaciones, con fuente
 │       ├── cadenas_revisadas.csv      # marca, ¿es cadena?, motivo
 │       ├── nombres_genericos.csv      # nombres que no son marca
 │       ├── bloques.csv                # centroides de los 60 bloques y cuáles son de test
@@ -425,15 +426,16 @@ __pycache__/
 | `archivos.py` | Escritura de archivos publicados que nunca los cambia en silencio | `escribir_o_verificar()` |
 | `calidad.py` | Tabla de fuentes y calidad por edición (§9.2 y §9.3); no usa la etiqueta | `tabla_fuentes()`, `calidad_edicion()`, `vacios()`, `compartidos()`, `scian_declarado()`, `esquema_edicion()` |
 | `censo.py` | Variables del Censo por AGEB, interpoladas por área en círculos de 500 m | `leer_ageb_2020()`, `poligonos_ageb_2020()`, `ageb_con_datos()`, `interpolar()` |
-| `movilidad.py` | Estaciones de Metro y Metrobús abiertas en t0, con el año del archivo oficial y `estaciones_sin_anio.csv` | `estaciones()`, `abiertas_en_t0_a()`, `unicas()`, `variables_movilidad()` |
+| `movilidad.py` | Estaciones de Metro y Metrobús abiertas en t0 (cohorte A) o en cualquier fecha (despliegue), con el `AÑO` de SEMOVI, `estaciones_sin_anio.csv` y `cierres_temporales.csv` | `estaciones()`, `abiertas_en_t0_a()`, `abiertas_en()`, `cierres()`, `unicas()`, `variables_movilidad()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
 | `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `escribir_o_verificar()` |
 | `hoja_auditoria.py` | Excel de la auditoría, uno por revisión, con instrucciones, listas y enlaces; importación de respuestas sin borrar las capturadas | `exportar()`, `leer_excel()`, `combinar()` |
-| `geo.py` | Haversine, `BallTree`, conteos por anillo, H3, proyección EPSG:6372 | `conteos_anillos()`, `mas_cercano()`, `malla_h3()` |
+| `geo.py` | Haversine, `BallTree`, vecinos en un radio, proyección EPSG:6372 y el contorno de la CDMX | `haversine_m()`, `arbol()`, `vecinos_en_radio()`, `a_metros()`, `contorno_cdmx()`, `dentro_cdmx()` |
+| `malla.py` | Malla H3 de resolución 9 del despliegue (§10.6): celdas, alcaldía, perfil típico y su X | `celdas()`, `celdas_cdmx()`, `alcaldias()`, `perfil_tipico()`, `construir()` |
 | `variables.py` | Variables del DENUE; nada posterior a t0 | `preparar_universo(edicion, hasta)`, `hasta_t0()`, `marcar_cadenas_universo()`, `cierre_historico()`, `construir_variables(puntos, t0, anterior, anios)`, `diccionario()` |
-| `matriz.py` | La **misma** función arma la X completa (DENUE, Censo y movilidad) para el entrenamiento, el test, B y la malla; falla si X trae una columna fuera del diccionario | `contexto_a()`, `construir(puntos, ctx)`, `columnas()`, `verificar_columnas()` |
+| `matriz.py` | La **misma** función arma la X completa (DENUE, Censo y movilidad) para el entrenamiento, el test, B y la malla; falla si X trae una columna fuera del diccionario | `contexto_a()`, `contexto_despliegue()`, `construir(puntos, ctx, solo_ubicacion=False)`, `columnas()`, `verificar_columnas()` |
 | `fugas.py` | Auditoría de fugas (§10.3): la tabla por variable, las bajas posteriores a t0, el registro previo, las estaciones dudosas y la alarma de AUC de cada variable sola | `tabla()`, `universo_con_bajas()`, `registro_previo()`, `estaciones_alternativas()`, `comparar()`, `auc_univariada()`, `alarma()` |
 | `seleccion.py` | Selección de variables (§10.4): paso 1, pares con \|r\| de Spearman > 0.9, sin la etiqueta; pasos 2 y 3 (ruta L1 y permutación de un RF preliminar en los folds de validación) y la tabla final, que corren con la etiqueta congelada | `pares_correlacionados()`, `quitar_correlacionadas()`, `ruta_l1()`, `permutacion_rf()`, `tabla_final()` |
 | `pipeline.py` | Preprocesamiento dentro del `Pipeline` (§10.1 y §10.5): imputación, indicador de faltante, winsorizador, log(1 + x), escala y one-hot; el tipo sale de la unidad del diccionario | `preprocesador(variables, modelo)`, `tipos()`, `Winsorizador`, `atipicos()` |
@@ -475,7 +477,6 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | Prueba | Qué garantiza |
 |---|---|
 | `test_geo.py` | Los anillos cuentan bien en datos de juguete con distancias conocidas; la propia cafetería **no** cuenta como su competencia; haversine contra un valor calculado a mano |
-| `test_movilidad.py` | No aparecen estaciones abiertas después de t0 (por ejemplo, la ampliación de la Línea 5 del Metrobús hasta Preparatoria 1, abierta el 2021-05-03, con t0 = 2019-12-31; o la Línea 7, que empezó a operar el 2018-02-28, con t0 = 2014-12-31) |
 | `test_descarga.py` | La página HTML de "no existe" no se acepta como zip; la fecha del diccionario del DENUE se lee bien; un archivo ya registrado no se vuelve a bajar; un archivo que cambió respecto al manifest es error |
 | `test_denue.py` | Los cuatro esquemas dan las mismas columnas y tipos; "JULIO 2010" → 2010-07; "2017 03" → 2017-03; con `con_pii=False` no hay columnas de datos personales |
 | `test_nombres.py` | La normalización quita acentos y sufijos societarios; los nombres genéricos no cuentan como cadena |
@@ -497,7 +498,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
 | `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
 | `test_censo.py` | Con dos AGEB cuadradas y un círculo en su borde, los conteos y los cocientes ponderados dan lo esperado; una AGEB suprimida no entra en ese cociente; con los datos, faltan exactamente las 2 AGEB sin polígono |
-| `test_movilidad.py` | Solo cuentan las estaciones abiertas en t0 (ni las de 2020, ni las sin verificar, ni las de la ruta de 2022); un transbordo cuenta una vez; con los datos, las 195 de Metro están abiertas y las 26 de 2020 no |
+| `test_movilidad.py` | Solo cuentan las estaciones abiertas en t0 (ni las de 2020, ni las sin verificar, ni las de la ruta de 2022); un transbordo cuenta una vez; en otra fecha cuentan lo que ya abrió y se quitan los cierres temporales; con los datos, las 195 de Metro están abiertas en 2019, `abiertas_en(2019-12-31)` da lo mismo que la regla de la cohorte A, y el 2025-05-31 la Línea 1 tiene 17 estaciones y Tacubaya sigue con las Líneas 7 y 9 |
+| `test_malla.py` | Una celda entra si toca una AGEB urbana o tiene un negocio a 1 km o menos; el perfil típico es la mediana y la moda; la X del mapa tiene las columnas del modelo y una celda no se excluye a sí misma; con los datos, las celdas cubren la superficie de la CDMX y el Zócalo cae en Cuauhtémoc |
 
 ### 5.5 Entorno
 
@@ -610,7 +612,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
         - En el primer estrato se usa 3, el punto medio de 1–5, porque un negocio en operación tiene al menos una persona.
         - El valor de "251 y más" se prueba también con 500, como sensibilidad.
     - Salida: `data/interim/denue_<ed>.parquet`.
-- [ ] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente. *(2026-12-08: creada con las seis filas verificadas, por tramo; falta asignar las estaciones de cada tramo.)*
+- [x] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente. *(2026-12-08: creada con las seis filas verificadas, por tramo. **Reemplazada el 2026-12-09:** el archivo de SEMOVI trae el `AÑO` de cada estación; las que no lo traen están en `estaciones_sin_anio.csv` y los cierres temporales en `cierres_temporales.csv`, todas con fuente. El código ya no la usa.)*
     - Si la línea abrió por tramos, la fecha es la del tramo.
     - Ampliaciones del Metrobús posteriores a 2019, como la de la Línea 5 (hasta Preparatoria 1 el 2021-05-03, según El Universal; el tramo San Lázaro–Las Bombas es de 2020, con la fecha por confirmar). La Línea 7 empezó a operar, parcialmente, el 2018-02-28 (Chilango), después del t0 de B. Cada fecha lleva su fuente en la tabla (ver `FUENTES.md`).
     - **Cierres temporales:** el tramo de la Línea 12 que cerró en mayo de 2021. Fechas verificadas en prensa (`FUENTES.md`): cierre el 2021-05-03, reapertura del subterráneo el 2023-01-15 y del elevado completo el 2024-01-30; confirmar con una fuente oficial. Para t0 = 2019-12-31 está abierta; para el despliegue (2025-05-31) también.
@@ -1054,7 +1056,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 - `cohorte_a_train.parquet` y `test_sellado.parquet` (este último solo lo lee `sellar_variables()`, que arma su X con `matriz.construir` y la escribe en `X_a_test` sin mostrarla).
 - `interim/*.parquet`, los Censos 2020 y 2010, el Marco Geoestadístico.
-- Las tablas manuales: `aperturas_estaciones.csv`, `nombres_genericos.csv` y `cadenas_revisadas.csv`.
+- Las tablas manuales: `estaciones_sin_anio.csv`, `cierres_temporales.csv`, `nombres_genericos.csv` y `cadenas_revisadas.csv`.
 
 **Responsable sugerido:** R1 (Censo y movilidad) y R2 (competencia, demanda, selección, pipeline y malla). **Esfuerzo:** unos 2.5 días-persona, más 1 de Nv2.
 
@@ -1098,7 +1100,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 | | `pob_diurna_500` | Suma de `per_ocu_medio` de **todos** los establecimientos a 500 m o menos | Igual |
 | Residente | `pob_500` | Población dentro del círculo de 500 m. Como el área es fija, también es la densidad, así que no hay variable de densidad aparte | Censo 2020 / 2010 / 2020 |
 | | `p18a24_500`, `escolaridad_500`, `internet_500`, `auto_500` | Porcentaje de 18 a 24 años, escolaridad promedio (`GRAPROES`), y porcentaje de viviendas con internet y con auto, ponderados según la regla de abajo | Igual |
-| Movilidad | `dist_metro`, `dist_mb`, `n_est_800` | Distancia a la estación de Metro o de Metrobús **abierta en la fecha t0**; número de estaciones a 800 m o menos | Estaciones con `aperturas_estaciones.csv` |
+| Movilidad | `dist_metro`, `dist_mb`, `n_est_800` | Distancia a la estación de Metro o de Metrobús **abierta en la fecha t0**; número de estaciones a 800 m o menos | `AÑO` de SEMOVI, `estaciones_sin_anio.csv` y, en el despliegue, `cierres_temporales.csv` |
 | | `afluencia_metro` [Nv2] | Afluencia diaria promedio, en el año de t0, de la estación de Metro más cercana | 2019 / 2014 / 2024 |
 | Historia | `delta_estab_500` | Cambio **anualizado**: [log(n_t0 + 1) − log(n_anterior + 1)] / años transcurridos, con n = establecimientos a 500 m o menos y la edición censal anterior | 2015→11/2020 / 2010→2015 / 11/2020→05/2025 |
 | | `cierre_hist_500` | Cierre por `y_id` de las cafeterías independientes fijas de la edición anterior a 500 m o menos. **No existe para B**, porque 2010 no tiene `id` | 2015→11/2020 / — / 11/2020→05/2025 |
@@ -1164,10 +1166,19 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 10.6 Malla H3 para el despliegue
 
-- [ ] `malla_h3()`: celdas de resolución 9 que **tocan AGEB urbanas** o están a 1 km o menos de algún establecimiento del DENUE 05/2025. Así se dejan fuera el suelo de conservación y las zonas vacías. Se reporta cuántas son.
-- [ ] Variables de cada centroide con t0 = 05/2025, el Censo 2020, las estaciones abiertas a 2025-05-31 y el perfil típico.
-- [ ] Guardar `data/processed/malla_r9.parquet`.
-- [ ] Sensibilidad: las mismas variables con el DENUE 11/2026. Se reporta la correlación de rangos con el mapa base.
+- [x] `malla_h3()`: celdas de resolución 9 que **tocan AGEB urbanas** o están a 1 km o menos de algún establecimiento del DENUE 05/2025. Así se dejan fuera el suelo de conservación y las zonas vacías. Se reporta cuántas son. *(2026-12-09, `malla.celdas`: de 12,326 celdas con centro en la CDMX entran 8,828; 7,089 tocan una AGEB urbana y 1,739 entran solo por un negocio a 1 km o menos. Las que quedan fuera están sobre todo en Milpa Alta y Tlalpan.)*
+- [x] Variables de cada centroide con t0 = 05/2025, el Censo 2020, las estaciones abiertas a 2025-05-31 y el perfil típico. *(`matriz.contexto_despliegue()` y `malla.construir()`, con el mismo código del entrenamiento.)*
+- [x] Guardar `data/processed/malla_r9.parquet` (`04_variables` §13; resumen en `reports/tablas/malla_resumen.csv` y figura `reports/figuras/malla_r9.png`).
+- [ ] Sensibilidad: las mismas variables con el DENUE 11/2026. Se reporta la correlación de rangos con el mapa base. *Se mide en la Fase 6, porque compara mapas calificados: `matriz.contexto_despliegue("2026_11", fecha=…)` ya la permite.*
+
+> **Hecho el 2026-12-09** (`malla.py`, `04_variables` §13). Lo que hay que saber:
+>
+> - **Estaciones al 2025-05-31** (`movilidad.abiertas_en`): se suman las de Metrobús de 2020 a 2023 y la ruta sur de 2022 de la Línea 4. Se quitan las del tramo poniente de la Línea 1 que seguían cerradas (Juanacatlán, Tacubaya y Observatorio, del 2023-11-09 al 2025-11-16; `data/manual/cierres_temporales.csv`, con fuentes). En Tacubaya solo se quita el andén de la Línea 1. La Línea 12 está completa desde el 2024-01-30. **Limitación:** el archivo de SEMOVI llega hasta estaciones de 2023.
+> - **Perfil típico:** subtipo "café", estrato 0 (0 a 5 personas) y 0 en las cuatro variables 0/1, que son la mediana y la moda del entrenamiento.
+> - **Cadenas de 05/2025:** cinco nombres que no son marca contaban como cadena ("cocina sin nombre", "módulo de desayunos sin nombre", "snacks sin nombre", "antojitos mexicanos" y "el cafecito"). Se agregaron a `nombres_genericos.csv`. Eso también corrigió 11 unidades de 2015 mal marcadas, que ahora entran a `cierre_hist_500`. La marca de 11/2020 y la cohorte sellada no cambian: el archivo de la cohorte conserva su SHA-256. La X del test se volvió a escribir (`just sellar-variables`).
+> - **Clubes de nutrición:** 8 fijos en la 722515 de 11/2020 y 12 en la de 05/2025. Se usa la clasificación del INEGI en las dos ediciones (`PENDIENTES.md` #36, resuelto).
+> - **La malla extrapola:** en la mediana, sus celdas tienen menos competencia, menos población diurna y el Metro más lejos que las cafeterías del entrenamiento. En 38% de las celdas falta `cierre_hist_500`. La Fase 6 marca las celdas fuera del dominio (`mapa.dominio()`).
+> - **Cuidado:** la historia 11/2020 → 05/2025 incluye el desenlace de cafeterías del test. No es una fuga, porque el mapa no evalúa, pero no se muestra por zona antes de congelar el modelo.
 
 ### 10.7 Cohorte B [Nv2] (antes de congelar el modelo)
 
@@ -1759,6 +1770,8 @@ Se suman a los de la propuesta (§12).
 | Términos de uso de Google | Auditoría manual, sin automatizar |
 | Puede que el CE 2024 no esté con el detalle necesario | Base CE 2019 actualizada con el INPC |
 | Las estaciones no traen fecha de apertura | Tabla manual con su fuente y una prueba automática de fuga |
+| El archivo de estaciones de SEMOVI llega hasta 2023 | Se declara como limitación del mapa; una estación abierta en 2024 o 2025 no se cuenta |
+| La malla incluye zonas sin cafeterías, que el modelo no vio | Comparación con el entrenamiento (`04_variables` §13.3) y dominio de aplicabilidad en la Fase 6 |
 | La edición de t0 (11/2020) ya no trae los negocios que salieron del directorio en 2020: información posterior a t0 | Medida en la §10.3: devolverlos cambia el AUC de cada variable en 0.005 como mucho |
 | El INEGI corrige clases entre ediciones (clubes de nutrición en la 722515 de 11/2019) | Se usa la clasificación corregida de 11/2020; la cohorte también (§7.1, §9.3) |
 | Datos personales | `con_pii=False`, `id` cifrado en la auditoría, solo agregados de resolución 8 con al menos 10 casos |
@@ -1772,6 +1785,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.24: **malla H3 del despliegue** (§10.6, `malla.py`, `matriz.contexto_despliegue()`, `04_variables` §13): 8,828 celdas con la información al 2025-05-31. **Estaciones en cualquier fecha** (`movilidad.abiertas_en`) con los cierres temporales del tramo poniente de la Línea 1 (`cierres_temporales.csv`, con fuentes). **Cinco nombres genéricos** que contaban como cadena en 05/2025 (y dos de ellos en 2015) pasan a `nombres_genericos.csv`; la cohorte sellada no cambia y la X del test se reescribió. `aperturas_estaciones.csv` queda como borrador reemplazado. Se corrigió la tabla de fuentes, que no incluía `estaciones_sin_anio.csv` | Fase 3 |
 | 2026-12-09 | v1.23: **D23 aprobada** (la regla de la tabla final de la selección: sale una variable solo si la L1 y la permutación coinciden). La revisión 2 de la auditoría la hará una persona fuera del equipo, sin cambiar el protocolo (§7.4). En la práctica no se entrenó con la etiqueta provisional que permitía la D22: el código se probó solo con etiquetas al azar, y nada corre con la real hasta que el Gate 0 la escriba en el preregistro | Decisión del equipo |
 | 2026-12-09 | v1.22: **código de la Fase 4** (`baselines.py`, `modelos.py`, `evaluacion.py`, `etiqueta.py`) y de los **pasos 2 y 3 de la selección**, con sus reglas escritas en `preregistro.md` §7 y §8 antes de entrenar. Probado con datos de juguete y con la X real y una etiqueta al azar. La etiqueta congelada se lee de `preregistro.md` §3 | Fase 4 |
 | 2026-12-09 | v1.21: **variables casi repetidas** (§10.4, paso 1: Spearman, salen 3 y entran 50), **atípicos** (§10.1, `atipicos.csv`) y **`Pipeline`** (§10.5, `pipeline.py`), con el mapa de calor de correlaciones. Precisiones: el r es el de Spearman, "la más interpretable" es la que usa una hipótesis o un baseline, y el indicador de faltante va en su propia rama | Fase 3 |

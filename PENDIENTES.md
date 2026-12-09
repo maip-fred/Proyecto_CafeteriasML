@@ -43,14 +43,19 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 |---|---|---|---|---|---|
 | 32 | **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
 | 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **El código de los pasos 2 y 3 y de la tabla final ya está** (`seleccion.py`), con su regla escrita en `preregistro.md` §7; corre en cuanto se congele la etiqueta, y su lista se congela en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
-| 35 | Malla H3 de resolución 9 para el despliegue (§10.6), con el contexto de 05/2025 | IA | La Fase 6 | `PLAN.md` §10.6 | ⬜ |
-| 36 | **Clubes de nutrición en la 722515 del despliegue:** en 11/2019 había cientos, y el INEGI los corrigió en 2020 (`04_variables` §9.1). Un conteo exploratorio encontró 12 fijos en la 722515 de 05/2025: verificarlo y decidir si se quitan de la competencia del mapa | IA | La Fase 6 (mapa) | `PLAN.md` §9.3 | ⬜ |
 
 ## Fase 4 (código listo; se corre con la etiqueta congelada)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 37 | **Al cerrar el Gate 0, en este orden:** (1) escribir la etiqueta en `preregistro.md` §3 (`**Etiqueta principal:** \`y_…\``); (2) correr los pasos 2 y 3 de la selección y congelar la lista en §7; (3) tag `preregistro`; (4) notebook `05_modelado` con `seleccionar()` y `cv_anidada()`; (5) congelar el modelo (§11.6) | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8 y §11 | ⛔ (espera el #2) |
+
+## Fase 6 (mapa y despliegue)
+
+| # | Pendiente | Responsable | Bloquea | Origen | Estado |
+|---|---|---|---|---|---|
+| 39 | Sensibilidad del mapa con el DENUE 11/2026 (§10.6): `matriz.contexto_despliegue("2026_11", fecha=…)` y correlación de rangos con el mapa base. Necesita el modelo congelado | IA | — | `PLAN.md` §10.6 | ⛔ (espera el modelo) |
+| 40 | Dominio de aplicabilidad del mapa (`mapa.dominio()`): marcar las celdas que se alejan de lo que vio el modelo (`04_variables` §13.3: en 38% falta `cierre_hist_500`, y varias variables quedan fuera del rango p1–p99 del entrenamiento) | IA | El mapa final | `PLAN.md` §13 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
 
@@ -80,6 +85,8 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **Malla H3 del despliegue** (#35; `04_variables` §13): 8,828 celdas con la información al 2025-05-31, el mismo código y el perfil típico; estaciones con los cierres del tramo poniente de la Línea 1, con fuentes. #36 resuelto: 8 clubes de nutrición en 11/2020 y 12 en 05/2025, con la clasificación del INEGI en las dos. Cinco nombres genéricos ya no cuentan como cadena (corrigió 11 unidades de 2015; la cohorte sellada no cambia). La tabla de fuentes ya incluye las tablas de estaciones |
+| 2026-12-09 | PR #18 fusionado (D23 y la revisión 2) |
 | 2026-12-09 | **D23 aprobada** (selección: sale una variable solo si la L1 y la permutación coinciden). La revisión 2 de la auditoría la hará una persona fuera del equipo. PR #17 fusionado (código de la Fase 4) |
 | 2026-12-09 | **Código de la Fase 4** (baselines, M1–M4, Optuna, calibración, regla de selección y CV anidada) y de los pasos 2 y 3 de la selección, probado con etiquetas al azar; sus reglas quedaron en `preregistro.md` §7 y §8 antes de entrenar |
 | 2026-12-09 | **Fase 3:** variables casi repetidas (paso 1 del #33: salen 3, entran 50), reporte de atípicos y **`Pipeline`** (#34; `pipeline.py`, ajustado dentro de cada fold), con el mapa de calor de correlaciones (`04_variables` §10 a §12) |
