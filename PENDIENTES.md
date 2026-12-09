@@ -23,19 +23,25 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 |---|---|---|---|---|---|
 | 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ⬜ |
 | 8 | Asignar las estaciones a cada tramo en `aperturas_estaciones.csv`, con fuentes oficiales (STC Metro, Metrobús, SEMOVI) y la fecha de 2020 de la Línea 5 | IA | La Fase 3: variables de movilidad | `FUENTES.md` §5 | ⬜ |
-| 9 | **SCIAN.** Ya se sabe (2026-12-09, `03_eda_calidad` §1.1): los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero 05/2025 ya usa códigos del **SCIAN 2023** en algunos sectores; las nueve clases de 7225 no cambian. Falta: (1) confirmar con la tabla de comparación oficial del INEGI que la 722515 es la misma en 2018 y 2023; (2) la versión de 2015 (cohorte B); (3) una equivalencia 2018 ↔ 2023 para las familias de demanda del mapa de despliegue | IA | La Fase 3 (variables de demanda) y la Fase 6 (mapa) | `PLAN.md` §6.3 y §9.3 | 🟡 |
+| 9 | **SCIAN.** Ya se sabe (2026-12-09, `03_eda_calidad` §1.1): los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero 05/2025 ya usa códigos del **SCIAN 2023** en algunos sectores; las nueve clases de 7225 no cambian. Falta: (1) confirmar con la tabla de comparación oficial del INEGI que la 722515 es la misma en 2018 y 2023; (2) la versión de 2015 (cohorte B); (3) revisar si alguna clase de las familias de demanda cambió de prefijo en el SCIAN 2023. Los cambios vistos (931410 → 931411/931412; 511 → 513; 515 → 516) quedan dentro de sus familias, porque estas usan prefijos amplios (`test_variables.py`) | IA | La Fase 3 (variables de demanda) y la Fase 6 (mapa) | `PLAN.md` §6.3 y §9.3 | 🟡 |
 | 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ |
 
 ## Fase 2 (en curso desde el 2026-12-09)
 
-Con la etiqueta provisional `y_enlace_rs` (D22). Todo lleva la etiqueta como parámetro y se vuelve a correr cuando se congele.
+Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y no usan la etiqueta. El EDA (#26) usa la etiqueta, así que se corre una sola vez, cuando se congele.
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 25 | `construir_variables()`, primera versión: competencia, cadenas, demanda, población diurna e historia de la zona, sobre el entrenamiento | IA | El EDA | `PLAN.md` §9.4 | ⬜ |
-| 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen) | IA | — | `PLAN.md` §9.5 | ⬜ |
-| 27 | Diccionario de datos, primera versión (`reports/tablas/diccionario.csv`) | IA | — | `PLAN.md` §9.6 | ⬜ |
+| 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen) | IA | El cierre de la Fase 2 | `PLAN.md` §9.5 | ⛔ (espera el #2) |
 | 28 | Cierre de la Fase 2: se cierra **con la etiqueta congelada**, después de volver a correr el EDA con ella (unos minutos) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #2) |
+
+## Fase 3 (puede avanzar ya: no usa la etiqueta)
+
+| # | Pendiente | Responsable | Bloquea | Origen | Estado |
+|---|---|---|---|---|---|
+| 29 | Variables del Censo 2020 por AGEB, interpoladas por área en círculos de 500 m: `pob_500`, `p18a24_500`, `escolaridad_500`, `internet_500` y `auto_500` | IA | La selección de variables | `PLAN.md` §10.2 | ⬜ |
+| 30 | Variables de movilidad: `dist_metro`, `dist_mb` y `n_est_800` con las estaciones abiertas en t0. Necesita el #8 | IA | La selección de variables | `PLAN.md` §10.2 | ⬜ |
+| 31 | Tabla de auditoría de fugas (§10.3) y `sellar_variables()`, que escribe la X del test sin mostrarla | IA | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
 
@@ -65,6 +71,7 @@ Con la etiqueta provisional `y_enlace_rs` (D22). Todo lleva la etiqueta como par
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | Variables del DENUE del entrenamiento (`04_variables`, 45 variables) y diccionario de datos, primera versión. Se corrigió una fuga: la edición de t0 incluía 6,816 negocios posteriores a la fecha t0 |
 | 2026-12-09 | Fuentes y calidad de la Fase 2 (`00_datos`, `03_eda_calidad` §1 a §6): punto del Pacífico de 11/2020, puntos compartidos, duplicados en mercados y SCIAN 2023 parcial en 05/2025 |
 | 2026-12-09 | PR #9, #10 y #11 fusionados (pendientes, Gate 0 listo y test sellado); `PENDIENTES.md` con la sección de la Fase 2 |
 | 2026-12-09 | **D22 aprobada y test sellado** (`just sellar`): 690 cafeterías en 12 bloques (semilla 2028), banda de 1 km, entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto |

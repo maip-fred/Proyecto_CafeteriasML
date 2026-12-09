@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.17: fuentes y calidad de la Fase 2; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.18: variables del DENUE; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -19,7 +19,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
-| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes y calidad listos; siguen las variables del DENUE y el EDA | 2026-12-09 | — | — | `fase-2` |
+| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
@@ -430,7 +430,7 @@ __pycache__/
 | `geo.py` | Haversine, `BallTree`, conteos por anillo, H3, proyección EPSG:6372 | `conteos_anillos()`, `mas_cercano()`, `malla_h3()` |
 | `censo.py` | Variables del Censo por AGEB con interpolación por área (§10.2) | `variables_censo(puntos, anio)` |
 | `movilidad.py` | Estaciones abiertas en t0, distancias, afluencia | `estaciones_abiertas(fecha)`, `variables_movilidad()` |
-| `variables.py` | La **misma** función arma X para A, B y la malla | `construir_variables(puntos, t0)` |
+| `variables.py` | La **misma** función arma X para A, B y la malla; nada posterior a t0 | `preparar_universo(edicion, hasta)`, `hasta_t0()`, `cierre_historico()`, `construir_variables(puntos, t0, anterior, anios)`, `diccionario()` |
 | `particion.py` | Bloques, sellado del test, `GroupKFold` con banda, candados | `crear_bloques()`, `sellar()`, `cargar_train()`, `cargar_test()`, `GroupKFoldConBanda` |
 | `baselines.py` | B0, B1 (y B1b), B2a y B2b | `b0()`, `b1()`, `b2a_ahp()`, `b2b_cadena()` |
 | `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
@@ -478,7 +478,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_gate0.py` | Desacuerdos y resoluciones; la regla de posible reemplazo sigue a la mitad que decide, y en empate es "cierre"; la etiqueta principal y su empate de F1; con una auditoría de juguete sin errores, la condición 1 se cumple |
 | `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados; las distancias se comprueban por fuerza bruta, par por par |
 | `test_censo.py` | Un círculo completamente dentro de una AGEB da exactamente las variables de esa AGEB; los porcentajes se ponderan por su denominador |
-| `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 |
+| `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 (y sin el filtro sí cambiaría); en un barrio de juguete, cada anillo, familia, distancia, suma de personal, historia y variable del establecimiento da lo esperado; 250 m exactos van al primer anillo; los códigos del SCIAN 2023 caen en su familia |
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento |
 | `test_evaluacion.py` | ECE y PSI contra valores calculados a mano |
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
@@ -979,7 +979,7 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
 
 ### 9.4 Variables del DENUE, primera versión (para el EDA)
 
-- [ ] `construir_variables()` en su primera versión, solo con las familias que salen del DENUE:
+- [x] `construir_variables()` en su primera versión, solo con las familias que salen del DENUE (2026-12-09, `04_variables`; 2,261 cafeterías × 45 variables):
     - competencia;
     - cadenas;
     - demanda;
@@ -1012,7 +1012,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 9.6 Diccionario de datos
 
-- [ ] `reports/tablas/diccionario.csv`: variable, descripción, tipo, unidad, fuente, edición, cómo se calcula y si es válida en t0. Se completa en la Fase 3 y va como anexo del reporte.
+- [x] *(Primera versión, 2026-12-09: las variables del DENUE.)* `reports/tablas/diccionario.csv`: variable, descripción, tipo, unidad, fuente, edición, cómo se calcula y si es válida en t0. Se completa en la Fase 3 y va como anexo del reporte.
 
 ### 9.7 Salidas y criterio de salida
 
@@ -1056,6 +1056,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 - Distancias haversine con `BallTree(metric="haversine")`.
 - Anillos de 0–250, 250–500 y 500–1000 m.
 - Todo se mide en la edición de t0 (§1.4.1), y la propia cafetería **no** se cuenta.
+- **Nada posterior a la fecha t0** *(precisión del 2026-12-09)*: la edición 11/2020 incluye 6,816 negocios que entraron al directorio en 2020, después de la fecha t0 de A (2019-12-31). Se quitan del universo **antes** de marcar las cadenas (`variables.hasta_t0`). Así, la X de un punto no cambia si aparecen establecimientos posteriores a t0 (`test_variables.py`).
 - Los conteos de cafeterías usan solo unidades **fijas**; los semifijos van en su propia variable.
 
 | Familia | Variable | Definición | Fuente (A / B / despliegue) |
@@ -1690,6 +1691,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.18: variables del DENUE, primera versión (`variables.py`, notebook `04_variables`) y diccionario de datos. **Regla nueva de §10.2:** nada posterior a la fecha t0; la edición 11/2020 trae 6,816 negocios que entraron en 2020, y se quitan antes de marcar cadenas. Las familias de demanda usan prefijos amplios del SCIAN y absorben los cambios del SCIAN 2023 de 05/2025. `just notebooks`: 02, 01, 00, sellar, 04 y 03 | Fase 2 |
 | 2026-12-09 | v1.17: Fase 2, fuentes y calidad (§9.2 y §9.3): `calidad.py`, notebooks `00_datos` y `03_eda_calidad` (secciones 1 a 6; el EDA espera la etiqueta congelada). Hallazgos: el punto del Pacífico de 11/2020, los puntos compartidos, los duplicados en mercados y el **SCIAN 2023 parcial en 05/2025**, aunque el diccionario diga 2018. `just notebooks` corre 02, 01, 00, sellar y 03 | Fase 2 |
 | 2026-12-09 | v1.16: **D22 y test sellado** antes de terminar la auditoría: la regla del test se exige con las cuatro etiquetas candidatas. Test de 690 cafeterías (20.6%, semilla 2028), banda de 1 km y entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto. Receta `just sellar` (también en `just reproducir`) | Aprobación de D22 |
 | 2026-12-09 | v1.15: `particion.py` programado y probado (8 pruebas, con distancias comprobadas par por par), sin correrlo con datos: la elección del test espera la etiqueta congelada. `preregistro.md` §13 tiene la línea del SHA-256 que lee `cargar_test()`. `GroupKFold` usa `shuffle=True` con la `SEMILLA` | Preparación de la Fase 2 |

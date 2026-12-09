@@ -218,3 +218,13 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Por el diccionario de datos, concluyó que la clasificación no cambió entre 11/2020 y 05/2025. Los códigos mostraron cambios del SCIAN 2023 en otros sectores, y se corrigió: la clase 7225 no cambia, pero el mapa de despliegue necesita una equivalencia.
     - Un primer texto decía que el punto del Pacífico solo estaba en 11/2020, pero también aparece en 11/2024.
 - **Cómo lo verificamos:** cada afirmación del notebook tiene una celda que la calcula, y los conteos del DENUE se comparan contra el inventario de la verificación de datos (`assert` en `00_datos`).
+
+## 2026-12-09: variables del DENUE (primera versión)
+
+- **Qué pedimos:** seguir con las variables mientras se termina la auditoría.
+- **Qué hizo la IA:** `variables.py` y el notebook `04_variables`: competencia, cadenas, demanda, población diurna, historia de la zona y las del establecimiento para las 2,261 cafeterías del entrenamiento (45 variables), con el diccionario de datos y 8 pruebas en un barrio de juguete.
+- **Dónde se equivocó la IA:**
+    - **Una fuga.** La primera versión contaba como competencia y demanda los 6,816 negocios de la edición 11/2020 que entraron al directorio en 2020, después de la fecha t0 (2019-12-31). Lo encontró al revisar la prueba que pedía el plan ("la X no cambia si se agregan establecimientos posteriores a t0"). Ahora se quitan antes de calcular, y la prueba comprueba que, sin el filtro, el resultado sí cambiaría.
+    - Las cadenas se marcaban antes de ese filtro, así que una marca podía contar unidades posteriores a t0. Se invirtió el orden.
+    - Con `np.histogram`, un negocio a exactamente 250 m caía en el segundo anillo, y la regla dice "a 250 m o menos". Se cambió a `searchsorted`.
+- **Cómo lo verificamos:** pruebas con distancias conocidas (0.001° de latitud son unos 111 m), cada cifra del texto del notebook contra su salida, y dos corridas idénticas.
