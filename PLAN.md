@@ -240,6 +240,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D18 | Criterio N2 y malla de (I, G) | **N2 se mide con los escenarios desfavorables ya fijados:** mínimo, p̄_top 10 > t\* con r = 15% real (0.598); meta, p̄_top 10 > t\* con n = 3 años, expresado a 5 años (0.697) (`finanzas.umbrales_n2`). La malla de 7 × 7 (0.5 a 2 veces la base, **en escala logarítmica**) queda solo como mapa de calor descriptivo (§12.3) | (1) La versión anterior de N2 (VE_top 10 > 0 en 80% de la malla) **era imposible de cumplir**: ni con supervivencia de 100% en el top 10% pasaba de 79.6% (con pasos lineales, 81.6% solo con 100%). (2) Suponía que I y π se equivocan por separado, y el censo muestra que se mueven juntos (correlación de 0.90 entre alcaldías, `01_negocio.ipynb` §3.1). (3) Los nuevos umbrales salen de los rangos de D3 y D4, no de valores nuevos, y se pueden explicar al cliente. (4) En la malla, la escala logarítmica pone 0.5× y 2× a la misma distancia de la base | 2026-12-08: propuesta de la IA, aprobada por el equipo |
 | D19 | Censo para π, I y V5 | **CE 2019** (año de referencia 2018), pasado a pesos de 2024 con el INPC. El CE 2024 queda como sensibilidad si alguien exporta la clase 722515 del manejador en línea del INEGI | (1) Los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable (INEGI, documento de datos abiertos del CE 2024, verificado el 2026-12-08), así que no serían reproducibles con `just datos`. (2) La cohorte A abrió de 2015 a 2019: el CE 2019 describe la economía de esa época. (3) t\* no depende del deflactor. Propuesta de la IA en la Fase 1 | 2026-12-08: aprobada por el equipo |
 | D20 | Sal de la auditoría | Se **publica al cerrar el Gate 0**, en `data/manual/auditoria_sal.txt`. Mientras dure la auditoría sigue privada. Sin la sal, el notebook `02` usa los archivos publicados y no los regenera | La sal solo protege que la auditoría sea ciega. Los `id` del DENUE son públicos y no son datos personales. Publicarla permite que cualquiera rehaga la muestra, como pide el profesor (código 100% reproducible). Decisión de la IA; el equipo la revisa en el PR | 2026-12-08 |
+| D21 | Poder de la evaluación (antes P6) | (1) **T0:** AUC > 0.5 con IC unilateral al 95%, con todo el test. (2) **N1 unilateral.** (3) **CV espacial anidada** como segunda fuente de evidencia (§11.1), con la tabla de lectura de la §8.3. (4) ΔVE_10 siempre en pesos con su IC. (5) El backtest B → A [Nv2] es la primera prioridad del nivel 2 | El ruido de N1 viene de las unas 67 cafeterías del top 10%, y no lo arregla ningún algoritmo. Con un modelo moderado (AUC 0.58), T0 tiene poder de 0.97 en el test y N1 en la CV anidada de 0.99, contra 0.58 de N1 bilateral en el test (`01_negocio.ipynb` §7.1). N1 es unilateral porque la hipótesis es que el modelo es mejor que el azar. No cambia datos, etiqueta ni modelo | 2026-12-08: opción (b) de P6, propuesta por la IA y aprobada por el equipo |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -247,9 +248,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
 | P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17 |
-| P6 | Cómo darle poder a la evaluación del modelo. Con el test de 669, N1 (top 10%, bilateral) solo detecta mejoras de unos 16 puntos (`preregistro.md` §2) | (a) Dejar N1 como está. (b) **Propuesta de la IA:** N1 unilateral; una prueba nueva de ordenamiento con todo el test (AUC > 0.5, unilateral); CV espacial anidada para la lectura fuera de fold; y N1 se reporta además como estimación de ΔVE con su IC. (c) Además de (b), subir de prioridad el backtest B → A [Nv2], que evalúa en las 3,345 cafeterías de A | Antes del tag `preregistro` (Fase 3) y siempre antes de abrir el test |
 
-Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17).
+Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17). Resuelta el 2026-12-08: **P6** (poder de la evaluación, ver D21).
 
 ---
 
@@ -810,7 +810,7 @@ Las métricas se pueden recalcular **solo con este archivo**, sin el `id` origin
 > - **Heterogeneidad por alcaldía** (`negocio_alcaldias.csv`): π va de 0.30 a 3.66 veces el de la CDMX e I de 0.29 a 2.63 veces, pero se mueven juntos (correlación de 0.90 entre sus logaritmos). t\* queda entre 0.38 y 0.65 en 9 de las 10 alcaldías con el estrato publicado. La sensibilidad de un supuesto a la vez exagera la incertidumbre de t\*; por eso N2 se mide con escenarios desfavorables de la tasa y el horizonte, y no con la malla (D18).
 > - **Sensibilidad de t\*:** de 0.26 a 1.06 con I o π de 0.5× a 2×; de 0.45 a 0.60 con la tasa; de 0.53 a 0.70 con el horizonte. R, V5 y no imputar el trabajo del dueño solo lo bajan.
 > - **Truncamiento:** no se calcula una versión ajustada, porque no sabemos la edad de cada cafetería en t0 (`fecha_alta` es la fecha de alta en el DENUE). El VE se declara **cota superior**; como orden de magnitud, con la supervivencia del primer año en los servicios (0.64, INEGI, boletín 087/15) el umbral sobre p subiría a 0.83.
-> - **Efecto mínimo detectable de N1:** 16.2 puntos con un test de 669 (80% de poder); la meta de 10 puntos se detectaría con poder de 0.41. Con las predicciones fuera de fold (unas 2,500), 8.4 puntos.
+> - **Efecto mínimo detectable de N1:** 16.2 puntos con un test de 669 (80% de poder, bilateral); la meta de 10 puntos se detectaría con poder de 0.41. Con D21 (N1 unilateral, T0 y CV anidada) mejora: 14.4 puntos en N1, y T0 detecta un modelo moderado (AUC 0.58) con poder de 0.97 (`01_negocio.ipynb` §7.1).
 > - **Cordura:** I = $365 mil (pesos de 2018) cae en los rangos de dos sitios comerciales (de $120 mil a $600 mil; con mesas, de $300 mil a $450 mil), y algo debajo de otro (de $400 mil a $800 mil).
 > - **Falta:** el INPC para pasar a pesos de 2024 (`PENDIENTES.md`). No cambia t\*, los criterios ni el poder.
 
@@ -865,11 +865,12 @@ No se suma el falso negativo como pérdida, para no contarlo dos veces; es la er
 
 ### 8.3 Criterios de éxito (van al preregistro)
 
-Todos se miden en test, con intervalos al 95% por bootstrap de bloques, y en los puntos de operación **fijados de antemano**: el umbral t\* del escenario base y el top 10%. El máximo de la curva de beneficio en test es solo descriptivo.
+Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilaterales en T0 y N1, D21), y en los puntos de operación **fijados de antemano**: el umbral t\* del escenario base y el top 10%. El máximo de la curva de beneficio en test es solo descriptivo.
 
 | # | Criterio mínimo | Meta |
 |---|---|---|
-| N1 | ΔVE_10 > 0 con un IC que excluye el 0, en el escenario base | Cierre del top 10% ≤ 0.8 × el cierre del test (20% menos en términos relativos) |
+| T0 | **El modelo ordena mejor que el azar:** AUC > 0.5 con un IC unilateral al 95% que excluye 0.5, con todo el test (D21) | — |
+| N1 | ΔVE_10 > 0 con un IC **unilateral** al 95% que excluye el 0, en el escenario base (D21). Siempre se reporta ΔVE_10 en pesos con su IC | Cierre del top 10% ≤ 0.8 × el cierre del test (20% menos en términos relativos) |
 | N2 | VE_top 10 > 0 con la tasa desfavorable (r = 15% real): p̄_top 10 > 0.598 (D18) | VE_top 10 > 0 también con el horizonte corto (n = 3 años): p̄_top 10 > 0.697 |
 | N3 | VE_top 10 del modelo > VE_top 10 de B1, de B2a y de B2b (estimación puntual) | IC de la diferencia con B1 que excluye el 0 |
 | T1 | Log-loss del modelo < log-loss de B0 | IC de la diferencia que excluye el 0 |
@@ -878,14 +879,21 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques, y en los
 | T4 | Las cuatro cifras de precision y recall de la etiqueta ≥ 0.90 (Gate 0) | ≥ 0.95 |
 
 - **ECE:** 10 bins de igual ancho; ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|.
-- [x] **Efecto mínimo detectable.** Habrá unas 630 cafeterías de test, así que el top 10% tendrá unas 63.
-    - Con 80% de poder, solo se detecta una reducción del cierre de unos **17–18 puntos**. La meta de N1 es de unos 10 puntos.
+- [x] **Efecto mínimo detectable.** Habrá unas 669 cafeterías de test, así que el top 10% tendrá unas 67.
+    - Con 80% de poder, N1 unilateral solo detecta una mejora de unos **14 puntos** (16 con la prueba bilateral anterior). La meta de N1 es de unos 10 puntos.
     - El bootstrap por bloques ensancha todavía más los intervalos.
-    - Se escribe en el preregistro.
-- [x] **Cómo se lee un resultado no concluyente**, fijado de antemano:
-    - Si la estimación puntual de N1 alcanza la meta pero el IC del test incluye el 0, y el IC de las predicciones fuera de fold de la CV (unas 2,500 cafeterías) excluye el 0, se reporta como "evidencia sugerente, no concluyente".
-    - Si ninguna de las dos excluye el 0, como "no concluyente".
-    - También se reporta el top 20%.
+    - Está en el preregistro, §2, con la simulación de poder por AUC.
+- [x] **D21 (P6):** T0 (el modelo ordena mejor que el azar, con todo el test), N1 unilateral y CV espacial anidada como segunda fuente de evidencia (§11.1). Con un modelo moderado (AUC 0.58), T0 tiene poder de 0.97 en el test, contra 0.58 de N1 bilateral (`01_negocio.ipynb` §7.1).
+- [x] **Cómo se lee el resultado**, fijado de antemano (`preregistro.md` §1):
+
+    | T0 en test | N1 en test | N1 en la CV anidada | Lectura |
+    |---|---|---|---|
+    | Excluye 0.5 | Excluye 0 | — | **Concluyente:** el modelo ordena y el top 10% gana más que el azar |
+    | Excluye 0.5 | No excluye 0 | Excluye 0 | **El modelo ordena; la ganancia del top 10% es sugerente:** positiva en la CV anidada, sin confirmar en el test |
+    | Excluye 0.5 | No excluye 0 | No excluye 0 | El modelo ordena, pero su ganancia en el top 10% no se pudo medir |
+    | No excluye 0.5 | — | — | **No concluyente:** no hay evidencia de que el modelo ordene mejor que el azar |
+
+    Siempre se reportan también el top 20% y ΔVE_10 en pesos con su IC.
 - [x] Escribir todo en `preregistro.md`, con un commit fechado.
 
 ### 8.4 Salidas y criterio de salida
@@ -1129,6 +1137,12 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
     - Los mismos folds para todos los modelos y baselines, con la `SEMILLA`.
     - Se reporta el tamaño de cada fold.
 - [ ] **Aviso de fuga:** si algún modelo da un AUC mayor que 0.85 en la CV, se detiene el trabajo y se busca la fuga antes de seguir. Es la lección del R² de 0.99 del paper.
+- [ ] **CV espacial anidada (D21)**, para la segunda fuente de evidencia:
+    - Los 5 folds de arriba son los **externos**. En cada uno se repite **toda** la selección (Optuna, calibración y la regla de un error estándar de la §11.6), con `GroupKFoldConBanda` interno sobre los otros 4 folds, con su banda.
+    - El modelo elegido dentro del fold predice el fold externo. Así se obtienen predicciones fuera de fold para unas 2,500 cafeterías, que no participaron en elegir el modelo.
+    - Con ellas se calculan T0, N1 y ΔVE_10 como segunda fuente de evidencia (tabla de lectura de la §8.3).
+    - El modelo que se congela sigue saliendo de la selección con la CV completa (§11.6).
+    - **Costo:** unas 5 veces el cómputo de la selección. Si no cabe, se reduce el número de pruebas de Optuna por fold, y se anota en el preregistro antes de correr.
 
 ### 11.2 Baselines
 
@@ -1225,7 +1239,8 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 - [ ] Intervalos al 95% por **bootstrap de bloques de test** con 1,000 réplicas.
     - Con 12 bloques, los intervalos salen anchos, y se dice.
     - Además se reportan los intervalos de la CV.
-- [ ] Todo para el modelo final y para los baselines. Criterios T1–T3, y H5 en test.
+- [ ] Todo para el modelo final y para los baselines. Criterios T0–T3, y H5 en test.
+- [ ] **T0:** AUC del modelo > 0.5, con IC unilateral al 95% por bootstrap de bloques (D21). Se calcula también con las predicciones de la CV anidada.
 
 ### 12.3 Evaluación financiera
 
@@ -1288,7 +1303,7 @@ Se reporta en `robustez.csv`:
 ### 12.10 Validación de negocio y decisión
 
 - [ ] Responder explícitamente la pregunta de la §2.
-- [ ] Tabla de criterios N1–N3 y T1–T4, con ✔ o ✘, sus valores y su lectura (incluida la de "no concluyente", §8.3).
+- [ ] Tabla de criterios N1–N3 y T0–T4, con ✔ o ✘, sus valores y su lectura (incluida la de "no concluyente", §8.3).
 - [ ] Decidir:
     - **seguir**, y desplegar;
     - **iterar**, diciendo qué cambiar;
@@ -1399,6 +1414,8 @@ Se reporta en `robustez.csv`:
 - [ ] **Versionado:** tag de git por modelo, hashes en la ficha técnica, releases, y `just todo` reproduce todo.
 
 ### 13.6 Backtest: "si lo hubiéramos desplegado en 2019" [Nv2]
+
+**Es la primera prioridad del nivel 2 (D21).** Entrena con el pasado (B, 2014→2019, antes del COVID) y evalúa en las 3,345 cafeterías de A (2019→2024, con el COVID): es justo lo que le pasará al modelo desplegado, y con n = 3,345 tiene mucho poder. Si la fecha de la exposición (P3) lo permite, se hace antes que cualquier otra tarea de Nv2.
 
 - [ ] Preregistrar en `preregistro.md` qué se mide, **antes** de correrlo.
 - [ ] Entrenar con la cohorte B (2014→2019) y las variables comunes, con el mismo procedimiento de selección, y congelar el modelo.
@@ -1640,6 +1657,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-08 | v1.10: criterios. D18 cambia: N2 se mide con los escenarios desfavorables de la tasa y el horizonte (la versión con la malla era imposible de cumplir) y la malla queda descriptiva. D19 confirmada. D21 (antes P6): T0, N1 unilateral, CV espacial anidada (§11.1) y tabla de lectura; el backtest B → A es la primera prioridad de Nv2. Simulación de poder en `finanzas.simular_poder` y en el notebook `01` §7.1 | Revisión de D18 y D19, y decisión de P6 por el equipo |
 | 2026-12-08 | v1.9: reproducibilidad. `just notebooks` y `just reproducir`; el notebook `02` ya no regenera la auditoría sin la sal; tablas deterministas en los notebooks; docstrings en todo el código y en las pruebas. Verificado en un clon limpio, sin `.env`: mismas tablas y misma cohorte (mismo SHA-256). D20 (la sal se publica al cerrar el Gate 0) y P6 (poder de N1). El PR #4 llevó a `main` el Gate 0 y la Fase 1 antes de sus cierres | El equipo pidió código documentado y 100% replicable (requisito del profesor) |
 | 2026-12-08 | v1.8: Fase 1 en curso. `finanzas.py` lee el CE 2019 y reproduce π, I y t\*; notebook `01`; preregistro §1, §2, §9 y §10; D18 (malla logarítmica) y D19 (CE 2019 como base). La supervivencia base de la §4.3, la §8.2, la §12.3 y la §18 pasa a 0.476 (Gate 0, provisional). Las fechas que decían 2026-12-09 se corrigen a 2026-12-08: se había usado la fecha UTC | Avance de la Fase 1, pedido por el equipo |
 | 2026-12-08 | v1.7: el equipo delega a la IA tres decisiones: las cadenas dudosas (no son cadena), P4 (D17: estimación puntual, con IC y sensibilidad) y la configuración del repo (solo squash, borrado de ramas, Pages). Se agrega `PENDIENTES.md`. La cohorte A queda en 3,345 | Decisión del equipo |
@@ -1681,6 +1699,7 @@ Se suman a los de la propuesta (§12).
 | 26 | Ejemplo de estación posterior a t0 | "La Línea 7 del Metrobús abrió en 2021" (falso) | La Línea 7 empezó a operar el 28/02/2018; para la cohorte A el ejemplo es la ampliación de la Línea 5 (2021-05-03) | Actualizada |
 | 27 | Norma de la CLEE | "Norma Técnica del Registro Estadístico Nacional de Empresas" | "Norma Técnica para la incorporación y actualización de información en el Registro Estadístico de Negocios de México" (DOF 27/08/2019) | Actualizada |
 | 28 | Citas | Lista de URL al final | APA 7 dentro del texto, generada desde `referencias.bib` | Actualizada (v2.2) |
+| 29 | Criterios de éxito | N1–N3 y T1–T4 | Se agrega T0 (el modelo ordena mejor que el azar, con todo el test); N1 es unilateral; la CV espacial anidada es la segunda fuente de evidencia; N2 cambia (fila 17). Ver D18 y D21 | Solo plan |
 
 ---
 

@@ -8,11 +8,12 @@ Lo que aquí se escribe se fija **antes** de abrir el test (Fase 3, tag `preregi
 
 *Escrito en la Fase 1 (2026-12-08, `01_negocio.ipynb`). Se congela con el tag `preregistro` en la Fase 3.*
 
-Todos se miden en test, con IC al 95% por bootstrap de bloques, en los **puntos de operación fijados en la §10**. El máximo de la curva de beneficio en test es solo descriptivo.
+Todos se miden en test, con IC por bootstrap de bloques (al 95%; unilateral en T0 y N1, D21), en los **puntos de operación fijados en la §10**. El máximo de la curva de beneficio en test es solo descriptivo.
 
 | # | Criterio mínimo | Meta |
 |---|---|---|
-| N1 | ΔVE_10 > 0 con un IC que excluye el 0, en el escenario base | Cierre del top 10% ≤ 0.8 × el cierre del test |
+| T0 | **El modelo ordena mejor que el azar:** AUC > 0.5, con un IC unilateral al 95% (percentil 5 del bootstrap) que excluye 0.5, con todo el test (D21) | — |
+| N1 | ΔVE_10 > 0 con un IC **unilateral** al 95% que excluye el 0, en el escenario base (D21) | Cierre del top 10% ≤ 0.8 × el cierre del test |
 | N2 | VE_top 10 > 0 con la tasa desfavorable (r = 15% real): p̄_top 10 > 0.598 | VE_top 10 > 0 también con el horizonte corto (n = 3 años): p̄_top 10 > 0.697 |
 | N3 | VE_top 10 del modelo > VE_top 10 de B1, de B2a y de B2b (estimación puntual) | IC de la diferencia con B1 que excluye el 0 |
 | T1 | Log-loss del modelo < log-loss de B0 | IC de la diferencia que excluye el 0 |
@@ -30,11 +31,18 @@ Todos se miden en test, con IC al 95% por bootstrap de bloques, en los **puntos 
 - **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC.
 - **Malla de (I, G):** solo descriptiva (mapa de calor de la §12.3 del plan), con los 7 valores de `finanzas.ESCALAS_MALLA` (0.5 a 2 en escala logarítmica).
 
-**Cómo se lee un resultado no concluyente:**
+**Segunda fuente de evidencia (D21).** Las predicciones fuera de fold de una **CV espacial anidada** en el entrenamiento (`PLAN.md` §11.1). En cada fold externo se repite toda la selección del modelo (Optuna y la regla de un error estándar) usando solo los folds internos, así que esas predicciones no participaron en elegir el modelo.
 
-- Si la estimación puntual de N1 alcanza la meta pero el IC del test incluye el 0, **y** el IC de las predicciones fuera de fold de la CV excluye el 0: "evidencia sugerente, no concluyente".
-- Si ninguno de los dos excluye el 0: "no concluyente".
-- Siempre se reporta también el top 20%.
+**Cómo se lee el resultado** (fijado antes de ver el test):
+
+| T0 en test | N1 en test | N1 en la CV anidada | Lectura |
+|---|---|---|---|
+| Excluye 0.5 | Excluye 0 | — | **Concluyente:** el modelo ordena y el top 10% gana más que el azar |
+| Excluye 0.5 | No excluye 0 | Excluye 0 | **El modelo ordena; la ganancia del top 10% es sugerente:** positiva en la CV anidada, sin confirmar en el test |
+| Excluye 0.5 | No excluye 0 | No excluye 0 | El modelo ordena, pero su ganancia en el top 10% no se pudo medir |
+| No excluye 0.5 | — | — | **No concluyente:** no hay evidencia de que el modelo ordene mejor que el azar |
+
+Siempre se reportan también el top 20% y ΔVE_10 en pesos con su IC.
 
 ## 2. Efecto mínimo detectable
 
@@ -42,22 +50,33 @@ Todos se miden en test, con IC al 95% por bootstrap de bloques, en los **puntos 
 
 EE = √(0.81·p(1 − p)·(1/(0.1n) + 1/(0.9n))), con p = 0.5 (el caso de mayor varianza).
 
-El efecto mínimo detectable con 80% de poder y α = 0.05 bilateral es (1.960 + 0.842)·EE (`finanzas.efecto_minimo_detectable`).
+N1 es unilateral (D21): el efecto mínimo detectable con 80% de poder y α = 0.05 es (1.645 + 0.842)·EE (`finanzas.efecto_minimo_detectable`). Entre paréntesis, la versión bilateral anterior.
 
 | Muestra | n | Top 10% | Efecto mínimo detectable | Poder para la meta (10 puntos) |
 |---|---|---|---|---|
-| Test, 15% de A | 502 | 50 | 18.8 puntos | 0.32 |
-| **Test, 20% de A** | **669** | **67** | **16.2 puntos** | **0.41** |
-| Test, 25% de A | 836 | 84 | 14.5 puntos | 0.49 |
-| CV fuera de fold, si la banda quita mucho | 2,000 | 200 | 9.4 puntos | 0.85 |
-| CV fuera de fold | 2,500 | 250 | 8.4 puntos | 0.92 |
+| Test, 15% de A | 502 | 50 | 16.6 puntos (18.8) | 0.44 |
+| **Test, 20% de A** | **669** | **67** | **14.4 puntos (16.2)** | **0.53** |
+| Test, 25% de A | 836 | 84 | 12.9 puntos (14.5) | 0.61 |
+| CV anidada, si la banda quita mucho | 2,000 | 200 | 8.3 puntos (9.4) | 0.91 |
+| CV anidada | 2,500 | 250 | 7.5 puntos (8.4) | 0.95 |
 
 *Fuente: elaboración propia (`reports/tablas/negocio_mde.csv`). A tiene 3,345 cafeterías (Gate 0).*
 
 **Consecuencias, escritas antes de ver el test:**
 
 - El bootstrap por bloques ensancha los IC: estas cifras son una **cota inferior** del efecto detectable.
-- La meta de N1 (unos 10 puntos) se detectaría en el test menos de la mitad de las veces aunque fuera real. Un N1 "no concluyente" en el test **no** se leerá como prueba de que el modelo no sirve; para eso está la lectura con la CV de la §1.
+- La meta de N1 (unos 10 puntos) se detectaría en el test poco más de la mitad de las veces aunque fuera real. Un N1 "no concluyente" en el test **no** se leerá como prueba de que el modelo no sirve; para eso están T0 y la lectura con la CV anidada de la §1.
+
+**Poder según qué tan bien ordene el modelo** (`finanzas.simular_poder`; modelo probit con tasa base 0.5 y muestreo independiente, 2,000 réplicas, semilla 2026; `reports/tablas/negocio_poder_simulado.csv`):
+
+| AUC del modelo | Mejora del top 10% | N1 bilateral (antes), test | N1 unilateral, test | T0, test | N1 unilateral, CV anidada (2,500) |
+|---|---|---|---|---|---|
+| 0.55 | 7.8 puntos | 0.27 | 0.39 | 0.72 | 0.83 |
+| 0.58 | 12.4 puntos | 0.58 | 0.71 | 0.97 | 0.99 |
+| 0.60 | 15.4 puntos | 0.77 | 0.85 | 1.00 | 1.00 |
+| 0.65 | 22.8 puntos | 0.99 | 0.99 | 1.00 | 1.00 |
+
+La meta de N1 equivale a un AUC de apenas unos 0.56. Con bootstrap por bloques, el poder real es menor que el de esta tabla.
 
 ## 3. Etiqueta
 

@@ -139,6 +139,34 @@ def test_efecto_minimo_detectable_contra_un_calculo_a_mano():
     assert np.isclose(finanzas.poder_para(mde, 1000), 0.80, atol=1e-3)
 
 
+def test_n1_unilateral_detecta_efectos_menores():
+    bilateral = finanzas.efecto_minimo_detectable(669)
+    unilateral = finanzas.efecto_minimo_detectable(669, unilateral=True)
+    assert np.isclose(unilateral / bilateral, (1.644854 + 0.841621) / (1.959964 + 0.841621))
+    assert np.isclose(finanzas.poder_para(unilateral, 669, unilateral=True), 0.80, atol=1e-3)
+
+
+def test_el_modelo_probit_reproduce_el_auc_pedido():
+    for auc in (0.55, 0.60, 0.70):
+        assert np.isclose(finanzas.auc_probit(finanzas.b_para_auc(auc)), auc, atol=1e-6)
+    assert finanzas.b_para_auc(0.5) == 0.0
+    mejoras = [finanzas.mejora_top(a) for a in (0.55, 0.60, 0.70)]
+    assert 0 < mejoras[0] < mejoras[1] < mejoras[2]
+
+
+def test_sin_senal_las_pruebas_unilaterales_se_equivocan_alfa_de_las_veces():
+    r = finanzas.simular_poder(0.5, 669, reps=4000)
+    assert abs(r["n1_unilateral"] - 0.05) < 0.015
+    assert abs(r["t0_orden"] - 0.05) < 0.015
+
+
+def test_t0_tiene_mas_poder_que_n1_y_el_poder_sube_con_n():
+    chica, grande = finanzas.simular_poder(0.58, 669), finanzas.simular_poder(0.58, 2500)
+    assert chica["n1_bilateral"] < chica["n1_unilateral"] < chica["t0_orden"]
+    assert grande["n1_unilateral"] > chica["n1_unilateral"]
+    assert finanzas.simular_poder(0.58, 669) == chica  # misma semilla, mismo resultado
+
+
 @pytest.mark.datos
 def test_ce2019_reproduce_las_cifras_del_plan():
     if not (config.RAW / "ce2019" / "ce2019_cdmx_csv.zip").exists():

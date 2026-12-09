@@ -14,7 +14,6 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 22 | **Decidir P6:** cómo darle poder a la evaluación del modelo (`PLAN.md` §3.2) | Equipo | El preregistro (Fase 3) | Fase 1 | ⬜ |
 | 2 | **Auditoría manual del enlace:** 240 revisiones en Street View (200 casos más 40 de doble revisión), repartidas entre el equipo | Equipo | La condición 1 del Gate 0 y, con ella, todas las fases que usan la etiqueta | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 | 6 | **INPC (unos 10 minutos):** exportar del BIE del INEGI el índice general mensual (base 2a quincena de julio de 2018 = 100), de enero de 2018 a diciembre de 2024, y guardarlo como `data/manual/inpc_mensual.csv` con las columnas `periodo` (AAAA-MM) e `indice`. Pasos en `data/README.md`. Con eso la IA vuelve a correr el notebook `01` y cierra la Fase 1 | Alfredo o un compañero | El cierre de la Fase 1 (pesos de 2024) | `data/README.md` | ⬜ |
@@ -34,7 +33,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0 | IA | La Fase 2: sellar el test con la etiqueta congelada | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
-| 12 | Cohorte B, embudo preliminar [Nv2] | IA | — | `PLAN.md` §7.5 | ⬜ |
+| 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
 
 ## Puede avanzar ya, en paralelo a la auditoría
@@ -57,6 +56,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-08 | P6 resuelta como D21: T0, N1 unilateral, CV espacial anidada y tabla de lectura (rama `criterios`) |
 | 2026-12-08 | D19 confirmada; N2 rediseñado (D18): la versión con malla era imposible de cumplir; ahora usa los escenarios desfavorables de la tasa y el horizonte (rama `criterios`) |
 | 2026-12-08 | PR #5 (reproducibilidad) fusionado |
 | 2026-12-08 | Privacidad del correo activada en GitHub; `main` reescrito sin el Gmail (force push, mismo contenido); PR #2 y #3 cerrados y ramas `gate-0` y `fase-1` borradas |
