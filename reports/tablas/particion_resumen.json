@@ -1,0 +1,47 @@
+{
+  "etiquetas": [
+    "y_id",
+    "y_enlace_rs",
+    "y_enlace_rc",
+    "y_sitio"
+  ],
+  "n_cohorte": 3345,
+  "n_test": 690,
+  "n_banda": 394,
+  "n_train": 2261,
+  "radio_banda_m": 1000.0,
+  "fraccion_test": 0.2062780269058296,
+  "cierre_test": {
+    "y_id": 0.5232,
+    "y_enlace_rs": 0.5043,
+    "y_enlace_rc": 0.5652,
+    "y_sitio": 0.3101
+  },
+  "cierre_global": {
+    "y_id": 0.5486,
+    "y_enlace_rs": 0.5238,
+    "y_enlace_rc": 0.5922,
+    "y_sitio": 0.3256
+  },
+  "bloques_test": [
+    12,
+    18,
+    19,
+    23,
+    27,
+    30,
+    39,
+    48,
+    54,
+    55,
+    56,
+    58
+  ],
+  "semillas_probadas": [
+    2026,
+    2027,
+    2028
+  ],
+  "sha256_cohorte": "a43fa4420ce0a9914cfc04c52cbdfcaedb294a82a52edc7d8bc008543ef5774c",
+  "sha256_bloques": "9345dea8d5303f51590362d7bd1e2869db1ead60b2846d815e7ec3fce8a64aaa"
+}

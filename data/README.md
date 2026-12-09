@@ -56,6 +56,8 @@ Si alguien baja un archivo y su SHA-256 no coincide con el del manifest, la desc
 | `inpc_mensual.csv` | INPC mensual, índice general (base 2a quincena de julio de 2018 = 100): `periodo` (AAAA-MM) e `indice`, de 2018-01 a 2024-12 | Bajado el 2026-12-08 de la API del INEGI, serie 910392, con `just inpc`. Necesita `INEGI_TOKEN` en `.env` (la clave gratuita se pide en <https://www.inegi.org.mx/app/desarrolladores/generatoken/Usuarios/token_Verify>). Coincide con los boletines de diciembre de 2018 y de 2024 (`tests/test_inpc.py`). Para replicar no hace falta la clave |
 | `auditoria_enlace.csv` | La muestra de 200 casos: `id_cifrado`, estrato, doble revisión y las cuatro etiquetas. La genera el notebook `02` | **No se abre hasta terminar la auditoría**, porque es ciega |
 | `auditoria_respuestas.csv` | Lo que anota quien audita: 240 filas, 200 casos más 40 de doble revisión | Vacío. El notebook nunca lo sobrescribe |
+| `bloques.csv` | Los 60 bloques espaciales: `bloque`, centroide `x` e `y` (metros, EPSG:6372) y `es_test` | Escrito el 2026-12-09 por `just sellar` (D22). **No se edita a mano:** si existe, `sellar()` usa estos bloques y da siempre el mismo test |
+| `bloques_semillas.csv` | Cada semilla probada para elegir el test, con su fracción y el cierre del test y global de las cuatro etiquetas | Escrito el 2026-12-09: se probaron 2026, 2027 y 2028 |
 
 ## Calidad: hallazgos de la armonización (2026-12-08)
 

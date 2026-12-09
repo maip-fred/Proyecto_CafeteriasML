@@ -2,7 +2,7 @@
 
 Uso, al empezar la Fase 2:
 
-    resumen = sellar(cohorte)  # bloques, 12 de test, banda; escribe los archivos
+    just sellar                # o, en Python: resumen = sellar(cohorte)
     train = cargar_train()                       # todo lo demás trabaja con esto
 
 - Los bloques son un K-Means con K = 60 sobre las coordenadas de toda la cohorte, en metros
@@ -18,9 +18,12 @@ Uso, al empezar la Fase 2:
   `models/modelo_final.joblib` coincida con el registrado en `preregistro.md` §13.
 """
 
+import argparse
 import hashlib
+import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -318,3 +321,27 @@ class GroupKFoldConBanda:
                 }
             )
             yield tr[~cerca], va
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Punto de entrada de `python -m cafes.particion` (receta `just sellar`).
+
+    Lee `cohorte_a_completa.parquet` (el único lugar de `src/`, además del notebook `02`, que lo
+    lee), sella el test y escribe `reports/tablas/particion_resumen.json`.
+    """
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    ruta = config.PROCESSED / "cohorte_a_completa.parquet"
+    if not ruta.exists():
+        print("Falta cohorte_a_completa.parquet: corre antes el notebook 02.")
+        return 1
+    resumen = sellar(pd.read_parquet(ruta))
+    resumen["sha256_cohorte"] = hashlib.sha256(ruta.read_bytes()).hexdigest()
+    resumen["sha256_bloques"] = hashlib.sha256(RUTA_BLOQUES.read_bytes()).hexdigest()
+    salida = config.TABLAS / "particion_resumen.json"
+    salida.write_text(json.dumps(resumen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(resumen, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

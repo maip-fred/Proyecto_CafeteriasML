@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.15: decisión del Gate 0 y sellado del test programados; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0 y Gate 0 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.16: D22 y test sellado; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría) y Fase 2 (test ya sellado, D22) en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -19,7 +19,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
-| 2 | Entendimiento de los datos | Nv1 | ⬜ Pendiente | — | — | — | `fase-2` |
+| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22); siguen fuentes, calidad y EDA | 2026-12-09 | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
@@ -241,6 +241,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D19 | Censo para π, I y V5 | **CE 2019** (año de referencia 2018), pasado a pesos de 2024 con el INPC. El CE 2024 queda como sensibilidad si alguien exporta la clase 722515 del manejador en línea del INEGI | (1) Los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable (INEGI, documento de datos abiertos del CE 2024, verificado el 2026-12-08), así que no serían reproducibles con `just datos`. (2) La cohorte A abrió de 2015 a 2019: el CE 2019 describe la economía de esa época. (3) t\* no depende del deflactor. Propuesta de la IA en la Fase 1 | 2026-12-08: aprobada por el equipo |
 | D20 | Sal de la auditoría | Se **publica al cerrar el Gate 0**, en `data/manual/auditoria_sal.txt`. Mientras dure la auditoría sigue privada. Sin la sal, el notebook `02` usa los archivos publicados y no los regenera | La sal solo protege que la auditoría sea ciega. Los `id` del DENUE son públicos y no son datos personales. Publicarla permite que cualquiera rehaga la muestra, como pide el profesor (código 100% reproducible). Decisión de la IA; el equipo la revisa en el PR | 2026-12-08 |
 | D21 | Poder de la evaluación (antes P6) | (1) **T0:** AUC > 0.5 con IC unilateral al 95%, con todo el test. (2) **N1 unilateral.** (3) **CV espacial anidada** como segunda fuente de evidencia (§11.1), con la tabla de lectura de la §8.3. (4) ΔVE_10 siempre en pesos con su IC. (5) El backtest B → A [Nv2] es la primera prioridad del nivel 2 | El ruido de N1 viene de las unas 67 cafeterías del top 10%, y no lo arregla ningún algoritmo. Con un modelo moderado (AUC 0.58), T0 tiene poder de 0.97 en el test y N1 en la CV anidada de 0.99, contra 0.58 de N1 bilateral en el test (`01_negocio.ipynb` §7.1). N1 es unilateral porque la hipótesis es que el modelo es mejor que el azar. No cambia datos, etiqueta ni modelo | 2026-12-08: opción (b) de P6, propuesta por la IA y aprobada por el equipo |
+| D22 | Sellar el test antes de terminar la auditoría (aprobada por Alfredo el 2026-12-09) | La regla del test (entre 15% y 25% de las cafeterías y cierre a ±5 puntos del global) se exige **a la vez con las cuatro etiquetas candidatas** (`y_id`, `y_enlace_rs`, `y_enlace_rc` e `y_sitio`). Así el test sirve con la que elija el Gate 0 y nunca se vuelve a elegir. Si la auditoría obligara a una etiqueta nueva (por ejemplo, otro r\* o s\*), el test **no** se vuelve a elegir: se reporta su cierre en el test y, si queda fuera de ±5 puntos, se declara como limitación. Mientras llega la auditoría, el entrenamiento se trabaja con la etiqueta provisional `y_enlace_rs`, con la etiqueta como parámetro, y todo se vuelve a correr con la congelada | La elección del test solo usa la etiqueta para revisar el balance del cierre; los bloques y la banda dependen de las coordenadas. Con la regla original, sellar con una etiqueta provisional y luego cambiarla obligaba a elegir el test dos veces. La regla nueva es más estricta, se fijó antes de ver respuestas y no usa la auditoría. Se descartó usar respuestas inventadas para cerrar el Gate 0: habrían sido resultados falsos y, además, habrían elegido la etiqueta por construcción |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
 
@@ -514,6 +515,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just interim` | Armoniza el DENUE, el Censo y las estaciones a parquet |
 | `just verificar` | Revisa los SHA-256 de `data/raw` contra el manifest |
 | `just inpc` | Baja el INPC de la API del INEGI (necesita `INEGI_TOKEN` en `.env`) y escribe o comprueba `data/manual/inpc_mensual.csv`. Para replicar no hace falta: el CSV está en el repositorio |
+| `just sellar` | Sella el test (§9.1, D22). Si `data/manual/bloques.csv` existe, usa esos bloques y da el mismo test |
 | `just auditoria-excel` / `just auditoria-importar <archivos>` | Arman los dos Excel de la auditoría (§7.4) y pasan sus respuestas a `data/manual/auditoria_respuestas.csv` |
 | `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
 | `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
@@ -931,18 +933,21 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
 
 ### 9.1 Sellar el test (primera tarea de la fase)
 
-*Código listo el 2026-12-09, antes de la auditoría (`particion.py` y `tests/test_particion.py`): bloques, elección del test con sus semillas, banda, `sellar()`, `cargar_train()`, `cargar_test()` con sus candados y `GroupKFoldConBanda`. **No se ha corrido con datos reales**: la elección del test usa la etiqueta, y se corre una sola vez, con la etiqueta congelada en el Gate 0. Si `bloques.csv` ya existe, `sellar()` usa esos bloques sin volver a ajustar nada.*
+> **Sellado el 2026-12-09 con `just sellar` (D22), antes de terminar la auditoría.** Detalle en `preregistro.md` §5 y §6 y en `reports/tablas/particion_resumen.json`.
+> - Test: **690 cafeterías (20.6%)** en los bloques 12, 18, 19, 23, 27, 30, 39, 48, 54, 55, 56, 58. Semillas probadas: 2026, 2027, 2028; cumplió la 2028.
+> - Banda de **1,000 m**: quita 394 cafeterías (14.8% del resto). Entrenamiento: **2,261**.
+> - Verificado por fuerza bruta con los datos reales: ninguna cafetería de entrenamiento queda a menos de 1 km de una de test (mínimo: 1,001 m), y volver a sellar da el mismo test.
 
-- [ ] **Bloques.** `crear_bloques()` ajusta un K-Means con **K = 60** sobre las coordenadas de toda la cohorte A, en EPSG:6372 y con la `SEMILLA`.
+- [x] **Bloques.** `crear_bloques()` ajusta un K-Means con **K = 60** sobre las coordenadas de toda la cohorte A, en EPSG:6372 y con la `SEMILLA`.
     - Los centroides se guardan en `data/manual/bloques.csv`, que sí se sube, para que el test sea el mismo en cualquier máquina.
     - Cada cafetería se asigna al centroide más cercano.
-- [ ] **Bloques de test.** Se eligen 12 de los 60 al azar con la `SEMILLA`.
-    - **Regla fijada de antemano:** el test debe tener entre 15% y 25% de las cafeterías, y una tasa de cierre a ±5 puntos de la global.
-    - Si no se cumple, se usa la semilla siguiente y se anotan todas las semillas probadas.
-- [ ] **Banda externa.** Se quitan del entrenamiento las cafeterías a menos de 1 km de cualquier cafetería de test.
+- [x] **Bloques de test.** Se eligen 12 de los 60 al azar con la `SEMILLA`.
+    - **Regla fijada de antemano:** el test debe tener entre 15% y 25% de las cafeterías, y una tasa de cierre a ±5 puntos de la global; por D22, con las cuatro etiquetas candidatas a la vez.
+    - Si no se cumple, se usa la semilla siguiente y se anotan todas las semillas probadas (`data/manual/bloques_semillas.csv`).
+- [x] **Banda externa.** Se quitan del entrenamiento las cafeterías a menos de 1 km de cualquier cafetería de test.
     - Si eso quita más de 25% del entrenamiento, la banda baja a 500 m (el radio de la población diurna y del Censo), y se anota.
     - Se reporta el tamaño final del entrenamiento.
-- [ ] **`particion.sellar()`** escribe `cohorte_a_train.parquet` (sin la banda) y `test_sellado.parquet`. Los bloques de test quedan en `bloques.csv` y en `preregistro.md`. Commit.
+- [x] **`particion.sellar()`** escribe `cohorte_a_train.parquet` (sin la banda) y `test_sellado.parquet`. Los bloques de test quedan en `bloques.csv` y en `preregistro.md`. Commit.
 - [ ] Desde aquí, todo el trabajo usa `cargar_train()`.
 
 ### 9.2 Fuentes (requisito de la F2)
@@ -1676,6 +1681,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.16: **D22 y test sellado** antes de terminar la auditoría: la regla del test se exige con las cuatro etiquetas candidatas. Test de 690 cafeterías (20.6%, semilla 2028), banda de 1 km y entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto. Receta `just sellar` (también en `just reproducir`) | Aprobación de D22 |
 | 2026-12-09 | v1.15: `particion.py` programado y probado (8 pruebas, con distancias comprobadas par por par), sin correrlo con datos: la elección del test espera la etiqueta congelada. `preregistro.md` §13 tiene la línea del SHA-256 que lee `cargar_test()`. `GroupKFold` usa `shuffle=True` con la `SEMILLA` | Preparación de la Fase 2 |
 | 2026-12-09 | v1.14: **la decisión del Gate 0 queda programada antes de ver respuestas** (`auditoria.decidir_gate0`): kappa, desacuerdos y resoluciones, regla de posible reemplazo (en empate, "cierre"), métricas, etiqueta principal y condición 1. Ensayada con respuestas inventadas sobre la muestra real: corre en unos 20 s. Hallazgo de calidad: 866 de las 3,345 cafeterías de la cohorte A (25.9%) comparten el punto exacto con 3 o más negocios del DENUE (puntos aproximados, muchos en mercados o plazas); se revisa en la Fase 2 | Preparación del Gate 0 |
 | 2026-12-09 | v1.13 (cont.): la hoja de auditoría agrega la dirección del DENUE 11/2020 y la marca de mercado o plaza (`denue.direcciones()`); 55 de los 200 puntos comparten coordenadas exactas con 3 o más negocios, señal de un punto aproximado. Se corrige el notebook `02`, que con la sal llamaba a `auditoria.escribir_o_verificar` (movida a `archivos` en la Fase 1), y `just nb` deja de guardar marcas de hora | Revisión de la hoja antes de auditar |

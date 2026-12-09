@@ -52,7 +52,7 @@ just test         # corre las pruebas
 Desde un clon limpio, un solo comando rehace todos los resultados:
 
 ```bash
-just reproducir   # setup, datos, verificar, interim, test y notebooks, en ese orden
+just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
 Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
@@ -71,6 +71,8 @@ Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostra
 |---|---|---|
 | `02_enlace_etiqueta` | `data/raw` y `data/interim` | La cohorte A, sus etiquetas, la muestra de auditoría y `reports/tablas/gate0_*.csv` |
 | `01_negocio` | El CE 2019 y `gate0_embudo.csv` (solo el número de entrantes) | Los supuestos financieros y `reports/tablas/negocio_*.csv` |
+
+Después de los notebooks, `just sellar` parte la cohorte en entrenamiento y test sellado (`PLAN.md` §9.1). Usa los bloques de `data/manual/bloques.csv`, así que en cualquier máquina da el mismo test. El test solo se abre con `particion.cargar_test()`, cuando el modelo esté congelado.
 
 **La sal de la auditoría** (`CAFES_SAL`) **no hace falta para replicar.** Solo sirve para que la auditoría sea ciega.
 
