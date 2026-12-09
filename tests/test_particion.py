@@ -59,13 +59,16 @@ def test_eleccion_del_test_cumple_la_regla_y_anota_las_semillas():
     bloque = particion.asignar_bloques(
         c["lat"], c["lon"], particion.crear_bloques(c["lat"], c["lon"])
     )
-    test, intentos = particion.elegir_test(bloque, c["y"].to_numpy())
+    rng = np.random.default_rng(5)
+    etiquetas = pd.DataFrame({"a": c["y"], "b": rng.integers(0, 2, len(c))})
+    test, intentos = particion.elegir_test(bloque, etiquetas)
     assert len(test) == particion.N_BLOQUES_TEST
     assert intentos["cumple"].iloc[-1] and not intentos["cumple"].iloc[:-1].any()
     assert intentos["semilla"].iloc[0] == particion.config.SEMILLA
     ult = intentos.iloc[-1]
     assert 0.15 <= ult["fraccion_test"] <= 0.25
-    assert abs(ult["cierre_test"] - ult["cierre_global"]) <= 0.05
+    for e in ("a", "b"):  # D22: la regla se cumple con todas las etiquetas a la vez
+        assert abs(ult[f"cierre_test_{e}"] - ult[f"cierre_global_{e}"]) <= 0.05
 
 
 def test_banda_por_fuerza_bruta_y_su_respaldo():
@@ -90,13 +93,13 @@ def test_sellar_escribe_y_vuelve_a_dar_el_mismo_test(tmp_path):
         "ruta_train": tmp_path / "train.parquet",
         "ruta_test": tmp_path / "test.parquet",
     }
-    r = particion.sellar(c, "y", **rutas)
+    r = particion.sellar(c, ["y"], **rutas)
     train, test = pd.read_parquet(rutas["ruta_train"]), pd.read_parquet(rutas["ruta_test"])
     assert set(train["id"]).isdisjoint(test["id"])
     assert r["n_train"] + r["n_test"] + r["n_banda"] == len(c)
     assert (_distancia_minima(train, test) >= r["radio_banda_m"]).all()
     # Con bloques.csv ya escrito, aunque cambie el orden de las filas, el test es el mismo.
-    r2 = particion.sellar(c.sample(frac=1, random_state=1), "y", **rutas)
+    r2 = particion.sellar(c.sample(frac=1, random_state=1), ["y"], **rutas)
     assert set(pd.read_parquet(rutas["ruta_test"])["id"]) == set(test["id"])
     assert r2["bloques_test"] == r["bloques_test"]
 

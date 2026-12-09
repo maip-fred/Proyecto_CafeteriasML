@@ -14,7 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View. Ya están los dos Excel (`just auditoria-excel`, en `data/processed/`): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (para empezar, Alfredo con la revisión 1) | La condición 1 del Gate 0 y, con ella, sellar el test y todas las fases que usan la etiqueta | `PLAN.md` §7.4 | 🟡 Lista para empezar |
+| 2 | **Auditoría manual del enlace:** 240 revisiones en Street View. Ya están los dos Excel (`just auditoria-excel`, en `data/processed/`): 200 casos de la revisión 1 y 40 de la revisión 2, que hace **otra persona**. Las respuestas se regresan con `just auditoria-importar` | Equipo (para empezar, Alfredo con la revisión 1) | La condición 1 del Gate 0 y congelar la etiqueta. El test ya está sellado (D22): mientras, se trabaja con la etiqueta provisional | `PLAN.md` §7.4 | 🟡 Lista para empezar |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)
@@ -30,7 +30,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | La Fase 2: sellar el test con la etiqueta congelada | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
+| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
 | 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
 
@@ -54,6 +54,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **D22 aprobada y test sellado** (`just sellar`): 690 cafeterías en 12 bloques (semilla 2028), banda de 1 km, entrenamiento de 2,261. La Fase 2 empieza con el Gate 0 abierto |
 | 2026-12-09 | `particion.py` programado y probado, sin correrlo con datos (espera la etiqueta congelada) |
 | 2026-12-09 | Decisión del Gate 0 programada y ensayada con respuestas inventadas; hojas de auditoría con la dirección del INEGI, en Drive (las primeras, sin dirección, a la papelera) |
 | 2026-12-09 | Respaldo privado de `.env` (sal de la auditoría y clave del INEGI), guardado por Alfredo fuera del repositorio |

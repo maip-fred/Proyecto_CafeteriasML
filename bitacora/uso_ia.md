@@ -191,3 +191,16 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué encontró:** en el ensayo, una etiqueta que acierta 92% de las veces deja la condición 1 justo en el límite del 90%. El umbral es exigente para el tamaño de la muestra; la D17 ya lo anticipaba.
 - **Cómo lo verificamos:** con `tests/test_gate0.py`, auditorías de juguete en las que se sabe qué debe salir, incluidos los dos empates.
 - **2026-12-09, sellado del test:** la IA programó `particion.py` y sus pruebas, pero **no lo corrió con datos reales**. La elección de los bloques de test usa la etiqueta, y correrla con la provisional sería escoger el test dos veces. Se corre una sola vez, con la etiqueta congelada.
+
+## 2026-12-09: D22 y sellado del test
+
+- **Qué pedimos:** seguir avanzando con respuestas inventadas de la auditoría, porque esperamos que la etiqueta acierte al menos 90%.
+- **Qué hizo la IA:**
+    - No usó las respuestas inventadas. Habrían sido resultados falsos en el proyecto, y como salieron de una de las etiquetas, la habrían elegido por construcción.
+    - En su lugar propuso D22: elegir el test con la regla del plan cumplida con las cuatro etiquetas candidatas a la vez, para que el test no dependa de la auditoría.
+    - Con la aprobación del equipo, selló el test con `just sellar`.
+- **Qué decidimos nosotros:** aprobar D22 y sellar el test antes de terminar la auditoría.
+- **Dónde se equivocó la IA:** al comprobar que volver a sellar da el mismo test, usó `hash()` de Python, que cambia en cada proceso, y la comprobación falló sin que el test hubiera cambiado. Se repitió con SHA-256.
+- **Cómo lo verificamos:**
+    - Por fuerza bruta con los datos reales: no hay cafeterías repetidas, ningún bloque de test está en el entrenamiento y la distancia mínima entre entrenamiento y test es de 1,001 m.
+    - Dos corridas más de `just sellar` dan el mismo test y el mismo entrenamiento (SHA-256 de los `id`), y no cambian `bloques.csv`.

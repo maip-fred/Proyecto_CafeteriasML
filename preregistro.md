@@ -88,9 +88,30 @@ _(Embudo de la cohorte A, con los conteos de cada paso.)_
 
 ## 5. Bloques de test
 
-_(Cómo se crearon, cuáles son de test, su semilla y el hash de `data/manual/bloques.csv`.)_
+*Sellado el 2026-12-09 con `just sellar` (`particion.sellar`, D22), antes de terminar la auditoría del Gate 0.*
+
+- **Bloques:** K-Means con K = 60 sobre las coordenadas de las 3,345 cafeterías de la cohorte A, en metros (EPSG:6372), con `random_state` = 2026. Cada cafetería va al centroide más cercano.
+- **Regla, fijada antes de elegir:** 12 bloques al azar; el test tiene entre 15% y 25% de las cafeterías y una tasa de cierre a ±5 puntos de la global **con cada una de las cuatro etiquetas candidatas** (D22). Si una semilla no cumple, se prueba la siguiente.
+- **Semillas probadas:** 2026, 2027, 2028. Cumplió la **2028** (todas en `data/manual/bloques_semillas.csv`).
+- **Bloques de test:** 12, 18, 19, 23, 27, 30, 39, 48, 54, 55, 56, 58.
+- **Test:** 690 cafeterías (20.6% de la cohorte).
+
+| Etiqueta | Cierre global | Cierre del test | Diferencia (puntos) |
+|---|---|---|---|
+| `y_id` | 54.9% | 52.3% | -2.5 |
+| `y_enlace_rs` | 52.4% | 50.4% | -2.0 |
+| `y_enlace_rc` | 59.2% | 56.5% | -2.7 |
+| `y_sitio` | 32.6% | 31.0% | -1.6 |
+
+- **SHA-256 de `data/manual/bloques.csv`:** `9345dea8d5303f51590362d7bd1e2869db1ead60b2846d815e7ec3fce8a64aaa`
+- **SHA-256 de `cohorte_a_completa.parquet`:** `a43fa4420ce0a9914cfc04c52cbdfcaedb294a82a52edc7d8bc008543ef5774c`
 
 ## 6. Bandas de exclusión
+
+- **Externa (test):** se quitaron del entrenamiento las cafeterías a menos de **1,000 m** de una de test: 394 (14.8% del resto; el límite para bajar a 500 m era 25%).
+- **Entrenamiento final:** **2,261 cafeterías.** Las predicciones fuera de fold de la CV anidada de la §1 serán de unas 2,261, entre las dos filas de la tabla de la §2 (2,000 y 2,500).
+- **Interna (CV, §11.1 del plan):** `GroupKFoldConBanda(n_splits=5)` con `shuffle=True` y la `SEMILLA`; banda de 1 km, o de 500 m en un fold si la de 1 km dejara menos de 60% de su entrenamiento.
+- Verificado por fuerza bruta con los datos reales: la distancia mínima entre una cafetería de entrenamiento y una de test es de 1,001 m.
 
 ## 7. Variables
 

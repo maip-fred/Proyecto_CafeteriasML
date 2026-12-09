@@ -1,8 +1,8 @@
 """Partición espacial de la cohorte A y candados del test (PLAN.md §1.4 regla 2, §9.1 y §11.1).
 
-Uso, en la Fase 2 y **solo después de congelar la etiqueta en el Gate 0**:
+Uso, al empezar la Fase 2:
 
-    resumen = sellar(cohorte, etiqueta="y_...")  # bloques, 12 de test, banda; escribe los archivos
+    just sellar                # o, en Python: resumen = sellar(cohorte)
     train = cargar_train()                       # todo lo demás trabaja con esto
 
 - Los bloques son un K-Means con K = 60 sobre las coordenadas de toda la cohorte, en metros
@@ -10,16 +10,20 @@ Uso, en la Fase 2 y **solo después de congelar la etiqueta en el Gate 0**:
   sube, para que el test sea el mismo en cualquier máquina.
 - Se eligen 12 bloques de test al azar. Regla fijada de antemano: el test tiene entre 15% y 25% de
   las cafeterías y una tasa de cierre a ±5 puntos de la global. Si no se cumple, se prueba con la
-  semilla siguiente, y todas las semillas probadas quedan anotadas.
+  semilla siguiente, y todas las semillas probadas quedan anotadas. Por D22, la regla de cierre se
+  exige con las cuatro etiquetas candidatas a la vez: el test no depende de cuál elija el Gate 0.
 - Banda: se quitan del entrenamiento las cafeterías a menos de 1 km de una de test; si eso quita
   más de 25% del entrenamiento, la banda baja a 500 m.
 - El test solo se lee con `cargar_test()`, que exige el tag `modelo-congelado` y que el SHA-256 de
   `models/modelo_final.joblib` coincida con el registrado en `preregistro.md` §13.
 """
 
+import argparse
 import hashlib
+import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +49,9 @@ MIN_FRACCION_FOLD = 0.60
 """CV (§11.1): si la banda deja menos que esto del entrenamiento de un fold, ahí baja a 500 m."""
 
 MAX_SEMILLAS = 100
+
+ETIQUETAS_CANDIDATAS = ["y_id", "y_enlace_rs", "y_enlace_rc", "y_sitio"]
+"""D22: el test se elige para que cumpla la regla con las cuatro, antes de que el Gate 0 elija una."""
 EPSG_METROS = 6372
 
 RUTA_BLOQUES = config.MANUAL / "bloques.csv"
@@ -84,48 +91,46 @@ def asignar_bloques(lat, lon, centroides: pd.DataFrame) -> np.ndarray:
 
 def elegir_test(
     bloque: np.ndarray,
-    sobrevivio: np.ndarray,
+    etiquetas,
     k: int = K_BLOQUES,
     n_test: int = N_BLOQUES_TEST,
     semilla: int = config.SEMILLA,
 ) -> tuple[list[int], pd.DataFrame]:
     """Elige los bloques de test con la regla fijada de antemano, probando semillas en orden.
 
+    La regla se exige **a la vez para todas las etiquetas dadas** (D22): con las cuatro candidatas
+    del Gate 0, el test sirve con cualquiera que resulte la principal y nunca se vuelve a elegir.
+
     Args:
         bloque: el bloque de cada cafetería.
-        sobrevivio: la etiqueta principal (1 = sobrevivió, 0 = cerró).
+        etiquetas: una columna por etiqueta (1 = sobrevivió, 0 = cerró), o un solo arreglo.
         k: número de bloques.
         n_test: cuántos bloques van al test.
         semilla: la primera semilla que se prueba; después, la siguiente, y así.
 
     Returns:
-        Los bloques de test (ordenados) y una fila por semilla probada, con su resultado.
+        Los bloques de test (ordenados) y una fila por semilla probada, con el cierre del test y el
+        global de cada etiqueta y si cumplió.
 
     Raises:
         RuntimeError: si ninguna de `MAX_SEMILLAS` semillas cumple la regla.
     """
-    bloque, sobrevivio = np.asarray(bloque), np.asarray(sobrevivio, dtype=float)
-    cierre_global = 1 - sobrevivio.mean()
+    bloque = np.asarray(bloque)
+    et = etiquetas if isinstance(etiquetas, pd.DataFrame) else pd.DataFrame({"y": etiquetas})
+    cierre_global = 1 - et.astype(float).mean()
     intentos = []
     for s in range(semilla, semilla + MAX_SEMILLAS):
         test = sorted(np.random.default_rng(s).choice(k, size=n_test, replace=False).tolist())
         es_test = np.isin(bloque, test)
         frac = es_test.mean()
-        cierre_test = 1 - sobrevivio[es_test].mean() if es_test.any() else np.nan
-        cumple = bool(
-            FRACCION_TEST[0] <= frac <= FRACCION_TEST[1]
-            and abs(cierre_test - cierre_global) <= TOLERANCIA_CIERRE
-        )
-        intentos.append(
-            {
-                "semilla": s,
-                "bloques_test": " ".join(map(str, test)),
-                "fraccion_test": frac,
-                "cierre_test": cierre_test,
-                "cierre_global": cierre_global,
-                "cumple": cumple,
-            }
-        )
+        cierre_test = 1 - et[es_test].astype(float).mean()
+        dif = (cierre_test - cierre_global).abs().max()
+        cumple = bool(FRACCION_TEST[0] <= frac <= FRACCION_TEST[1] and dif <= TOLERANCIA_CIERRE)
+        fila = {"semilla": s, "bloques_test": " ".join(map(str, test)), "fraccion_test": frac}
+        for c in et.columns:
+            fila[f"cierre_test_{c}"] = cierre_test[c]
+            fila[f"cierre_global_{c}"] = cierre_global[c]
+        intentos.append({**fila, "max_diferencia": dif, "cumple": cumple})
         if cumple:
             return test, pd.DataFrame(intentos)
     raise RuntimeError(f"Ninguna de {MAX_SEMILLAS} semillas cumple la regla del test")
@@ -157,7 +162,7 @@ def aplicar_banda(lat, lon, es_test: np.ndarray) -> tuple[np.ndarray, float]:
 
 def sellar(
     cohorte: pd.DataFrame,
-    etiqueta: str,
+    etiquetas: list[str] = ETIQUETAS_CANDIDATAS,
     ruta_bloques: Path = RUTA_BLOQUES,
     ruta_semillas: Path = RUTA_SEMILLAS,
     ruta_train: Path = RUTA_TRAIN,
@@ -171,8 +176,9 @@ def sellar(
     distintos, y nunca cambia en silencio.
 
     Args:
-        cohorte: la cohorte A completa, con `id`, `lat`, `lon` y la etiqueta principal.
-        etiqueta: la columna de la etiqueta principal, ya congelada en el Gate 0.
+        cohorte: la cohorte A completa, con `id`, `lat`, `lon` y las etiquetas.
+        etiquetas: las columnas con las que se exige la regla del test (D22: las cuatro
+            candidatas del Gate 0, así el test no depende de cuál gane).
         ruta_bloques: centroides y bloques de test (`data/manual/bloques.csv`, se sube).
         ruta_semillas: las semillas probadas para elegir el test (se sube).
         ruta_train: el entrenamiento sin el test ni la banda.
@@ -191,7 +197,7 @@ def sellar(
     else:
         centroides = crear_bloques(lat, lon)
         bloque = asignar_bloques(lat, lon, centroides)
-        test, intentos = elegir_test(bloque, cohorte[etiqueta].to_numpy())
+        test, intentos = elegir_test(bloque, cohorte[etiquetas].reset_index(drop=True))
         tabla = centroides.assign(es_test=centroides["bloque"].isin(test))
         archivos.escribir_o_verificar(tabla, ruta_bloques, float_format="%.3f")
         archivos.escribir_o_verificar(intentos, ruta_semillas, float_format="%.6f")
@@ -201,15 +207,15 @@ def sellar(
     con_bloque[~es_test & ~quitar].to_parquet(ruta_train, index=False)
     con_bloque[es_test].to_parquet(ruta_test, index=False)
     return {
-        "etiqueta": etiqueta,
+        "etiquetas": etiquetas,
         "n_cohorte": len(cohorte),
         "n_test": int(es_test.sum()),
         "n_banda": int(quitar.sum()),
         "n_train": int((~es_test & ~quitar).sum()),
         "radio_banda_m": radio,
         "fraccion_test": float(es_test.mean()),
-        "cierre_test": float(1 - cohorte.loc[es_test, etiqueta].mean()),
-        "cierre_global": float(1 - cohorte[etiqueta].mean()),
+        "cierre_test": (1 - cohorte.loc[es_test, etiquetas].mean()).round(4).to_dict(),
+        "cierre_global": (1 - cohorte[etiquetas].mean()).round(4).to_dict(),
         "bloques_test": test,
         "semillas_probadas": intentos["semilla"].tolist(),
     }
@@ -315,3 +321,27 @@ class GroupKFoldConBanda:
                 }
             )
             yield tr[~cerca], va
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Punto de entrada de `python -m cafes.particion` (receta `just sellar`).
+
+    Lee `cohorte_a_completa.parquet` (el único lugar de `src/`, además del notebook `02`, que lo
+    lee), sella el test y escribe `reports/tablas/particion_resumen.json`.
+    """
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    ruta = config.PROCESSED / "cohorte_a_completa.parquet"
+    if not ruta.exists():
+        print("Falta cohorte_a_completa.parquet: corre antes el notebook 02.")
+        return 1
+    resumen = sellar(pd.read_parquet(ruta))
+    resumen["sha256_cohorte"] = hashlib.sha256(ruta.read_bytes()).hexdigest()
+    resumen["sha256_bloques"] = hashlib.sha256(RUTA_BLOQUES.read_bytes()).hexdigest()
+    salida = config.TABLAS / "particion_resumen.json"
+    salida.write_text(json.dumps(resumen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(resumen, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

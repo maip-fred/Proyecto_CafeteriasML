@@ -63,6 +63,10 @@ notebooks:
     just nb 02_enlace_etiqueta
     just nb 01_negocio
 
+# Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
+sellar:
+    uv run python -m cafes.particion
+
 # Reproduce todo desde un clon limpio: entorno, datos verificados, pruebas y notebooks
 reproducir:
     just setup
@@ -71,6 +75,7 @@ reproducir:
     just interim
     just test
     just notebooks
+    just sellar
 
 # Regenera el PDF de la propuesta con sus citas
 propuesta:

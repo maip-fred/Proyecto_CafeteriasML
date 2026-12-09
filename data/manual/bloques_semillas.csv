@@ -1,0 +1,4 @@
+semilla,bloques_test,fraccion_test,cierre_test_y_id,cierre_global_y_id,cierre_test_y_enlace_rs,cierre_global_y_enlace_rs,cierre_test_y_enlace_rc,cierre_global_y_enlace_rc,cierre_test_y_sitio,cierre_global_y_sitio,max_diferencia,cumple
+2026,1 4 8 19 20 25 33 36 41 47 49 57,0.186547,0.605769,0.548580,0.584936,0.523767,0.639423,0.592227,0.389423,0.325561,0.063863,False
+2027,0 4 7 15 20 26 27 30 40 42 52 57,0.259492,0.551843,0.548580,0.523041,0.523767,0.589862,0.592227,0.289171,0.325561,0.036390,False
+2028,12 18 19 23 27 30 39 48 54 55 56 58,0.206278,0.523188,0.548580,0.504348,0.523767,0.565217,0.592227,0.310145,0.325561,0.027010,True
