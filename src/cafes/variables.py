@@ -1,7 +1,8 @@
-"""Variables del DENUE, primera versión (PLAN.md §9.4 y §10.2). Ninguna usa la etiqueta.
+"""Variables del DENUE (PLAN.md §9.4 y §10.2). Ninguna usa la etiqueta.
 
 Familias: competencia, cadenas, demanda (incluida la población diurna), historia de la zona y las
-del propio establecimiento. El Censo y la movilidad se agregan en la Fase 3.
+del propio establecimiento. El Censo (`censo`) y la movilidad (`movilidad`) se juntan con estas en
+`matriz.construir()`, que es lo que usan el entrenamiento, el test y la malla.
 
 Reglas (§10.2):
 
@@ -19,7 +20,7 @@ Uso:
 
     t0 = preparar_universo("2020_11", hasta="2019-12-31")  # config.T0["A"]; razón social solo en memoria
     anterior = preparar_universo("2015")
-    X = construir_variables(puntos, t0, anterior)
+    X = construir_variables(puntos, t0, anterior, anios)
 """
 
 import numpy as np
@@ -109,6 +110,23 @@ def hasta_t0(universo: pd.DataFrame, fecha: str) -> pd.DataFrame:
     return universo[fa.isna() | (fa <= mes)].reset_index(drop=True)
 
 
+def marcar_cadenas_universo(d: pd.DataFrame) -> pd.DataFrame:
+    """Marca `es_cadena` en las cafeterías (722515) de un universo, con la regla del Gate 0 (§7.2).
+
+    Las marcas se cuentan dentro del mismo universo: si cambia (por ejemplo, al devolverle las
+    bajas en `fugas.universo_con_bajas`), hay que volver a marcar. Necesita `nom_estab`,
+    `raz_social` y `codigo_act`. Devuelve una copia; las demás clases quedan con False.
+    """
+    d = d.copy()
+    d["es_cadena"] = False
+    cafe = d["codigo_act"] == cohortes.CLASE
+    cad = nombres.marcar_cadenas(
+        d[cafe], nombres.cargar_genericos(), revisadas=cohortes.cargar_revisadas()
+    )
+    d.loc[cafe, "es_cadena"] = cad["es_cadena"].to_numpy()
+    return d
+
+
 def preparar_universo(edicion: str, hasta: str | None = None) -> pd.DataFrame:
     """Todos los establecimientos de una edición dentro de la CDMX, con lo que necesitan las variables.
 
@@ -127,12 +145,7 @@ def preparar_universo(edicion: str, hasta: str | None = None) -> pd.DataFrame:
     d = d[geo.dentro_cdmx(d["lat"], d["lon"])].reset_index(drop=True)
     if hasta:  # antes de marcar cadenas: una marca no cuenta unidades posteriores a t0
         d = hasta_t0(d, hasta)
-    d["es_cadena"] = False
-    cafe = d["codigo_act"] == cohortes.CLASE
-    cad = nombres.marcar_cadenas(
-        d[cafe], nombres.cargar_genericos(), revisadas=cohortes.cargar_revisadas()
-    )
-    d.loc[cafe, "es_cadena"] = cad["es_cadena"].to_numpy()
+    d = marcar_cadenas_universo(d)
     d["rs_norm"] = d["raz_social"].map(lambda x: nombres.normalizar(x, quitar_sufijos=True))
     cols = [
         "id",

@@ -34,11 +34,17 @@ Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y n
 | 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen) | IA | El cierre de la Fase 2 | `PLAN.md` §9.5 | ⛔ (espera el #2) |
 | 28 | Cierre de la Fase 2: se cierra **con la etiqueta congelada**, después de volver a correr el EDA con ella (unos minutos) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #2) |
 
-## Fase 3 (puede avanzar ya: no usa la etiqueta)
+## Fase 3 (en curso desde el 2026-12-09)
+
+Las 53 variables, la tabla de fugas y la X del test sellada ya están. Lo que falta y no usa la etiqueta puede avanzar ya; la selección con L1 y la permutación sí la usan.
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 31 | Tabla de auditoría de fugas (§10.3) y `sellar_variables()`, que escribe la X del test sin mostrarla | IA | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
+| 32 | **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
+| 33 | Selección de variables (§10.4): quitar los pares con \|r\| > 0.9 (no usa la etiqueta, puede ir ya); la ruta L1 y la permutación de un RF preliminar usan la etiqueta | IA | El tag `preregistro` | `PLAN.md` §10.4 | 🟡 (L1 y permutación: ⛔ espera el #2) |
+| 34 | `Pipeline` (§10.5): imputador con indicador, winsorizador p1–p99, log(1 + x) y escalador solo para M1, one-hot de subtipo y alcaldía; todo ajustado dentro de cada fold | IA | La Fase 4 | `PLAN.md` §10.5 | ⬜ |
+| 35 | Malla H3 de resolución 9 para el despliegue (§10.6), con el contexto de 05/2025 | IA | La Fase 6 | `PLAN.md` §10.6 | ⬜ |
+| 36 | **Clubes de nutrición en la 722515 del despliegue:** en 11/2019 había cientos, y el INEGI los corrigió en 2020 (`04_variables` §9.1). Un conteo exploratorio encontró 12 fijos en la 722515 de 05/2025: verificarlo y decidir si se quitan de la competencia del mapa | IA | La Fase 6 (mapa) | `PLAN.md` §9.3 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
 
@@ -68,6 +74,8 @@ Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y n
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-09 | **Fase 3: auditoría de fugas** (#31; `04_variables` §9, `reports/tablas/auditoria_fugas.csv`). Ninguna variable enciende la alarma de AUC; las bajas del directorio en 2020, el registro propio y las estaciones dudosas cambian el AUC en milésimas. `just sellar-variables` escribe la X del test (690 filas) con el mismo código que la del entrenamiento, sin mostrarla. Hallazgo: clubes de nutrición en la 722515 de 11/2019 |
+| 2026-12-09 | PR #12, #13 y #14 fusionados (fuentes y calidad, variables del DENUE, Censo y movilidad) |
 | 2026-12-09 | **Fase 3:** variables del Censo 2020 (interpolación por área) y de movilidad (`04_variables`, 53 variables). El #8 (estaciones) quedó resuelto con el `AÑO` del archivo oficial de SEMOVI y `estaciones_sin_anio.csv`, con fuentes |
 | 2026-12-09 | Variables del DENUE del entrenamiento (`04_variables`, 45 variables) y diccionario de datos, primera versión. Se corrigió una fuga: la edición de t0 incluía 6,816 negocios posteriores a la fecha t0 |
 | 2026-12-09 | Fuentes y calidad de la Fase 2 (`00_datos`, `03_eda_calidad` §1 a §6): punto del Pacífico de 11/2020, puntos compartidos, duplicados en mercados y SCIAN 2023 parcial en 05/2025 |

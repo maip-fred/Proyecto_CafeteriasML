@@ -147,7 +147,33 @@ def test_cv_con_banda_por_fuerza_bruta():
 def test_ningun_notebook_salvo_02_y_06_toca_los_archivos_sellados():
     raiz = Path(__file__).resolve().parents[1] / "notebooks"
     for nb in raiz.glob("*.ipynb"):
+        texto = nb.read_text(encoding="utf-8")
+        if nb.name[:2] != "06":  # la X del test solo la abre la evaluación final
+            assert "X_a_test" not in texto and "cargar_x_test" not in texto, nb.name
         if nb.name[:2] in ("02", "06"):
             continue
-        texto = nb.read_text(encoding="utf-8")
         assert "test_sellado" not in texto and "cohorte_a_completa" not in texto, nb.name
+
+
+def test_sellar_variables_escribe_la_x_del_test_sin_devolverla(tmp_path, monkeypatch):
+    import test_fugas
+    import test_variables
+
+    from cafes import matriz
+
+    ruta_test = tmp_path / "test.parquet"
+    test_variables._puntos().to_parquet(ruta_test)
+    rutas = {
+        "ruta_test": ruta_test,
+        "ruta_x": tmp_path / "X_test.parquet",
+        "ruta_resumen": tmp_path / "resumen.json",
+    }
+    r = particion.sellar_variables(**rutas, ctx=test_fugas.contexto_de_juguete())
+    assert set(r) == {"filas", "columnas", "sha256_x_test"}  # ni un valor de X
+    assert r["filas"] == 1 and r["columnas"] == matriz.columnas()
+    assert hashlib.sha256(rutas["ruta_x"].read_bytes()).hexdigest() == r["sha256_x_test"]
+    assert rutas["ruta_resumen"].exists()
+    # Se abre solo con el modelo congelado, igual que el test.
+    monkeypatch.setattr(particion, "_tag_existe", lambda tag: False)
+    with pytest.raises(PermissionError):
+        particion.cargar_x_test(rutas["ruta_x"], tmp_path / "modelo.joblib", tmp_path / "p.md")

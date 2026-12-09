@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.19: Censo y movilidad; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.20: auditoría de fugas y X del test sellada; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -20,7 +20,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
-| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: variables del Censo y de movilidad listas; siguen fugas, selección y `Pipeline` | 2026-12-09 | — | — | `fase-3`, `preregistro` |
+| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas y X del test sellada listas; siguen la revisión de la tabla de fugas por otra persona, la selección y el `Pipeline` | 2026-12-09 | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ⬜ Pendiente | — | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | ⬜ Pendiente | — | — | — | `fase-6` |
@@ -142,7 +142,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
     - Al inicio de la Fase 2 la cohorte se parte en dos archivos: `cohorte_a_train.parquet` y `test_sellado.parquet`. Solo `cafes.particion.cargar_test()` lee el segundo.
     - `cargar_test()` y `just evaluar-test` fallan salvo que se cumplan dos condiciones: que exista el tag `modelo-congelado` y que el SHA-256 de `models/modelo_final.joblib` coincida con el registrado en `preregistro.md`.
     - Una prueba automática falla si algún notebook, salvo `02` y `06`, menciona `test_sellado` o `cohorte_a_completa`.
-    - Dentro de `src/`, además de `cargar_test()`, solo `sellar_variables()` (Fase 3) lee el archivo sellado. Lo hace para escribir `X_a_test.parquet` y no devuelve datos.
+    - Dentro de `src/`, además de `cargar_test()`, solo `sellar_variables()` (Fase 3) lee el archivo sellado. Lo hace para escribir `X_a_test.parquet` y no devuelve datos: solo sus filas, columnas y SHA-256 (`reports/tablas/x_test_resumen.json`).
+    - `X_a_test.parquet` solo se abre con `cargar_x_test()`, con el mismo candado que `cargar_test()`, y ningún notebook salvo `06` lo menciona (misma prueba automática).
 3. **Semilla global** `SEMILLA = 2026`, definida en `src/cafes/config.py`. Todo lo aleatorio la usa.
 4. **Privacidad (LFPDPPP).**
     - `leer_edicion(…, con_pii=False)` es el valor por defecto: la razón social, el teléfono, el correo y la web solo se cargan donde se necesitan, que es en el enlace y los nombres. Fuera de ahí se convierten de inmediato a indicadores 0/1.
@@ -430,10 +431,10 @@ __pycache__/
 | `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `escribir_o_verificar()` |
 | `hoja_auditoria.py` | Excel de la auditoría, uno por revisión, con instrucciones, listas y enlaces; importación de respuestas sin borrar las capturadas | `exportar()`, `leer_excel()`, `combinar()` |
 | `geo.py` | Haversine, `BallTree`, conteos por anillo, H3, proyección EPSG:6372 | `conteos_anillos()`, `mas_cercano()`, `malla_h3()` |
-| `censo.py` | Variables del Censo por AGEB con interpolación por área (§10.2) | `variables_censo(puntos, anio)` |
-| `movilidad.py` | Estaciones abiertas en t0, distancias, afluencia | `estaciones_abiertas(fecha)`, `variables_movilidad()` |
-| `variables.py` | La **misma** función arma X para A, B y la malla; nada posterior a t0 | `preparar_universo(edicion, hasta)`, `hasta_t0()`, `cierre_historico()`, `construir_variables(puntos, t0, anterior, anios)`, `diccionario()` |
-| `particion.py` | Bloques, sellado del test, `GroupKFold` con banda, candados | `crear_bloques()`, `sellar()`, `cargar_train()`, `cargar_test()`, `GroupKFoldConBanda` |
+| `variables.py` | Variables del DENUE; nada posterior a t0 | `preparar_universo(edicion, hasta)`, `hasta_t0()`, `marcar_cadenas_universo()`, `cierre_historico()`, `construir_variables(puntos, t0, anterior, anios)`, `diccionario()` |
+| `matriz.py` | La **misma** función arma la X completa (DENUE, Censo y movilidad) para el entrenamiento, el test, B y la malla; falla si X trae una columna fuera del diccionario | `contexto_a()`, `construir(puntos, ctx)`, `columnas()`, `verificar_columnas()` |
+| `fugas.py` | Auditoría de fugas (§10.3): la tabla por variable, las bajas posteriores a t0, el registro previo, las estaciones dudosas y la alarma de AUC de cada variable sola | `tabla()`, `universo_con_bajas()`, `registro_previo()`, `estaciones_alternativas()`, `comparar()`, `auc_univariada()`, `alarma()` |
+| `particion.py` | Bloques, sellado del test, `GroupKFold` con banda, candados, X del test sellada | `crear_bloques()`, `sellar()`, `cargar_train()`, `cargar_test()`, `sellar_variables()`, `cargar_x_test()`, `GroupKFoldConBanda` |
 | `baselines.py` | B0, B1 (y B1b), B2a y B2b | `b0()`, `b1()`, `b2a_ahp()`, `b2b_cadena()` |
 | `modelos.py` | M1–M4, objetivos de Optuna, calibración, regla de un error estándar | `entrenar_m1()` … `optimizar()`, `calibrar()` |
 | `evaluacion.py` | Métricas, bootstrap por bloques, deciles, ECE | `metricas()`, `bootstrap_bloques()`, `tabla_deciles()`, `ece()` |
@@ -478,7 +479,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_auditoria.py` | Precision y recall ponderados contra un ejemplo hecho a mano con dos estratos; sin la sal no se inventa una; un archivo de auditoría publicado nunca se sobrescribe |
 | `test_hoja_auditoria.py` | Un Excel por revisión, con listas y enlaces; las respuestas se importan sin borrar nunca una ya capturada; una categoría fuera de la lista es error |
 | `test_gate0.py` | Desacuerdos y resoluciones; la regla de posible reemplazo sigue a la mitad que decide, y en empate es "cierre"; la etiqueta principal y su empate de F1; con una auditoría de juguete sin errores, la condición 1 se cumple |
-| `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados; las distancias se comprueban por fuerza bruta, par por par |
+| `test_particion.py` | Ninguna cafetería de entrenamiento está a menos de la banda de una de test o de validación; `cargar_test()` falla sin el tag `modelo-congelado` o si el hash no coincide; ningún notebook salvo `02` y `06` menciona los archivos sellados, y ninguno salvo `06` la X del test; `sellar_variables()` escribe la X sin devolver ningún valor y `cargar_x_test()` tiene el mismo candado; las distancias se comprueban por fuerza bruta, par por par |
+| `test_fugas.py` | X trae exactamente las columnas del diccionario (una etiqueta no puede colarse); `matriz.construir` es la suma de sus tres familias; devolver las bajas no duplica negocios y vuelve a marcar las cadenas; el registro previo, las estaciones alternativas, el AUC de una variable sola y su alarma dan lo esperado en datos de juguete; la tabla cubre el diccionario y cita solo pruebas que existen |
 | `test_censo.py` | Un círculo completamente dentro de una AGEB da exactamente las variables de esa AGEB; los porcentajes se ponderan por su denominador |
 | `test_variables.py` | La matriz X de un punto no cambia si se agregan establecimientos posteriores a t0 (y sin el filtro sí cambiaría); en un barrio de juguete, cada anillo, familia, distancia, suma de personal, historia y variable del establecimiento da lo esperado; 250 m exactos van al primer anillo; los códigos del SCIAN 2023 caen en su familia |
 | `test_pipeline.py` | El winsorizador y el imputador aprenden sus percentiles solo en entrenamiento |
@@ -980,6 +982,7 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
 > - Los ~21 mil "duplicados" por nombre y coordenadas de 11/2020 son, en 90% de los grupos, negocios distintos (otro número de local, casi siempre en mercados); 595 grupos con la misma dirección completa podrían ser duplicados reales y se declaran como limitación.
 > - **SCIAN:** los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero **05/2025 ya usa códigos del SCIAN 2023 en algunos sectores** (931410 → 931411 y 931412; 511 → 513; 515 → 516). Las nueve clases de 7225 no cambian. Las variables del mapa de despliegue necesitan una equivalencia de códigos (`PENDIENTES.md` #9).
 > - `fecha_alta` se amontona en 2010, 2014 y 2019, los años de los levantamientos censales: mide cuándo el INEGI registró el negocio, no cuándo abrió.
+> - *(Hallazgo de la Fase 3, `04_variables` §9.1)* **En 11/2019 la 722515 tenía cientos de clubes de nutrición** (Herbalife y similares): en 2020 el INEGI pasó 588 cafeterías de 11/2019 a la 722519, y 481 de ellas son clubes de nutrición. Por eso la competencia y las cadenas usan la clasificación de 11/2020. En la Fase 6 hay que revisar si quedan clubes en la 722515 de 05/2025 (`PENDIENTES.md`).
 
 ### 9.4 Variables del DENUE, primera versión (para el EDA)
 
@@ -1040,7 +1043,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 **Entradas:**
 
-- `cohorte_a_train.parquet` y `test_sellado.parquet` (este último solo lo lee `construir_variables` dentro de `sellar_variables()`, que escribe `X_a_test` sin mostrarlo).
+- `cohorte_a_train.parquet` y `test_sellado.parquet` (este último solo lo lee `sellar_variables()`, que arma su X con `matriz.construir` y la escribe en `X_a_test` sin mostrarla).
 - `interim/*.parquet`, los Censos 2020 y 2010, el Marco Geoestadístico.
 - Las tablas manuales: `aperturas_estaciones.csv`, `nombres_genericos.csv` y `cadenas_revisadas.csv`.
 
@@ -1108,8 +1111,18 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 10.3 Tabla de auditoría de fugas
 
-- [ ] `reports/tablas/auditoria_fugas.csv`: variable, fecha de medición, ¿≤ t0? (sí/no), ¿disponible hoy para un inversionista?, y la prueba automática que lo garantiza.
+- [x] `reports/tablas/auditoria_fugas.csv`: variable, fecha de medición, ¿≤ t0? (sí/no), ¿disponible hoy para un inversionista?, y la prueba automática que lo garantiza (2026-12-09, `fugas.py`, `04_variables` §9).
 - [ ] Otra persona del equipo la revisa contra el código.
+
+> **Hecho el 2026-12-09.** Además de lo pedido, la tabla trae una comprobación con datos por familia y una alarma:
+>
+> - **Bajas posteriores a t0.** La edición 11/2019 se publicó antes de t0. 11,097 negocios que estaban en ella ya no están en 11/2020: su salida es información posterior a t0. Devolverlos al universo deja todas las variables con una correlación de rangos ≥ 0.976 y cambia el AUC de cada una, con cualquiera de las cuatro etiquetas, en 0.005 como mucho. La fuga es despreciable y se conserva el diseño.
+> - **Por qué no se usa 11/2019 directamente:** su 722515 trae clubes de nutrición que el INEGI corrigió en 2020 (§9.3): 378 de sus 720 "cafeterías de cadena" son clubes. Con ella, las variables de cadenas quedan con una correlación de rangos de 0.31 a 0.55 contra las de 11/2020, por un error de clase y no por información del futuro.
+> - **Registro propio** (estrato, teléfono, correo, web, subtipo): contra el de 11/2019 cambian a lo más 5 de 2,255 cafeterías por variable.
+> - **Estaciones dudosas** (sin La Merced y con las 2 sin fuente): ΔAUC ≤ 0.001.
+> - **Alarma:** ninguna variable sola tiene un AUC ≥ 0.85 o ≤ 0.15 con ninguna etiqueta (el umbral del aviso de fuga de la §11). Las más fuertes están entre 0.265 y 0.679, con `y_sitio` y en las variables de densidad, como ya se sabía (D17).
+> - **Censo 2020:** excepción declarada de la §1.4.1 (se levantó unos tres meses después de t0).
+> - **No es fuga de X, pero se anota:** 136 cafeterías del entrenamiento (6.0%) tenían otra clase en 11/2019 (722519, 722330, 722514, …). La cohorte usa la clasificación de 11/2020 (§7.1); es una limitación de la población.
 
 ### 10.4 Selección de variables (requisito de la F3)
 
@@ -1123,8 +1136,8 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 ### 10.5 Pipeline
 
 - [ ] Un `ColumnTransformer` con una rama numérica (imputador, más winsorizador, `log1p` y escalador solo para M1) y una rama categórica (one-hot), dentro de `Pipeline`.
-- [ ] La matriz X de A (entrenamiento y test), B y la malla sale de `construir_variables(puntos, t0)`; `test_variables.py` pasa.
-- [ ] `sellar_variables()` escribe `X_a_test.parquet` sin mostrarlo.
+- [ ] La matriz X de A (entrenamiento y test), B y la malla sale de `matriz.construir(puntos, ctx)`; `test_variables.py` y `test_fugas.py` pasan. *A (entrenamiento y test): hecho el 2026-12-09; faltan B y la malla.*
+- [x] `sellar_variables()` escribe `X_a_test.parquet` sin mostrarlo (`just sellar-variables`, 2026-12-09; 690 filas; SHA-256 en `reports/tablas/x_test_resumen.json`).
 
 ### 10.6 Malla H3 para el despliegue
 
@@ -1260,7 +1273,7 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 
 **Objetivo.** Medir de verdad, una sola vez, si el modelo responde la pregunta de la Fase 1, y traducirlo a pesos.
 
-**Entradas:** el modelo congelado con su tag, `X_a_test.parquet` (con `cargar_test()`), los baselines ajustados, los supuestos financieros y `preregistro.md`.
+**Entradas:** el modelo congelado con su tag, `X_a_test.parquet` (con `cargar_x_test()`) y la etiqueta del test (con `cargar_test()`), los baselines ajustados, los supuestos financieros y `preregistro.md`.
 
 **Responsable sugerido:** R3, con R2. **Esfuerzo:** unos 2.5 días-persona, más 1 de Nv2.
 
@@ -1614,7 +1627,7 @@ Se reporta en `robustez.csv`:
 | Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio (2026-12-08); falta la prueba de un integrante |
 | Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | 🟡 Al día en todo lo escrito; se mantiene en cada PR |
 | Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | ⬜ |
-| Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ⬜ |
+| Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | 🟡 Sin fugas (auditoría de la §10.3), test sellado, dinero (F1) y bitácora, listos; lo demás va en las Fases 4 y 5 |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ⬜ |
 
 ### 16.1 Lo que vimos en el curso y dónde lo usa el proyecto
@@ -1628,7 +1641,7 @@ Para el reporte y la exposición. Las rutas son de `notas_curso/`, la copia loca
 | CRISP-DM: fases iterativas, la preparación es el 60–80% del trabajo | `capitulos/03_crisp_dm.md` | La estructura del plan, del repositorio y del reporte | ✅ |
 | Calidad de los datos (el caso Online Retail) | notebook `introduccion` | `03_eda_calidad` §1 a §6 | ✅ |
 | Distancia haversine y mapas (el caso Ecobici) | notebook `eda_ecobici` | `geo.haversine_m`, `BallTree` en todas las variables por radio | ✅ |
-| Fugas: una variable que no existiría al predecir (`solicitó_baja`) | `capitulos/02_intro_ml.md` | La regla de t0 (§1.4), la prueba de `test_variables.py` y la corrección de los 6,816 negocios posteriores a t0 | ✅ |
+| Fugas: una variable que no existiría al predecir (`solicitó_baja`) | `capitulos/02_intro_ml.md` | La regla de t0 (§1.4), la prueba de `test_variables.py`, la corrección de los 6,816 negocios posteriores a t0 y la auditoría de fugas (§10.3): la tabla por variable, las bajas de 2020 medidas y la alarma de AUC de cada variable sola | ✅ |
 | Nunca elegir con el test; el test se usa una vez | notebook `intro_regresion` | Test sellado con candados (`particion.cargar_test`, D22) | ✅ |
 | K-Means | `capitulos/02_intro_ml.md`, notebook `mall_customers_kmeans` | Los 60 bloques espaciales de la partición; las zonas K-Means [Nv2] | ✅ / ⬜ |
 | Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ⬜ (espera la etiqueta) |
@@ -1714,6 +1727,8 @@ Se suman a los de la propuesta (§12).
 | Términos de uso de Google | Auditoría manual, sin automatizar |
 | Puede que el CE 2024 no esté con el detalle necesario | Base CE 2019 actualizada con el INPC |
 | Las estaciones no traen fecha de apertura | Tabla manual con su fuente y una prueba automática de fuga |
+| La edición de t0 (11/2020) ya no trae los negocios que salieron del directorio en 2020: información posterior a t0 | Medida en la §10.3: devolverlos cambia el AUC de cada variable en 0.005 como mucho |
+| El INEGI corrige clases entre ediciones (clubes de nutrición en la 722515 de 11/2019) | Se usa la clasificación corregida de 11/2020; la cohorte también (§7.1, §9.3) |
 | Datos personales | `con_pii=False`, `id` cifrado en la auditoría, solo agregados de resolución 8 con al menos 10 casos |
 | Cifras sin fuente o citas mal hechas | Regla 12 de la §1.4, registro en `FUENTES.md`, pandoc con `--fail-if-warnings` y revisión cruzada |
 
@@ -1725,6 +1740,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.20: **auditoría de fugas** (§10.3, `fugas.py`, `04_variables` §9, `auditoria_fugas.csv`): ninguna variable enciende la alarma; las bajas de 2020, el registro propio y las estaciones dudosas cambian el AUC en milésimas. `matriz.construir` arma la X completa con el mismo código para el entrenamiento y el test; `sellar_variables()` escribe la X del test sin mostrarla (`just sellar-variables`) y `cargar_x_test()` la guarda con el mismo candado. Hallazgo de calidad: clubes de nutrición en la 722515 de 11/2019 (§9.3). Se quitaron dos filas viejas y duplicadas de la tabla de módulos | Fase 3 |
 | 2026-12-09 | v1.19: **Fase 3 empezada.** Variables del Censo (`censo.py`) y de movilidad (`movilidad.py`) en `04_variables`: 53 variables del núcleo. Estaciones abiertas en t0 con el `AÑO` oficial de SEMOVI y `data/manual/estaciones_sin_anio.csv`, con fuentes verificadas. §16 al día y §16.1 nueva (temas del curso y dónde se usan). `geo.a_metros` en lugar de `particion.a_metros` | Fase 3 |
 | 2026-12-09 | v1.18: variables del DENUE, primera versión (`variables.py`, notebook `04_variables`) y diccionario de datos. **Regla nueva de §10.2:** nada posterior a la fecha t0; la edición 11/2020 trae 6,816 negocios que entraron en 2020, y se quitan antes de marcar cadenas. Las familias de demanda usan prefijos amplios del SCIAN y absorben los cambios del SCIAN 2023 de 05/2025. `just notebooks`: 02, 01, 00, sellar, 04 y 03 | Fase 2 |
 | 2026-12-09 | v1.17: Fase 2, fuentes y calidad (§9.2 y §9.3): `calidad.py`, notebooks `00_datos` y `03_eda_calidad` (secciones 1 a 6; el EDA espera la etiqueta congelada). Hallazgos: el punto del Pacífico de 11/2020, los puntos compartidos, los duplicados en mercados y el **SCIAN 2023 parcial en 05/2025**, aunque el diccionario diga 2018. `just notebooks` corre 02, 01, 00, sellar y 03 | Fase 2 |
