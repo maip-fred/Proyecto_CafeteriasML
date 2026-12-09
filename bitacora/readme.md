@@ -93,3 +93,52 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
     - Con eso, una cafetería pequeña necesita al menos 53% de probabilidad de seguir abierta cinco años para que convenga abrirla.
     - En promedio sobreviven 51%. Abrir en un lugar cualquiera deja, en promedio, una pequeña pérdida (unos $15 mil), y elegir bien el lugar es lo que hace la diferencia.
 - Ya tenemos repositorio público en GitHub: https://github.com/maip-fred/Proyecto_CafeteriasML
+
+## Fase 1: entendimiento del negocio (2026-12-08 a 2026-12-08)
+
+**En una frase:** calculamos con datos oficiales cuánto vende, cuánto cuesta abrir y cuánto gana una cafetería pequeña de la CDMX. También dejamos escrito, antes de ver los resultados, qué tendría que lograr el modelo para que valga la pena.
+
+**Qué hicimos:**
+
+- Con los Censos Económicos 2019 describimos al cliente: la cafetería de hasta 10 personas, que son 97 de cada 100 en la ciudad.
+- Calculamos cuánto gana al año una cafetería así y cuánto cuesta abrirla. A la ganancia le descontamos el trabajo que el dueño y su familia hacen sin cobrar sueldo.
+- Pasamos todo a pesos de 2024 con el índice de precios al consumidor (INPC) del INEGI. Lo bajamos de su servicio oficial y lo comparamos con sus boletines.
+- Calculamos qué tan probable tiene que ser que siga abierta para que convenga abrir, y cuánto cambia esa cifra si nos equivocamos en los supuestos.
+- Escribimos los criterios de éxito y cuánta evidencia podremos reunir, antes de ver los datos de prueba.
+
+**Por qué lo hicimos:** para que el modelo responda una pregunta de negocio en pesos, y para no acomodar los criterios a los resultados después de verlos.
+
+**Qué encontramos:**
+
+- Una cafetería pequeña vende unos $1.2 millones al año y gana unos $246 mil. Abrirla cuesta unos $493 mil (pesos de 2024; `reports/tablas/supuestos_financieros.csv`).
+- Solo conviene abrir si la probabilidad de seguir abierta cinco años es de al menos 53%. Con la etiqueta provisional, en promedio sobreviven 48 de cada 100. Abrir en un lugar al azar no conviene: lo que vale es elegir bien el lugar.
+- Las ventas y la inversión cambian mucho de una alcaldía a otra, pero se mueven juntas. Por eso ese 53% casi no cambia: queda entre 38% y 65% en 9 de 10 alcaldías.
+- Si el modelo sube en 10 puntos la probabilidad de seguir abierta, cada inversionista gana en promedio unos $93 mil.
+- Con unas 670 cafeterías de prueba, una mejora de 10 puntos en las mejores ubicaciones se detectaría solo la mitad de las veces. Por eso agregamos una prueba que usa todas las cafeterías de prueba.
+
+**Qué le aporta al proyecto:** las fases 4 y 5 usan estas cifras para convertir las predicciones en pesos y para juzgar el modelo con criterios que ya quedaron fijos.
+
+**Cómo ayuda al cliente:** le dice cuánto arriesga, cuánto puede ganar y qué tan seguro tiene que estar del lugar antes de abrir.
+
+**Decisiones que tomamos y por qué** (en la tabla de decisiones de `PLAN.md`):
+
+- **D18:** el criterio de robustez (N2) se mide con una tasa de interés alta y un horizonte corto.
+- **D19:** usamos el Censo de 2019, porque el de 2024 no se puede descargar.
+- **D20:** la clave secreta de la auditoría se publica al terminarla, para que cualquiera pueda repetirla.
+- **D21:** agregamos una prueba que usa todas las cafeterías de prueba, y una segunda evidencia con el entrenamiento.
+
+**Qué salió mal o nos sorprendió:**
+
+- El criterio de robustez, como lo habíamos escrito, era imposible de cumplir aunque el modelo fuera perfecto. Lo encontramos antes de ver los datos y lo cambiamos.
+- El INEGI no tiene un archivo descargable del INPC, y una de sus páginas se quedó en julio de 2024. Lo bajamos de su servicio oficial con una clave gratuita.
+- **Nota del 2026-12-08 sobre la entrada anterior:** el 51% de supervivencia promedio era un cálculo preliminar. Con la etiqueta del Gate 0, que todavía espera la auditoría, es de 48%.
+
+**Qué propuso la IA y qué hicimos con eso:** la IA hizo los cálculos, encontró el criterio imposible y propuso D18 a D21. El equipo las revisó y las aprobó.
+
+**Dónde está:**
+
+- `notebooks/01_negocio.ipynb`;
+- `reports/tablas/supuestos_financieros.csv` y `negocio_*.csv`;
+- `reports/figuras/negocio_*.png`;
+- `preregistro.md`, secciones 1, 2, 9 y 10;
+- `data/manual/inpc_mensual.csv`.

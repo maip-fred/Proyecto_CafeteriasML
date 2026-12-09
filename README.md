@@ -63,7 +63,7 @@ Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostra
 - **Entorno.** Python 3.13 y todas las versiones están fijadas en `uv.lock`.
 - **Azar.** Todo usa la semilla `config.SEMILLA` (2026).
 - **Código.** La lógica vive en `src/cafes/`, documentada y con pruebas (`tests/`). Los notebooks solo la llaman y explican los resultados.
-- **Lo que se hizo a mano** está en `data/manual/` y sí se sube, con su fuente y fecha (`data/README.md`): la revisión de cadenas, las fechas de apertura de las estaciones, las respuestas de la auditoría en Street View y la serie del INPC.
+- **Lo que se hizo a mano** está en `data/manual/` y sí se sube, con su fuente y fecha (`data/README.md`): la revisión de cadenas, las fechas de apertura de las estaciones, las respuestas de la auditoría en Street View y la serie del INPC. El INPC se bajó de la API del INEGI con `just inpc`, que necesita una clave gratuita; para replicar no hace falta, porque el CSV ya está en el repositorio.
 
 **Orden de los notebooks** (`just notebooks`). Van en el orden de sus dependencias, no en el de su número:
 

@@ -9,13 +9,12 @@ Así se pueden recalcular las métricas sin el `id` original y **sin la sal**.
 La sal solo protege que la auditoría sea ciega. Por eso:
 
 - quien no tiene la sal usa los archivos publicados y no los regenera (`sal()` ya no inventa una
-  sal nueva, que daría otros `id_cifrado` y rompería la unión con las respuestas);
+  sal nueva, que daría otros `id_cifrado` y rompería la unión con las respuestas). Quien la tiene
+  los regenera con `archivos.escribir_o_verificar`, que nunca los sobrescribe;
 - al cerrar el Gate 0 la sal se publica (PLAN.md D20), para que cualquiera pueda rehacer la muestra.
 """
 
 import hashlib
-import io
-import os
 import secrets
 from pathlib import Path
 
@@ -76,41 +75,14 @@ def sal(ruta_env: Path | None = None, crear: bool = False) -> str | None:
         crear: si no hay sal, crea una nueva y la guarda en `.env`. Solo se usa la primera vez que
             se genera la muestra; con `False` (por omisión) devuelve None.
     """
-    if os.environ.get("CAFES_SAL"):
-        return os.environ["CAFES_SAL"]
     ruta_env = ruta_env or config.RAIZ / ".env"
-    if ruta_env.exists():
-        for linea in ruta_env.read_text(encoding="utf-8").splitlines():
-            if linea.startswith("CAFES_SAL="):
-                return linea.split("=", 1)[1].strip()
-    if not crear:
-        return None
+    valor = config.variable_entorno("CAFES_SAL", ruta_env)
+    if valor or not crear:
+        return valor
     nueva = secrets.token_hex(16)
     with open(ruta_env, "a", encoding="utf-8") as f:
         f.write(f"CAFES_SAL={nueva}\n")
     return nueva
-
-
-def escribir_o_verificar(df: pd.DataFrame, ruta: Path) -> str:
-    """Escribe `df` en `ruta` si no existe; si existe, comprueba que sea idéntico y no lo toca.
-
-    Sirve para que volver a correr el notebook `02` nunca cambie un archivo de auditoría ya
-    publicado: si la muestra regenerada no coincide, es un error que hay que investigar.
-
-    Returns:
-        "escrito" o "coincide".
-
-    Raises:
-        ValueError: si el archivo existe y su contenido es distinto.
-    """
-    if not ruta.exists():
-        df.to_csv(ruta, index=False)
-        return "escrito"
-    publicado = pd.read_csv(ruta, dtype=str, keep_default_na=False)
-    nuevo = pd.read_csv(io.StringIO(df.to_csv(index=False)), dtype=str, keep_default_na=False)
-    if not publicado.equals(nuevo):
-        raise ValueError(f"{ruta.name} ya existe y no coincide con la muestra regenerada")
-    return "coincide"
 
 
 def cifrar_id(ids: pd.Series, la_sal: str) -> pd.Series:
