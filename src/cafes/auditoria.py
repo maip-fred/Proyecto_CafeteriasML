@@ -4,10 +4,17 @@ La auditoría es **ciega**: quien revisa usa la hoja de trabajo (`data/processed
 que no se sube y no muestra etiquetas ni estratos) y anota en `data/manual/auditoria_respuestas.csv`.
 Las etiquetas y los estratos de cada caso están en `data/manual/auditoria_enlace.csv`. Los dos
 archivos publicados se unen por `id_cifrado`, el SHA-256 del `id` con una sal que vive en `.env`.
-Así se pueden recalcular las métricas sin el `id` original.
+Así se pueden recalcular las métricas sin el `id` original y **sin la sal**.
+
+La sal solo protege que la auditoría sea ciega. Por eso:
+
+- quien no tiene la sal usa los archivos publicados y no los regenera (`sal()` ya no inventa una
+  sal nueva, que daría otros `id_cifrado` y rompería la unión con las respuestas);
+- al cerrar el Gate 0 la sal se publica (PLAN.md D20), para que cualquiera pueda rehacer la muestra.
 """
 
 import hashlib
+import io
 import os
 import secrets
 from pathlib import Path
@@ -58,11 +65,16 @@ COLUMNAS_RESPUESTA = [
 ]
 
 
-def sal(ruta_env: Path | None = None) -> str:
-    """Devuelve la sal de `CAFES_SAL` (variable de entorno o `.env`). Si no existe, la crea en `.env`.
+def sal(ruta_env: Path | None = None, crear: bool = False) -> str | None:
+    """Devuelve la sal de `CAFES_SAL`, de la variable de entorno o de `.env`.
 
-    Todo el equipo debe usar **la misma** sal para que coincidan los `id_cifrado`: se comparte por
-    un canal privado, nunca en el repositorio.
+    Todo el equipo debe usar **la misma** sal para que coincidan los `id_cifrado`. Mientras dure la
+    auditoría se comparte por un canal privado, nunca en el repositorio.
+
+    Args:
+        ruta_env: el archivo `.env`; por omisión, el de la raíz del proyecto.
+        crear: si no hay sal, crea una nueva y la guarda en `.env`. Solo se usa la primera vez que
+            se genera la muestra; con `False` (por omisión) devuelve None.
     """
     if os.environ.get("CAFES_SAL"):
         return os.environ["CAFES_SAL"]
@@ -71,10 +83,34 @@ def sal(ruta_env: Path | None = None) -> str:
         for linea in ruta_env.read_text(encoding="utf-8").splitlines():
             if linea.startswith("CAFES_SAL="):
                 return linea.split("=", 1)[1].strip()
+    if not crear:
+        return None
     nueva = secrets.token_hex(16)
     with open(ruta_env, "a", encoding="utf-8") as f:
         f.write(f"CAFES_SAL={nueva}\n")
     return nueva
+
+
+def escribir_o_verificar(df: pd.DataFrame, ruta: Path) -> str:
+    """Escribe `df` en `ruta` si no existe; si existe, comprueba que sea idéntico y no lo toca.
+
+    Sirve para que volver a correr el notebook `02` nunca cambie un archivo de auditoría ya
+    publicado: si la muestra regenerada no coincide, es un error que hay que investigar.
+
+    Returns:
+        "escrito" o "coincide".
+
+    Raises:
+        ValueError: si el archivo existe y su contenido es distinto.
+    """
+    if not ruta.exists():
+        df.to_csv(ruta, index=False)
+        return "escrito"
+    publicado = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+    nuevo = pd.read_csv(io.StringIO(df.to_csv(index=False)), dtype=str, keep_default_na=False)
+    if not publicado.equals(nuevo):
+        raise ValueError(f"{ruta.name} ya existe y no coincide con la muestra regenerada")
+    return "coincide"
 
 
 def cifrar_id(ids: pd.Series, la_sal: str) -> pd.Series:
@@ -222,6 +258,7 @@ def metricas_auditoria(
     est = casos["estrato"].astype(str).to_numpy()
 
     def calcular(idx, t):
+        """Métricas ponderadas con los casos `idx` y la verdad `t`, sin los no verificables."""
         ok = ~np.isnan(t[idx])
         e = est[idx][ok]
         n_h = pd.Series(e).value_counts()

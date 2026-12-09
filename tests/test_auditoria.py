@@ -1,10 +1,18 @@
+"""Pruebas de la auditoría del enlace (PLAN.md §5.4, `test_auditoria.py`).
+
+Muestra estratificada con sus cuotas, métricas ponderadas contra un ejemplo hecho a mano, cotas
+con los no verificables, cifrado del `id` y protección de los archivos ya publicados.
+"""
+
 import numpy as np
 import pandas as pd
+import pytest
 
 from cafes import auditoria
 
 
 def _etiquetas(n_por_estrato):
+    """Tabla de etiquetas de juguete con `n` cafeterías por estrato."""
     filas = []
     for e, n in n_por_estrato.items():
         filas += [
@@ -79,6 +87,25 @@ def test_no_verificables_dan_cotas():
     )
     assert r.loc["precision_sobrevivio", "cota_si_nv_aciertan"] == 1.0
     assert r.loc["precision_sobrevivio", "cota_si_nv_fallan"] == 0.5
+
+
+def test_sin_sal_no_se_inventa_una(tmp_path, monkeypatch):
+    monkeypatch.delenv("CAFES_SAL", raising=False)
+    env = tmp_path / ".env"
+    assert auditoria.sal(env) is None
+    assert not env.exists()
+    nueva = auditoria.sal(env, crear=True)
+    assert auditoria.sal(env) == nueva
+
+
+def test_un_archivo_publicado_no_se_sobrescribe(tmp_path):
+    ruta = tmp_path / "auditoria_enlace.csv"
+    df = pd.DataFrame({"id_cifrado": ["0a1b", "ff00"], "y_id": [1, 0]})
+    assert auditoria.escribir_o_verificar(df, ruta) == "escrito"
+    assert auditoria.escribir_o_verificar(df.copy(), ruta) == "coincide"
+    with pytest.raises(ValueError):
+        auditoria.escribir_o_verificar(df.assign(y_id=[0, 0]), ruta)
+    assert pd.read_csv(ruta)["y_id"].tolist() == [1, 0]
 
 
 def test_cifrado_depende_de_la_sal():

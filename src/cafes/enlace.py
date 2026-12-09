@@ -28,6 +28,7 @@ CUANTIL_R = 0.95
 
 
 def _preparar(df: pd.DataFrame) -> pd.DataFrame:
+    """Deja `id`, coordenadas, nombre y razón social normalizados (y la clase y el tipo, si vienen)."""
     out = df[["id", "lat", "lon"]].copy()
     out["nombre_norm"] = df["nom_estab"].map(normalizar)
     out["rs_norm"] = df["raz_social"].map(lambda x: normalizar(x, quitar_sufijos=True))

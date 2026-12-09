@@ -126,6 +126,11 @@ def nombre_edicion(edicion: str) -> str:
 
 
 def _fuentes_denue() -> list[Fuente]:
+    """Una `Fuente` por edición del DENUE.
+
+    La edición vigente tiene dos URL: la histórica (que existirá cuando salga la siguiente) y la de
+    la vigente. Para ella se guarda la fecha esperada, que `descarga` compara con su diccionario.
+    """
     fuentes = []
     for e in EDICIONES_DENUE.values():
         urls = [BASE_DENUE + e.ruta]

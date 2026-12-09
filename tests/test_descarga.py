@@ -8,6 +8,7 @@ from cafes import config, descarga
 
 
 def _zip(ruta, archivos):
+    """Escribe un zip con los archivos dados ({nombre: contenido})."""
     with zipfile.ZipFile(ruta, "w") as zf:
         for nombre, contenido in archivos.items():
             zf.writestr(nombre, contenido)
@@ -48,6 +49,7 @@ def test_archivo_existente_se_registra_y_luego_no_se_vuelve_a_bajar(tmp_path, mo
     fuente = config.Fuente("x", ("https://ejemplo.invalid/x.zip",), destino, "lic", "cita", "2020")
 
     def sin_red(*_args, **_kwargs):
+        """Sustituye la descarga: si se llama, la prueba falla."""
         raise AssertionError("no debería intentar bajar nada")
 
     monkeypatch.setattr(descarga, "_bajar", sin_red)

@@ -1,3 +1,8 @@
+"""Pruebas de las utilidades geográficas (PLAN.md §5.4, `test_geo.py`).
+
+Haversine contra un valor calculado a mano y búsqueda de vecinos en un radio.
+"""
+
 import numpy as np
 
 from cafes import geo

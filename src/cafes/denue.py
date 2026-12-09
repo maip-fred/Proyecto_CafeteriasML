@@ -167,6 +167,7 @@ def detectar_esquema(columnas: list[str]) -> str:
 
 
 def _sin_acentos(texto: str) -> str:
+    """Quita los acentos y la diéresis (descomposición NFKD), para comparar nombres de columnas."""
     return "".join(c for c in unicodedata.normalize("NFKD", texto) if not unicodedata.combining(c))
 
 
@@ -211,11 +212,13 @@ def normalizar_estrato(serie: pd.Series) -> pd.Series:
 
 
 def _texto(serie: pd.Series) -> pd.Series:
+    """Pasa a texto sin espacios en los extremos; las cadenas vacías quedan como nulo."""
     s = serie.astype("string").str.strip()
     return s.mask(s == "")
 
 
 def _rellenar_ceros(serie: pd.Series, ancho: int) -> pd.Series:
+    """Clave como texto con ceros a la izquierda hasta `ancho` (por ejemplo, alcaldía 2 → "002")."""
     s = _texto(serie)
     return s.str.zfill(ancho)
 

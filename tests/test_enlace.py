@@ -1,3 +1,10 @@
+"""Pruebas del enlace y las etiquetas (PLAN.md §5.4, `test_enlace.py`).
+
+Un `id` que reaparece sobrevive; un cambio de `id` con el mismo nombre a r* o menos sobrevive;
+una mudanza a más de r* cuenta como cierre; los posibles reemplazos y sus dos reglas; r* solo usa
+los pares confiables. Las coordenadas se construyen en metros con `M`.
+"""
+
 import numpy as np
 import pandas as pd
 
@@ -7,6 +14,7 @@ M = 1 / 111_195  # grados de latitud por metro, aproximadamente
 
 
 def _df(filas):
+    """Edición de juguete: cada fila completa las columnas que no se indican con valores base."""
     base = {"raz_social": None, "codigo_act": "722515", "tipo_unidad": "Fijo", "lon": -99.1}
     return pd.DataFrame([{**base, **f} for f in filas])
 
