@@ -62,6 +62,9 @@ nb nombre:
 notebooks:
     just nb 02_enlace_etiqueta
     just nb 01_negocio
+    just nb 00_datos
+    just sellar
+    just nb 03_eda_calidad
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
@@ -75,7 +78,6 @@ reproducir:
     just interim
     just test
     just notebooks
-    just sellar
 
 # Regenera el PDF de la propuesta con sus citas
 propuesta:
