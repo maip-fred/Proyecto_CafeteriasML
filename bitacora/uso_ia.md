@@ -619,3 +619,15 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **El bootstrap por bloques para las diferencias:** el plan pedía Wilson en las barras, y se conservó; las diferencias se juzgan con el bootstrap.
     - **Los estados:** H3 y H6 quedan como "no se sostiene"; H1, H2 y H4 siguen en prueba.
 - **Además:** el ensayo ya no podía correr sobre un preregistro con la etiqueta y el modelo B congelados. Ahora `preregistro.reiniciar` los devuelve a "pendiente" **solo en la copia** del ensayo, y se niega a tocar el `preregistro.md` real.
+
+## 2026-12-10: verificación del SCIAN (Fase 0)
+
+- **Qué hizo la IA:**
+    - Bajó las tablas comparativas oficiales del INEGI (2013–2007, 2018–2013 y 2023–2018) y extrajo su texto, cada PDF en una carpeta aislada.
+    - Buscó la clase 722515 y las clases de las familias de demanda.
+    - Anotó cada referencia con la página.
+- **Resultado:**
+    - La 722515 no cambió de contenido desde 2013.
+    - En 2007 estaba repartida en dos clases.
+    - Ningún cambio cruza la frontera de una familia de demanda.
+- **Límite:** la búsqueda de cruces es por línea del texto extraído. Una fila partida en varias líneas podría escaparse, y por eso se apoya en la comparación con los datos de 05/2025 que ya existía.

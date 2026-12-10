@@ -206,11 +206,15 @@ INEGI. (s. f.-e). *Términos de libre uso de la información del INEGI*. Recuper
 
 INEGI. (2010). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2010: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2010/denue_09_2010_csv.zip>
 
-INEGI. (2013). *Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip>
+INEGI. (2013a). *Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip>
+
+INEGI. (2013b). *Sistema de Clasificación Industrial de América del Norte, México 2013, SCIAN México 2013-Sistema de Clasificación Industrial de América del Norte, México 2007, SCIAN México 2007*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxi.pdf>
 
 INEGI. (2015a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2015: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2015/denue_09_25022015_csv.zip>
 
 INEGI. (2015b). *Esperanza de vida de los negocios* \[Boletín de prensa 087/15\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2015/especiales/especiales2015_02_38.pdf>
+
+INEGI. (2018). *Sistema de Clasificación Industrial de América del Norte, México 2018, SCIAN México 2018-Sistema de Clasificación Industrial de América del Norte, México 2013, SCIAN México 2013*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxiii.pdf>
 
 INEGI. (2019a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2019: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2019_11/denue_09_1119_csv.zip>
 
