@@ -64,21 +64,45 @@ COLUMNAS_RESPUESTA = [
 ]
 
 
-def sal(ruta_env: Path | None = None, crear: bool = False) -> str | None:
-    """Devuelve la sal de `CAFES_SAL`, de la variable de entorno o de `.env`.
+RUTA_SAL = config.MANUAL / "auditoria_sal.txt"
+"""La sal publicada al cerrar el Gate 0 (D20), para que cualquiera pueda rehacer la muestra."""
 
-    Todo el equipo debe usar **la misma** sal para que coincidan los `id_cifrado`. Mientras dure la
-    auditoría se comparte por un canal privado y no se sube; al cerrar el Gate 0 se publica (D20).
+
+def sal_publicada(ruta: Path = RUTA_SAL) -> str | None:
+    """La sal de `data/manual/auditoria_sal.txt`: su primera línea que no es comentario, o None."""
+    if not Path(ruta).exists():
+        return None
+    for linea in Path(ruta).read_text(encoding="utf-8").splitlines():
+        if linea.strip() and not linea.lstrip().startswith("#"):
+            return linea.strip()
+    return None
+
+
+def sal(
+    ruta_env: Path | None = None, crear: bool = False, ruta_publicada: Path = RUTA_SAL
+) -> str | None:
+    """Devuelve la sal de `CAFES_SAL` (variable de entorno o `.env`) o, si no, la publicada.
+
+    Todo el equipo debe usar **la misma** sal para que coincidan los `id_cifrado`. Durante la
+    auditoría se compartió por un canal privado; al cerrar el Gate 0 se publicó en
+    `data/manual/auditoria_sal.txt` (D20).
 
     Args:
         ruta_env: el archivo `.env`; por omisión, el de la raíz del proyecto.
-        crear: si no hay sal, crea una nueva y la guarda en `.env`. Solo se usa la primera vez que
-            se genera la muestra; con `False` (por omisión) devuelve None.
+        crear: si no hay sal en ningún lado, crea una nueva y la guarda en `.env`. Solo se usó la
+            primera vez que se generó la muestra; con `False` (por omisión) devuelve None.
+        ruta_publicada: el archivo de la sal publicada.
+
+    Raises:
+        ValueError: si la sal de `.env` y la publicada no coinciden.
     """
     ruta_env = ruta_env or config.RAIZ / ".env"
     valor = config.variable_entorno("CAFES_SAL", ruta_env)
-    if valor or not crear:
-        return valor
+    publicada = sal_publicada(ruta_publicada)
+    if valor and publicada and valor != publicada:
+        raise ValueError("La sal de .env no es la publicada en data/manual/auditoria_sal.txt")
+    if valor or publicada or not crear:
+        return valor or publicada
     nueva = secrets.token_hex(16)
     with open(ruta_env, "a", encoding="utf-8") as f:
         f.write(f"CAFES_SAL={nueva}\n")

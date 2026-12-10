@@ -91,11 +91,23 @@ def test_no_verificables_dan_cotas():
 
 def test_sin_sal_no_se_inventa_una(tmp_path, monkeypatch):
     monkeypatch.delenv("CAFES_SAL", raising=False)
-    env = tmp_path / ".env"
-    assert auditoria.sal(env) is None
+    env, pub = tmp_path / ".env", tmp_path / "no_publicada.txt"
+    assert auditoria.sal(env, ruta_publicada=pub) is None
     assert not env.exists()
-    nueva = auditoria.sal(env, crear=True)
-    assert auditoria.sal(env) == nueva
+    nueva = auditoria.sal(env, crear=True, ruta_publicada=pub)
+    assert auditoria.sal(env, ruta_publicada=pub) == nueva
+
+
+def test_la_sal_publicada_se_usa_sin_env_y_debe_coincidir(tmp_path, monkeypatch):
+    monkeypatch.delenv("CAFES_SAL", raising=False)
+    env, pub = tmp_path / ".env", tmp_path / "auditoria_sal.txt"
+    pub.write_text("# publicada al cerrar el Gate 0\nabc123\n", encoding="utf-8")
+    assert auditoria.sal(env, ruta_publicada=pub) == "abc123"
+    assert auditoria.sal(env, crear=True, ruta_publicada=pub) == "abc123"  # no crea otra
+    assert not env.exists()
+    env.write_text("CAFES_SAL=otra\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="no es la publicada"):
+        auditoria.sal(env, ruta_publicada=pub)
 
 
 def test_un_archivo_publicado_no_se_sobrescribe(tmp_path):
