@@ -102,6 +102,10 @@ reproducir:
     just test
     just notebooks
 
+# Genera reports/reporte.pdf: llena los marcadores con las tablas (--final: falla si falta alguna cifra)
+pdf *args:
+    uv run python -m cafes.reporte {{args}}
+
 # Regenera el PDF de la propuesta con sus citas
 propuesta:
     uv run python propuesta/generar_pdf.py
