@@ -10,7 +10,7 @@ Audiencia ejecutiva: hallazgos, valor generado y recomendaciones de despliegue. 
 | 4 | 2:15–3:00 | **El método publicado aprende otra cosa:** dónde se ponen las cadenas, con R² de 0.99 y sin validación espacial [@nguyen2025] | La tabla del paper contra nosotros, resumida | — |
 | 5 | 3:00–4:00 | **Una etiqueta real, auditada:** {{ cohorte.n }} cafeterías nuevas seguidas en el DENUE; 200 revisadas a mano en Street View, a ciegas. Cuando el directorio dice "cerró" acierta con precision {{ auditoria.precision_cerro }}, y cuando dice "sobrevivió", {{ auditoria.precision_sobrevivio }} | `gate0_embudo.png` y la tabla de la auditoría | `cohorte.n`, `auditoria.*` |
 | 6 | 4:00–4:45 | **No hay regla de dedo:** ninguna idea simple separa a las que cierran (cadenas, oficinas, teléfono o web, historia de la zona). Con una cadena a 250 m o menos cierra {{ eda.h1_250 }}, pero lejos de toda cadena también {{ eda.h1_lejos }}: la relación tiene forma de U | `eda_h1.png` | `eda.h1_250`, `eda.h1_lejos` |
-| 7 | 4:45–5:45 | **¿El modelo sirve?** Lectura preregistrada: AUC {{ test.auc }}; T0 {{ criterio.t0 }}, N1 {{ criterio.n1 }} | Lift por deciles | `test.*`, `criterio.*` |
+| 7 | 4:45–5:45 | **¿El modelo sirve?** Lectura preregistrada: AUC {{ test.auc }}; T0 {{ criterio.t0 }}, N1 {{ criterio.n1 }}. Antes del test, la CV anidada ya decía AUC {{ cv.auc }} y ΔVE₁₀ {{ cv.dve10 }}: ordena mejor que el azar, con poca ventaja | Lift por deciles | `test.*`, `criterio.*`, `cv.*` |
 | 8 | 5:45–6:30 | **¿Cuánto vale?** ΔVE del top 10%: {{ test.dve10 }} por inversionista | Curva de beneficio en pesos | `test.dve10` |
 | 9 | 6:30–7:00 | **Contra la intuición y el paper:** N3 {{ criterio.n3 }}, T2 {{ criterio.t2 }}, H5 {{ criterio.h5 }} | Barras de VE por método | `criterio.*` |
 | 10 | 7:00–8:15 | **Demo:** el mapa y la ficha de una ubicación (con video de respaldo) | `docs/index.html` | — |
@@ -25,7 +25,7 @@ Audiencia ejecutiva: hallazgos, valor generado y recomendaciones de despliegue. 
 4. ¿Por qué no redes neuronales?
 5. ¿Qué pasó con el COVID?
 6. ¿Por qué t\* sale apenas arriba de la tasa base, y qué significa para el cliente?
-7. ¿Por qué la ubicación explica tanto (o tan poco)?
+7. ¿Por qué la ubicación explica tanto (o tan poco)? Lo que más pesa es compartir el punto con otra independiente, casi siempre en un mercado o plaza: sobreviven {{ punto.comparte_superv }} contra {{ punto.resto_superv }} (`06` §6.1). Es asociación, no causa
 8. ¿Por qué bloques espaciales y no una partición al azar?
 9. ¿Cómo saben que no hay fuga de información?
 10. ¿Por qué el intervalo t y no el bootstrap percentil? (la calibración del 05 §0)

@@ -239,7 +239,69 @@ La imputación, la winsorización y la estandarización aprenden solo del entren
 
 ## 4. Fase 4: Modelado
 
-> **Pendiente (al congelar la etiqueta):** los baselines B0 a B2b, los modelos M1 a M4b, la CV espacial, Optuna [@akiba2019optuna], la calibración, el modelo elegido ({{ modelo.elegido }}, calibrado con {{ modelo.calibrador }}) y la CV anidada (AUC {{ cv.auc }}, límite t {{ cv.auc_limite_t }}; ΔVE_10 {{ cv.dve10 }}, límite t {{ cv.dve10_limite_t }}).
+### 4.1 Cómo se eligió
+
+Todos los modelos y los baselines se midieron con los mismos 5 folds espaciales del entrenamiento: los folds se arman por bloques, y del entrenamiento de cada fold se quitan las cafeterías a menos de 1 km de su validación [@roberts2017cv]. Se elige por log-loss, que castiga las probabilidades mal calibradas, porque el VE de la Fase 1 usa la probabilidad y no solo el orden. La regla quedó escrita en el preregistro (§8) antes de entrenar: **gana el menor log-loss, salvo que un modelo más simple quede a menos de un error estándar** (en orden: M1, M2, M3, M4).
+
+- **Baselines:**
+    - B0: la misma probabilidad para todas, la tasa del entrenamiento.
+    - B1: la población diurna sola, que es la regla simple del inversionista.
+    - B1b [Nv2]: la afluencia del Metro.
+    - B2a: el score AHP del paper [@nguyen2025].
+    - B2b: un modelo de "aquí hay una cadena".
+- **Modelos:**
+    - M1: una logística con penalización.
+    - M2: un árbol podado.
+    - M3: un random forest [@breiman2001].
+    - M4a y M4b: LightGBM [@ke2017lightgbm] y XGBoost [@chen2016xgboost], con 100 pruebas de Optuna [@akiba2019optuna] cada uno.
+- **Calibración:** a cada modelo se le prueban Platt y la isotónica [@niculescu2005], ajustadas en 4 folds y medidas en el quinto.
+
+### 4.2 Resultado: gana el random forest
+
+| | Log-loss (± EE) | AUC |
+|---|---|---|
+| B0, la tasa del entrenamiento | {{ seleccion.b0.log_loss }} ± {{ seleccion.b0.ee }} | {{ seleccion.b0.auc }} |
+| B1, la población diurna | {{ seleccion.b1.log_loss }} ± {{ seleccion.b1.ee }} | {{ seleccion.b1.auc }} |
+| B1b, la afluencia del Metro [Nv2] | {{ seleccion.b1b.log_loss }} ± {{ seleccion.b1b.ee }} | {{ seleccion.b1b.auc }} |
+| B2a, el score del paper | {{ seleccion.b2a.log_loss }} ± {{ seleccion.b2a.ee }} | {{ seleccion.b2a.auc }} |
+| B2b, "aquí hay una cadena" | {{ seleccion.b2b.log_loss }} ± {{ seleccion.b2b.ee }} | {{ seleccion.b2b.auc }} |
+| M1, logística | {{ seleccion.m1.log_loss }} ± {{ seleccion.m1.ee }} | {{ seleccion.m1.auc }} |
+| M2, árbol | {{ seleccion.m2.log_loss }} ± {{ seleccion.m2.ee }} | {{ seleccion.m2.auc }} |
+| **M3, random forest (elegido)** | **{{ seleccion.m3.log_loss }} ± {{ seleccion.m3.ee }}** | **{{ seleccion.m3.auc }}** |
+| M4a, LightGBM | {{ seleccion.m4a.log_loss }} ± {{ seleccion.m4a.ee }} | {{ seleccion.m4a.auc }} |
+| M4b, XGBoost | {{ seleccion.m4b.log_loss }} ± {{ seleccion.m4b.ee }} | {{ seleccion.m4b.auc }} |
+
+*Fuente: elaboración propia con datos de INEGI y SEMOVI (`05_modelado` §3, `reports/tablas/modelos_cv.csv`). CV espacial de 5 folds del entrenamiento.*
+
+- **Ningún baseline ordena.** La regla simple del inversionista (B1) queda por debajo del azar, y el score del paper (B2a) apenas por encima. En la CV, la regla simple tampoco le gana al paper. La prueba formal de H5 es en el test.
+- **Los modelos con todas las variables sí ordenan, con poca ventaja.** El menor log-loss es el de M4b, y M3 queda a menos de un error estándar. Por la regla gana **{{ modelo.elegido }}**, un random forest con `max_features` {{ modelo.max_features }}, `min_samples_leaf` {{ modelo.min_samples_leaf }} y {{ modelo.n_variables }} variables.
+- **Calibración:** en el fold de medición ningún calibrador mejora a M3: sin calibrar {{ calibrador.m3.sin_calibrar }}, Platt {{ calibrador.m3.platt }} e isotónica {{ calibrador.m3.isotonica }}. Queda **{{ modelo.calibrador }}**.
+- **Fugas:** ningún modelo se acerca a la alarma del preregistro (AUC > 0.85).
+- **Congelamiento:** el modelo se reentrenó con todo el entrenamiento, y su SHA-256 quedó en el preregistro (§13) y en el tag `modelo-congelado` antes de abrir el test.
+
+![Curva de confiabilidad del modelo elegido en la CV. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/modelos_calibracion.png)
+
+### 4.3 La estimación honesta: CV anidada
+
+Elegir el modelo con los mismos folds con que se mide es algo optimista. Por eso, en cada uno de 5 folds externos se repitió **toda** la elección solo con los otros 4: la selección de variables, Optuna, la calibración y la regla de un error estándar (D21). La CV anidada eligió M3 en 3 de los 5 folds (M1 y M4b en los otros dos; `05_modelado` §4).
+
+- **AUC {{ cv.auc }}** (IC t {{ cv.auc_t_inf }} a {{ cv.auc_t_sup }}) y log-loss {{ cv.log_loss }}.
+- **En pesos:** abrir al azar tiene un VE de {{ cv.ve_azar }}. Abrir en el 10% de lugares que el modelo ve más seguros lo sube en **{{ cv.dve10 }}** (IC t {{ cv.dve10_t_inf }} a {{ cv.dve10_t_sup }}). En ese 10% sobrevive {{ cv.p_top10 }}, contra {{ cv.supervivencia }} en general.
+- **Aun así, el VE del top 10% es de {{ cv.ve_top10 }}**, con un intervalo de {{ cv.ve_top10_t_inf }} a {{ cv.ve_top10_t_sup }}: elegir bien evita pérdidas, pero no vuelve rentable cualquier apertura.
+- **Lectura del preregistro:**
+    - Con el límite t, T0 (límite {{ cv.auc_limite_t }} > 0.5) y N1 (límite {{ cv.dve10_limite_t }} > 0) se cumplen en la CV anidada.
+    - Si en el test el AUC excluye 0.5 pero ΔVE₁₀ no excluye 0, la lectura será "el modelo ordena; la ganancia del top 10% es sugerente".
+
+### 4.4 Qué pesa
+
+La importancia por permutación en la CV (cuánto empeora el log-loss al barajar cada variable) pone muy arriba a `dist_indep`, la distancia a la cafetería independiente más cercana: {{ importancia.dist_indep }}, contra {{ importancia.dist_cadena }} de la segunda (`dist_cadena`). Le siguen el estrato, el subtipo y el comercio a 500–1,000 m.
+
+Revisamos que no fuera una fuga:
+
+- La cafetería no se cuenta a sí misma, porque se excluye por `id`.
+- Si se devuelven al universo los negocios que salieron del directorio en 2020, `dist_indep` casi no cambia: su correlación de rangos con la original es {{ fugas.dist_indep.spearman }} y su AUC se mueve {{ fugas.dist_indep.dauc }} como mucho (`auditoria_fugas.csv`).
+
+Lo que mueve a `dist_indep` es **compartir el punto** (`06_evaluacion` §6.1, solo el entrenamiento). El {{ punto.comparte }} de las cafeterías tiene otra independiente a 5 m o menos, y {{ punto.comparte_plaza }} de ellas está en un centro comercial, mercado o plaza registrado en el DENUE [@inegi_denue_2020_11], contra {{ punto.resto_plaza }} del resto. Las que comparten el punto sobreviven {{ punto.comparte_superv }}, contra {{ punto.resto_superv }}: {{ punto.dif }} más (IC por bloques de {{ punto.dif_inf }} a {{ punto.dif_sup }}). Compartir el punto pesa aun sin plaza registrada ({{ punto.sin_plaza_superv }}). `dist_indep` mide sobre todo "estar en un mercado o plaza" y no competencia. Es asociación, no causa: la Fase 7 busca la causa de H1, la de las cadenas.
 
 ## 5. Fase 5: Evaluación
 
@@ -256,7 +318,16 @@ La imputación, la winsorización y la estandarización aprenden solo del entren
 
 ## 7. Limitaciones
 
-> **Pendiente:** la validez de la etiqueta (auditoría), los 12 bloques del test, el poder de N1, los supuestos financieros del CE 2019, la cohorte de 2016 a 2019 y el COVID.
+- **La etiqueta mide el directorio, no el local.** `y_id` dice si el registro del INEGI sigue en el DENUE 05/2025. La auditoría manual en Street View acota el error: las cuatro cifras de precision y recall van de {{ auditoria.recall_sobrevivio }} a {{ auditoria.recall_cerro }} (§2.4). Cerca de 1 de cada 20 etiquetas está mal, y eso pone un techo a cualquier modelo.
+- **Truncamiento.** Solo vemos las cafeterías que llegaron vivas a un levantamiento del DENUE. Las que abrieron y cerraron entre dos levantamientos nunca aparecen. Por eso la probabilidad del modelo no incluye la mortalidad de los primeros meses, y el VE es una **cota superior** (§1.2).
+- **El COVID.** La cohorte A abrió entre 2016 y 2019, y su horizonte de cinco años incluye la pandemia. El modelo aprende de un periodo atípico. El backtest B → A [Nv2] mide cuánto se sostiene un modelo entrenado antes del COVID (§5).
+- **Poder del test.** El test tiene {{ particion.test }} cafeterías en 12 bloques. El efecto mínimo que N1 detecta con 80% de poder es de {{ negocio.mde_n1 }}, y la meta de 10 puntos tiene un poder de {{ negocio.poder_meta }}. Un N1 no concluyente no prueba que no haya ganancia; por eso también se reporta la CV anidada (§4.3). Con tan pocos bloques, el bootstrap percentil resultó optimista, y T0 y N1 se deciden con el límite t, calibrado por simulación (§1.3).
+- **Supuestos financieros.** La inversión y la utilidad son promedios de la clase en los Censos Económicos 2019 [@inegi_ce2019], no las de un local concreto. El tornado (§5) muestra cuánto cambia la decisión con cada supuesto, y la ficha acepta los números propios del inversionista (§6).
+- **La clase 722515 es mixta.** Junta cafeterías con fuentes de sodas, neverías y refresquerías. En 11/2019 además incluía cientos de clubes de nutrición, que el INEGI reclasificó en 2020. Por eso la competencia y las cadenas se miden con la clasificación de 11/2020.
+- **Puntos compartidos.** En mercados y plazas, muchos negocios tienen la misma coordenada: {{ calidad.cafes_compartido }} de las cafeterías del entrenamiento comparte el punto con 3 o más negocios (§2.5). Los conteos por anillo no se ven afectados, pero la distancia mínima encuentra "vecinas" a 0 m. Por eso `dist_indep` mide sobre todo estar en un mercado o plaza (§4.4).
+- **t0 con la edición 11/2020.** Las variables se miden con el DENUE 11/2020 sin las altas posteriores a 2019, porque es la edición que trae los resultados definitivos de los Censos Económicos 2019. A esa edición le faltan los negocios que cerraron en 2020 antes del levantamiento. Devolverlos al universo cambia muy poco cada variable (`auditoria_fugas.csv`; para `dist_indep`, §4.4).
+- **Asociación, no causa.** El modelo dice dónde han sobrevivido más las cafeterías, no qué haría sobrevivir a una nueva. La pregunta causal de H1, si una cadena cerca ayuda o perjudica, la aborda la Fase 7 con supuestos propios.
+- **Dominio de aplicabilidad.** Las zonas de la ciudad que no se parecen a ninguna del entrenamiento quedan fuera de soporte, y el mapa las marca (§6).
 
 ## 8. Conclusiones y recomendaciones
 

@@ -193,6 +193,43 @@ CIFRAS: dict[str, Cifra] = {
     "cv.auc_limite_t": _t("cv_anidada_resumen.csv", "limite_t", "dec3", cifra="auc_modelo"),
     "cv.dve10": _t("cv_anidada_resumen.csv", "valor", "pesos", cifra="delta_ve10_modelo"),
     "cv.dve10_limite_t": _t("cv_anidada_resumen.csv", "limite_t", "pesos", cifra="delta_ve10_modelo"),
+    "cv.auc_t_inf": _t("cv_anidada_resumen.csv", "ic_t_inf", "dec3", cifra="auc_modelo"),
+    "cv.auc_t_sup": _t("cv_anidada_resumen.csv", "ic_t_sup", "dec3", cifra="auc_modelo"),
+    "cv.dve10_t_inf": _t("cv_anidada_resumen.csv", "ic_t_inf", "pesos", cifra="delta_ve10_modelo"),
+    "cv.dve10_t_sup": _t("cv_anidada_resumen.csv", "ic_t_sup", "pesos", cifra="delta_ve10_modelo"),
+    "cv.log_loss": _t("cv_anidada_resumen.csv", "valor", "dec3", cifra="log_loss_modelo"),
+    "cv.supervivencia": _t("cv_anidada_resumen.csv", "valor", "pct1", cifra="supervivencia"),
+    "cv.p_top10": _t("cv_anidada_resumen.csv", "valor", "pct1", cifra="p_top10_modelo"),
+    "cv.ve_azar": _t("cv_anidada_resumen.csv", "valor", "pesos", cifra="ve_azar"),
+    "cv.ve_top10": _t("cv_anidada_resumen.csv", "valor", "pesos", cifra="ve_top10_modelo"),
+    "cv.ve_top10_t_inf": _t("cv_anidada_resumen.csv", "ic_t_inf", "pesos", cifra="ve_top10_modelo"),
+    "cv.ve_top10_t_sup": _t("cv_anidada_resumen.csv", "ic_t_sup", "pesos", cifra="ve_top10_modelo"),
+    # La CV espacial de la selección (05 §3): "" filtra por la primera columna, el nombre del modelo
+    **{
+        f"seleccion.{m.lower()}.{k}": Cifra("modelos_cv.csv", col, (("", m),), fmt)
+        for m in ("B0", "B1", "B1b", "B2a", "B2b", "M1", "M2", "M3", "M4a", "M4b")
+        for k, col, fmt in (("log_loss", "log_loss", "dec4"), ("ee", "log_loss_ee", "dec4"), ("auc", "auc", "dec3"))
+    },
+    **{
+        f"calibrador.m3.{k.replace(' ', '_')}": Cifra("modelos_calibracion.csv", f"log_loss_{k}", (("", "M3"),), "dec4")
+        for k in ("sin calibrar", "platt", "isotonica")
+    },
+    "importancia.dist_indep": _t("importancia_cv.csv", "importancia", "dec4", variable="dist_indep"),
+    "importancia.dist_cadena": _t("importancia_cv.csv", "importancia", "dec4", variable="dist_cadena"),
+    "fugas.dist_indep.spearman": _t("auditoria_fugas.csv", "spearman", "dec3", variable="dist_indep"),
+    "fugas.dist_indep.dauc": _t("auditoria_fugas.csv", "dauc_max", "dec4", variable="dist_indep"),
+    # Qué mide dist_indep (06 §6.1, solo el entrenamiento)
+    "punto.comparte": _t("punto_compartido.csv", "fraccion", "pct0", grupo="comparte"),
+    "punto.comparte_plaza": _t("punto_compartido.csv", "en_plaza", "pct1", grupo="comparte"),
+    "punto.resto_plaza": _t("punto_compartido.csv", "en_plaza", "pct1", grupo="no comparte"),
+    "punto.comparte_superv": _t("punto_compartido.csv", "supervivencia", "pct1", grupo="comparte"),
+    "punto.resto_superv": _t("punto_compartido.csv", "supervivencia", "pct1", grupo="no comparte"),
+    "punto.sin_plaza_superv": _t("punto_compartido.csv", "supervivencia", "pct1", grupo="comparte, sin plaza ni mercado"),
+    "punto.dif": _t("punto_compartido.csv", "supervivencia", "puntos", grupo="comparte - no comparte"),
+    "punto.dif_inf": _t("punto_compartido.csv", "ic_inf", "puntos", grupo="comparte - no comparte"),
+    "punto.dif_sup": _t("punto_compartido.csv", "ic_sup", "puntos", grupo="comparte - no comparte"),
+    "modelo.max_features": _t("modelo_final.csv", "max_features", "texto"),
+    "modelo.min_samples_leaf": _t("modelo_final.csv", "min_samples_leaf", "texto"),
     "modelo.elegido": _t("modelo_final.csv", "modelo", "texto"),
     "modelo.calibrador": _t("modelo_final.csv", "calibrador", "texto"),
     "modelo.n_variables": _t("modelo_final.csv", "variables", "entero"),

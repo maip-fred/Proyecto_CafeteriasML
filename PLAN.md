@@ -1439,6 +1439,7 @@ Se reporta en `robustez.csv`:
 - [ ] **SHAP** (TreeExplainer) del modelo base, en log-odds, **antes de calibrar**: resumen global y tres ubicaciones de ejemplo en lugares públicos. Se aclara que SHAP explica el puntaje sin calibrar.
 - [ ] PDP e ICE de las 5 variables principales.
 - [ ] Reglas del árbol podado (M2) y razones de momios de M1, en una tabla legible.
+- [ ] **Qué mide `dist_indep`** *(agregado el 2026-12-10, al ver que es la variable que más pesa en la CV)*: `06` §6.1, `eda.punto_compartido`, solo con el entrenamiento. Separa compartir el punto con otra independiente (a 5 m o menos) de estar en un mercado o plaza registrado en el DENUE 11/2020, con la supervivencia de cada grupo y la diferencia con IC por bootstrap de bloques (`punto_compartido.csv`). Así, las cifras que citan el reporte y las conclusiones del `05` salen de una tabla reproducible.
 - [ ] En cada figura, la advertencia: esto es asociación, no causalidad.
 
 ### 12.8 Zonas con K-Means [Nv2] (`07_zonas.ipynb`)
@@ -1858,6 +1859,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.44: **Fase 4 cerrada.** El `05` corrió completo (208 min): gana M3 (random forest) a menos de un error estándar de M4b; CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 con el límite t); SHA-256 en el preregistro §13 (PR #26). `dist_indep` es la variable que más pesa y no es fuga: la mueve compartir el punto en mercados y plazas; se agrega el `06` §6.1 (`eda.punto_compartido`) para que esas cifras salgan de una tabla. Reporte: F4 y limitaciones. Ensayo completo antes de abrir el test: 16 de 16 pasos |
 | 2026-12-10 | v1.43: **Robustez programada** en el `06`: la cohorte completa (§5.1, `robustez.py`, con candado: solo con el test abierto, y en el ensayo con etiqueta al azar) y "251 y más" con 500 (`variables.personal_500`). **Ficha:** `--inversion` y `--utilidad`, y la ficha técnica en HTML (`docs/ficha_tecnica.html`). **Reporte:** la sensibilidad de t\* (§1.2). Pruebas nuevas: `test_ensayo`, `test_robustez` | F5 y F6 |
 | 2026-12-10 | v1.42: **Tag `preregistro`** en `main` (PR #25 fusionado); notebook 05 lanzado a las 13:41, desacoplado de la sesión de Claude Code. **Ensayo completo** con los pasos nuevos: 16 de 16, AUC al azar de 0.49 a 0.51. **Double ML:** etapa de diseño sin la etiqueta (el recorte de [0.05, 0.95] quita 70%) y sensibilidad [0.01, 0.99]. **Reporte:** §2.3 a §3.4 redactadas; `reporte.N_FILAS` para contar filas. Fase 3 lista salvo la revisión de fugas (#32) | F3, F4 y F7 |
 | 2026-12-10 | v1.41: **SCIAN verificado** con las tablas comparativas del INEGI: la 722515 no cambia en 2013, 2018 ni 2023; en 2007 está repartida entre la 722110 y la 722219; las familias de demanda no cruzan fronteras. Tres referencias nuevas | F0 |
