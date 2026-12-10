@@ -65,6 +65,7 @@ notebooks:
     just nb 00_datos
     just sellar
     just nb 04_variables
+    just nb 04b_cohorte_b
     just sellar-variables
     just nb 03_eda_calidad
     just nb 05_modelado
