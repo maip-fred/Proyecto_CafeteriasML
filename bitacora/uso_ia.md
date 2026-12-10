@@ -601,3 +601,10 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Lo que encontró:**
     - El EDN 2023 ya no tiene resultados por entidad, así que la cifra de la CDMX sale del EDN 2021, que cubre la pandemia.
     - Las cohortes cierran más rápido que el promedio del EDN y más despacio que un negocio en su primer año. Es lo esperado para negocios de 0 a 4 años.
+
+## 2026-12-10: modelo B congelado [Nv2]
+
+- **Qué hizo la IA:** corrió el `05b` con el procedimiento preregistrado para A, aplicado a la cohorte B. Congeló el modelo elegido (M4a) con su SHA-256 en el preregistro §12, antes de abrir el test.
+- **Lo que hay que saber:**
+    - **La señal en B es modesta:** AUC de 0.58 en la CV espacial.
+    - **El procedimiento elige otras variables que en A:** 20 coinciden de 26. La afluencia sí entra en B.

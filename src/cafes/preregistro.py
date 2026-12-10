@@ -184,12 +184,13 @@ def escribir_hash_modelo_b(ruta_modelo: Path = RUTA_MODELO_B, ruta: Path = RUTA)
 
 
 def estado(ruta: Path = RUTA, ruta_tabla: Path = RUTA_SELECCION) -> dict[str, str | None]:
-    """Qué está congelado: la etiqueta, el número de variables y el SHA-256 del modelo."""
+    """Qué está congelado: la etiqueta, el número de variables y el SHA-256 de los modelos."""
     v = variables_congeladas(ruta_tabla, ruta)
     return {
         "etiqueta": etiqueta.congelada(ruta),
         "variables": None if v is None else str(len(v)),
         "modelo": particion.hash_registrado(ruta),
+        "modelo_b": hash_modelo_b(ruta),
     }
 
 

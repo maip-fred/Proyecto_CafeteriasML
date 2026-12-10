@@ -66,7 +66,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ✅ (Gate 0 aprobado el 2026-12-10) |
-| 12 | *(2026-12-10: preregistrado en el §12; falta la X de B, el modelo B congelado antes de abrir el test y su evaluación en toda A.)* Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
+| 12 | *(2026-12-10: preregistrado en el §12; X de B armada; **modelo B congelado** (M4a, SHA-256 en el §12); falta su evaluación en toda A, en el `06` §10 al abrir el test, y subir `models/modelo_b.joblib` a la release.)* Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | 🟡 (2026-12-10: bitácora, tablero y sal hechos; falta el tag `gate-0` sobre `main`) |
 
 ## Puede avanzar ya, en paralelo a la auditoría
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Modelo B congelado** (#12): M4a con 26 variables, AUC 0.58 en la CV de B; SHA-256 en el preregistro §12 |
 | 2026-12-10 | **Zonas K-Means [Nv2]** (`07`): K = 4; **Double ML [Nv3]** programado (`10`, corre tras abrir el test); **ficha por línea de comando** (`just ficha`); evaluación del **backtest** programada en el `06` §10 |
 | 2026-12-10 | **Variables congeladas** (#33, #37 paso 2): entran 37 de 54; la afluencia no entra. **Cohorte B armada** (#12): 2,616 cafeterías; H2 descriptiva |
 | 2026-12-10 | **Cohorte B [Nv2]** (#17, #22, D27 aprobada): 2,616 entrantes; etiqueta contra 11/2019; Censo 2010 con polígonos de 2020; cierre de 2014 de la Línea 12; **backtest preregistrado** (§12) antes de entrenar |
