@@ -538,3 +538,96 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Escribió la sal en `data/manual/auditoria_sal.txt` a partir de `.env`, sin imprimirla.
     - Hizo que `auditoria.sal()` la lea cuando no hay `.env`, y que falle si las dos no coinciden. Lo cubrió con pruebas.
     - El tag se pone en `main` sobre el commit que contiene la etiqueta y la lista de variables congeladas.
+
+## 2026-12-10: afluencia del Metro [Nv2] (D25)
+
+- **Qué pedimos:** hacer todo el plan, incluido el nivel 2. La afluencia del Metro tenía que entrar antes de congelar las variables.
+- **Qué encontró la IA:**
+    - El conjunto del portal de la CDMX que el plan daba por bueno **solo tiene datos desde 2021**. El plan pedía revisarlo, y no alcanza para 2014 ni 2019.
+    - Usar 2021 habría violado la regla de t0 y además es un año de COVID.
+    - Buscó y encontró las páginas oficiales del Metro (STC), que publican la afluencia por estación y línea de 2014 y 2019.
+- **Qué hizo:**
+    - Un lector de esas páginas que **solo las acepta si cuadran**: en cada trimestre, la suma de las estaciones tiene que ser igual a los totales por línea y al gran total publicado. 2019 da 1,655 millones de entradas, la cifra oficial del año.
+    - **La primera versión de la IA contaba la fila "GRAN TOTAL" como si fuera una estación.** La propia validación lo detectó antes de usar el dato.
+    - Una tabla de equivalencias de nombres (`data/manual/afluencia_nombres.csv`), porque en 2019 el Metro renombró estaciones a mitad de año.
+    - La reparación del texto mal codificado del portal.
+    - El tratamiento de las estaciones cerradas todo el año como dato faltante.
+    - El baseline B1b, y las pruebas.
+- **Dónde se equivocó:**
+    - En dos pruebas suyas: un caso de prueba con un número negativo, y el conteo de las estaciones sin dato en 2024 (son 6, no 4). Las corrigió.
+    - El inventario de fuentes suponía que toda descarga es un zip. Se ajustó.
+- **Lo que queda como supuesto:** el STC y el portal miden lo mismo (entradas por torniquete), pero no hay un año común para comprobarlo.
+- **Aprobación:** Alfredo aprobó D25 el 2026-12-10, después de ver las alternativas de cada punto y el riesgo de que el STC y el portal midan distinto. Ese riesgo se mitiga porque el modelo solo aprende con datos del STC, y porque el monitoreo (PSI) detectaría un cambio de nivel.
+
+## 2026-12-10: cohorte B y preregistro del backtest [Nv2] (D27)
+
+- **Qué hizo la IA:**
+    - **El embudo de la cohorte B:** 2,616 entrantes.
+    - **Su etiqueta contra 11/2019 y contra 11/2020.** Encontró que contra 2020 salen menos cierres, aunque el plazo es más largo.
+    - **Buscó el Marco Geoestadístico 2010** y comprobó que ya no se descarga: el INEGI responde con su página de "no existe". Como alternativa, midió que las claves de AGEB se conservan en el 100% de la población.
+    - **Verificó con prensa el cierre de 2014 de la Línea 12.**
+    - **Propuso D27 y Alfredo la aprobó.** Después escribió el preregistro del backtest (§12) **antes** de construir la X de B con su etiqueta y de entrenar nada.
+- **Un error que encontró en el código:** la marca de cadenas fallaba con una edición sin cafeterías (el DENUE 2010 usa SCIAN 2007). Se corrigió.
+
+## 2026-12-10: variables congeladas y cohorte B armada
+
+- **Qué hizo la IA:**
+    - Corrió la selección de variables con la etiqueta congelada y la afluencia: entran 37 de 54, y **la afluencia no entra**.
+    - Reconstruyó la X del test sellada sin abrir etiquetas.
+    - Congeló la lista en el preregistro.
+    - Armó el notebook de la cohorte B (`04b`).
+- **Lo que encontró:**
+    - Un ajuste que faltaba: el notebook 04 armaba la movilidad sin la afluencia, y su propia comprobación (la matriz por partes contra `matriz.construir`) lo detectó.
+    - En B, el mayor cambio respecto a A es el internet en casa (37% contra 78%, de un censo al otro).
+    - H2, en lo descriptivo, no muestra un efecto especial de las zonas de oficinas.
+
+## 2026-12-10: zonas K-Means, Double ML y ficha por línea de comando [Nv2/Nv3]
+
+- **Qué hizo la IA:**
+    - **Las zonas K-Means (`07`).** Usó solo el entrenamiento de A. Eligió K con una regla fija (la mayor silueta entre 4 y 8) y nombró las zonas con reglas sobre el centroide. Las zonas se ajustan sin la etiqueta: el cierre por zona se calcula después, solo para describir.
+    - **El Double ML (`causal.py`, `10`).** Adaptó el `dml()` del capítulo 9 de las notas: folds por bloque, error estándar agrupado, clasificador para E[D|X] y recorte por traslape. Lo validó con datos simulados de efecto conocido. **No lo corrió con datos reales**, porque el plan lo pone después de abrir el test.
+    - **La ficha por línea de comando** y el tipo de zona en la ficha y en el mapa.
+    - **La evaluación del backtest** en el `06` §10, tal como la fija el preregistro §12.
+- **Qué deben revisar las personas:**
+    - **Los nombres de las zonas:** son automáticos.
+    - **La silueta baja (0.23):** las zonas no son grupos bien separados.
+
+## 2026-12-10: validación externa con el EDN [Nv2]
+
+- **Qué hizo la IA:**
+    - Bajó y leyó el comunicado del EDN 2023, la presentación del EDN 2021 y el boletín de esperanza de vida de 2015. Extrajo el texto de cada PDF en una carpeta aislada.
+    - Anotó cada cifra con su página o lámina en `referencias.bib`.
+    - Programó la comparación con tasas anualizadas.
+- **Lo que encontró:**
+    - El EDN 2023 ya no tiene resultados por entidad, así que la cifra de la CDMX sale del EDN 2021, que cubre la pandemia.
+    - Las cohortes cierran más rápido que el promedio del EDN y más despacio que un negocio en su primer año. Es lo esperado para negocios de 0 a 4 años.
+
+## 2026-12-10: modelo B congelado [Nv2]
+
+- **Qué hizo la IA:** corrió el `05b` con el procedimiento preregistrado para A, aplicado a la cohorte B. Congeló el modelo elegido (M4a) con su SHA-256 en el preregistro §12, antes de abrir el test.
+- **Lo que hay que saber:**
+    - **La señal en B es modesta:** AUC de 0.58 en la CV espacial.
+    - **El procedimiento elige otras variables que en A:** 20 coinciden de 26. La afluencia sí entra en B.
+
+## 2026-12-10: EDA de las hipótesis y cierre de la Fase 2
+
+- **Qué hizo la IA:**
+    - Programó `eda.py` (Wilson, diferencias y pendientes con bootstrap por bloques, la prueba de Simpson y las variables por clase) con sus pruebas.
+    - Corrió la §7 del `03` con el entrenamiento y la etiqueta congelada.
+    - Escribió los resultados en `hipotesis.md` y la entrada de la Fase 2 en la bitácora.
+- **Lo que decidió y debe revisar el equipo:**
+    - **El bootstrap por bloques para las diferencias:** el plan pedía Wilson en las barras, y se conservó; las diferencias se juzgan con el bootstrap.
+    - **Los estados:** H3 y H6 quedan como "no se sostiene"; H1, H2 y H4 siguen en prueba.
+- **Además:** el ensayo ya no podía correr sobre un preregistro con la etiqueta y el modelo B congelados. Ahora `preregistro.reiniciar` los devuelve a "pendiente" **solo en la copia** del ensayo, y se niega a tocar el `preregistro.md` real.
+
+## 2026-12-10: verificación del SCIAN (Fase 0)
+
+- **Qué hizo la IA:**
+    - Bajó las tablas comparativas oficiales del INEGI (2013–2007, 2018–2013 y 2023–2018) y extrajo su texto, cada PDF en una carpeta aislada.
+    - Buscó la clase 722515 y las clases de las familias de demanda.
+    - Anotó cada referencia con la página.
+- **Resultado:**
+    - La 722515 no cambió de contenido desde 2013.
+    - En 2007 estaba repartida en dos clases.
+    - Ningún cambio cruza la frontera de una familia de demanda.
+- **Límite:** la búsqueda de cruces es por línea del texto extraído. Una fila partida en varias líneas podría escaparse, y por eso se apoya en la comparación con los datos de 05/2025 que ya existía.

@@ -65,12 +65,15 @@ notebooks:
     just nb 00_datos
     just sellar
     just nb 04_variables
+    just nb 04b_cohorte_b
     just sellar-variables
     just nb 03_eda_calidad
     just nb 05_modelado
     just nb 06_evaluacion
+    just nb 07_zonas
     just nb 08_despliegue
     just nb 09_monitoreo
+    just nb 10_dml_cadenas
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
@@ -81,6 +84,10 @@ sellar-variables:
     uv run python -m cafes.particion --variables
 
 # Congela en preregistro.md la etiqueta (just congelar etiqueta y_enlace_rs), la lista de variables (just congelar variables) o el modelo (just congelar modelo)
+# La ficha de una ubicación [Nv2]: just ficha 19.43 -99.13 --web 1
+ficha lat lon *args:
+    uv run python -m cafes.ficha --lat {{lat}} --lon {{lon}} {{args}}
+
 congelar *args:
     uv run python -m cafes.preregistro {{args}}
 
@@ -105,6 +112,10 @@ reproducir:
 # Genera reports/reporte.pdf: llena los marcadores con las tablas (--final: falla si falta alguna cifra)
 pdf *args:
     uv run python -m cafes.reporte {{args}}
+
+# Baja la afluencia del Metro (STC 2014 y 2019, portal de la CDMX 2024-2025) y escribe data/manual/afluencia_metro_anual.csv [Nv2]
+afluencia:
+    uv run python -m cafes.afluencia
 
 # Regenera el PDF de la propuesta con sus citas
 propuesta:

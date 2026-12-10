@@ -457,7 +457,7 @@ def seleccionar(
     d: Datos,
     aj: Ajustes = Ajustes(),  # noqa: B008 (inmutable)
     modelos: tuple[str, ...] = ORDEN_SIMPLICIDAD,
-    comparar_con: tuple[str, ...] = ("B0", "B1", "B2a", "B2b"),
+    comparar_con: tuple[str, ...] = ("B0", "B1", "B1b", "B2a", "B2b"),
     ruta_optuna: Path | None = None,
     entrenar_final: bool = True,
 ) -> Seleccion:

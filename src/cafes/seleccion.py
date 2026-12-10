@@ -10,7 +10,7 @@
 - **Cuál se queda.** La que usa una hipótesis o un baseline (`PROTEGIDAS`); si las dos o ninguna, la
   que va primero en el diccionario de datos. Las parejas se resuelven de la más correlacionada a la
   menos, y una pareja cuya variable ya salió no cuenta.
-- La X guardada conserva las 53 variables: este paso solo decide cuáles entran al modelo. Los
+- La X guardada conserva todas las variables del diccionario (54): este paso solo decide cuáles entran al modelo. Los
   baselines y el EDA pueden seguir usando las que salen (por ejemplo, B2a suma los tres anillos de
   cadenas).
 

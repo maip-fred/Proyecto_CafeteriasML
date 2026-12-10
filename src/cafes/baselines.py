@@ -8,6 +8,8 @@ validación cruzada espacial que M1–M4 y se compara en log-loss:
   ajustada en cada fold, con el mismo preprocesamiento que esa variable tiene en M1 (log(1 + x) y
   estandarización). El logaritmo no cambia el orden, así que el AUC es el del score tal cual; solo
   hace que la comparación en log-loss sea justa.
+- **B1b [Nv2]:** lo mismo con `afluencia_metro`, la afluencia de la estación de Metro más
+  cercana. Es descriptivo: los criterios del preregistro comparan contra B1, B2a y B2b.
 - **B2a:** el score AHP del paper: las cinco variables base estandarizadas **dentro de cada fold**,
   con los pesos recalculados de su Tabla I y los signos de la p. 170 (`PESOS_AHP`), y una logística
   sobre el score.
@@ -128,6 +130,11 @@ def b1():
     return make_pipeline(pipeline.preprocesador(["pob_diurna_500"], "lineal"), _logistica())
 
 
+def b1b():
+    """B1b [Nv2]: logística sobre `afluencia_metro`, con su preprocesamiento de M1."""
+    return make_pipeline(pipeline.preprocesador(["afluencia_metro"], "lineal"), _logistica())
+
+
 def b2a():
     """B2a: logística sobre el score AHP del paper."""
     return make_pipeline(ScoreAHP(), _logistica())
@@ -139,7 +146,7 @@ def b2b():
     return make_pipeline(sel, _logistica())
 
 
-BASELINES = {"B0": b0, "B1": b1, "B2a": b2a, "B2b": b2b}
+BASELINES = {"B0": b0, "B1": b1, "B1b": b1b, "B2a": b2a, "B2b": b2b}
 """Clave → función que crea el estimador."""
 
 

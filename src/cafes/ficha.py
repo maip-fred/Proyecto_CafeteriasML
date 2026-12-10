@@ -12,18 +12,32 @@
 
 **[Nv2] Perfil editable:** `perfil` cambia el estrato, el teléfono, el correo, la web o el
 subtipo; así se ve qué parte del resultado depende de la ubicación y qué parte del dueño.
+
+**[Nv2] Tipo de zona:** si existe el K-Means del notebook `07` (`models/zonas.joblib`), la ficha dice
+a qué tipo de zona pertenece el punto.
+
+**[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (con `--estrato`,
+`--tel`, `--correo`, `--web` o `--subtipo` para cambiar el perfil). Necesita las salidas de los
+notebooks `05` y `06`.
 """
 
+import argparse
+import re
 from dataclasses import dataclass
+from pathlib import Path
 
 import h3
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
 
-from cafes import config, finanzas, malla, mapa, matriz, modelos
+from cafes import config, finanzas, malla, mapa, matriz, modelos, particion, variables
 
 N_REMUESTREOS = 50
+RUTA_DESPLIEGUE = config.MODELS / "modelo_despliegue.joblib"
+RUTA_ZONAS = config.MODELS / "zonas.joblib"
+SUBTIPOS = ["cafe", "neveria_paleteria", "jugos_licuados", "fuente_sodas", "otro"]
+"""Los subtipos de `nombres.subtipo()`."""
 
 
 def remuestreos(
@@ -76,6 +90,7 @@ class Recursos:
     supuestos: finanzas.Supuestos
     remuestreos: pd.DataFrame
     nombres: dict[str, str]
+    zonas: dict | None = None
 
 
 def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None = None) -> dict:
@@ -105,6 +120,7 @@ def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None =
         "decision": "conviene abrir" if cal["abrir"] else "no conviene abrir",
         "razones": mapa.razones(contrib, r.nombres).iloc[0],
         "escala_razones": escala,
+        "zona": None if r.zonas is None else r.zonas["nombres"][int(zona_de(r.zonas, X)[0])],
         "fuera_soporte": bool(dom["fuera_soporte"]),
         "motivo_fuera": (
             "no hay cafeterías de la cohorte a 1 km o menos"
@@ -129,6 +145,112 @@ def como_tabla(f: dict) -> pd.DataFrame:
         ("Umbral t*", f"{f['t_estrella']:.1%}"),
         ("Decisión", f["decision"]),
         ("Razones principales", f["razones"]),
+        *([("Tipo de zona", f["zona"])] if f.get("zona") else []),
         ("Fuera de soporte", "sí: " + f["motivo_fuera"] if f["fuera_soporte"] else "no"),
     ]
     return pd.DataFrame(filas, columns=["", "valor"]).set_index("")
+
+
+def zona_de(zonas: dict, X: pd.DataFrame) -> np.ndarray:  # noqa: N803
+    """La zona K-Means (`07`) de cada fila: el centroide más cercano."""
+    from cafes import zonas as zonas_mod
+
+    return zonas_mod.asignar(zonas["modelo"], X)
+
+
+def nombres_razones() -> dict[str, str]:
+    """Nombres cortos para las razones: la descripción del diccionario sin lo que va entre paréntesis."""
+    return {
+        v: re.sub(r"\s*\([^)]*\)", "", d).strip()
+        for v, d in variables.diccionario().set_index("variable")["descripcion"].items()
+    }
+
+
+def variables_dominio(ruta_importancia: Path = config.TABLAS / "importancia_cv.csv") -> list[str]:
+    """Las variables del dominio de aplicabilidad: las de importancia positiva en la CV, hasta 10."""
+    imp = pd.read_csv(ruta_importancia)
+    return imp.loc[imp["importancia"] > 0, "variable"].head(mapa.N_VARIABLES_DOMINIO).tolist()
+
+
+def cargar_recursos(supuestos: finanzas.Supuestos | None = None) -> Recursos:
+    """Arma la ficha con las salidas de los notebooks `05` y `06` (y el `07`, si existe).
+
+    Raises:
+        FileNotFoundError: si falta alguna salida necesaria.
+    """
+    import joblib
+
+    from cafes import modelado
+
+    necesarios = {
+        "el modelo de despliegue (notebook 06)": RUTA_DESPLIEGUE,
+        "la cohorte A con sus variables (notebook 06)": config.PROCESSED / "a_despliegue.parquet",
+        "los remuestreos de la malla (notebook 06)": config.PROCESSED / "malla_remuestreos.parquet",
+        "la importancia en la CV (notebook 05)": config.TABLAS / "importancia_cv.csv",
+    }
+    faltan = [k for k, v in necesarios.items() if not v.exists()]
+    if faltan:
+        raise FileNotFoundError("Falta: " + "; ".join(faltan))
+    if supuestos is None:
+        inpc = finanzas.leer_inpc()
+        supuestos = finanzas.supuestos(
+            deflactor=finanzas.deflactor(inpc) if inpc is not None else 1.0
+        )
+    a = pd.read_parquet(config.PROCESSED / "a_despliegue.parquet")
+    return Recursos(
+        ctx=matriz.contexto_despliegue(),
+        modelo=modelado.cargar_modelo(RUTA_DESPLIEGUE),
+        perfil=malla.perfil_tipico(pd.read_parquet(particion.RUTA_X_TRAIN)),
+        ref_puntos=a[["lat", "lon"]],
+        X_ref=a,
+        vars_dominio=variables_dominio(),
+        supuestos=supuestos,
+        remuestreos=pd.read_parquet(config.PROCESSED / "malla_remuestreos.parquet"),
+        nombres=nombres_razones(),
+        zonas=joblib.load(RUTA_ZONAS) if RUTA_ZONAS.exists() else None,
+    )
+
+
+def perfil_de_argumentos(a: argparse.Namespace) -> dict:
+    """El perfil que cambió el usuario en la línea de comando (solo lo que pasó)."""
+    perfil = {}
+    if a.estrato is not None:
+        perfil["estrato"] = float(a.estrato)
+    for campo, valor in (("tiene_tel", a.tel), ("tiene_correo", a.correo), ("tiene_web", a.web)):
+        if valor is not None:
+            perfil[campo] = int(valor)
+    if a.subtipo is not None:
+        perfil["subtipo"] = a.subtipo
+    return perfil
+
+
+def argumentos(args: list[str] | None = None) -> argparse.Namespace:
+    """Los argumentos de la línea de comando."""
+    p = argparse.ArgumentParser(description="La ficha de una ubicación de la CDMX (PLAN.md §13.3).")
+    p.add_argument("--lat", type=float, required=True)
+    p.add_argument("--lon", type=float, required=True)
+    p.add_argument("--estrato", type=float, help="estrato de personal ocupado del DENUE (0 a 6)")
+    p.add_argument("--tel", type=int, choices=[0, 1], help="tiene teléfono registrado")
+    p.add_argument("--correo", type=int, choices=[0, 1], help="tiene correo registrado")
+    p.add_argument("--web", type=int, choices=[0, 1], help="tiene página web registrada")
+    p.add_argument("--subtipo", choices=SUBTIPOS, help="subtipo dentro de la clase 722515")
+    return p.parse_args(args)
+
+
+def main(args: list[str] | None = None) -> None:
+    """`python -m cafes.ficha --lat … --lon …`: imprime la ficha de la ubicación."""
+    from cafes import geo
+
+    a = argumentos(args)
+    if not geo.dentro_cdmx([a.lat], [a.lon])[0]:
+        raise SystemExit("El punto queda fuera de la CDMX.")
+    try:
+        recursos = cargar_recursos()
+    except FileNotFoundError as e:
+        raise SystemExit(f"{e}. Corre primero los notebooks 05 y 06.") from None
+    f = evaluar_ubicacion(a.lat, a.lon, recursos, perfil_de_argumentos(a) or None)
+    print(como_tabla(f).to_string())
+
+
+if __name__ == "__main__":
+    main()

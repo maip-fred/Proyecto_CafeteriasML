@@ -1,0 +1,54 @@
+variable,entra,motivo,l1_la_conserva,importancia
+comp_indep_a1,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0006251155651982244
+comp_indep_a2,True,la L1 la conserva,True,-0.0002667215442936644
+comp_indep_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.000386177316578733
+dist_indep,True,la L1 la conserva y su permutación mejora el log-loss,True,0.005080690111308928
+semifijos_500,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00012475147921308326
+cadenas_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00023990679556495695
+cadenas_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0003999303850100943
+dist_cadena,True,la usa H1,True,0.00017658163483727176
+cadena_250,True,la usa H1,False,-9.642826038765539e-05
+oficinas_a1,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0006607016209606598
+oficinas_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0009297138972925321
+oficinas_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0011048540915368711
+educ_a1,True,la L1 la conserva y su permutación mejora el log-loss,True,0.0014991607554463516
+educ_a2,True,la L1 la conserva y su permutación mejora el log-loss,True,0.00010350211544448261
+educ_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00037666404769657995
+univ_a1,True,su permutación mejora el log-loss,False,1.7500213780357042e-05
+univ_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00016151943612367157
+univ_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.001040999444736206
+salud_a1,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00016100703484716485
+salud_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00027624985454019366
+salud_a3,True,su permutación mejora el log-loss,False,0.0009471977054980685
+gimnasios_a1,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-6.864445827372556e-06
+gimnasios_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-2.8268477717254834e-05
+gimnasios_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00045455828798196096
+comercio_a1,True,la L1 la conserva y su permutación mejora el log-loss,True,0.001328266017507769
+comercio_a2,True,la L1 la conserva,True,-0.00021421775417340252
+comercio_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0001811737222072218
+restaurantes_a1,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.001879376539550781
+restaurantes_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0007497914449736643
+hoteles_a1,True,la L1 la conserva y su permutación mejora el log-loss,True,0.00010935881793523226
+hoteles_a2,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-9.201918296104059e-05
+hoteles_a3,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0010297744534442034
+oficinas_pd_500,True,la usa H2,False,-0.0012022380689327128
+pob_diurna_500,True,la usa B1 y H6,False,-0.00040220132434263926
+delta_estab_500,True,su permutación mejora el log-loss,False,0.0001001370532438095
+estrato,True,la L1 la conserva y su permutación mejora el log-loss,True,0.003485715855001776
+tiene_tel,True,la usa H3,False,-8.681484182175403e-05
+tiene_correo,True,la usa H3,False,-8.547513545464903e-06
+tiene_web,True,la usa H3,True,5.1166528124237957e-05
+subtipo,True,la L1 la conserva y su permutación mejora el log-loss,True,0.0015853527992892747
+multi_unidad,True,la L1 la conserva y su permutación mejora el log-loss,True,0.00013019636193109416
+alcaldia,True,su permutación mejora el log-loss,False,0.00016324048230313308
+pob_500,True,la usa B2a,True,0.00023458078138208324
+p18a24_500,True,la L1 la conserva,True,-0.0005792960943901559
+escolaridad_500,True,la usa B2a,False,-0.0005267203830821531
+auto_500,True,su permutación mejora el log-loss,False,0.0001542859694805587
+dist_metro,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.0007322249907955335
+dist_mb,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00058256883490154
+n_est_800,False,la L1 la deja en cero y su permutación no mejora el log-loss,False,-0.00020665000411387743
+afluencia_metro,True,la L1 la conserva,True,-0.0004233573868639184
+cadenas_a1,False,paso 1: |r| = 0.995 con cadena_250,,
+internet_500,False,paso 1: |r| = 0.972 con escolaridad_500,,
+restaurantes_a3,False,paso 1: |r| = 0.905 con comp_indep_a3,,

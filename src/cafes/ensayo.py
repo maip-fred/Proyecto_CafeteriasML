@@ -2,8 +2,10 @@
 
 Corre, en orden, lo que se correrá al congelar la etiqueta (PENDIENTES #37): el notebook `04`
 (con su §14, los pasos 2 y 3 de la selección), congelar la lista de variables y el tag
-`preregistro`, el notebook `05` (modelado), congelar el modelo y el tag `modelo-congelado`, abrir
-el test con el candado (`--abrir-test`) y los notebooks `06`, `08` y `09`.
+`preregistro`, el notebook `05` (modelado), congelar el modelo y el tag `modelo-congelado`, la
+cohorte B y su modelo [Nv2] (`04b`, `05b` y congelarlo), abrir el test con el candado
+(`--abrir-test`) y los notebooks `06` (con el backtest), `07` (zonas) [Nv2], `08`, `09` y `10`
+(Double ML) [Nv3].
 
 **Nada de esto toca este repositorio**:
 
@@ -40,7 +42,7 @@ import numpy as np
 import pandas as pd
 from nbformat.v4 import new_code_cell, new_notebook
 
-from cafes import config, particion
+from cafes import config, particion, preregistro
 
 ETIQUETA = "y_enlace_rs"
 BLOQUES_TEST_FALSO = 10
@@ -182,6 +184,12 @@ def preparar(
             texto.replace(viejo, f"ORDEN_SIMPLICIDAD = {tuple(modelos)!r}\n"), encoding="utf-8"
         )
 
+    # lo congelado de verdad (etiqueta, variables y modelos) vuelve a "pendiente" en la copia, y
+    # sin los modelos reales, para recorrer el flujo completo con las etiquetas al azar
+    preregistro.reiniciar(destino / "preregistro.md")
+    for f in (destino / "models").glob("*.joblib"):
+        f.unlink()
+
     _git("init", "-q", cwd=destino)
     _git("add", "-A", cwd=destino)
     _commit(destino, "ensayo: copia con etiquetas al azar")
@@ -306,10 +314,15 @@ def pasos(destino: Path) -> list[tuple[str, list[str]]]:
         ("notebook 05 (modelado)", nb("05_modelado")),
         ("congelar el modelo", [py, "-m", "cafes.preregistro", "modelo"]),
         ("tag modelo-congelado", ["git", "tag", "modelo-congelado"]),
+        ("notebook 04b (cohorte B) [Nv2]", nb("04b_cohorte_b")),
+        ("notebook 05b (modelo B) [Nv2]", nb("05b_modelo_b")),
+        ("congelar el modelo B [Nv2]", [py, "-m", "cafes.preregistro", "modelo-b"]),
         ("abrir el test", [py, "-m", "cafes.particion", "--abrir-test"]),
         ("notebook 06 (evaluación)", nb("06_evaluacion")),
+        ("notebook 07 (zonas) [Nv2]", nb("07_zonas")),
         ("notebook 08 (despliegue)", nb("08_despliegue")),
         ("notebook 09 (monitoreo)", nb("09_monitoreo")),
+        ("notebook 10 (Double ML) [Nv3]", nb("10_dml_cadenas")),
     ]
 
 

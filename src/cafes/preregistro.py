@@ -7,6 +7,7 @@ Cada dato se escribe **una sola vez**, en una línea de formato fijo que el cód
 | §3 | `**Etiqueta principal:** `y_…`` | `etiqueta.congelada()` |
 | §7 | `**Variables del modelo (n):** `a`, `b`, …` | `variables_congeladas()` |
 | §7 | `**SHA-256 de `reports/tablas/seleccion_variables.csv`:** `…`` | `variables_congeladas()` |
+| §12 | `**SHA-256 de `models/modelo_b.joblib`:** `…`` | `hash_modelo_b()` (el backtest [Nv2]) |
 | §13 | `**SHA-256 de `models/modelo_final.joblib`:** `…`` | `particion.hash_registrado()` (el candado del test) |
 
 Escribir nunca reemplaza un valor ya congelado por otro distinto: falla. Volver a escribir el mismo
@@ -36,8 +37,13 @@ PENDIENTE_ETIQUETA = "**Etiqueta principal:** _(pendiente del Gate 0)_"
 PENDIENTE_VARIABLES = "**Variables del modelo:** _(pendiente de los pasos 2 y 3)_"
 PENDIENTE_HASH_VARIABLES = "**SHA-256 de `reports/tablas/seleccion_variables.csv`:** _(pendiente)_"
 PENDIENTE_HASH_MODELO = "**SHA-256 de `models/modelo_final.joblib`:** _(pendiente)_"
+PENDIENTE_HASH_MODELO_B = "**SHA-256 de `models/modelo_b.joblib`:** _(pendiente)_"
+RUTA_MODELO_B = config.RAIZ / "models" / "modelo_b.joblib"
 
 _PATRON_VARIABLES = re.compile(r"\*\*Variables del modelo \((\d+)\):\*\*\s*(.+)")
+_PATRON_HASH_MODELO_B = re.compile(
+    r"\*\*SHA-256 de `models/modelo_b\.joblib`:\*\*\s*`([0-9a-f]{64})`"
+)
 _PATRON_HASH_VARIABLES = re.compile(
     r"\*\*SHA-256 de `reports/tablas/seleccion_variables\.csv`:\*\*\s*`([0-9a-f]{64})`"
 )
@@ -153,20 +159,78 @@ def escribir_hash_modelo(ruta_modelo: Path = particion.RUTA_MODELO, ruta: Path =
     return True
 
 
+def hash_modelo_b(ruta: Path = RUTA) -> str | None:
+    """El SHA-256 del modelo del backtest congelado en §12 [Nv2], o None si sigue pendiente."""
+    m = _PATRON_HASH_MODELO_B.search(ruta.read_text(encoding="utf-8"))
+    return None if m is None else m.group(1)
+
+
+def escribir_hash_modelo_b(ruta_modelo: Path = RUTA_MODELO_B, ruta: Path = RUTA) -> bool:
+    """Escribe el SHA-256 del modelo del backtest (§12) [Nv2], antes de abrir el test.
+
+    Raises:
+        ValueError: si ya hay otro SHA-256 registrado.
+    """
+    h = sha256(ruta_modelo)
+    actual = hash_modelo_b(ruta)
+    if actual == h:
+        return False
+    if actual is not None:
+        raise ValueError("Ya está registrado el SHA-256 de otro modelo del backtest")
+    _reemplazar(
+        ruta, PENDIENTE_HASH_MODELO_B, PENDIENTE_HASH_MODELO_B.replace("_(pendiente)_", f"`{h}`")
+    )
+    return True
+
+
+def reiniciar(ruta: Path) -> None:
+    """Devuelve a "pendiente" todo lo congelado en `ruta`: etiqueta, variables y los dos SHA-256.
+
+    Solo lo usa el ensayo (`ensayo.preparar`), en **su copia** del repositorio, para recorrer el
+    flujo completo con etiquetas al azar. Nunca se llama sobre el `preregistro.md` del proyecto.
+
+    Raises:
+        ValueError: si `ruta` es el preregistro de este repositorio.
+    """
+    if ruta.resolve() == RUTA.resolve():
+        raise ValueError("reiniciar() solo se usa en la copia del ensayo")
+    texto = ruta.read_text(encoding="utf-8")
+    cambios = (
+        (r"\*\*Etiqueta principal:\*\*\s*`y_[a-z_]+`", PENDIENTE_ETIQUETA),
+        (r"\*\*Variables del modelo \(\d+\):\*\*[^\n]*", PENDIENTE_VARIABLES),
+        (
+            r"\*\*SHA-256 de `reports/tablas/seleccion_variables\.csv`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_VARIABLES,
+        ),
+        (
+            r"\*\*SHA-256 de `models/modelo_final\.joblib`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_MODELO,
+        ),
+        (
+            r"\*\*SHA-256 de `models/modelo_b\.joblib`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_MODELO_B,
+        ),
+    )
+    for patron, pendiente in cambios:
+        texto = re.sub(patron, lambda _m, p=pendiente: p, texto)
+    ruta.write_text(texto, encoding="utf-8")
+
+
 def estado(ruta: Path = RUTA, ruta_tabla: Path = RUTA_SELECCION) -> dict[str, str | None]:
-    """Qué está congelado: la etiqueta, el número de variables y el SHA-256 del modelo."""
+    """Qué está congelado: la etiqueta, el número de variables y el SHA-256 de los modelos."""
     v = variables_congeladas(ruta_tabla, ruta)
     return {
         "etiqueta": etiqueta.congelada(ruta),
         "variables": None if v is None else str(len(v)),
         "modelo": particion.hash_registrado(ruta),
+        "modelo_b": hash_modelo_b(ruta),
     }
 
 
 def main(argv: list[str] | None = None) -> int:
     """Línea de comando: `etiqueta <y>`, `variables`, `modelo` o `estado`."""
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("que", choices=["etiqueta", "variables", "modelo", "estado"])
+    p.add_argument("que", choices=["etiqueta", "variables", "modelo", "modelo-b", "estado"])
     p.add_argument("valor", nargs="?", help="la etiqueta, con `etiqueta`")
     a = p.parse_args(argv)
     if a.que == "etiqueta":
@@ -177,6 +241,8 @@ def main(argv: list[str] | None = None) -> int:
         hecho = escribir_variables()
     elif a.que == "modelo":
         hecho = escribir_hash_modelo()
+    elif a.que == "modelo-b":
+        hecho = escribir_hash_modelo_b()
     else:
         print(estado())
         return 0

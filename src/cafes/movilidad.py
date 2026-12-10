@@ -41,6 +41,11 @@ DICCIONARIO = {
         "Estaciones de Metro y Metrobús abiertas en t0 a 800 m o menos (transbordos una vez)",
         "conteo",
     ),
+    "afluencia_metro": (
+        "Afluencia diaria promedio, en el año de t0, de la estación de Metro abierta más cercana "
+        "(entradas por torniquete de todas sus líneas) [Nv2]",
+        "personas/día",
+    ),
 }
 """Variable → (descripción, unidad), para el diccionario de datos."""
 
@@ -156,18 +161,35 @@ def _distancia_minima(puntos: pd.DataFrame, ref: pd.DataFrame) -> np.ndarray:
     return d[:, 0] * geo.RADIO_TIERRA_M
 
 
-def variables_movilidad(puntos: pd.DataFrame, abiertas: pd.DataFrame) -> pd.DataFrame:
-    """`dist_metro`, `dist_mb` y `n_est_800` para cada punto, con las estaciones abiertas en t0.
+def variables_movilidad(
+    puntos: pd.DataFrame, abiertas: pd.DataFrame, afluencia: pd.Series | None = None
+) -> pd.DataFrame:
+    """Las variables de movilidad de cada punto, con las estaciones abiertas en t0.
+
+    Son `dist_metro`, `dist_mb`, `n_est_800` y `afluencia_metro`.
 
     Args:
         puntos: con `lat` y `lon`.
         abiertas: de `abiertas_en_t0_a(estaciones())` (u otra fecha, en el despliegue).
+        afluencia: afluencia diaria por estación en el año de t0 (`afluencia.por_estacion`), con el
+            nombre normalizado como índice. Sin ella, `afluencia_metro` queda vacía.
     """
+    from cafes import afluencia as af  # aquí: solo hace falta con la afluencia
+
     X = pd.DataFrame(index=puntos.index)
-    X["dist_metro"] = _distancia_minima(puntos, abiertas[abiertas["sistema"] == "Metro"])
+    metro = abiertas[abiertas["sistema"] == "Metro"].reset_index(drop=True)
+    tree = geo.arbol(metro["lat"], metro["lon"])
+    d, k = tree.query(np.radians(np.column_stack([puntos["lat"], puntos["lon"]])), k=1)
+    X["dist_metro"] = d[:, 0] * geo.RADIO_TIERRA_M
     X["dist_mb"] = _distancia_minima(puntos, abiertas[abiertas["sistema"] == "Metrobús"])
     u = unicas(abiertas)
-    tree = geo.arbol(u["lat"], u["lon"])
+    tree_u = geo.arbol(u["lat"], u["lon"])
     consulta = np.radians(np.column_stack([puntos["lat"], puntos["lon"]]))
-    X["n_est_800"] = tree.query_radius(consulta, r=RADIO_N / geo.RADIO_TIERRA_M, count_only=True)
+    X["n_est_800"] = tree_u.query_radius(consulta, r=RADIO_N / geo.RADIO_TIERRA_M, count_only=True)
+    if afluencia is None:
+        X["afluencia_metro"] = np.nan
+    else:
+        eq = af.equivalencias()
+        cercana = metro.loc[k[:, 0], "nombre"].map(lambda n: af.canonico(n, eq)).to_numpy()
+        X["afluencia_metro"] = pd.Series(cercana, index=puntos.index).map(afluencia).astype(float)
     return X

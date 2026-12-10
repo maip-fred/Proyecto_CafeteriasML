@@ -206,11 +206,15 @@ INEGI. (s. f.-e). *Términos de libre uso de la información del INEGI*. Recuper
 
 INEGI. (2010). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2010: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2010/denue_09_2010_csv.zip>
 
-INEGI. (2013). *Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip>
+INEGI. (2013a). *Principales resultados por AGEB y manzana urbana del Censo de Población y Vivienda 2010: Distrito Federal* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip>
+
+INEGI. (2013b). *Sistema de Clasificación Industrial de América del Norte, México 2013, SCIAN México 2013-Sistema de Clasificación Industrial de América del Norte, México 2007, SCIAN México 2007*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxi.pdf>
 
 INEGI. (2015a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE), edición 2015: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2015/denue_09_25022015_csv.zip>
 
 INEGI. (2015b). *Esperanza de vida de los negocios* \[Boletín de prensa 087/15\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2015/especiales/especiales2015_02_38.pdf>
+
+INEGI. (2018). *Sistema de Clasificación Industrial de América del Norte, México 2018, SCIAN México 2018-Sistema de Clasificación Industrial de América del Norte, México 2013, SCIAN México 2013*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxiii.pdf>
 
 INEGI. (2019a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2019: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2019_11/denue_09_1119_csv.zip>
 
@@ -232,7 +236,9 @@ INEGI. (2023b). *Estructura del Sistema de Clasificación Industrial de América
 
 INEGI. (2023c). *Tablas comparativas: SCIAN México 2023 – SCIAN México 2018*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxv.pdf>
 
-INEGI. (2024). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2024: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2024_11/denue_09_1124_csv.zip>
+INEGI. (2024a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2024: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2024_11/denue_09_1124_csv.zip>
+
+INEGI. (2024b). *Estudio sobre la Demografía de los Negocios (EDN) 2023* \[Comunicado de prensa número 68/24\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/EDN/EDN2023.pdf>
 
 INEGI. (2025a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 05_2025: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2025_05/denue_09_0525_csv.zip>
 
@@ -253,6 +259,10 @@ INEGI. (2026d). *Índice Nacional de Precios al Consumidor (INPC). Índice gener
 James, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J. (2023). *An introduction to statistical learning: With applications in Python*. Springer. <https://doi.org/10.1007/978-3-031-38747-0>
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. <https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html>
+
+La cancelación, a partir de hoy y por seis meses, informa el director del STC. (2014). *La Jornada*. <https://www.jornada.com.mx/2014/03/12/capital/032n1cap>
+
+La Línea 12 reabre todas sus estaciones tras 20 meses. (2015). *Expansión*. <https://expansion.mx/economia/2015/11/28/la-linea-12-reabre-todas-sus-estaciones-tras-20-meses>
 
 La Redacción. (2025). Sheinbaum y Brugada reabren cuatro estaciones de la Línea 1 del Metro. *Proceso*. <https://www.proceso.com.mx/nacional/2025/4/23/sheinbaum-brugada-reabren-cuatro-estaciones-de-la-linea-del-metro-349968.html>
 
@@ -307,6 +317,10 @@ Secretaría de Movilidad de la Ciudad de México. (2026b). *Ubicación de línea
 Secretaría de Movilidad de la Ciudad de México. (2026c). *Ubicación de líneas y estaciones del Sistema de Transporte Colectivo Metro* \[Conjunto de datos\]. Portal de Datos Abiertos de la Ciudad de México. <https://datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro>
 
 Simpson, E. H. (1951). The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society: Series B (Methodological)*, *13*(2), 238–241. <https://doi.org/10.1111/j.2517-6161.1951.tb00088.x>
+
+Sistema de Transporte Colectivo. (s. f.-a). *Afluencia de estación por línea 2014*. Sistema de Transporte Colectivo Metro. Recuperado el 10 de diciembre de 2026, de <https://metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-2014>
+
+Sistema de Transporte Colectivo. (s. f.-b). *Afluencia de estación por línea 2019*. Sistema de Transporte Colectivo Metro. Recuperado el 10 de diciembre de 2026, de <https://metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-2019>
 
 Story, R. (2026). *folium* (Versión 1.0.0) \[Software\]. <https://pypi.org/project/folium/1.0.0/>
 

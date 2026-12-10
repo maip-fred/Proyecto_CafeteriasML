@@ -22,7 +22,7 @@ from dataclasses import dataclass
 import geopandas as gpd
 import pandas as pd
 
-from cafes import calidad, censo, config, movilidad, variables
+from cafes import afluencia, calidad, censo, config, movilidad, variables
 
 EDICION_T0_A = "2020_11"
 """Edición del DENUE de t0 de la cohorte A (PLAN.md §1.4.1), sin las altas posteriores a t0."""
@@ -35,6 +35,12 @@ EDICION_DESPLIEGUE = "2025_05"
 
 EDICION_ANTERIOR_DESPLIEGUE = "2020_11"
 """La edición censal anterior del despliegue: historia de la zona 11/2020 → 05/2025."""
+
+EDICION_T0_B = "2015"
+"""Edición de t0 de la cohorte B [Nv2] (t0 = 2014-12-31, §1.4.1)."""
+
+EDICION_ANTERIOR_B = "2010"
+"""La edición censal anterior a la de B: solo da el total de establecimientos (SCIAN 2007)."""
 
 PROPIAS = ("estrato", "tiene_tel", "tiene_correo", "tiene_web", "subtipo", "multi_unidad")
 """Las variables del registro de la propia cafetería; las demás son de ubicación."""
@@ -52,6 +58,7 @@ class Contexto:
         r_hist: el radio r con el que se calculó `y_hist`, en metros (solo se reporta).
         ageb: polígonos de AGEB con sus datos del Censo, en EPSG:6372 (`censo.ageb_con_datos`).
         estaciones: estaciones de Metro y Metrobús abiertas en t0.
+        afluencia: afluencia diaria por estación en el año de t0 (`afluencia.por_estacion`) [Nv2].
     """
 
     t0: pd.DataFrame
@@ -61,6 +68,7 @@ class Contexto:
     r_hist: float
     ageb: gpd.GeoDataFrame
     estaciones: pd.DataFrame
+    afluencia: pd.Series | None = None
 
 
 def contexto_a() -> Contexto:
@@ -77,6 +85,32 @@ def contexto_a() -> Contexto:
         r_hist=r_hist,
         ageb=censo.ageb_con_datos(),
         estaciones=movilidad.abiertas_en_t0_a(movilidad.estaciones()),
+        afluencia=afluencia.por_estacion(afluencia.ANIOS["A"]),
+    )
+
+
+def contexto_b() -> Contexto:
+    """El contexto de la cohorte B [Nv2] (§10.7), con el mismo armado que `contexto_a()`.
+
+    DENUE 2015 hasta 2014-12-31; la historia 2010 → 2015 solo con el total de establecimientos
+    (2010 usa SCIAN 2007, sin la clase 722515, así que `cierre_hist_500` no existe y queda vacía);
+    el Censo 2010 con los polígonos del Marco 2020 de la misma clave (D27); las estaciones abiertas
+    el 2014-12-31, sin el tramo de la Línea 12 cerrado de 2014 a 2015; y la afluencia de 2014.
+    """
+    t0 = variables.preparar_universo(EDICION_T0_B, hasta=config.T0["B"])
+    anterior = variables.preparar_universo(EDICION_ANTERIOR_B)
+    anios = (calidad.fecha_edicion(EDICION_T0_B) - calidad.fecha_edicion(EDICION_ANTERIOR_B)).n / 12
+    return Contexto(
+        t0=t0,
+        anterior=anterior,
+        anios=anios,
+        y_hist=pd.Series(dtype=float),
+        r_hist=float("nan"),
+        ageb=censo.ageb_con_datos(2010),
+        estaciones=movilidad.abiertas_en(
+            movilidad.estaciones(), config.T0["B"], movilidad.cierres()
+        ),
+        afluencia=afluencia.por_estacion(afluencia.ANIOS["B"]),
     )
 
 
@@ -109,6 +143,7 @@ def contexto_despliegue(
         r_hist=r_hist,
         ageb=censo.ageb_con_datos(),
         estaciones=movilidad.abiertas_en(e, fecha, movilidad.cierres()),
+        afluencia=afluencia.por_estacion(int(fecha[:4]) - 1),
     )
 
 
@@ -145,7 +180,7 @@ def verificar_columnas(
 
 
 def construir(puntos: pd.DataFrame, ctx: Contexto, solo_ubicacion: bool = False) -> pd.DataFrame:
-    """La matriz X de los puntos: las 53 variables del diccionario, más `id`.
+    """La matriz X de los puntos: las variables del diccionario (54 con la afluencia del Metro), más `id`.
 
     Args:
         puntos: con `id`, `lat`, `lon`, `cve_mun` y, si son cafeterías, los campos de su registro
@@ -159,6 +194,6 @@ def construir(puntos: pd.DataFrame, ctx: Contexto, solo_ubicacion: bool = False)
     """
     X = variables.construir_variables(puntos, ctx.t0, ctx.anterior, ctx.anios, ctx.y_hist)
     X = X.join(censo.interpolar(puntos, ctx.ageb).drop(columns="cobertura_500"))
-    X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones))
+    X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones, ctx.afluencia))
     verificar_columnas(X, exigir_orden=False, solo_ubicacion=solo_ubicacion)
     return X[columnas(solo_ubicacion)]

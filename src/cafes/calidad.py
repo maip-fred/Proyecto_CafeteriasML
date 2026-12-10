@@ -33,6 +33,8 @@ MANUALES = {
     "auditoria_respuestas.csv": "Auditoría manual en Street View (equipo)",
     "bloques.csv": "Sellado del test (`just sellar`, D22)",
     "bloques_semillas.csv": "Sellado del test: semillas probadas",
+    "afluencia_metro_anual.csv": "Afluencia anual por estación y línea (`just afluencia`) [Nv2]",
+    "afluencia_nombres.csv": "Equivalencias de nombres de estaciones de Metro (equipo e IA) [Nv2]",
 }
 """Origen de cada archivo de `data/manual/` (detalle en `data/README.md`)."""
 
@@ -74,6 +76,11 @@ def contar_filas(ruta_zip: Path, clave: str) -> str:
         p = config.INTERIM / f"denue_{clave.removeprefix('denue_')}.parquet"
         if p.exists():
             return f"{pq.read_metadata(p).num_rows:,}"
+    if ruta_zip.suffix == ".csv":
+        with open(ruta_zip, "rb") as f:
+            return f"{sum(1 for _ in f) - 1:,}"
+    if ruta_zip.suffix == ".html":
+        return "página con tablas por trimestre (afluencia.leer_stc)"
     with zipfile.ZipFile(ruta_zip) as zf:
         principal = _csv_principal(zf)
         if principal:
@@ -101,7 +108,10 @@ def tabla_fuentes(manifest: Path = config.MANIFEST, manual: Path = config.MANUAL
                 "fuente": f["fuente"],
                 "tipo": "descarga",
                 "origen": f["url"],
-                "como_se_obtuvo": "`just datos` (descarga directa, verificada con SHA-256)",
+                "como_se_obtuvo": "`just afluencia` (descarga directa; la URL del portal se "
+                "resuelve con su API CKAN)"
+                if f["fuente"].startswith("metro_afluencia")
+                else "`just datos` (descarga directa, verificada con SHA-256)",
                 "edicion": f["edicion"],
                 "fecha": f["fecha_descarga"],
                 "mb": int(f["bytes"]) / 1e6,

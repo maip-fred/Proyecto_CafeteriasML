@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.33: se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -19,12 +19,12 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
-| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
+| 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos, `Pipeline` y malla H3 del despliegue listos; los pasos 2 y 3 de la selección ya están en `04` §14 y corren al congelar la etiqueta; sigue la revisión de la tabla de fugas por otra persona | 2026-12-09 | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | 🟡 Código y notebook `05` listos, ensayados de punta a punta con etiquetas al azar (`just ensayo`); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
-| 7 | Extra causal (Double ML) | Nv3 | ⬜ Pendiente | — | — | — | `fase-7` |
+| 7 | Extra causal (Double ML) | Nv3 | 🟡 Programado: `causal.py` (el `dml()` del capítulo 9 con folds y error estándar por bloque) y notebook `10`, probados con datos simulados; corre después de abrir el test | 2026-12-10 | — | — | `fase-7` |
 | 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 En curso: esqueleto del reporte (`reports/reporte.md`, F1 a F3 redactadas, `just pdf`) y guion de la exposición (`reports/exposicion.md`); el resto espera los resultados | 2026-12-09 | — | — | `v1.0-entrega` |
 
 **Leyenda:**
@@ -244,6 +244,9 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D21 | Poder de la evaluación (antes P6) | (1) **T0:** AUC > 0.5 con IC unilateral al 95%, con todo el test. (2) **N1 unilateral.** (3) **CV espacial anidada** como segunda fuente de evidencia (§11.1), con la tabla de lectura de la §8.3. (4) ΔVE_10 siempre en pesos con su IC. (5) El backtest B → A [Nv2] es la primera prioridad del nivel 2 | El ruido de N1 viene de las unas 67 cafeterías del top 10%, y no lo arregla ningún algoritmo. Con un modelo moderado (AUC 0.58), T0 tiene poder de 0.97 en el test y N1 en la CV anidada de 0.99, contra 0.58 de N1 bilateral en el test (`01_negocio.ipynb` §7.1). N1 es unilateral porque la hipótesis es que el modelo es mejor que el azar. No cambia datos, etiqueta ni modelo | 2026-12-08: opción (b) de P6, propuesta por la IA y aprobada por el equipo |
 | D22 | Sellar el test antes de terminar la auditoría (aprobada por Alfredo el 2026-12-09) | La regla del test (entre 15% y 25% de las cafeterías y cierre a ±5 puntos del global) se exige **a la vez con las cuatro etiquetas candidatas** (`y_id`, `y_enlace_rs`, `y_enlace_rc` e `y_sitio`). Así el test sirve con la que elija el Gate 0 y nunca se vuelve a elegir. Si la auditoría obligara a una etiqueta nueva (por ejemplo, otro r\* o s\*), el test **no** se vuelve a elegir: se reporta su cierre en el test y, si queda fuera de ±5 puntos, se declara como limitación. Mientras llega la auditoría, el entrenamiento se trabaja con la etiqueta provisional `y_enlace_rs`, con la etiqueta como parámetro, y todo se vuelve a correr con la congelada | La elección del test solo usa la etiqueta para revisar el balance del cierre; los bloques y la banda dependen de las coordenadas. Con la regla original, sellar con una etiqueta provisional y luego cambiarla obligaba a elegir el test dos veces. La regla nueva es más estricta, se fijó antes de ver respuestas y no usa la auditoría. Se descartó usar respuestas inventadas para cerrar el Gate 0: habrían sido resultados falsos y, además, habrían elegido la etiqueta por construcción |
 | D24 | Precisiones de implementación de las Fases 4 a 6 (propuestas por la IA el 2026-12-09; **aprobadas por el equipo el 2026-12-10**, antes de abrir el test) | (1) La lista de variables se congela con el SHA-256 de su tabla (preregistro §7) y el `05` solo entrena con ella. (2) **Ficha:** los 50 modelos de los remuestreos no se guardan (un random forest pesa decenas de MB); se guardan sus p en cada celda de la malla y la ficha usa las de la celda del punto. (3) **Razones:** en la escala del modelo sin calibrar: log-odds en la logística y el boosting; probabilidad en el árbol y el random forest, donde SHAP no da log-odds aditivos. El orden de las razones no cambia. (4) **Dominio:** un valor vacío no cuenta como fuera de rango; se informa aparte. (5) **Robustez:** no se vuelve a medir la etiqueta contra 11/2024 y 11/2026 (ya coincide 98.8% a 99.7%); la cohorte completa queda pendiente. (6) El monitoreo vive en `09_monitoreo`, con el backtest [Nv2] como sección pendiente. (7) **B2b:** la alcaldía de las cafeterías fijas de t0 sale del polígono del Marco Geoestadístico, como en la malla. (8) **Empates en el top k:** el grupo empatado en el corte entra con peso proporcional (`evaluacion.media_top`, preregistro §1); importa en el árbol M2. (9) **Referencia del PSI:** el entrenamiento mientras el test siga sellado, y toda la cohorte A después: el entrenamiento excluye los bloques de test y la banda, y eso solo ya mueve la distribución por alcaldía. (10) **Mapa:** la p y el VE van en dos capas que se alternan (repiten la geometría) en lugar de una capa con selector de color; el archivo sigue debajo de 15 MB (4.9 MB en el ensayo). (11) **Ficha con otro perfil [Nv2]:** no muestra el rango de los remuestreos, porque se calcularon con el perfil típico. (12) **Intervalos t:** la calibración del bootstrap (PENDIENTES #43) puso T0 y N1 en el límite t, según la regla fijada antes. Por coherencia, los demás IC que deciden un criterio (la meta de N3, la de T1, T2 y H5) también son t | La lógica de cada punto está en `PLAN.md` §11 a §13 y en los módulos; ninguna cambia un criterio ni una regla del preregistro |
+| D25 | Afluencia del Metro [Nv2] (antes: el portal de la CDMX como única fuente; **aprobada por el equipo el 2026-12-10**) | (1) El portal solo tiene **2021 en adelante**: 2014 y 2019 salen de las páginas *Afluencia de estación por línea* del STC, y el despliegue usa 2024 del portal. Las dos cuentan entradas por torniquete por estación y línea; no hay un año común para compararlas (supuesto declarado). (2) Una tabla del STC solo se usa si en cada bloque la suma de estaciones es igual a los totales por línea y al gran total publicado (2019: 1,655,049,615). (3) Una estación con 0 entradas en todo el año estuvo cerrada: queda faltante. (4) Entra como conteo (log(1 + x) en los lineales). (5) B1b es descriptivo, porque los criterios preregistrados ya nombran a B1, B2a y B2b. (6) Como sí hay 2014, la afluencia entra a las variables comunes de A y B (§10.7) | Usar 2021 habría violado la regla de t0 y además es un año de COVID. Las validaciones contra los totales publicados son lo que hace confiable leer una página web. Propuesta por la IA, dentro del mandato del equipo de hacer el Nv2; aprobada por Alfredo | 2026-12-10 |
+| D26 | Tag `preregistro` sin la revisión de la tabla de fugas por un compañero (#32) | Se pone el tag con la etiqueta y las variables congeladas aunque #32 siga pendiente; se declara en el reporte | Decisión de Alfredo (2026-12-10), para no detener el modelado | 2026-12-10 |
+| D27 | Cohorte B [Nv2] (antes: Marco Geoestadístico 2010, etiqueta contra 11/2020 y "alta posterior a julio de 2010"; **aprobada por el equipo el 2026-12-10**) | (1) El Censo 2010 se dibuja con los polígonos del **Marco 2020 de la misma clave**: el Marco 2010 ya no se puede descargar del INEGI (las rutas conocidas responden con la página de "no existe"), y 2,430 de las 2,432 AGEB de 2010 conservan su clave, con 8,810,268 de 8,810,393 personas. (2) La etiqueta de B es `y_id` contra el **DENUE 11/2019** (antes del COVID; horizonte de 4.75 años, contra 4.5 de A), con r\* reestimado (112.8 m); contra 11/2020 queda como sensibilidad. (3) Entrante = alta de 2010-08 a 2014-12 (el DENUE 2010 no tiene `id` comparables; se corta en el t0 de B). (4) El tramo Culhuacán–Tláhuac de la Línea 12, cerrado del 2014-03-12 al 2015-11-29, se agrega a `cierres_temporales.csv` | Contra 11/2020 salen *menos* cierres que contra 11/2019 (51.5% contra 53.2%) aunque el horizonte es más largo: el levantamiento en pandemia no dio de baja a negocios cerrados, y además ese año incluye el COVID, que el backtest debe dejar fuera del entrenamiento. Propuesta por la IA; aprobada por Alfredo | 2026-12-10 |
 | D23 | Regla de la tabla final de la selección de variables (§10.4; propuesta por la IA, aprobada por Alfredo el 2026-12-09) | Una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la ruta L1 la deja en cero en el C elegido **y** su importancia por permutación media (RF preliminar, folds de validación) es ≤ 0. Las protegidas (las que usan las hipótesis y los baselines) se quedan siempre | Cada método tiene un punto ciego. La L1 no ve efectos no lineales y, entre variables parecidas, deja una casi al azar. La permutación subestima las variables correlacionadas, porque al barajar una la otra la cubre, y es ruidosa con unas 2,000 cafeterías. Exigir que coincidan evita tirar una variable útil por el punto ciego de uno. Se descartaron: no quitar nada más (la selección se quedaría en el paso 1) y quitar con una sola señal (tiraría variables útiles). Se espera poca ganancia en AUC: el beneficio es la justificación (requisito de la F3) y un modelo más fácil de explicar. **Sesgo declarado:** la selección se hace una vez con la CV del entrenamiento y la CV anidada no la repite, así que la CV queda un poco optimista; el test lo corrige | 2026-12-09 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
@@ -318,7 +321,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 | Marco Geoestadístico 2010 | Polígonos de las AGEB de 2010 para la cohorte B [Nv2]. Las claves y los polígonos cambian respecto a 2020 | inegi.org.mx | Localizar en la Fase 0 |
 | Líneas y estaciones del Metro | Distancia a las estaciones abiertas en t0 | `datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro` (SHP, XLSX y KMZ; actualizado 2026-09-01) | ✔ Existe. **No trae fecha de apertura**: hace falta una tabla manual (§6.3) |
 | Líneas y estaciones del Metrobús | Igual que el Metro | `datos.cdmx.gob.mx/dataset/geolocalizacion-metrobus` | ✔ Existe. Mismo pendiente de las fechas |
-| Afluencia diaria del Metro | Afluencia de la estación más cercana; variante B1b [Nv2] | `datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx` (hasta 10/2026) | ✔ Existe. Revisar desde qué año hay datos (B necesita 2014) |
+| Afluencia diaria del Metro | Afluencia de la estación más cercana; variante B1b [Nv2] | `datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx` (2021 a 10/2026) y, para 2014 y 2019, `metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-<año>` (STC) | ✔ *2026-12-10:* el portal empieza en 2021; 2014 y 2019 salen del STC, validados contra sus totales publicados (D25). `just afluencia` |
 | Censos Económicos 2019, datos abiertos CDMX | I, G y R: estrato 0–10 de la clase 722515 | `inegi.org.mx/contenidos/programas/ce/2019/Datosabiertos/ce2019_cdmx_csv.zip` (8.5 MB) | ✔ Descargado. Tiene 48 filas de la 722515 por alcaldía y estrato |
 | Censos Económicos 2024 | Actualizar I, G y R | SAIC o datos abiertos. La URL de datos abiertos con el patrón de 2019 no existe | ⚠ Localizar en la Fase 0. Si no está, la base es el CE 2019 actualizado con el INPC |
 | INPC (INEGI) | Pasar todo a pesos de 2024 | INEGI (BIE) | Descargar en la Fase 0 |
@@ -428,6 +431,7 @@ __pycache__/
 | `calidad.py` | Tabla de fuentes y calidad por edición (§9.2 y §9.3); no usa la etiqueta | `tabla_fuentes()`, `calidad_edicion()`, `vacios()`, `compartidos()`, `scian_declarado()`, `esquema_edicion()` |
 | `censo.py` | Variables del Censo por AGEB, interpoladas por área en círculos de 500 m | `leer_ageb_2020()`, `poligonos_ageb_2020()`, `ageb_con_datos()`, `interpolar()` |
 | `movilidad.py` | Estaciones de Metro y Metrobús abiertas en t0 (cohorte A) o en cualquier fecha (despliegue), con el `AÑO` de SEMOVI, `estaciones_sin_anio.csv` y `cierres_temporales.csv` | `estaciones()`, `abiertas_en_t0_a()`, `abiertas_en()`, `cierres()`, `unicas()`, `variables_movilidad()` |
+| `afluencia.py` [Nv2] | Afluencia del Metro por estación: lee y valida las tablas del STC (2014 y 2019) y el archivo diario del portal (2024 y 2025), lleva los nombres a la capa y escribe `data/manual/afluencia_metro_anual.csv` (`just afluencia`) | `leer_stc()`, `anual_stc()`, `anual_ckan()`, `por_estacion()`, `normalizar()`, `canonico()`, `reparar()`, `bajar_y_tabular()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
 | `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
@@ -441,7 +445,7 @@ __pycache__/
 | `seleccion.py` | Selección de variables (§10.4): paso 1, pares con \|r\| de Spearman > 0.9, sin la etiqueta; pasos 2 y 3 (ruta L1 y permutación de un RF preliminar en los folds de validación) y la tabla final, que corren con la etiqueta congelada | `pares_correlacionados()`, `quitar_correlacionadas()`, `ruta_l1()`, `permutacion_rf()`, `tabla_final()`, `pasos_2_y_3()` (los pasos 2 y 3 juntos: los usa la CV anidada en cada fold externo), `figura_ruta_l1()` |
 | `pipeline.py` | Preprocesamiento dentro del `Pipeline` (§10.1 y §10.5): imputación, indicador de faltante, winsorizador, log(1 + x), escala y one-hot; el tipo sale de la unidad del diccionario | `preprocesador(variables, modelo)`, `tipos()`, `Winsorizador`, `atipicos()` |
 | `particion.py` | Bloques, sellado del test, `GroupKFold` con banda, candados (modelo congelado **y** apertura registrada), X del test sellada, registro de aperturas y la banda para el modelo de despliegue | `crear_bloques()`, `sellar()`, `cargar_train()`, `cargar_test()`, `sellar_variables()`, `cargar_x_test()`, `cargar_banda()`, `registrar_apertura()`, `aperturas()`, `GroupKFoldConBanda` |
-| `baselines.py` | B0, B1, B2a y B2b como estimadores de scikit-learn, para que pasen por la misma CV que los modelos; B1b [Nv2] cuando exista `afluencia_metro` | `b0()`, `b1()`, `b2a()`, `ScoreAHP`, `b2b()`, `entrenar_cadena()`, `score_cadena_oof()` |
+| `baselines.py` | B0, B1, B1b [Nv2], B2a y B2b como estimadores de scikit-learn, para que pasen por la misma CV que los modelos; B1b [Nv2] cuando exista `afluencia_metro` | `b0()`, `b1()`, `b2a()`, `ScoreAHP`, `b2b()`, `entrenar_cadena()`, `score_cadena_oof()` |
 | `modelos.py` | Folds, M1–M4, Optuna con estudios guardados, calibración, regla de un error estándar, modelo final y CV anidada (D21) | `Datos`, `Ajustes`, `folds()`, `ajustar_m1()` … `ajustar_boosting()`, `estudio()`, `elegir_calibrador()`, `seleccionar()`, `cv_anidada()`, `ModeloFinal` |
 | `evaluacion.py` | Métricas de la §11.6 (log-loss, AUC, PR-AUC de cierre, Brier, ECE) por fold y su resumen; top k, deciles con lift, matriz de confusión, reporte de clasificación, curva de confiabilidad y **bootstrap por bloques** (§12.2) | `metricas()`, `ece()`, `por_fold()`, `resumen()`, `top()`, `deciles()`, `confusion()`, `reporte_clasificacion()`, `curva_confiabilidad()`, `bootstrap_bloques()`, `intervalo()` |
 | `criterios.py` | Los criterios del preregistro §1 (T0–T4, N1–N3, H5) con sus reglas exactas, en el test y en la CV anidada, y la tabla de lectura; los intervalos t que deciden; la calibración del bootstrap con scores sin señal | `cifras()`, `evaluar()`, `resumen()`, `tabla()`, `excluye()`, `lectura()`, `limite_t()`, `intervalo_t()`, `auc_rangos()`, `score_nulo()`, `calibrar_bootstrap()`, `resumen_calibracion()` |
@@ -452,14 +456,15 @@ __pycache__/
 | `graficas.py` | Estilo común de las figuras, pie de fuente y tablas deterministas para los notebooks | `estilo()`, `pie_fuente()`, `guardar()`, `tabla()` |
 | `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable, y simulación de poder de T0 y N1 (D21); estado de resultados, curva de beneficio y tornado del VE (§12.3) | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `escenarios()`, `sensibilidad()`, `tornado_ve()`, `estado_resultados()`, `curva_beneficio()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `simular_poder()`, `deflactor()`, `efecto_minimo_detectable()` |
 | `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
-| `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `ajustar_zonas()`, `perfilar()`, `asignar()` |
+| `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `elegir_k()`, `ajustar()`, `centroides()`, `nombres()`, `asignar()`, `cierre_por_zona()` |
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, razones (SHAP o coeficiente × valor) y el mapa de folium (§13.1 y §13.2) | `calificar()`, `dominio()`, `contribuciones()`, `razones()`, `resumen_res8()`, `mapa_html()` |
 | `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`. La línea de comando [Nv2] queda pendiente |
 | `monitoreo.py` | PSI de las variables y las entrantes entre ediciones censales (§13.5) | `psi()`, `psi_categorica()`, `tabla_psi()`, `nivel()`, `entrantes()` |
+| `backtest.py` [Nv2] | La cohorte B (población, etiquetas contra 11/2019 y 11/2020, bloques), sus datos, la selección de variables con el procedimiento de A y la parte descriptiva de H2 | `construir_cohorte()`, `variables_candidatas()`, `datos()`, `seleccionar_variables()`, `cierre_por_quintil()` |
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
 | `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
 | `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
-| `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `dml_plr()` |
+| `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `controles()`, `tratamiento()`, `placebo()`, `iv_agrupado()`, `dml_plr()` |
 
 ### 5.3 Notebooks
 
@@ -511,6 +516,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
 | `test_censo.py` | Con dos AGEB cuadradas y un círculo en su borde, los conteos y los cocientes ponderados dan lo esperado; una AGEB suprimida no entra en ese cociente; con los datos, faltan exactamente las 2 AGEB sin polígono |
 | `test_movilidad.py` | Solo cuentan las estaciones abiertas en t0 (ni las de 2020, ni las sin verificar, ni las de la ruta de 2022); un transbordo cuenta una vez; en otra fecha cuentan lo que ya abrió y se quitan los cierres temporales; con los datos, las 195 de Metro están abiertas en 2019, `abiertas_en(2019-12-31)` da lo mismo que la regla de la cohorte A, y el 2025-05-31 la Línea 1 tiene 17 estaciones y Tacubaya sigue con las Líneas 7 y 9 |
+| `test_afluencia.py` | Las tablas del STC se suman por trimestre y los nombres se llevan a la capa; el bloque anual debe ser la suma de los trimestres; una tabla que no cuadra con su gran total se rechaza; una estación que falta en un trimestre es error; el texto mal codificado se repara; el archivo diario exige el año completo y una estación con 0 en todo el año queda faltante |
 | `test_malla.py` | Una celda entra si toca una AGEB urbana o tiene un negocio a 1 km o menos; el perfil típico es la mediana y la moda; la X del mapa tiene las columnas del modelo y una celda no se excluye a sí misma; con los datos, las celdas cubren la superficie de la CDMX y el Zócalo cae en Cuauhtémoc |
 
 ### 5.5 Entorno
@@ -631,8 +637,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - Ampliaciones del Metrobús posteriores a 2019, como la de la Línea 5 (hasta Preparatoria 1 el 2021-05-03, según El Universal; el tramo San Lázaro–Las Bombas es de 2020, con la fecha por confirmar). La Línea 7 empezó a operar, parcialmente, el 2018-02-28 (Chilango), después del t0 de B. Cada fecha lleva su fuente en la tabla (ver `FUENTES.md`).
     - **Cierres temporales:** el tramo de la Línea 12 que cerró en mayo de 2021. Fechas verificadas en prensa (`FUENTES.md`): cierre el 2021-05-03, reapertura del subterráneo el 2023-01-15 y del elevado completo el 2024-01-30; confirmar con una fuente oficial. Para t0 = 2019-12-31 está abierta; para el despliegue (2025-05-31) también.
 - [x] Primera versión de `nombres_genericos.csv` (con la lista de la §4.2) y de `cadenas_revisadas.csv` (solo el encabezado; se llena en el Gate 0).
-- [ ] Verificar con las tablas de comparación del INEGI que la clase 722515 tiene el mismo contenido en SCIAN 2013, 2018 y 2023. Anotar la equivalencia de la 722219 (SCIAN 2007), que solo se usa para describir 2010.
-- [ ] Verificar los códigos SCIAN de las familias de demanda (§10.2) contra SCIAN 2018 y 2023.
+- [x] Verificar con las tablas de comparación del INEGI que la clase 722515 tiene el mismo contenido en SCIAN 2013, 2018 y 2023. Anotar la equivalencia de la 722219 (SCIAN 2007), que solo se usa para describir 2010. *(2026-12-10: las tablas 2018–2013 [@inegi_scian2018_2013] y 2023–2018 [@inegi_scian2023_2018] solo listan las clases que cambiaron, y la 722515 no aparece en ninguna: **mismo contenido en 2013, 2018 y 2023**. En SCIAN 2007 [@inegi_scian2013_2007], la 722515 es una parte de la 722110 (servicio completo) más una parte de la 722219 (servicio limitado): por eso en el DENUE 2010 las cafeterías no se pueden aislar, y la cohorte B solo usa su total de establecimientos (D27). El SCIAN 2023 aclara que el café con pan propio o con tostado propio va en la 722515.)*
+- [x] Verificar los códigos SCIAN de las familias de demanda (§10.2) contra SCIAN 2018 y 2023. *(2026-12-10: de las 186 clases de la tabla 2023–2018 y las 84 de la 2018–2013, ninguna fila empareja una clase de una familia con otra de fuera; los cambios (comercio 46, información 511 → 513 y 515 → 516, 931410 → 931411/931412, educación básica 6111) quedan dentro de la misma familia, como ya se había visto en los datos de 05/2025 (`variables.FAMILIAS`).)*
 
 ### 6.4 Esqueletos de documentos
 
@@ -826,7 +832,7 @@ Las métricas se pueden recalcular **solo con los dos archivos publicados** (`au
     - **Cohorte completa con la antigüedad como variable**, si falla la 2.
     - **Ajustar la definición**, si falla la 3; por ejemplo, solo cafeterías por palabras clave.
 - [ ] **Primera comparación de t\* con la tasa base** (las cifras de la §8.2 contra la tasa de supervivencia de la etiqueta principal).
-- [ ] **Cohorte B, embudo preliminar [Nv2].**
+- [x] **Cohorte B, embudo preliminar [Nv2].** *(2026-12-10, `cohortes.embudo_cohorte_b`: 7,864 de la clase en 2015 → 6,576 fijas → 6,197 sin cadenas → **2,616 entrantes** (alta de 2010-08 a 2014-12, D27). Cierre `y_id`: 53.2% contra 11/2019 (r\* = 112.8 m) y 51.5% contra 11/2020 (r\* = 122.6 m).)*
     - Población: 722515 en 2015, fija, no cadena, `fecha_alta` posterior a JULIO 2010.
     - Etiqueta: por `id` y rescate en 11/2020, con r\* reestimado con los pares de 2015 → 2020 y la misma s\*.
     - Su etiqueta **no se audita**; se declara como limitación.
@@ -1036,14 +1042,15 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 | H5: el paper no supera la regla simple | Se evalúa en la F4 (CV) y en la F5 (test); aquí solo se enuncia | — | — |
 | H6: paradoja de Simpson | Cierre contra la densidad de competencia, global y dentro de cada cuartil de `pob_diurna_500`. La versión con zonas K-Means es exploratoria (F5) | Panel por estratos | ¿Cambia el signo? |
 
-- [ ] **Figuras clave** (solo entrenamiento):
+- [x] **Figuras clave** (solo entrenamiento) *(2026-12-10, `03` §7.6: `eda_mapa_cierre.png` con 46 hexágonos de 10 o más casos, `eda_alcaldias.png`, `eda_supervivencia_cohortes.csv`; el histograma de r\* está en el `02` y el embudo en `gate0_embudo.csv`)*:
     - mapa de cierres por hexágono H3 de resolución 7 u 8, mostrando solo hexágonos con al menos 10 casos;
     - cierre por alcaldía con intervalos;
     - supervivencia por cohorte (A, y B [Nv2]);
     - histograma de desplazamientos (r\*);
     - mapa de calor de correlaciones *(hecho el 2026-12-09: `reports/figuras/variables_correlaciones.png`, `04_variables` §10; no usa la etiqueta)*;
     - embudo de la cohorte.
-- [ ] Estadística descriptiva de las variables por clase.
+- [x] Estadística descriptiva de las variables por clase. *(2026-12-10, `03` §7.7, `eda_por_clase.csv`: la mayor diferencia estandarizada es de 0.18, `dist_mb`.)*
+- [x] **EDA de H1 a H4 y H6** *(2026-12-10, `03` §7.1 a §7.5, con `eda.py`: barras con Wilson y diferencias con IC por bootstrap de bloques. Ninguna diferencia excluye el 0: H3 y H6 no se sostienen; H1, H2 y H4 siguen en prueba, con el modelo, el backtest y la Fase 7; ver `bitacora/hipotesis.md`)*.
 
 ### 9.6 Diccionario de datos
 
@@ -1118,7 +1125,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 | Residente | `pob_500` | Población dentro del círculo de 500 m. Como el área es fija, también es la densidad, así que no hay variable de densidad aparte | Censo 2020 / 2010 / 2020 |
 | | `p18a24_500`, `escolaridad_500`, `internet_500`, `auto_500` | Porcentaje de 18 a 24 años, escolaridad promedio (`GRAPROES`), y porcentaje de viviendas con internet y con auto, ponderados según la regla de abajo | Igual |
 | Movilidad | `dist_metro`, `dist_mb`, `n_est_800` | Distancia a la estación de Metro o de Metrobús **abierta en la fecha t0**; número de estaciones a 800 m o menos | `AÑO` de SEMOVI, `estaciones_sin_anio.csv` y, en el despliegue, `cierres_temporales.csv` |
-| | `afluencia_metro` [Nv2] | Afluencia diaria promedio, en el año de t0, de la estación de Metro más cercana | 2019 / 2014 / 2024 |
+| | `afluencia_metro` [Nv2] | Afluencia diaria promedio, en el año de t0, de la estación de Metro abierta más cercana: entradas por torniquete de todas sus líneas en el año entre los días del año; 0 en todo el año = faltante (D25) | 2019 (STC) / 2014 (STC) / 2024 (portal de la CDMX) |
 | Historia | `delta_estab_500` | Cambio **anualizado**: [log(n_t0 + 1) − log(n_anterior + 1)] / años transcurridos, con n = establecimientos a 500 m o menos y la edición censal anterior | 2015→11/2020 / 2010→2015 / 11/2020→05/2025 |
 | | `cierre_hist_500` | Cierre por `y_id` de las cafeterías independientes fijas de la edición anterior a 500 m o menos. **No existe para B**, porque 2010 no tiene `id` | 2015→11/2020 / — / 11/2020→05/2025 |
 | Del establecimiento | `estrato`, `tiene_tel`, `tiene_correo`, `tiene_web`, `subtipo`, `multi_unidad` | Estrato ordinal; indicadores 0/1; subtipo por nombre (café, nevería, jugos, fuente de sodas, otro); 1 si su razón social tiene 2 o más unidades | DENUE t0. En el despliegue se fija el **perfil típico** |
@@ -1201,10 +1208,10 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 10.7 Cohorte B [Nv2] (antes de congelar el modelo)
 
-- [ ] Población y etiqueta según §7.5 (`fecha_alta` posterior a JULIO 2010; enlace con 11/2020).
-- [ ] Variables con t0 = 2015 (estaciones al 2014-12-31), el Censo 2010 con los polígonos de 2010, y la historia 2010→2015 calculada solo con el total de establecimientos, porque 2010 usa SCIAN 2007.
-- [ ] **Variables comunes a A y B** para el backtest: todas menos `cierre_hist_500`, y menos `afluencia_metro` si no hay datos de 2014.
-- [ ] Completar H2 (la comparación de A contra B).
+- [x] Población y etiqueta según §7.5 (D27). *(2026-12-10, `04b_cohorte_b`, `backtest.construir_cohorte`: 2,616 cafeterías en 60 bloques; sobrevive 46.8% contra 11/2019 y 48.5% contra 11/2020; las dos etiquetas coinciden en 97.8%.)*
+- [x] Variables con t0 = 2015 (estaciones al 2014-12-31, sin el tramo de la Línea 12 cerrado), el Censo 2010 con los polígonos del Marco 2020 de la misma clave (D27) y la historia 2010→2015 solo con el total de establecimientos. *(2026-12-10, `matriz.contexto_b`; `X_b.parquet`: 2,616 × 54; `cierre_hist_500` vacía. La comparación con A está en `b_contra_a.csv`: el mayor cambio es el internet en casa, 37% contra 78%.)*
+- [x] **Variables comunes a A y B** para el backtest: todas menos `cierre_hist_500` (`backtest.variables_candidatas`); la afluencia sí entra porque hay 2014 (D25).
+- [ ] Completar H2 (la comparación de A contra B). *(2026-12-10, parte descriptiva en `04b` §3 y `h2_quintiles.csv`: el cierre en el quintil de más oficinas sube de 48.6% en B a 56.2% en A, pero también sube en el de menos, y la pendiente entre quintiles es igual (−3.5 y −3.4 puntos). La prueba con el modelo va en el backtest.)*
 
 ### 10.8 Salidas y criterio de salida
 
@@ -1282,7 +1289,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 |---|---|---|
 | B0 | p = tasa de supervivencia del fold de entrenamiento | Directo |
 | B1 | Score = `pob_diurna_500` | Logística de una sola variable sobre el score, ajustada en cada fold |
-| B1b [Nv2] | Score = `afluencia_metro` | Igual que B1 |
+| B1b [Nv2] | Score = `afluencia_metro` (`baselines.b1b`). **Descriptivo:** los criterios del preregistro comparan contra B1, B2a y B2b (D25) | Igual que B1 |
 | B2a | Score AHP: cinco variables base **estandarizadas dentro de cada fold**, con pesos 41.9 / 26.3 / 16.0 / 9.7 / 6.2 y los signos de la p. 170 del paper. Las variables: POI = suma de los generadores de demanda a 1 km o menos; densidad = `pob_500`; socioeconómico = −`escolaridad_500`, en lugar del precio de la vivienda; cadenas = −`cadenas` a 1 km o menos; independientes = −`comp_indep` a 1 km o menos | Igual que B1 |
 | B2b | P("aquí hay una cadena"). LightGBM con hiperparámetros fijos, entrenado en cada fold con **todas** las cafeterías fijas del DENUE de t0 que caen en los bloques de entrenamiento de ese fold (cadena contra independiente). Da predicciones fuera de fold a las cafeterías de A; para el test se entrena con todos los bloques de entrenamiento. **Solo variables de ubicación:** sin las del establecimiento y sin `dist_cadena`, `cadena_250` ni `cadenas_a*` | Igual que B1 |
 
@@ -1404,9 +1411,17 @@ Se reporta en `robustez.csv`:
 
 ### 12.6 Validación externa con el EDN [Nv2]
 
-- [ ] Tasa de cierre anualizada de la cohorte: 1 − (supervivencia a 5 años)^(1/5). Supone un riesgo constante.
-- [ ] Compararla con la tasa de muerte de negocios del sector servicios en la CDMX (EDN) y con el simulador de esperanza de vida.
-- [ ] Si la diferencia es grande, se revisa el enlace y se anota.
+> **Programado el 2026-12-10** (`edn.py`; preliminar en el `04b` §4 y final en el `06` §11):
+> - **Las referencias del INEGI:**
+>     - EDN 2023: servicios privados no financieros, nacional; 32.19% de muertes en 49 meses [@inegi_edn2023]. Esa edición ya no da resultados por entidad.
+>     - EDN 2021: CDMX, 23.9% de los establecimientos formales y 32.3% de los informales en 27 meses [@inegi_edn2021].
+>     - Esperanza de vida al nacer de 8.0 años y 64% que sobrevive el primer año, en servicios [@inegi_evn2015].
+> - **Resultado preliminar:** la B cierra 14.8% al año y el entrenamiento de A 16.8%, contra 9.1% del EDN 2023 (todas las edades) y 36% del primer año de vida. Las dos quedan en el rango esperado para negocios jóvenes, así que no hay señal de un problema del enlace.
+> - **Diferencia con el plan:** se anualiza con el horizonte real de cada cohorte (54 y 57 meses), no con 5 años.
+
+- [x] Tasa de cierre anualizada de la cohorte: 1 − (supervivencia)^(12/meses), con el horizonte real. Supone un riesgo constante.
+- [x] Compararla con la tasa de muerte de negocios del sector servicios en la CDMX (EDN) y con la esperanza de vida de los negocios. *(El simulador interactivo no se usa: el boletín da la esperanza de vida al nacer y la supervivencia del primer año por sector.)*
+- [x] Si la diferencia es grande, se revisa el enlace y se anota. *(Preliminar: queda en el rango; se confirma con toda A en el `06` §11.)*
 
 ### 12.7 Interpretación
 
@@ -1418,12 +1433,17 @@ Se reporta en `robustez.csv`:
 
 ### 12.8 Zonas con K-Means [Nv2] (`07_zonas.ipynb`)
 
-- [ ] **Ajuste** sobre las cafeterías de entrenamiento, con las variables de zona estandarizadas: demanda, residentes, competencia y movilidad.
-- [ ] **K** con el codo, la silueta y Davies-Bouldin, más validación de negocio: que las zonas se puedan interpretar y nombrar.
-- [ ] Perfiles con nombre de negocio; por ejemplo, "corredor de oficinas", "barrio universitario", "residencial de alta densidad".
-- [ ] Tasa de cierre por zona, con intervalo.
-- [ ] **Asignación a la malla:** cada hexágono recibe el centroide más cercano (`predict`) en el mismo espacio estandarizado.
-- [ ] Usos:
+> **Hecho el 2026-12-10** (`zonas.py`, notebook `07`, con el entrenamiento de A; el test sigue sellado):
+> - **K = 4,** la de mayor silueta entre 4 y 8 (regla `zonas.K_REGLA`). La silueta es baja (0.23): las zonas son un resumen útil, no grupos bien separados.
+> - **Las zonas:** "Residencial de alta densidad" (1,019 cafeterías, 55% de cierre), "Corredor de oficinas" (494, 57%), "Residencial de escolaridad alta" (385, 52%) y "Periferia poco poblada, lejos del Metro" (363, 61%). Los nombres salen de reglas sobre el centroide (`zonas.nombrar`); el equipo los valida.
+> - **H6 con zonas:** con mucha competencia se cierra 2 puntos menos en general y en 3 de las 4 zonas; en la residencial de alta densidad, 1.5 puntos más.
+
+- [x] **Ajuste** sobre las cafeterías de entrenamiento, con las variables de zona estandarizadas: demanda, residentes, competencia y movilidad.
+- [x] **K** con el codo, la silueta y Davies-Bouldin, más validación de negocio: que las zonas se puedan interpretar y nombrar.
+- [x] Perfiles con nombre de negocio; por ejemplo, "corredor de oficinas", "barrio universitario", "residencial de alta densidad".
+- [x] Tasa de cierre por zona, con intervalo.
+- [x] **Asignación a la malla:** cada hexágono recibe el centroide más cercano (`predict`) en el mismo espacio estandarizado.
+- [x] Usos:
     - la versión exploratoria de H6;
     - los popups del mapa;
     - la ficha.
@@ -1513,7 +1533,7 @@ Se reporta en `robustez.csv`:
     - el tipo de zona [Nv2];
     - una alerta si el punto está fuera de soporte.
 - [ ] **[Nv2] Perfil editable.** El parámetro `perfil` cambia el estrato, la web, el teléfono y el subtipo. La ficha muestra qué parte del resultado depende de la ubicación y qué parte del dueño.
-- [ ] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13`.
+- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable. *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
 - [ ] Tres ejemplos en el notebook, en puntos públicos como una glorieta o una plaza.
 
 ### 13.4 Ficha técnica del modelo (`model_card.md` y su HTML en `docs/`)
@@ -1553,8 +1573,8 @@ Se reporta en `robustez.csv`:
 
 **Es la primera prioridad del nivel 2 (D21).** Entrena con el pasado (B, 2014→2019, antes del COVID) y evalúa en las 3,345 cafeterías de A (2019→2024, con el COVID): es justo lo que le pasará al modelo desplegado, y con n = 3,345 tiene mucho poder. Si la fecha de la exposición (P3) lo permite, se hace antes que cualquier otra tarea de Nv2.
 
-- [ ] Preregistrar en `preregistro.md` qué se mide, **antes** de correrlo.
-- [ ] Entrenar con la cohorte B (2014→2019) y las variables comunes, con el mismo procedimiento de selección, y congelar el modelo.
+- [x] Preregistrar en `preregistro.md` qué se mide, **antes** de correrlo. *(2026-12-10, preregistro §12.)*
+- [x] Entrenar con la cohorte B (2014→2019) y las variables comunes, con el mismo procedimiento de selección, y congelar el modelo. *(2026-12-10, `05b_modelo_b`: entran 26 de 53 variables (la afluencia sí entra en B); gana **M4a** (log-loss 0.6815 ± 0.0021 y AUC 0.58 en la CV espacial de B; B0 0.6918, B1 0.46 de AUC). SHA-256 `0c499c02…` en el preregistro §12 (`just congelar modelo-b`), antes de abrir el test. La evaluación en toda A está programada en el `06` §10.)*
 - [ ] Evaluarlo en **toda** la cohorte A (2019→2024):
     - AUC y log-loss;
     - calibración;
@@ -1581,6 +1601,8 @@ Se reporta en `robustez.csv`:
 ---
 
 ## 14. Fase 7: extra causal [Nv3] (`10_dml_cadenas.ipynb`)
+
+> **Programado el 2026-12-10:** `causal.py` y `10_dml_cadenas.ipynb`; las pruebas con datos simulados recuperan el efecto verdadero y el ingenuo no. El `06` §9 guarda la etiqueta y el bloque de toda A (`a_etiqueta.parquet`) para este notebook. Se corre después de abrir el test (y está en el ensayo).
 
 **Objetivo.** Estimar si tener una cadena a 250 m o menos **causa** más o menos supervivencia, con supuestos explícitos.
 
@@ -1725,17 +1747,19 @@ Para el reporte y la exposición. Las rutas son de `notas_curso/`, la copia loca
 | Fugas: una variable que no existiría al predecir (`solicitó_baja`) | `capitulos/02_intro_ml.md` | La regla de t0 (§1.4), la prueba de `test_variables.py`, la corrección de los 6,816 negocios posteriores a t0 y la auditoría de fugas (§10.3): la tabla por variable, las bajas de 2020 medidas y la alarma de AUC de cada variable sola | ✅ |
 | Nunca elegir con el test; el test se usa una vez | notebook `intro_regresion` | Test sellado con candados (`particion.cargar_test`, D22) | ✅ |
 | K-Means | `capitulos/02_intro_ml.md`, notebook `mall_customers_kmeans` | Los 60 bloques espaciales de la partición; las zonas K-Means [Nv2] | ✅ / ⬜ |
-| Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ⬜ (espera la etiqueta) |
+| Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ⬜ (la etiqueta ya está congelada; se corre con #26) |
 | Bitácora de hipótesis, incluidas las que fallan | `tareas/` (tarea 01) | `bitacora/hipotesis.md`, H1 a H6 | 🟡 |
 | Umbral por matriz de costos; matriz de confusión como estado de resultados; curva de beneficio | `capitulos/02_intro_ml.md`, `capitulos/04_evaluacion_modelos.md` | t\* = (I − R)/(G + V5 − R) en la Fase 1; matriz en pesos y curva de beneficio en la Fase 5 | 🟡 |
 | ROC/AUC, PR-AUC, deciles, ganancia y lift | `capitulos/04_evaluacion_modelos.md` | T0 (AUC), el top 10% (N1) y la tabla de deciles (Fase 5) | 🟡 Definidos en el preregistro |
-| Baselines | `capitulos/04_evaluacion_modelos.md` | B0, B1, B2a y B2b (Fase 4) | ⬜ |
-| Regularización L1/L2 y λ por CV; estandarizar | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | Logística con `LogisticRegressionCV` dentro del `Pipeline` (Fase 4) | ⬜ |
-| Log-loss y calibración | `capitulos/02_intro_ml.md`, notebook `intro_clasificacion` | T1 (log-loss) y T3 (ECE) | 🟡 Definidos en el preregistro |
-| Árboles, bosques y boosting; early stopping; Optuna con CV dentro del objetivo | `capitulos/05_arboles.qmd` a `07_boosting.qmd` | Modelos M1 a M4 con CV espacial (Fase 4) | ⬜ |
-| Importancia por permutación frente a MDI | `capitulos/05_arboles.qmd`, notebook `arboles_cancer_seno` | Interpretación del modelo (Fase 5) | ⬜ |
-| MLOps: monitoreo y deriva | `capitulos/03_crisp_dm.md` | PSI y tabla de monitoreo (Fase 6) | ⬜ |
+| Baselines | `capitulos/04_evaluacion_modelos.md` | B0, B1, B1b [Nv2], B2a y B2b (Fase 4) | 🟡 Programados y ensayados; corren con el `05` |
+| Regularización L1/L2 y λ por CV; estandarizar | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | Logística con `LogisticRegressionCV` dentro del `Pipeline` (Fase 4) y la ruta L1 de la selección de variables (`seleccion.ruta_l1`) | 🟡 Programada y ensayada |
+| Log-loss y calibración | `capitulos/02_intro_ml.md`, notebook `intro_clasificacion` | T1 (log-loss) y T3 (ECE); la regla de selección por log-loss y la calibración Platt o isotónica (Fase 4) | 🟡 Programados y ensayados |
+| Árboles, bosques y boosting; early stopping; Optuna con CV dentro del objetivo | `capitulos/05_arboles.qmd` a `07_boosting.qmd` | Modelos M1 a M4 con CV espacial, poda `ccp_alpha`, early stopping y Optuna (TPE) con la CV dentro del objetivo (Fase 4) | 🟡 Programados y ensayados |
+| Importancia por permutación frente a MDI | `capitulos/05_arboles.qmd`, notebook `arboles_cancer_seno` | Paso 3 de la selección de variables y la interpretación (Fase 5: permutación en test y en CV, con la MDI al lado) | 🟡 Programada y ensayada |
+| MLOps: monitoreo y deriva | `capitulos/03_crisp_dm.md` | PSI y tabla de monitoreo (Fase 6), versionado con tags y *release*, ensayo de punta a punta | ✅ PSI real con las entrantes 2020→2025 (`09_monitoreo`) |
 | Double ML | `capitulos/09_elasticidades.qmd` | Efecto de una cadena cercana [Nv3] (Fase 7) | ⬜ |
+| Bootstrap | `capitulos/06_bosques.qmd` | Intervalos por bootstrap de bloques espaciales en el test y su calibración (05 §0: el percentil daba hasta 8.2% de falsos positivos; se usa el intervalo t) | ✅ Calibrado |
+| Validación cruzada y no elegir con el test | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | CV espacial por bloques con banda, CV anidada como segunda evidencia y test sellado con candados | 🟡 Programada y ensayada |
 
 ---
 
@@ -1823,6 +1847,14 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.41: **SCIAN verificado** con las tablas comparativas del INEGI: la 722515 no cambia en 2013, 2018 ni 2023; en 2007 está repartida entre la 722110 y la 722219; las familias de demanda no cruzan fronteras. Tres referencias nuevas | F0 |
+| 2026-12-10 | v1.40: **EDA guiado por hipótesis** (`03` §7, `eda.py`), solo con el entrenamiento y la etiqueta congelada: ninguna diferencia de H1, H2, H3, H4 o H6 excluye el 0 con el bootstrap por bloques; H1 en forma de U. **Fase 2 cerrada.** El ensayo devuelve a pendiente lo congelado en su copia (`preregistro.reiniciar`) | F2 |
+| 2026-12-10 | v1.39: **Modelo B congelado** (`05b_modelo_b`): 26 de 53 variables, gana M4a (AUC 0.58 en la CV de B); SHA-256 en el preregistro §12 antes de abrir el test. `preregistro.estado()` muestra el hash del modelo B | Nv2 |
+| 2026-12-10 | v1.38: **Validación externa con el EDN [Nv2]** (`edn.py`, `04b` §4 preliminar y `06` §11 final): cohortes anualizadas con su horizonte real (14.8% B, 16.8% entrenamiento de A) contra el EDN 2023 (9.1%), el EDN 2021 de la CDMX y la esperanza de vida de los negocios; en el rango esperado. Nueva referencia `inegi_edn2023` | F5 |
+| 2026-12-10 | v1.37: **Zonas K-Means [Nv2]** (`zonas.py`, `07_zonas`): K = 4 por silueta; cierre por zona con IC; zonas en la malla, en los popups y en la ficha. **Double ML [Nv3] programado** (`causal.py`, `10_dml_cadenas`): `dml()` del capítulo 9 con folds y error estándar por bloque, traslape, placebo y sensibilidad. **Ficha por línea de comando** (`just ficha LAT LON`). **Backtest:** evaluación en toda A programada en el `06` §10 (`backtest.evaluar_en_a`, `cambio_importancia`); el modelo B se entrena en el `05b`. El ensayo corre 04b, 05b, 07 y 10 | F5, F6 y F7 |
+| 2026-12-10 | v1.36: **Selección de variables con la etiqueta congelada** (`04_variables` §14, 54 candidatas con la afluencia): **entran 37**; la afluencia no entra (la L1 la deja en cero y su permutación no mejora el log-loss). Lista y SHA-256 congelados en el preregistro §7. X del test reconstruida sin abrir etiquetas (690 × 54). **Cohorte B** armada (`04b_cohorte_b`, `backtest.py`): 2,616 cafeterías, 46.8% sobrevive; H2 descriptiva sin diferencia de pendiente. Línea del SHA-256 del modelo B en el preregistro §12 | Fase 3 y Nv2 |
+| 2026-12-10 | v1.35: **Cohorte B [Nv2]** (D27, aprobada): 2,616 entrantes; etiqueta `y_id` contra 11/2019; Censo 2010 con polígonos del Marco 2020 de la misma clave; cierre de 2014 de la Línea 12. **Backtest preregistrado** en el preregistro §12 antes de entrenar. `cohortes.embudo_cohorte_b`, `matriz.contexto_b`, `censo.leer_ageb(2010)` | Fase 3 y Nv2 |
+| 2026-12-10 | v1.34: **Afluencia del Metro [Nv2]** (D25, `afluencia.py`, `just afluencia`): 2014 y 2019 del STC validados contra sus totales, 2024 del portal; 163 de 163 estaciones emparejadas; la variable `afluencia_metro` (54 variables) y el baseline descriptivo B1b. D26: tag `preregistro` sin la revisión de #32. §16.1 al día con lo programado y lo que se agregó (bootstrap, CV) | Fase 3 y Nv2 |
 | 2026-12-10 | v1.33: **Se hacen los tres niveles** (P3). Nuevo orden: afluencia del Metro y cohorte B antes de congelar variables y modelo (§1.1); la selección con la etiqueta congelada se repite con la afluencia | Fases 3 a 7 |
 | 2026-12-10 | v1.32: **D24 aprobada** por el equipo, antes de abrir el test. **Sal de la auditoría publicada** (D20) en `data/manual/auditoria_sal.txt`; `auditoria.sal()` la usa si no hay `.env`. El tag `preregistro` se pone sin la revisión de la tabla de fugas por un compañero (#32), por decisión de Alfredo; queda declarada como pendiente | Gate 0 y Fase 3 |
 | 2026-12-10 | v1.31: **Gate 0 aprobado.** Con las 240 respuestas (sin desacuerdos: manda la revisión 1), la condición 1 se cumple con `y_id`: precision y recall de cerró 0.945 y 0.953, de sobrevivió 0.944 y 0.935; ningún límite inferior debajo de 0.85 (D17). Por la regla preregistrada (mayor F1 de cerró; en empate, la más simple) la etiqueta es `y_id`, congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate, aunque en la mitad que mide acertó 1 de 9. Plan B (`y_sitio`) coincide en 96.0% con lo visto en el sitio. T4: mínimo sí, meta (≥ 0.95) no | Gate 0 |

@@ -46,17 +46,35 @@ DICCIONARIO = {
 """Variable → (descripción, unidad), para el diccionario de datos."""
 
 
-def leer_ageb_2020() -> pd.DataFrame:
-    """Las filas de AGEB urbana del Censo 2020 de la CDMX, con `cvegeo` y las `COLUMNAS` numéricas."""
-    ruta = config.RAW / "censo2020" / "ageb_mza_urbana_09_cpv2020_csv.zip"
-    with zipfile.ZipFile(ruta) as zf:
+RUTAS_CENSO = {
+    2020: config.RAW / "censo2020" / "ageb_mza_urbana_09_cpv2020_csv.zip",
+    2010: config.RAW / "censo2010" / "resageburb_09_2010_csv.zip",
+}
+"""El archivo de resultados por AGEB urbana de cada censo (2010: cohorte B [Nv2])."""
+
+AGEB_2010_SIN_POLIGONO_2020 = {"0900500012502", "0901600010938"}
+"""Las 2 de 2,432 AGEB del Censo 2010 cuya clave ya no está en el Marco 2020 (sin población)."""
+
+
+def leer_ageb(anio: int = 2020) -> pd.DataFrame:
+    """Las filas de AGEB urbana de un censo de la CDMX, con `cvegeo` y las `COLUMNAS` numéricas.
+
+    El de 2010 trae las mismas columnas en minúsculas y con BOM; se leen igual.
+    """
+    with zipfile.ZipFile(RUTAS_CENSO[anio]) as zf:
         n = next(x for x in zf.namelist() if x.endswith(".csv") and "conjunto_de_datos" in x)
-        d = pd.read_csv(zf.open(n), dtype=str, keep_default_na=False)
+        d = pd.read_csv(zf.open(n), dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    d.columns = [c.upper() for c in d.columns]
     d = d[(d["MZA"] == "000") & (d["AGEB"] != "0000")].copy()
     d["cvegeo"] = d["ENTIDAD"] + d["MUN"] + d["LOC"] + d["AGEB"]
     for c in COLUMNAS:
         d[c] = pd.to_numeric(d[c].replace({"*": None, "N/D": None, "": None}), errors="coerce")
     return d[["cvegeo", *COLUMNAS]].reset_index(drop=True)
+
+
+def leer_ageb_2020() -> pd.DataFrame:
+    """Las filas de AGEB urbana del Censo 2020 (`leer_ageb(2020)`)."""
+    return leer_ageb(2020)
 
 
 def poligonos_ageb_2020() -> gpd.GeoDataFrame:
@@ -115,7 +133,12 @@ def interpolar(
     return out
 
 
-def ageb_con_datos() -> gpd.GeoDataFrame:
-    """Polígonos de AGEB 2020 unidos con sus datos del Censo (las AGEB sin polígono se reportan)."""
-    pol, dat = poligonos_ageb_2020(), leer_ageb_2020()
+def ageb_con_datos(anio: int = 2020) -> gpd.GeoDataFrame:
+    """Polígonos de AGEB unidos con los datos de un censo (las AGEB sin polígono se reportan).
+
+    Para 2010 [Nv2] se usan los polígonos del Marco 2020 con la misma clave: el Marco 2010 ya no se
+    puede descargar del INEGI, y 2,430 de las 2,432 AGEB de 2010 conservan su clave en 2020, con el
+    100% de la población (D27). Las fronteras pueden haber cambiado un poco; se declara.
+    """
+    pol, dat = poligonos_ageb_2020(), leer_ageb(anio)
     return pol.merge(dat, on="cvegeo", how="inner", validate="one_to_one")
