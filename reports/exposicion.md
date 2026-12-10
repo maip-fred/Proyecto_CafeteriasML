@@ -4,12 +4,12 @@ Audiencia ejecutiva: hallazgos, valor generado y recomendaciones de despliegue. 
 
 | # | Minuto | Idea de la diapositiva | Qué se muestra | Cifras |
 |---|---|---|---|---|
-| 1 | 0:00–0:45 | **El gancho:** de cada 100 cafeterías independientes que abrieron de 2016 a 2019, unas {{ etiqueta.cierre_rs }} ya no estaban cinco años después (se ajusta a la etiqueta congelada). Abrir una cuesta unos {{ negocio.inversion }} | Una cifra grande | `etiqueta.*`, `negocio.inversion` |
+| 1 | 0:00–0:45 | **El gancho:** de cada 100 cafeterías independientes que abrieron de 2016 a 2019, unas {{ etiqueta.cierre_y_id }} ya no estaban cinco años después (con la etiqueta congelada, `y_id`). Abrir una cuesta unos {{ negocio.inversion }} | Una cifra grande | `etiqueta.*`, `negocio.inversion` |
 | 2 | 0:45–1:30 | **La pregunta del cliente:** ¿dónde abro para seguir abierto en cinco años, y cuánto vale saberlo? | El cliente y su decisión | — |
 | 3 | 1:30–2:15 | **Elegir bien vale dinero:** solo conviene abrir donde la probabilidad de sobrevivir pasa de t\* = {{ negocio.t_estrella }} | `negocio_ve_umbral.png` | `negocio.t_estrella`, `negocio.dve_meta` |
 | 4 | 2:15–3:00 | **El método publicado aprende otra cosa:** dónde se ponen las cadenas, con R² de 0.99 y sin validación espacial [@nguyen2025] | La tabla del paper contra nosotros, resumida | — |
-| 5 | 3:00–4:00 | **Una etiqueta real, auditada:** {{ cohorte.n }} cafeterías nuevas seguidas en el DENUE; auditoría a mano con precision y recall | `gate0_embudo.png` y el resultado de la auditoría | `cohorte.n`, Gate 0 |
-| 6 | 4:00–4:45 | **Un hallazgo del EDA** (el más fuerte de H1 a H6) | Una figura | pendiente (#26) |
+| 5 | 3:00–4:00 | **Una etiqueta real, auditada:** {{ cohorte.n }} cafeterías nuevas seguidas en el DENUE; 200 revisadas a mano en Street View, a ciegas. Cuando el directorio dice "cerró" acierta con precision {{ auditoria.precision_cerro }}, y cuando dice "sobrevivió", {{ auditoria.precision_sobrevivio }} | `gate0_embudo.png` y la tabla de la auditoría | `cohorte.n`, `auditoria.*` |
+| 6 | 4:00–4:45 | **No hay regla de dedo:** ninguna idea simple separa a las que cierran (cadenas, oficinas, teléfono o web, historia de la zona). Con una cadena a 250 m o menos cierra {{ eda.h1_250 }}, pero lejos de toda cadena también {{ eda.h1_lejos }}: la relación tiene forma de U | `eda_h1.png` | `eda.h1_250`, `eda.h1_lejos` |
 | 7 | 4:45–5:45 | **¿El modelo sirve?** Lectura preregistrada: AUC {{ test.auc }}; T0 {{ criterio.t0 }}, N1 {{ criterio.n1 }} | Lift por deciles | `test.*`, `criterio.*` |
 | 8 | 5:45–6:30 | **¿Cuánto vale?** ΔVE del top 10%: {{ test.dve10 }} por inversionista | Curva de beneficio en pesos | `test.dve10` |
 | 9 | 6:30–7:00 | **Contra la intuición y el paper:** N3 {{ criterio.n3 }}, T2 {{ criterio.t2 }}, H5 {{ criterio.h5 }} | Barras de VE por método | `criterio.*` |
@@ -37,5 +37,7 @@ Audiencia ejecutiva: hallazgos, valor generado y recomendaciones de despliegue. 
 16. ¿Qué pasa en una zona sin cafeterías cerca? (dominio de aplicabilidad)
 17. ¿Por qué cinco años?
 18. ¿Cómo usaron la IA?
-19. ¿Qué harían con más tiempo? (cohorte B, Double ML)
-20. ¿Qué tan reproducible es? (`just reproducir`, el ensayo y el preregistro)
+19. ¿El modelo de 2019 habría servido en la pandemia? (el backtest con la cohorte B, preregistrado)
+20. ¿Una cadena cerca causa más cierres? (el Double ML, con su placebo y sus límites)
+21. ¿Qué harían con más tiempo? (auditar la etiqueta de B y un instrumento para la ubicación de las cadenas)
+22. ¿Qué tan reproducible es? (`just reproducir`, el ensayo y el preregistro)
