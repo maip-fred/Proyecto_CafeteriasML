@@ -183,6 +183,39 @@ def escribir_hash_modelo_b(ruta_modelo: Path = RUTA_MODELO_B, ruta: Path = RUTA)
     return True
 
 
+def reiniciar(ruta: Path) -> None:
+    """Devuelve a "pendiente" todo lo congelado en `ruta`: etiqueta, variables y los dos SHA-256.
+
+    Solo lo usa el ensayo (`ensayo.preparar`), en **su copia** del repositorio, para recorrer el
+    flujo completo con etiquetas al azar. Nunca se llama sobre el `preregistro.md` del proyecto.
+
+    Raises:
+        ValueError: si `ruta` es el preregistro de este repositorio.
+    """
+    if ruta.resolve() == RUTA.resolve():
+        raise ValueError("reiniciar() solo se usa en la copia del ensayo")
+    texto = ruta.read_text(encoding="utf-8")
+    cambios = (
+        (r"\*\*Etiqueta principal:\*\*\s*`y_[a-z_]+`", PENDIENTE_ETIQUETA),
+        (r"\*\*Variables del modelo \(\d+\):\*\*[^\n]*", PENDIENTE_VARIABLES),
+        (
+            r"\*\*SHA-256 de `reports/tablas/seleccion_variables\.csv`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_VARIABLES,
+        ),
+        (
+            r"\*\*SHA-256 de `models/modelo_final\.joblib`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_MODELO,
+        ),
+        (
+            r"\*\*SHA-256 de `models/modelo_b\.joblib`:\*\*\s*`[0-9a-f]{64}`",
+            PENDIENTE_HASH_MODELO_B,
+        ),
+    )
+    for patron, pendiente in cambios:
+        texto = re.sub(patron, lambda _m, p=pendiente: p, texto)
+    ruta.write_text(texto, encoding="utf-8")
+
+
 def estado(ruta: Path = RUTA, ruta_tabla: Path = RUTA_SELECCION) -> dict[str, str | None]:
     """Qué está congelado: la etiqueta, el número de variables y el SHA-256 de los modelos."""
     v = variables_congeladas(ruta_tabla, ruta)

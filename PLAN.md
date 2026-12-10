@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -19,7 +19,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
-| 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
+| 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos, `Pipeline` y malla H3 del despliegue listos; los pasos 2 y 3 de la selección ya están en `04` §14 y corren al congelar la etiqueta; sigue la revisión de la tabla de fugas por otra persona | 2026-12-09 | — | — | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | 🟡 Código y notebook `05` listos, ensayados de punta a punta con etiquetas al azar (`just ensayo`); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
@@ -1042,14 +1042,15 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 | H5: el paper no supera la regla simple | Se evalúa en la F4 (CV) y en la F5 (test); aquí solo se enuncia | — | — |
 | H6: paradoja de Simpson | Cierre contra la densidad de competencia, global y dentro de cada cuartil de `pob_diurna_500`. La versión con zonas K-Means es exploratoria (F5) | Panel por estratos | ¿Cambia el signo? |
 
-- [ ] **Figuras clave** (solo entrenamiento):
+- [x] **Figuras clave** (solo entrenamiento) *(2026-12-10, `03` §7.6: `eda_mapa_cierre.png` con 46 hexágonos de 10 o más casos, `eda_alcaldias.png`, `eda_supervivencia_cohortes.csv`; el histograma de r\* está en el `02` y el embudo en `gate0_embudo.csv`)*:
     - mapa de cierres por hexágono H3 de resolución 7 u 8, mostrando solo hexágonos con al menos 10 casos;
     - cierre por alcaldía con intervalos;
     - supervivencia por cohorte (A, y B [Nv2]);
     - histograma de desplazamientos (r\*);
     - mapa de calor de correlaciones *(hecho el 2026-12-09: `reports/figuras/variables_correlaciones.png`, `04_variables` §10; no usa la etiqueta)*;
     - embudo de la cohorte.
-- [ ] Estadística descriptiva de las variables por clase.
+- [x] Estadística descriptiva de las variables por clase. *(2026-12-10, `03` §7.7, `eda_por_clase.csv`: la mayor diferencia estandarizada es de 0.18, `dist_mb`.)*
+- [x] **EDA de H1 a H4 y H6** *(2026-12-10, `03` §7.1 a §7.5, con `eda.py`: barras con Wilson y diferencias con IC por bootstrap de bloques. Ninguna diferencia excluye el 0: H3 y H6 no se sostienen; H1, H2 y H4 siguen en prueba, con el modelo, el backtest y la Fase 7; ver `bitacora/hipotesis.md`)*.
 
 ### 9.6 Diccionario de datos
 
@@ -1846,6 +1847,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.40: **EDA guiado por hipótesis** (`03` §7, `eda.py`), solo con el entrenamiento y la etiqueta congelada: ninguna diferencia de H1, H2, H3, H4 o H6 excluye el 0 con el bootstrap por bloques; H1 en forma de U. **Fase 2 cerrada.** El ensayo devuelve a pendiente lo congelado en su copia (`preregistro.reiniciar`) | F2 |
 | 2026-12-10 | v1.39: **Modelo B congelado** (`05b_modelo_b`): 26 de 53 variables, gana M4a (AUC 0.58 en la CV de B); SHA-256 en el preregistro §12 antes de abrir el test. `preregistro.estado()` muestra el hash del modelo B | Nv2 |
 | 2026-12-10 | v1.38: **Validación externa con el EDN [Nv2]** (`edn.py`, `04b` §4 preliminar y `06` §11 final): cohortes anualizadas con su horizonte real (14.8% B, 16.8% entrenamiento de A) contra el EDN 2023 (9.1%), el EDN 2021 de la CDMX y la esperanza de vida de los negocios; en el rango esperado. Nueva referencia `inegi_edn2023` | F5 |
 | 2026-12-10 | v1.37: **Zonas K-Means [Nv2]** (`zonas.py`, `07_zonas`): K = 4 por silueta; cierre por zona con IC; zonas en la malla, en los popups y en la ficha. **Double ML [Nv3] programado** (`causal.py`, `10_dml_cadenas`): `dml()` del capítulo 9 con folds y error estándar por bloque, traslape, placebo y sensibilidad. **Ficha por línea de comando** (`just ficha LAT LON`). **Backtest:** evaluación en toda A programada en el `06` §10 (`backtest.evaluar_en_a`, `cambio_importancia`); el modelo B se entrena en el `05b`. El ensayo corre 04b, 05b, 07 y 10 | F5, F6 y F7 |

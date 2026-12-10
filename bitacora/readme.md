@@ -187,3 +187,42 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - `reports/tablas/gate0_*.csv`;
 - `preregistro.md` §3.
 
+
+
+## Fase 2: entendimiento de los datos (2026-12-09 a 2026-12-10)
+
+**En una frase:** revisamos qué tan buenos son los datos y vimos si nuestras ideas sobre qué hace que una cafetería cierre se notan a simple vista. Casi ninguna se nota.
+
+**Qué hicimos:**
+
+- Separamos y sellamos una parte de las cafeterías (el "test") antes de mirar nada, para que la evaluación final sea honesta.
+- Revisamos cada edición del directorio del INEGI: datos faltantes, negocios ubicados fuera de la ciudad, fechas incompletas y negocios que comparten el mismo punto.
+- Con la etiqueta ya validada en el Gate 0, comparamos las cafeterías que cerraron con las que sobrevivieron, una idea a la vez: cadenas cerca, oficinas, teléfono o página web, la historia de cierres de la zona y la competencia.
+
+**Por qué lo hicimos:** antes de entrenar un modelo hay que saber si los datos son confiables y qué esperamos encontrar. Así un resultado raro se nota.
+
+**Qué encontramos:**
+
+- Los datos son consistentes entre ediciones. Hay dos problemas de ubicación (un error que pone negocios en el océano Pacífico y muchos negocios en puntos compartidos), y ninguno afecta a la cohorte.
+- **Ninguna de nuestras ideas separa por sí sola a las cafeterías que cierran de las que sobreviven.** Las diferencias son de pocos puntos y caben dentro del margen de error.
+- Tener una cadena cerca parece ir con más cierres, pero también cierran más las que están muy lejos de cualquier cadena: la relación tiene forma de U.
+- Registrar teléfono, correo o página web no va con cerrar menos.
+- La competencia no cambia de signo al separar por tipo de zona: no hay "paradoja de Simpson".
+- Sobrevivió el 46.8% de las cafeterías que abrieron entre 2010 y 2014, y el 43.8% de las que abrieron entre 2016 y 2019: el periodo con el COVID fue más duro.
+
+**Qué le aporta al proyecto:** sabemos que el problema es difícil y que, si hay señal, está en la combinación de muchas variables, que es lo que busca el modelo. También tenemos una vara para juzgar al modelo: si diera resultados espectaculares, sospecharíamos de una fuga.
+
+**Cómo ayuda al cliente:** le da una advertencia honesta. No hay una regla simple ("ponla cerca de oficinas") que garantice sobrevivir.
+
+**Decisiones que tomamos y por qué:** juzgamos cada diferencia con un margen de error que toma en cuenta que las cafeterías vecinas se parecen (bootstrap por bloques). Sin eso, diferencias de pocos puntos parecerían reales.
+
+**Qué salió mal o nos sorprendió:** esperábamos que la historia de cierres de la zona se notara a simple vista, y no se nota. El modelo la conservó de todos modos, en combinación con las demás variables.
+
+**Qué propuso la IA y qué hicimos con eso:** la IA programó y corrió el EDA con el entrenamiento, y propuso juzgar las diferencias con el bootstrap por bloques. Los resultados quedan en `bitacora/hipotesis.md` para que el equipo los revise.
+
+**Dónde está:**
+
+- `notebooks/03_eda_calidad.ipynb`;
+- `reports/tablas/calidad_*.csv` y `eda_*.csv`;
+- `reports/figuras/eda_*.png`;
+- `bitacora/hipotesis.md`.

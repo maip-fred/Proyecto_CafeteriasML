@@ -105,3 +105,29 @@ def test_el_hash_del_modelo_b_se_escribe_una_vez(tmp_path):
     assert preregistro.hash_modelo_b(ruta) == preregistro.sha256(m1)
     with pytest.raises(ValueError, match="otro modelo del backtest"):
         preregistro.escribir_hash_modelo_b(m2, ruta)
+
+
+def test_reiniciar_devuelve_todo_a_pendiente(tmp_path):
+    ruta = tmp_path / "preregistro.md"
+    h = "a" * 64
+    ruta.write_text(
+        "**Etiqueta principal:** `y_id`\n\n"
+        "**Variables del modelo (2):** `a`, `b`\n\n"
+        f"**SHA-256 de `reports/tablas/seleccion_variables.csv`:** `{h}`\n\n"
+        f"**SHA-256 de `models/modelo_b.joblib`:** `{h}`\n\n"
+        f"**SHA-256 de `models/modelo_final.joblib`:** `{h}`\n",
+        encoding="utf-8",
+    )
+    preregistro.reiniciar(ruta)
+    texto = ruta.read_text(encoding="utf-8")
+    for pendiente in (
+        preregistro.PENDIENTE_ETIQUETA,
+        preregistro.PENDIENTE_VARIABLES,
+        preregistro.PENDIENTE_HASH_VARIABLES,
+        preregistro.PENDIENTE_HASH_MODELO,
+        preregistro.PENDIENTE_HASH_MODELO_B,
+    ):
+        assert pendiente in texto
+    assert h not in texto and "`y_id`" not in texto
+    with pytest.raises(ValueError, match="copia del ensayo"):
+        preregistro.reiniciar(preregistro.RUTA)

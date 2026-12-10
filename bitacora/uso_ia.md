@@ -608,3 +608,14 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Lo que hay que saber:**
     - **La señal en B es modesta:** AUC de 0.58 en la CV espacial.
     - **El procedimiento elige otras variables que en A:** 20 coinciden de 26. La afluencia sí entra en B.
+
+## 2026-12-10: EDA de las hipótesis y cierre de la Fase 2
+
+- **Qué hizo la IA:**
+    - Programó `eda.py` (Wilson, diferencias y pendientes con bootstrap por bloques, la prueba de Simpson y las variables por clase) con sus pruebas.
+    - Corrió la §7 del `03` con el entrenamiento y la etiqueta congelada.
+    - Escribió los resultados en `hipotesis.md` y la entrada de la Fase 2 en la bitácora.
+- **Lo que decidió y debe revisar el equipo:**
+    - **El bootstrap por bloques para las diferencias:** el plan pedía Wilson en las barras, y se conservó; las diferencias se juzgan con el bootstrap.
+    - **Los estados:** H3 y H6 quedan como "no se sostiene"; H1, H2 y H4 siguen en prueba.
+- **Además:** el ensayo ya no podía correr sobre un preregistro con la etiqueta y el modelo B congelados. Ahora `preregistro.reiniciar` los devuelve a "pendiente" **solo en la copia** del ensayo, y se niega a tocar el `preregistro.md` real.

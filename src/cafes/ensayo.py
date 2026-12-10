@@ -42,7 +42,7 @@ import numpy as np
 import pandas as pd
 from nbformat.v4 import new_code_cell, new_notebook
 
-from cafes import config, particion
+from cafes import config, particion, preregistro
 
 ETIQUETA = "y_enlace_rs"
 BLOQUES_TEST_FALSO = 10
@@ -183,6 +183,12 @@ def preparar(
         p.write_text(
             texto.replace(viejo, f"ORDEN_SIMPLICIDAD = {tuple(modelos)!r}\n"), encoding="utf-8"
         )
+
+    # lo congelado de verdad (etiqueta, variables y modelos) vuelve a "pendiente" en la copia, y
+    # sin los modelos reales, para recorrer el flujo completo con las etiquetas al azar
+    preregistro.reiniciar(destino / "preregistro.md")
+    for f in (destino / "models").glob("*.joblib"):
+        f.unlink()
 
     _git("init", "-q", cwd=destino)
     _git("add", "-A", cwd=destino)
