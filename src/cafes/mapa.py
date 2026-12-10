@@ -210,6 +210,7 @@ def _geojson(celdas: pd.DataFrame, color: str) -> dict:
                     "decision": "conviene abrir" if c["abrir"] else "no conviene",
                     "razones": c["razones"],
                     "alcaldia": c["alcaldia_nombre"],
+                    **({"zona": c["nombre_zona"]} if "nombre_zona" in c.index else {}),
                 },
             }
         )
@@ -238,7 +239,7 @@ def mapa_html(
 
     Args:
         celdas: una fila por celda, con `h3`, `p`, `ve`, `abrir`, `razones`, `alcaldia_nombre` y
-            `fuera_soporte`.
+            `fuera_soporte`; con `nombre_zona` [Nv2], el popup dice el tipo de zona.
         estaciones: `lat`, `lon`, `sistema` y `nombre` de las estaciones abiertas en t0.
         ruta: el HTML de salida (`docs/index.html`).
         t_estrella: el umbral de la decisión, para la leyenda.
@@ -260,6 +261,9 @@ def mapa_html(
         "Razones principales",
         "Alcaldía",
     ]
+    if "nombre_zona" in celdas.columns:  # [Nv2] el tipo de zona del notebook 07
+        campos.append("zona")
+        alias.append("Tipo de zona")
     for nombre, color, mostrar in (
         ("Probabilidad de sobrevivir", "color_p", True),
         ("Valor esperado (pesos de 2024)", "color_ve", False),

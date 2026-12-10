@@ -70,8 +70,10 @@ notebooks:
     just nb 03_eda_calidad
     just nb 05_modelado
     just nb 06_evaluacion
+    just nb 07_zonas
     just nb 08_despliegue
     just nb 09_monitoreo
+    just nb 10_dml_cadenas
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
@@ -82,6 +84,10 @@ sellar-variables:
     uv run python -m cafes.particion --variables
 
 # Congela en preregistro.md la etiqueta (just congelar etiqueta y_enlace_rs), la lista de variables (just congelar variables) o el modelo (just congelar modelo)
+# La ficha de una ubicación [Nv2]: just ficha 19.43 -99.13 --web 1
+ficha lat lon *args:
+    uv run python -m cafes.ficha --lat {{lat}} --lon {{lon}} {{args}}
+
 congelar *args:
     uv run python -m cafes.preregistro {{args}}
 

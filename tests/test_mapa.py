@@ -79,6 +79,33 @@ def test_mapa_html_deterministico_y_con_avisos(final, tmp_path):
     for aviso in mapa.AVISOS:
         assert aviso in texto
     assert "OpenStreetMap" in texto and "Fuera de soporte" in texto
+    assert "Tipo de zona" not in texto
+    c = tmp_path / "c.html"  # [Nv2] con el tipo de zona del notebook 07
+    mapa.mapa_html(celdas.assign(nombre_zona="Corredor de oficinas"), est, c, finanzas.umbral(S))
+    texto_z = c.read_text(encoding="utf-8")
+    assert "Tipo de zona" in texto_z and "Corredor de oficinas" in texto_z
+
+
+def test_ficha_tabla_con_zona_y_perfil_de_la_linea_de_comando():
+    f = {
+        "p": 0.6,
+        "p_rango_90": (0.5, 0.7),
+        "ve": 1000.0,
+        "t_estrella": 0.53,
+        "decision": "conviene abrir",
+        "razones": "dist_metro (sube)",
+        "fuera_soporte": False,
+        "motivo_fuera": "",
+    }
+    assert "Tipo de zona" not in ficha.como_tabla(f).index
+    assert ficha.como_tabla({**f, "zona": "Barrio universitario"}).loc["Tipo de zona", "valor"] == (
+        "Barrio universitario"
+    )
+    a = ficha.argumentos(["--lat", "19.4", "--lon", "-99.1", "--web", "1", "--estrato", "2"])
+    assert ficha.perfil_de_argumentos(a) == {"estrato": 2.0, "tiene_web": 1}
+    assert ficha.perfil_de_argumentos(ficha.argumentos(["--lat", "19.4", "--lon", "-99.1"])) == {}
+    with pytest.raises(SystemExit):
+        ficha.argumentos(["--lat", "19.4", "--lon", "-99.1", "--subtipo", "taqueria"])
 
 
 def test_remuestreos_dan_un_rango_por_celda(final):

@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Zonas K-Means [Nv2]** (`07`): K = 4; **Double ML [Nv3]** programado (`10`, corre tras abrir el test); **ficha por línea de comando** (`just ficha`); evaluación del **backtest** programada en el `06` §10 |
 | 2026-12-10 | **Variables congeladas** (#33, #37 paso 2): entran 37 de 54; la afluencia no entra. **Cohorte B armada** (#12): 2,616 cafeterías; H2 descriptiva |
 | 2026-12-10 | **Cohorte B [Nv2]** (#17, #22, D27 aprobada): 2,616 entrantes; etiqueta contra 11/2019; Censo 2010 con polígonos de 2020; cierre de 2014 de la Línea 12; **backtest preregistrado** (§12) antes de entrenar |
 | 2026-12-10 | **Afluencia del Metro** (#16, D25): variable `afluencia_metro` y baseline B1b; tag `gate-0` puesto. D26: el tag `preregistro` irá sin la revisión de #32 |

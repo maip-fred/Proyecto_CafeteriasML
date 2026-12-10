@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -24,7 +24,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 4 | Modelado | Nv1 | 🟡 Código y notebook `05` listos, ensayados de punta a punta con etiquetas al azar (`just ensayo`); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
-| 7 | Extra causal (Double ML) | Nv3 | ⬜ Pendiente | — | — | — | `fase-7` |
+| 7 | Extra causal (Double ML) | Nv3 | 🟡 Programado: `causal.py` (el `dml()` del capítulo 9 con folds y error estándar por bloque) y notebook `10`, probados con datos simulados; corre después de abrir el test | 2026-12-10 | — | — | `fase-7` |
 | 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 En curso: esqueleto del reporte (`reports/reporte.md`, F1 a F3 redactadas, `just pdf`) y guion de la exposición (`reports/exposicion.md`); el resto espera los resultados | 2026-12-09 | — | — | `v1.0-entrega` |
 
 **Leyenda:**
@@ -456,7 +456,7 @@ __pycache__/
 | `graficas.py` | Estilo común de las figuras, pie de fuente y tablas deterministas para los notebooks | `estilo()`, `pie_fuente()`, `guardar()`, `tabla()` |
 | `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable, y simulación de poder de T0 y N1 (D21); estado de resultados, curva de beneficio y tornado del VE (§12.3) | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `escenarios()`, `sensibilidad()`, `tornado_ve()`, `estado_resultados()`, `curva_beneficio()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `simular_poder()`, `deflactor()`, `efecto_minimo_detectable()` |
 | `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
-| `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `ajustar_zonas()`, `perfilar()`, `asignar()` |
+| `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `elegir_k()`, `ajustar()`, `centroides()`, `nombres()`, `asignar()`, `cierre_por_zona()` |
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, razones (SHAP o coeficiente × valor) y el mapa de folium (§13.1 y §13.2) | `calificar()`, `dominio()`, `contribuciones()`, `razones()`, `resumen_res8()`, `mapa_html()` |
 | `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`. La línea de comando [Nv2] queda pendiente |
 | `monitoreo.py` | PSI de las variables y las entrantes entre ediciones censales (§13.5) | `psi()`, `psi_categorica()`, `tabla_psi()`, `nivel()`, `entrantes()` |
@@ -464,7 +464,7 @@ __pycache__/
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
 | `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
 | `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
-| `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `dml_plr()` |
+| `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `controles()`, `tratamiento()`, `placebo()`, `iv_agrupado()`, `dml_plr()` |
 
 ### 5.3 Notebooks
 
@@ -1424,12 +1424,17 @@ Se reporta en `robustez.csv`:
 
 ### 12.8 Zonas con K-Means [Nv2] (`07_zonas.ipynb`)
 
-- [ ] **Ajuste** sobre las cafeterías de entrenamiento, con las variables de zona estandarizadas: demanda, residentes, competencia y movilidad.
-- [ ] **K** con el codo, la silueta y Davies-Bouldin, más validación de negocio: que las zonas se puedan interpretar y nombrar.
-- [ ] Perfiles con nombre de negocio; por ejemplo, "corredor de oficinas", "barrio universitario", "residencial de alta densidad".
-- [ ] Tasa de cierre por zona, con intervalo.
-- [ ] **Asignación a la malla:** cada hexágono recibe el centroide más cercano (`predict`) en el mismo espacio estandarizado.
-- [ ] Usos:
+> **Hecho el 2026-12-10** (`zonas.py`, notebook `07`, con el entrenamiento de A; el test sigue sellado):
+> - **K = 4,** la de mayor silueta entre 4 y 8 (regla `zonas.K_REGLA`). La silueta es baja (0.23): las zonas son un resumen útil, no grupos bien separados.
+> - **Las zonas:** "Residencial de alta densidad" (1,019 cafeterías, 55% de cierre), "Corredor de oficinas" (494, 57%), "Residencial de escolaridad alta" (385, 52%) y "Periferia poco poblada, lejos del Metro" (363, 61%). Los nombres salen de reglas sobre el centroide (`zonas.nombrar`); el equipo los valida.
+> - **H6 con zonas:** con mucha competencia se cierra 2 puntos menos en general y en 3 de las 4 zonas; en la residencial de alta densidad, 1.5 puntos más.
+
+- [x] **Ajuste** sobre las cafeterías de entrenamiento, con las variables de zona estandarizadas: demanda, residentes, competencia y movilidad.
+- [x] **K** con el codo, la silueta y Davies-Bouldin, más validación de negocio: que las zonas se puedan interpretar y nombrar.
+- [x] Perfiles con nombre de negocio; por ejemplo, "corredor de oficinas", "barrio universitario", "residencial de alta densidad".
+- [x] Tasa de cierre por zona, con intervalo.
+- [x] **Asignación a la malla:** cada hexágono recibe el centroide más cercano (`predict`) en el mismo espacio estandarizado.
+- [x] Usos:
     - la versión exploratoria de H6;
     - los popups del mapa;
     - la ficha.
@@ -1519,7 +1524,7 @@ Se reporta en `robustez.csv`:
     - el tipo de zona [Nv2];
     - una alerta si el punto está fuera de soporte.
 - [ ] **[Nv2] Perfil editable.** El parámetro `perfil` cambia el estrato, la web, el teléfono y el subtipo. La ficha muestra qué parte del resultado depende de la ubicación y qué parte del dueño.
-- [ ] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13`.
+- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable. *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
 - [ ] Tres ejemplos en el notebook, en puntos públicos como una glorieta o una plaza.
 
 ### 13.4 Ficha técnica del modelo (`model_card.md` y su HTML en `docs/`)
@@ -1587,6 +1592,8 @@ Se reporta en `robustez.csv`:
 ---
 
 ## 14. Fase 7: extra causal [Nv3] (`10_dml_cadenas.ipynb`)
+
+> **Programado el 2026-12-10:** `causal.py` y `10_dml_cadenas.ipynb`; las pruebas con datos simulados recuperan el efecto verdadero y el ingenuo no. El `06` §9 guarda la etiqueta y el bloque de toda A (`a_etiqueta.parquet`) para este notebook. Se corre después de abrir el test (y está en el ensayo).
 
 **Objetivo.** Estimar si tener una cadena a 250 m o menos **causa** más o menos supervivencia, con supuestos explícitos.
 
@@ -1831,6 +1838,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.37: **Zonas K-Means [Nv2]** (`zonas.py`, `07_zonas`): K = 4 por silueta; cierre por zona con IC; zonas en la malla, en los popups y en la ficha. **Double ML [Nv3] programado** (`causal.py`, `10_dml_cadenas`): `dml()` del capítulo 9 con folds y error estándar por bloque, traslape, placebo y sensibilidad. **Ficha por línea de comando** (`just ficha LAT LON`). **Backtest:** evaluación en toda A programada en el `06` §10 (`backtest.evaluar_en_a`, `cambio_importancia`); el modelo B se entrena en el `05b`. El ensayo corre 04b, 05b, 07 y 10 | F5, F6 y F7 |
 | 2026-12-10 | v1.36: **Selección de variables con la etiqueta congelada** (`04_variables` §14, 54 candidatas con la afluencia): **entran 37**; la afluencia no entra (la L1 la deja en cero y su permutación no mejora el log-loss). Lista y SHA-256 congelados en el preregistro §7. X del test reconstruida sin abrir etiquetas (690 × 54). **Cohorte B** armada (`04b_cohorte_b`, `backtest.py`): 2,616 cafeterías, 46.8% sobrevive; H2 descriptiva sin diferencia de pendiente. Línea del SHA-256 del modelo B en el preregistro §12 | Fase 3 y Nv2 |
 | 2026-12-10 | v1.35: **Cohorte B [Nv2]** (D27, aprobada): 2,616 entrantes; etiqueta `y_id` contra 11/2019; Censo 2010 con polígonos del Marco 2020 de la misma clave; cierre de 2014 de la Línea 12. **Backtest preregistrado** en el preregistro §12 antes de entrenar. `cohortes.embudo_cohorte_b`, `matriz.contexto_b`, `censo.leer_ageb(2010)` | Fase 3 y Nv2 |
 | 2026-12-10 | v1.34: **Afluencia del Metro [Nv2]** (D25, `afluencia.py`, `just afluencia`): 2014 y 2019 del STC validados contra sus totales, 2024 del portal; 163 de 163 estaciones emparejadas; la variable `afluencia_metro` (54 variables) y el baseline descriptivo B1b. D26: tag `preregistro` sin la revisión de #32. §16.1 al día con lo programado y lo que se agregó (bootstrap, CV) | Fase 3 y Nv2 |

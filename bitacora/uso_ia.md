@@ -580,3 +580,14 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Un ajuste que faltaba: el notebook 04 armaba la movilidad sin la afluencia, y su propia comprobación (la matriz por partes contra `matriz.construir`) lo detectó.
     - En B, el mayor cambio respecto a A es el internet en casa (37% contra 78%, de un censo al otro).
     - H2, en lo descriptivo, no muestra un efecto especial de las zonas de oficinas.
+
+## 2026-12-10: zonas K-Means, Double ML y ficha por línea de comando [Nv2/Nv3]
+
+- **Qué hizo la IA:**
+    - **Las zonas K-Means (`07`).** Usó solo el entrenamiento de A. Eligió K con una regla fija (la mayor silueta entre 4 y 8) y nombró las zonas con reglas sobre el centroide. Las zonas se ajustan sin la etiqueta: el cierre por zona se calcula después, solo para describir.
+    - **El Double ML (`causal.py`, `10`).** Adaptó el `dml()` del capítulo 9 de las notas: folds por bloque, error estándar agrupado, clasificador para E[D|X] y recorte por traslape. Lo validó con datos simulados de efecto conocido. **No lo corrió con datos reales**, porque el plan lo pone después de abrir el test.
+    - **La ficha por línea de comando** y el tipo de zona en la ficha y en el mapa.
+    - **La evaluación del backtest** en el `06` §10, tal como la fija el preregistro §12.
+- **Qué deben revisar las personas:**
+    - **Los nombres de las zonas:** son automáticos.
+    - **La silueta baja (0.23):** las zonas no son grupos bien separados.
