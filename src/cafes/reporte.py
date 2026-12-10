@@ -97,6 +97,11 @@ CIFRAS: dict[str, Cifra] = {
     "negocio.mde_n1": _t("negocio_mde.csv", "efecto_minimo_80", "puntos", muestra="test, 20% de A"),
     "negocio.mde_n": _t("negocio_mde.csv", "n", "entero", muestra="test, 20% de A"),
     "negocio.poder_meta": _t("negocio_mde.csv", "poder_meta_10_puntos", "dec2", muestra="test, 20% de A"),
+    "negocio.t_i_bajo": _t("negocio_sensibilidad_t.csv", "t_extremo_bajo", "dec2", supuesto="I, inversión inicial"),
+    "negocio.t_i_alto": _t("negocio_sensibilidad_t.csv", "t_extremo_alto", "dec2", supuesto="I, inversión inicial"),
+    "negocio.t_r_bajo": _t("negocio_sensibilidad_t.csv", "t_extremo_bajo", "dec2", supuesto="r, tasa real"),
+    "negocio.t_r_alto": _t("negocio_sensibilidad_t.csv", "t_extremo_alto", "dec2", supuesto="r, tasa real"),
+    "negocio.t_sin_trabajo": _t("negocio_sensibilidad_t.csv", "t_extremo_alto", "dec2", supuesto="Trabajo no pagado"),
     # --- Fase 2: la cohorte y la etiqueta (02_enlace_etiqueta) ---
     "cohorte.clase": _t("gate0_embudo.csv", "quedan", "entero", paso="1"),
     "cohorte.fijas": _t("gate0_embudo.csv", "quedan", "entero", paso="2"),

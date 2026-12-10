@@ -1533,7 +1533,7 @@ Se reporta en `robustez.csv`:
     - el tipo de zona [Nv2];
     - una alerta si el punto está fuera de soporte.
 - [ ] **[Nv2] Perfil editable.** El parámetro `perfil` cambia el estrato, la web, el teléfono y el subtipo. La ficha muestra qué parte del resultado depende de la ubicación y qué parte del dueño.
-- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable. *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
+- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable, y `--inversion` y `--utilidad` para decidir con los números propios (t\* cambia con ellos). *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
 - [ ] Tres ejemplos en el notebook, en puntos públicos como una glorieta o una plaza.
 
 ### 13.4 Ficha técnica del modelo (`model_card.md` y su HTML en `docs/`)

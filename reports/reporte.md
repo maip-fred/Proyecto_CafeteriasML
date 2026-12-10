@@ -33,7 +33,12 @@ Con los Censos Económicos 2019 [@inegi_ce2019], pasados a pesos de 2024 con el 
 
 ![El umbral de decisión t\* y su sensibilidad a los supuestos. Fuente: elaboración propia con datos de INEGI, Censos Económicos 2019.](figuras/negocio_tornado.png)
 
-> **Pendiente:** el párrafo de interpretación de la figura (qué supuesto mueve más a t\* y qué significa para el cliente).
+**Cómo se lee.** Cada barra mueve un supuesto a la vez, dentro de su rango.
+- **Lo que más mueve a t\*** es la relación entre lo que cuesta abrir y lo que se gana. Con la mitad o el doble de la inversión, t\* va de {{ negocio.t_i_bajo }} a {{ negocio.t_i_alto }}: en el peor caso no conviene abrir en ningún lugar, porque el umbral supera 1. La utilidad tiene el efecto espejo.
+- **La tasa de descuento** lo mueve mucho menos: de {{ negocio.t_r_bajo }} a {{ negocio.t_r_alto }}.
+- **El trabajo no pagado del dueño** baja t\* a {{ negocio.t_sin_trabajo }} si no se cobra como costo.
+
+**Para el cliente:** antes de mirar el mapa, tiene que poner **sus** números de inversión y utilidad. El mapa da la probabilidad, pero el umbral es de cada quien. Por eso la ficha por línea de comando acepta la inversión y la utilidad propias (`just ficha LAT LON --inversion … --utilidad …`) y recalcula t\* y la decisión con ellas.
 
 ### 1.3 Criterios de éxito, fijados antes de abrir el test
 

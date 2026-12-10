@@ -106,6 +106,16 @@ def test_ficha_tabla_con_zona_y_perfil_de_la_linea_de_comando():
     assert ficha.perfil_de_argumentos(ficha.argumentos(["--lat", "19.4", "--lon", "-99.1"])) == {}
     with pytest.raises(SystemExit):
         ficha.argumentos(["--lat", "19.4", "--lon", "-99.1", "--subtipo", "taqueria"])
+    base = finanzas.Supuestos(pi=200_000, inversion=500_000)
+    propios = ficha.supuestos_de_argumentos(
+        ficha.argumentos(["--lat", "19.4", "--lon", "-99.1", "--inversion", "250000"]), base
+    )
+    assert propios.inversion == 250_000 and propios.pi == 200_000
+    assert finanzas.umbral(propios) < finanzas.umbral(base)  # invertir menos baja el umbral
+    with pytest.raises(SystemExit):
+        ficha.supuestos_de_argumentos(
+            ficha.argumentos(["--lat", "19.4", "--lon", "-99.1", "--utilidad", "-1"]), base
+        )
 
 
 def test_remuestreos_dan_un_rango_por_celda(final):
