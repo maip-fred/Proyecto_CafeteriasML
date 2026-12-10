@@ -55,7 +55,7 @@ Desde un clon limpio, un solo comando rehace todos los resultados:
 just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
-Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 5 horas la primera vez (la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
 
 **Por qué es reproducible:**
 

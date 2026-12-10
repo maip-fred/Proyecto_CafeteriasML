@@ -119,3 +119,31 @@ def embudo_cohorte_b(t0: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         drop=True
     )
     return cohorte, embudo
+
+
+CENSURA_ALTA = pd.Period("2010-07", "M")
+"""En las ediciones del DENUE, `fecha_alta` = 2010-07 quiere decir "ya estaba en el censo de 2010"."""
+
+
+def cohorte_completa(t0: pd.DataFrame) -> pd.DataFrame:
+    """La cohorte completa (PLAN.md §12.5, análisis secundario): nuevas **y viejas**.
+
+    Las cafeterías independientes fijas del DENUE 11/2020 dentro de la CDMX, con los filtros 1 a 4
+    de la cohorte A, que ya estaban en t0 (alta hasta 2019-11). Su antigüedad en t0 se mide en meses
+    desde `fecha_alta`; con la censura de 2010-07, la de las más viejas es una cota inferior.
+
+    Args:
+        t0: el DENUE 11/2020 completo, leído con `con_pii=True` (la razón social solo marca cadenas).
+
+    Returns:
+        La cohorte sin razón social ni contacto, con `antiguedad_meses` y `alta_censurada`.
+    """
+    c = t0[t0["codigo_act"] == CLASE].copy()
+    c = c.join(nombres.marcar_cadenas(c, nombres.cargar_genericos(), revisadas=cargar_revisadas()))
+    c = c[(c["tipo_unidad"] == "Fijo")]
+    c = c[geo.dentro_cdmx(c["lat"], c["lon"])]
+    c = c[~c["es_cadena"] & (c["fecha_alta"] <= ALTA_MAX)].copy()
+    fin = pd.Period("2019-12", "M")
+    c["antiguedad_meses"] = [(fin - f).n for f in c["fecha_alta"]]
+    c["alta_censurada"] = (c["fecha_alta"] == CENSURA_ALTA).astype(int)
+    return c.drop(columns=[x for x in denue.COLUMNAS_PII if x in c.columns]).reset_index(drop=True)

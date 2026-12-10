@@ -631,3 +631,38 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - En 2007 estaba repartida en dos clases.
     - Ningún cambio cruza la frontera de una familia de demanda.
 - **Límite:** la búsqueda de cruces es por línea del texto extraído. Una fila partida en varias líneas podría escaparse, y por eso se apoya en la comparación con los datos de 05/2025 que ya existía.
+
+## 2026-12-10: ensayo completo y etapa de diseño del Double ML
+
+- **El ensayo** (`just ensayo`, con etiquetas al azar) recorrió los 16 pasos en 21 minutos, incluidos los nuevos (`04b`, `05b`, el backtest del `06`, `07` y `10`). Todos los AUC quedaron entre 0.49 y 0.51, sin señal de fuga, y el repositorio quedó intacto.
+- **El Double ML recortaba 69% de la muestra en el ensayo.** Como el recorte depende solo de X y D, la IA lo revisó con los datos reales y **sin la etiqueta**, que es la etapa de diseño de un análisis causal:
+    - con LightGBM se recorta 70%, y con una logística 58%;
+    - es estructura real, porque casi todas las recortadas están lejos de cualquier cadena.
+- **Qué se cambió:** se agregó como sensibilidad un recorte de [0.01, 0.99] antes de ver resultados, y se anotó que θ se refiere a las zonas comerciales.
+- **Además:** tag `preregistro` puesto en `main` (13:19 CST) y notebook 05 lanzado.
+
+## 2026-12-10: robustez completa programada y un candado nuevo
+
+- **Qué hizo la IA:**
+    - Programó la robustez de la cohorte completa (`robustez.py`, `06` §5.1).
+    - Programó la de "251 y más" con 500 personas (`variables.personal_500`, que reproduce exactamente la X guardada con 300).
+    - Agregó `--inversion` y `--utilidad` a la ficha, para que el reporte no prometa algo que la ficha no hacía.
+    - Publicó la ficha técnica en HTML.
+- **El riesgo que encontró:** la cohorte completa recalcula la etiqueta desde el DENUE, también la de los bloques de test. Sin candado, el ensayo (y cualquiera que corriera la función antes de tiempo) habría calculado el resultado real del test.
+- **Cómo lo cerró:**
+    - La función se niega a correr sin una apertura registrada.
+    - El ensayo reemplaza, en su copia, esa etiqueta por una al azar.
+    - Una prueba (`test_ensayo`) asegura que el reemplazo siga encontrando el código.
+
+## 2026-12-10: modelo congelado (Fase 4)
+
+- **Qué hizo la IA:**
+    - Corrió el `05` completo, desacoplado de la sesión (208 minutos).
+    - Comprobó que la regla de un error estándar eligiera M3 y que el SHA-256 de `modelo_final.joblib` fuera el de la tabla del notebook.
+    - Lo congeló con `just congelar modelo` y escribió las conclusiones del `05`.
+- **Lo que revisó antes de congelar:** `dist_indep` pesa 3.5 veces la segunda variable, así que buscó una fuga en tres frentes:
+    - que la cafetería no se contara a sí misma (se excluye por `id`);
+    - qué pasaría si cambiara de `id` (empujaría hacia "cerró", al revés de lo observado);
+    - las bajas posteriores a t0 (ya medidas en la Fase 3: 0.005 de AUC como mucho).
+- **Qué encontró:** con el DENUE 11/2020 cruzó el entrenamiento con los mercados y plazas que registra el INEGI. El efecto es de compartir el punto: 68.5% de las cafeterías con otra independiente a 5 m o menos están en un mercado o plaza registrado. No es una fuga, y así se interpreta en el reporte.
+- **Límite:** la revisión de fugas por otra persona del equipo (#32) sigue pendiente; no la sustituye esta revisión.

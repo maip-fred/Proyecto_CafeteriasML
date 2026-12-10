@@ -226,3 +226,47 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - `reports/tablas/calidad_*.csv` y `eda_*.csv`;
 - `reports/figuras/eda_*.png`;
 - `bitacora/hipotesis.md`.
+
+## Fase 4: modelado (2026-12-09 a 2026-12-10)
+
+**En una frase:** probamos cinco tipos de modelo y nos quedamos con un "bosque aleatorio", que ordena las ubicaciones mejor que el azar aunque con poca ventaja.
+
+**Qué hicimos:**
+
+- Entrenamos cinco modelos, de los más simples (una regresión) a los más complejos (dos de *boosting*), y cinco reglas de comparación ("baselines"), como "más población durante el día es mejor".
+- Los evaluamos a todos con el mismo método: entrenar con unas zonas de la ciudad y medir en otras, para que el modelo no se califique con vecinas de lo que ya vio.
+- Elegimos con una regla escrita antes de ver los resultados: gana el que menos se equivoca, salvo que uno más simple quede prácticamente empatado.
+- Repetimos toda la elección cinco veces, cada vez sin una parte de los datos ("CV anidada"), para medir cuánto nos engaña elegir y evaluar con los mismos datos.
+- Congelamos el modelo: guardamos su huella digital en el preregistro antes de abrir el test.
+
+**Por qué lo hicimos:** el riesgo principal de esta fase es engañarnos, ya sea eligiendo el modelo que tuvo suerte o mirando el test antes de tiempo. La regla escrita, la CV anidada y el congelamiento cierran esas puertas.
+
+**Qué encontramos:**
+
+- **Ninguna regla simple funciona.** "Más población durante el día" ordena peor que el azar, y la puntuación del artículo que inspiró el proyecto tampoco ordena (`reports/tablas/modelos_cv.csv`).
+- **Los modelos con todas las variables sí ordenan, con poca ventaja.** El que menos se equivocó fue uno de *boosting*. El bosque aleatorio quedó prácticamente empatado y es más simple, así que gana por la regla.
+- **La estimación honesta (CV anidada):** de cada 100 parejas de cafeterías, una que sobrevive y una que cierra, el modelo acierta cuál es cuál en unas 58 (con el azar serían 50). Abrir al azar pierde en promedio unos 84 mil pesos. Abrir en el 10% de lugares que el modelo ve más seguros sube la ganancia esperada en unos 91 mil pesos por cafetería; aun así, en ese 10% la ganancia sigue cerca de cero (`reports/tablas/cv_anidada_resumen.csv`).
+- **Lo que más pesa es estar pegada a otra cafetería independiente**, casi siempre por estar en un mercado o una plaza. Esas cafeterías sobreviven 55% contra 41% (`reports/tablas/importancia_cv.csv`).
+
+**Qué le aporta al proyecto:** un modelo congelado para abrir el test una sola vez, y una expectativa realista de lo que el test debería mostrar.
+
+**Cómo ayuda al cliente:** el modelo no garantiza el éxito, pero ayuda a descartar lugares. Elegir entre los mejor calificados es claramente mejor que elegir al azar.
+
+**Decisiones que tomamos y por qué:**
+
+- Gana el modelo más simple dentro del empate, para no pagar complejidad que no mejora la predicción.
+- Antes de entrenar simulamos el método de los intervalos con datos sin señal. El método de percentiles "veía" señal donde no la hay más de 5% de las veces, así que, como dice el preregistro, decidimos con el otro método (el límite t).
+
+**Qué salió mal o nos sorprendió:**
+
+- La variable más importante resultó ser la de compartir el punto con otra cafetería, no las oficinas ni la población. Revisamos que no fuera una trampa de los datos (una fuga), y no lo es.
+- El cálculo tardó tres horas y media.
+
+**Qué propuso la IA y qué hicimos con eso:** la IA programó y corrió el modelado con las reglas del preregistro. También revisó que la variable más importante no fuera una fuga, comparándola con los mercados y plazas que registra el INEGI.
+
+**Dónde está:**
+
+- `notebooks/05_modelado.ipynb`;
+- `reports/tablas/modelos_*.csv`, `cv_anidada_resumen.csv` e `importancia_cv.csv`;
+- `reports/figuras/modelos_*.png`;
+- `preregistro.md` §13.

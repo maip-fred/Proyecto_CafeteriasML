@@ -233,6 +233,6 @@ El top 5% y el top 20% se reportan como secundarios.
 
 _(Se llena en la Fase 4, con el tag `modelo-congelado`.)_
 
-**SHA-256 de `models/modelo_final.joblib`:** _(pendiente)_
+**SHA-256 de `models/modelo_final.joblib`:** `895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e`
 
 *`particion.cargar_test()` lee esta línea: el test solo se abre si existe el tag `modelo-congelado` y si el SHA-256 del modelo coincide con el que se escriba aquí, entre comillas invertidas.*

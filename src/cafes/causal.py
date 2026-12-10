@@ -27,6 +27,10 @@ from cafes import config, variables
 RECORTE = (0.05, 0.95)
 """El traslape: se quitan las cafeterías con E[D|X] fuera de este intervalo (§14)."""
 
+RECORTE_AMPLIO = (0.01, 0.99)
+"""Sensibilidad del recorte, fijada en la etapa de diseño (sin la etiqueta): en el entrenamiento, el
+recorte principal quita cerca de 70% de las cafeterías, casi todas lejos de cualquier cadena."""
+
 FOLDS = 5
 """Folds del *cross-fitting*, por bloque espacial."""
 

@@ -17,11 +17,13 @@ subtipo; así se ve qué parte del resultado depende de la ubicación y qué par
 a qué tipo de zona pertenece el punto.
 
 **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (con `--estrato`,
-`--tel`, `--correo`, `--web` o `--subtipo` para cambiar el perfil). Necesita las salidas de los
+`--tel`, `--correo`, `--web` o `--subtipo` para cambiar el perfil, y `--inversion` o `--utilidad`
+para decidir con los números propios: t* cambia con ellos). Necesita las salidas de los
 notebooks `05` y `06`.
 """
 
 import argparse
+import dataclasses
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -234,7 +236,17 @@ def argumentos(args: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--correo", type=int, choices=[0, 1], help="tiene correo registrado")
     p.add_argument("--web", type=int, choices=[0, 1], help="tiene página web registrada")
     p.add_argument("--subtipo", choices=SUBTIPOS, help="subtipo dentro de la clase 722515")
+    p.add_argument("--inversion", type=float, help="tu inversión inicial I, en pesos de 2024")
+    p.add_argument("--utilidad", type=float, help="tu utilidad económica anual π, en pesos de 2024")
     return p.parse_args(args)
+
+
+def supuestos_de_argumentos(a: argparse.Namespace, base: finanzas.Supuestos) -> finanzas.Supuestos:
+    """Los supuestos financieros con la inversión y la utilidad del usuario, si las pasó."""
+    cambios = {k: v for k, v in (("inversion", a.inversion), ("pi", a.utilidad)) if v is not None}
+    if any(v <= 0 for v in cambios.values()):
+        raise SystemExit("La inversión y la utilidad deben ser positivas.")
+    return dataclasses.replace(base, **cambios)
 
 
 def main(args: list[str] | None = None) -> None:
@@ -248,6 +260,7 @@ def main(args: list[str] | None = None) -> None:
         recursos = cargar_recursos()
     except FileNotFoundError as e:
         raise SystemExit(f"{e}. Corre primero los notebooks 05 y 06.") from None
+    recursos.supuestos = supuestos_de_argumentos(a, recursos.supuestos)
     f = evaluar_ubicacion(a.lat, a.lon, recursos, perfil_de_argumentos(a) or None)
     print(como_tabla(f).to_string())
 

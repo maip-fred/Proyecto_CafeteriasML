@@ -27,6 +27,8 @@ CIFRAS = {
     "cierre": Cifra("resumen.json", "cierre.y", (), "pct1"),
     "falta": Cifra("no_existe.csv", "valor", (), "dec3"),
     "sin_fila": Cifra("metricas.csv", "valor", (("cifra", "ece"),), "dec3"),
+    "n_dve": Cifra("metricas.csv", reporte.N_FILAS, (("cifra", "dve"),), "entero"),
+    "n_todas": Cifra("metricas.csv", reporte.N_FILAS, (), "entero"),
 }
 
 
@@ -35,6 +37,8 @@ def test_valor_lee_csv_y_json_con_formato(tablas):
     assert reporte.valor("dve_a", CIFRAS, tablas) == "−$1,234"
     assert reporte.valor("n", CIFRAS, tablas) == "690"
     assert reporte.valor("cierre", CIFRAS, tablas) == "50.0%"
+    assert reporte.valor("n_dve", CIFRAS, tablas) == "2"  # cuenta filas, sin exigir una sola
+    assert reporte.valor("n_todas", CIFRAS, tablas) == "3"
 
 
 def test_lo_que_no_existe_es_pendiente_y_lo_ambiguo_es_error(tablas):

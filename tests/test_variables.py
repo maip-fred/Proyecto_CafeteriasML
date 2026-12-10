@@ -161,3 +161,17 @@ def test_x_no_cambia_con_establecimientos_posteriores_a_t0():
     # Sin el filtro, sí cambiaría: la prueba detecta la fuga.
     sin_filtro = variables.construir_variables(_puntos(), con_tardios, ant, 5.75, y_hist)
     assert sin_filtro["comp_indep_a1"].iat[0] == base["comp_indep_a1"].iat[0] + 1
+
+
+def test_personal_500_con_otro_valor_para_251_y_mas():
+    t0 = _t0()
+    grande = _est("G1", 0.0015, "541110", po=300.0)  # oficina de 251 y más a ~167 m
+    t0 = pd.concat([t0, pd.DataFrame([grande])], ignore_index=True)
+    ant = _anterior()
+    y_hist = pd.Series([1, 0], index=ant.index[:2])
+    X = variables.construir_variables(_puntos(), t0, ant, anios=5.75, y_hist=y_hist)
+    base = variables.personal_500(_puntos(), t0, 300.0)
+    alt = variables.personal_500(_puntos(), t0, 500.0)
+    for c in ("oficinas_pd_500", "pob_diurna_500"):
+        assert base[c].iloc[0] == X[c].iloc[0]  # con 300 da lo mismo que construir_variables
+        assert alt[c].iloc[0] == base[c].iloc[0] + 200  # solo cambia la oficina grande

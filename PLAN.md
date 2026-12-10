@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.44: **Fase 4 cerrada**: gana M3 (random forest) por la regla de un error estándar y queda congelado; CV anidada con AUC 0.577 y ΔVE₁₀ positivo; v1.43: robustez completa programada (cohorte completa, "251 y más" con 500), ficha con inversión y utilidad propias y en HTML; v1.42: tag `preregistro` y modelado en curso; reporte F2–F3; v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos, Gate 0 y Fases 1, 2 y 4 terminadas; la Fase 3 solo espera la revisión de fugas del equipo (#32); sigue abrir el test (Fase 5) y luego las Fases 6 a 8. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -20,8 +20,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
-| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos, `Pipeline` y malla H3 del despliegue listos; los pasos 2 y 3 de la selección ya están en `04` §14 y corren al congelar la etiqueta; sigue la revisión de la tabla de fugas por otra persona | 2026-12-09 | — | — | `fase-3`, `preregistro` |
-| 4 | Modelado | Nv1 | 🟡 Código y notebook `05` listos, ensayados de punta a punta con etiquetas al azar (`just ensayo`); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
+| 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 Todo listo (37 variables congeladas, X de A, B y la malla, afluencia del Metro, `Pipeline`) **salvo la revisión de la tabla de fugas por otra persona del equipo** (PENDIENTES #32); al hacerla se cierra | 2026-12-09 | — | — | `fase-3`, `preregistro` |
+| 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). El tag y la release se ponen al fusionar | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | 🟡 Programado: `causal.py` (el `dml()` del capítulo 9 con folds y error estándar por bloque) y notebook `10`, probados con datos simulados; corre después de abrir el test | 2026-12-10 | — | — | `fase-7` |
@@ -630,7 +630,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - `per_ocu` como categoría ordenada.
     - **`per_ocu_medio`**: 0–5 → 3, 6–10 → 8, 11–30 → 20.5, 31–50 → 40.5, 51–100 → 75.5, 101–250 → 175.5, 251 y más → 300.
         - En el primer estrato se usa 3, el punto medio de 1–5, porque un negocio en operación tiene al menos una persona.
-        - El valor de "251 y más" se prueba también con 500, como sensibilidad.
+        - El valor de "251 y más" se prueba también con 500, como sensibilidad. *(2026-12-10: variante de robustez del `06` §5 con `variables.personal_500`, que reproduce exactamente `oficinas_pd_500` y `pob_diurna_500` con 300; con 500, su correlación de rangos en el entrenamiento es de 0.998 y 0.996. Va en la robustez del modelo, no en el tornado, porque no toca los supuestos financieros.)*
     - Salida: `data/interim/denue_<ed>.parquet`.
 - [x] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente. *(2026-12-08: creada con las seis filas verificadas, por tramo. **Reemplazada el 2026-12-09:** el archivo de SEMOVI trae el `AÑO` de cada estación; las que no lo traen están en `estaciones_sin_anio.csv` y los cierres temporales en `cierres_temporales.csv`, todas con fuente. El código ya no la usa.)*
     - Si la línea abrió por tramos, la fecha es la del tramo.
@@ -1148,7 +1148,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 - [x] **Porcentajes y promedios.** Se ponderan por su denominador, repartido de la misma forma:
     - `internet_500` = Σ(VPH_INTER repartido) / Σ(TVIVPARHAB repartido); `auto_500`, igual con VPH_AUTOM.
     - `escolaridad_500` = Σ(GRAPROES × población de 15 años o más repartida) / Σ(población de 15 años o más repartida).
-- [ ] **Cohorte B [Nv2].** Usa los polígonos del Marco Geoestadístico 2010.
+- [x] **Cohorte B [Nv2].** Usa los polígonos del Marco Geoestadístico 2010. *(Cambio aprobado, D27: el Marco 2010 ya no se descarga; se usan los polígonos del Marco 2020 con la misma clave, que cubren 2,430 de 2,432 AGEB y el 100% de la población; `censo.ageb_con_datos(2010)`.)*
 
 ### 10.3 Tabla de auditoría de fugas
 
@@ -1174,20 +1174,20 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
     > - **r de Spearman.** No cambia con log(1 + x), así que vale igual para M1 y para los árboles, y no lo dominan los atípicos. Con el Pearson sin transformar, la competencia, el comercio y los restaurantes a 250 m pasan de 0.9, y sin las cafeterías que comparten el punto con 3 o más negocios bajan a 0.47–0.72: es un efecto de los mercados, no una redundancia.
     > - **"La más interpretable"** quiere decir la que usa una hipótesis o un baseline (`seleccion.PROTEGIDAS`); si las dos o ninguna, la que va primero en el diccionario. Las parejas se resuelven de la más correlacionada a la menos.
     > - **Resultado:** salen `cadenas_a1` (0.996 con `cadena_250`, que usa H1), `internet_500` (0.966 con `escolaridad_500`, que usa B2a) y `auto_500` (0.903 con `escolaridad_500`, en el límite). Entran 50 variables. La X guardada conserva las 53, para los baselines y el EDA.
-- [ ] **Ruta L1** con `LogisticRegressionCV` (`solver="saga"`, `scoring="neg_log_loss"`, `Cs=20`), validada con los folds de `GroupKFoldConBanda` (§11.1). Figura de coeficientes contra la penalización.
+- [x] **Ruta L1** con `LogisticRegressionCV` (`solver="saga"`, `scoring="neg_log_loss"`, `Cs=20`), validada con los folds de `GroupKFoldConBanda` (§11.1). Figura de coeficientes contra la penalización.
     - Se usa la API de la versión fijada en `uv.lock`. En scikit-learn ≥ 1.8, `penalty` está en desuso: se usa `l1_ratios=(1,)` para L1 y `(0, 1)` para que elija entre L1 y L2. En versiones anteriores, `penalty="elasticnet"` con los mismos `l1_ratios`.
-- [ ] Importancia por permutación en los folds de validación de un RF preliminar (**nunca** en test).
+- [x] Importancia por permutación en los folds de validación de un RF preliminar (**nunca** en test).
 
     > **Código listo el 2026-12-09** (`seleccion.ruta_l1`, `seleccion.permutacion_rf`, `seleccion.tabla_final`), probado con etiquetas de juguete. Corre en cuanto se congele la etiqueta. **Regla de la tabla final, fijada antes de correrla y aprobada como D23** (`preregistro.md` §7): una variable sale solo si la L1 la deja en cero **y** su permutación media es ≤ 0; las protegidas se quedan siempre. El RF preliminar usa el centro de la rejilla de M3 (`max_features="sqrt"`, `min_samples_leaf=10`, 500 árboles).
-- [ ] Tabla final: variable, entra o no, por qué, y su verificación de fuga.
-- [ ] Congelar la lista de variables en `preregistro.md`.
+- [x] Tabla final: variable, entra o no, por qué, y su verificación de fuga. *(2026-12-10, `04_variables` §14: C = 0.0886; entran 37 de 54.)*
+- [x] Congelar la lista de variables en `preregistro.md`. *(2026-12-10, preregistro §7, con el SHA-256 de `seleccion_variables.csv`.)*
 
     > **Listo para correr (2026-12-09):** los pasos 2 y 3 están en `04_variables` §14 y corren en cuanto `etiqueta.congelada()` devuelva la etiqueta. Escriben `reports/tablas/seleccion_variables.csv` y la figura `seleccion_ruta_l1.png`. `just congelar variables` (`preregistro.escribir_variables`) escribe en el preregistro §7 la lista y el SHA-256 de esa tabla. El notebook `05` solo entrena con esa lista (`preregistro.variables_congeladas()`), y falla si alguien cambia la tabla después de congelarla. Si el 04 se vuelve a correr con la lista congelada, comprueba que la tabla salga idéntica en lugar de reescribirla.
 
 ### 10.5 Pipeline
 
 - [x] Un `ColumnTransformer` con una rama numérica (imputador, más winsorizador, `log1p` y escalador solo para M1) y una rama categórica (one-hot), dentro de `Pipeline` (2026-12-09, `pipeline.preprocesador(variables, modelo)`; 72 columnas sin vacíos con las 50 variables; `test_pipeline.py` comprueba que se ajusta dentro de cada fold de `GroupKFoldConBanda`).
-- [ ] La matriz X de A (entrenamiento y test), B y la malla sale de `matriz.construir(puntos, ctx)`; `test_variables.py` y `test_fugas.py` pasan. *A (entrenamiento y test): hecho el 2026-12-09; faltan B y la malla.*
+- [x] La matriz X de A (entrenamiento y test), B y la malla sale de `matriz.construir(puntos, ctx)`; `test_variables.py` y `test_fugas.py` pasan. *A (entrenamiento y test): hecho el 2026-12-09; la malla, el 2026-12-09 (`malla.construir` llama a `matriz.construir`); B, el 2026-12-10 (`04b`, con `matriz.contexto_b`).*
 - [x] `sellar_variables()` escribe `X_a_test.parquet` sin mostrarlo (`just sellar-variables`, 2026-12-09; 690 filas; SHA-256 en `reports/tablas/x_test_resumen.json`).
 
 ### 10.6 Malla H3 para el despliegue
@@ -1264,6 +1264,16 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 >
 > **Ensayo de punta a punta (`just ensayo`, `ensayo.py`). Corre los notebooks `04` §14, `05`, `06`, `08` y `09`, con los congelamientos y los tags en orden, en una **copia aislada** del repositorio. Usa etiquetas al azar y un test falso hecho con 10 bloques del entrenamiento; el test real, su X y la cohorte completa no se copian. Una sonda comprueba, antes de correr nada, que el kernel use el Python y el código de la copia. Al final verifica que este repositorio no cambió. Con etiquetas al azar los modelos deben quedar cerca de AUC 0.5: si alguno aprendiera, habría una fuga en el código.
 
+> **Resultado (2026-12-10, `05_modelado`, 208 minutos en 16 núcleos).** Con `y_id` y las 37 variables congeladas:
+>
+> - **Gana M3** (random forest, `max_features` 0.3, `min_samples_leaf` 10, sin calibrar). El menor log-loss es el de M4b (0.6669 ± 0.0082); M3 (0.6725) queda a menos de un error estándar y es más simple. M1 (0.6792) y M2 (0.6852) quedan fuera. Ningún modelo se acerca a la alarma de fuga (el mejor AUC de la CV es 0.61).
+> - **Ningún baseline ordena:** B0 tiene log-loss 0.6856; los AUC de B1, B1b, B2a y B2b van de 0.466 a 0.521. La señal está en la combinación de variables.
+> - **Calibración:** ningún calibrador mejora a M3 en el fold de medición; queda sin calibrar.
+> - **§0 (PENDIENTES #43):** con 12 bloques, el intervalo percentil da hasta 8.2% de falsos positivos y no cumple la regla; el límite t sí (6.5%, límite inferior 0.043). **T0 y N1 se deciden con el límite t.**
+> - **CV anidada:** elige M3 en 3 de 5 folds (M1 y M4b en los otros). AUC **0.577** (IC t 0.549–0.604), log-loss 0.679, **ΔVE₁₀ +90,925 pesos** (IC t 26,626–155,224): T0 y N1 se cumplen en la CV anidada.
+> - **Importancia:** `dist_indep` pesa 3.5 veces la segunda variable. No es fuga (se excluye la propia cafetería por `id`, y las bajas posteriores a t0 mueven el AUC de cada variable 0.005 como mucho): la mueve compartir el punto. El 18% del entrenamiento tiene otra independiente a 5 m o menos, 68.5% de ellas en un mercado o plaza registrado, y sobrevive 55% contra 41%.
+> - El cómputo real quedó dentro de lo estimado (3.5 horas). El SHA-256 del modelo (`895fc7f3…`) está en el preregistro §13.
+
 **Entradas:** `X_a_train.parquet` con su etiqueta, los bloques y `preregistro.md` (con su tag).
 
 **Responsable sugerido:** R2, con R3 en los baselines. **Esfuerzo:** unos 3 días-persona.
@@ -1324,21 +1334,21 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 
 ### 11.6 Selección, modelo final y congelamiento
 
-- [ ] Tabla de todos los modelos (ya calibrados) y de los baselines, en CV: log-loss (media ± error estándar), AUC, PR-AUC ("cierra" como clase positiva), Brier y ECE.
-- [ ] **H5 en CV:** el AUC de B1 contra el de B2a y B2b.
-- [ ] **Regla de selección:**
+- [x] Tabla de todos los modelos (ya calibrados) y de los baselines, en CV: log-loss (media ± error estándar), AUC, PR-AUC ("cierra" como clase positiva), Brier y ECE. *(`modelos_cv.csv`)*
+- [x] **H5 en CV:** el AUC de B1 contra el de B2a y B2b. *(B1 0.466, B2a 0.506, B2b 0.491: ninguno ordena)*
+- [x] **Regla de selección:** *(gana M3, a menos de un error estándar de M4b)*
     1. Gana el menor log-loss.
     2. Si un modelo más simple queda a menos de un error estándar, gana el más simple. El orden de simplicidad es M1 < M2 < M3 < M4.
     3. Si aun así hay empate, el desempate de negocio es el VE en los puntos de operación.
-- [ ] **Modelo final:** se entrena con todas las cafeterías de entrenamiento (las que quedaron fuera de la banda de test), con los hiperparámetros elegidos.
+- [x] **Modelo final:** se entrena con todas las cafeterías de entrenamiento (las que quedaron fuera de la banda de test), con los hiperparámetros elegidos.
     - En boosting, el número de árboles es la mediana del `best_iteration` de los 5 folds.
     - El calibrador se ajusta con todas las OOF.
-- [ ] **Desbalance:** con un cierre de alrededor de 49% no lo hay. Si la etiqueta final queda por debajo de 20% en alguna clase, se usa `class_weight` (y se recalibra) y se ajusta el umbral, sin SMOTE.
+- [x] **Desbalance:** con un cierre de alrededor de 49% no lo hay. Si la etiqueta final queda por debajo de 20% en alguna clase, se usa `class_weight` (y se recalibra) y se ajusta el umbral, sin SMOTE. *(Con `y_id`, 56.2% cierra en el entrenamiento: no hay desbalance)*
 - [ ] **Congelar:**
-    1. Guardar `models/modelo_final.joblib`.
-    2. Escribir su SHA-256 en `preregistro.md` y hacer commit.
-    3. Poner el tag **`modelo-congelado`** y subirlo.
-    4. Publicar el modelo como *release* de GitHub.
+    1. [x] Guardar `models/modelo_final.joblib`.
+    2. [x] Escribir su SHA-256 en `preregistro.md` y hacer commit. *(2026-12-10)*
+    3. [ ] Poner el tag **`modelo-congelado`** y subirlo. *(al fusionar el PR, sobre `main`)*
+    4. [ ] Publicar el modelo como *release* de GitHub, con `modelo_final.joblib` y `modelo_b.joblib`.
 
 ### 11.7 Salidas y criterio de salida
 
@@ -1407,7 +1417,7 @@ Se reporta en `robustez.csv`:
 - [ ] Etiquetas alternativas: `y_id`, `y_sitio`, y la etiqueta contra 11/2024 y contra 11/2026.
 - [ ] Solo cafeterías detectadas por palabras clave.
 - [ ] Sin la variable alcaldía; con las coordenadas crudas.
-- [ ] **Cohorte completa** (análisis secundario de la propuesta): todas las cafeterías fijas independientes de 11/2020, con la antigüedad como variable (`fecha_alta` censurada en 2010-07). Muestra cuánto cambia la historia al mezclar negocios viejos y nuevos.
+- [ ] **Cohorte completa** (análisis secundario de la propuesta): todas las cafeterías fijas independientes de 11/2020, con la antigüedad como variable (`fecha_alta` censurada en 2010-07). Muestra cuánto cambia la historia al mezclar negocios viejos y nuevos. *(Programada el 2026-12-10, `06` §5.1 y `robustez.py`: 7,107 cafeterías (las 3,345 de A y 3,762 que ya existían; 34% con la alta censurada en 2010-07), con `antiguedad_meses` y `alta_censurada`. Se entrena fuera de los bloques de test y de la banda, y se mide en los bloques de test: todas, nuevas y viejas. Como recalcula la etiqueta desde el DENUE, `robustez` se niega a correr sin el test abierto, y el ensayo la reemplaza por una al azar.)*
 
 ### 12.6 Validación externa con el EDN [Nv2]
 
@@ -1533,7 +1543,7 @@ Se reporta en `robustez.csv`:
     - el tipo de zona [Nv2];
     - una alerta si el punto está fuera de soporte.
 - [ ] **[Nv2] Perfil editable.** El parámetro `perfil` cambia el estrato, la web, el teléfono y el subtipo. La ficha muestra qué parte del resultado depende de la ubicación y qué parte del dueño.
-- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable. *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
+- [x] **[Nv2] Línea de comando:** `uv run python -m cafes.ficha --lat 19.43 --lon -99.13` (o `just ficha 19.43 -99.13 --web 1`), con `--estrato`, `--tel`, `--correo`, `--web` y `--subtipo` para el perfil editable, y `--inversion` y `--utilidad` para decidir con los números propios (t\* cambia con ellos). *(2026-12-10, `ficha.main` y `ficha.cargar_recursos`, que también usa el `08`; si existe el K-Means del `07`, la ficha y los popups dicen el tipo de zona.)*
 - [ ] Tres ejemplos en el notebook, en puntos públicos como una glorieta o una plaza.
 
 ### 13.4 Ficha técnica del modelo (`model_card.md` y su HTML en `docs/`)
@@ -1626,6 +1636,7 @@ Se reporta en `robustez.csv`:
     - RF en lugar de LightGBM;
     - radios de 200 y 300 m;
     - la competencia independiente como control.
+    - *(Agregada el 2026-12-10, en la etapa de diseño, sin ver la etiqueta)* un recorte por traslape de [0.01, 0.99]. Con X y D del entrenamiento, el recorte de [0.05, 0.95] quita 70% de las cafeterías (69% con E[D|X] < 0.05; entre ellas solo 5% tiene una cadena a 250 m), y una logística da 58%: es la estructura de la ciudad, no un defecto del clasificador. θ se refiere a las zonas comerciales donde las cadenas sí se ponen.
 - [ ] **Lectura.** Es un resultado "bajo selección en observables". Si las cadenas eligen dónde ponerse por una demanda que no observamos, el estimado está sesgado. Se dice qué haría falta para creerlo.
 
 **Salidas:** `reports/tablas/dml_{principal,placebo,sensibilidad}.csv` y la figura de traslape.
@@ -1847,6 +1858,8 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.43: **Robustez programada** en el `06`: la cohorte completa (§5.1, `robustez.py`, con candado: solo con el test abierto, y en el ensayo con etiqueta al azar) y "251 y más" con 500 (`variables.personal_500`). **Ficha:** `--inversion` y `--utilidad`, y la ficha técnica en HTML (`docs/ficha_tecnica.html`). **Reporte:** la sensibilidad de t\* (§1.2). Pruebas nuevas: `test_ensayo`, `test_robustez` | F5 y F6 |
+| 2026-12-10 | v1.42: **Tag `preregistro`** en `main` (PR #25 fusionado); notebook 05 lanzado a las 13:41, desacoplado de la sesión de Claude Code. **Ensayo completo** con los pasos nuevos: 16 de 16, AUC al azar de 0.49 a 0.51. **Double ML:** etapa de diseño sin la etiqueta (el recorte de [0.05, 0.95] quita 70%) y sensibilidad [0.01, 0.99]. **Reporte:** §2.3 a §3.4 redactadas; `reporte.N_FILAS` para contar filas. Fase 3 lista salvo la revisión de fugas (#32) | F3, F4 y F7 |
 | 2026-12-10 | v1.41: **SCIAN verificado** con las tablas comparativas del INEGI: la 722515 no cambia en 2013, 2018 ni 2023; en 2007 está repartida entre la 722110 y la 722219; las familias de demanda no cruzan fronteras. Tres referencias nuevas | F0 |
 | 2026-12-10 | v1.40: **EDA guiado por hipótesis** (`03` §7, `eda.py`), solo con el entrenamiento y la etiqueta congelada: ninguna diferencia de H1, H2, H3, H4 o H6 excluye el 0 con el bootstrap por bloques; H1 en forma de U. **Fase 2 cerrada.** El ensayo devuelve a pendiente lo congelado en su copia (`preregistro.reiniciar`) | F2 |
 | 2026-12-10 | v1.39: **Modelo B congelado** (`05b_modelo_b`): 26 de 53 variables, gana M4a (AUC 0.58 en la CV de B); SHA-256 en el preregistro §12 antes de abrir el test. `preregistro.estado()` muestra el hash del modelo B | Nv2 |
