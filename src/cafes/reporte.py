@@ -80,6 +80,10 @@ def _t(archivo, columna, formato="dec3", **donde) -> Cifra:
     return Cifra(archivo, columna, tuple(donde.items()), formato)
 
 
+N_FILAS = "n_filas"
+"""Como `columna` de una `Cifra`: en lugar de un valor, cuenta las filas que cumplen los filtros."""
+
+
 CIFRAS: dict[str, Cifra] = {
     # --- Fase 1: el negocio (01_negocio) ---
     "negocio.pi": _t("supuestos_financieros.csv", "valor_base", "miles", concepto="π, utilidad económica anual"),
@@ -112,6 +116,49 @@ CIFRAS: dict[str, Cifra] = {
     "robustez.rs_2024": _t("gate0_robustez.csv", "coincide_con_05_2025", "pct1", edicion="2024_11", etiqueta="y_enlace_rs"),
     "robustez.rs_2026": _t("gate0_robustez.csv", "coincide_con_05_2025", "pct1", edicion="2026_11", etiqueta="y_enlace_rs"),
     "gate0.condicion1": _t("gate0_decision.csv", "cumple", "texto", condicion="1. Precision y recall ≥ 0.90 (las cuatro cifras)"),
+    # --- Fase 2: la auditoría (02_enlace_etiqueta) ---
+    **{
+        f"auditoria.{m}": _t("gate0_condicion1.csv", "estimacion", "dec3", metrica=m, etiqueta="y_id")
+        for m in ("precision_cerro", "recall_cerro", "precision_sobrevivio", "recall_sobrevivio")
+    },
+    **{
+        f"auditoria.{m}_inf": _t("gate0_condicion1.csv", "ic_inf", "dec3", metrica=m, etiqueta="y_id")
+        for m in ("precision_cerro", "recall_cerro", "precision_sobrevivio", "recall_sobrevivio")
+    },
+    **{
+        f"auditoria.{m}_peor": _t("gate0_condicion1.csv", "cota_si_nv_fallan", "dec3", metrica=m, etiqueta="y_id")
+        for m in ("precision_cerro", "recall_cerro", "precision_sobrevivio", "recall_sobrevivio")
+    },
+    "auditoria.no_verificables": _t("gate0_condicion1.csv", "no_verificables", "entero", metrica="precision_cerro", etiqueta="y_id"),
+    "auditoria.regla": _t("gate0_regla_reemplazo.csv", "regla", "texto"),
+    "auditoria.regla_n": _t("gate0_regla_reemplazo.csv", "n_decidir", "entero"),
+    "gate0.n": _t("gate0_decision.csv", "valor", "texto", condicion="2. Al menos 1,000 entrantes independientes"),
+    "gate0.cierre": _t("gate0_decision.csv", "valor", "texto", condicion="3. Tasa de cierre entre 20% y 80%"),
+    # --- Fase 2: calidad (03_eda_calidad) ---
+    "calidad.fuera_2020": _t("calidad_dato.csv", "fuera_cdmx", "entero", edicion="2020_11"),
+    "calidad.filas_2020": _t("calidad_dato.csv", "filas", "entero", edicion="2020_11"),
+    "calidad.dup_registros": _t("calidad_duplicados.csv", "valor", "texto", indicador="Registros con el mismo nombre y las mismas coordenadas"),
+    "calidad.dup_mercado": _t("calidad_duplicados.csv", "valor", "texto", indicador="Registros en un mercado, plaza o centro comercial"),
+    "calidad.cafes_compartido": _t("calidad_puntos_aproximados.csv", "valor", "texto", indicador="Comparten el punto con 3 o más negocios"),
+    # --- Fase 2: EDA (03_eda_calidad §7) ---
+    **{
+        f"eda.{h.lower()}{s}": _t("eda_diferencias.csv", c, "puntos" if h != "H4" else "dec3", hipotesis=h)
+        for h in ("H1", "H2", "H4")
+        for s, c in (("", "dif"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))
+    },
+    "eda.h1_250": _t("eda_h1.csv", "cierre", "pct1", grupo="≤ 250 m"),
+    "eda.h1_lejos": _t("eda_h1.csv", "cierre", "pct1", grupo="> 2 km"),
+    **{
+        f"eda.h3_{v.split('_')[1]}{s}": _t("eda_h3.csv", c, "puntos", variable=v)
+        for v in ("tiene_tel", "tiene_correo", "tiene_web")
+        for s, c in (("", "dif"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))
+    },
+    **{f"eda.h6{s}": _t("eda_h6.csv", c, "puntos", grupo="Todas") for s, c in (("", "dif"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))},
+    "eda.sup_b": _t("eda_supervivencia_cohortes.csv", "supervivencia", "pct1", grupo="B (2014 → 2019)"),
+    "eda.sup_a": _t("eda_supervivencia_cohortes.csv", "supervivencia", "pct1", grupo="A, entrenamiento (2019 → 2025)"),
+    # --- Fase 3: la selección de variables (04_variables §14) ---
+    "seleccion.candidatas": _t("seleccion_variables.csv", N_FILAS, "entero"),
+    "seleccion.entran": _t("seleccion_variables.csv", N_FILAS, "entero", entra="True"),
     # --- Fase 3: la partición (04_variables) ---
     "particion.train": Cifra("particion_resumen.json", "n_train", (), "entero"),
     "particion.test": Cifra("particion_resumen.json", "n_test", (), "entero"),
@@ -189,6 +236,10 @@ def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.
             if col not in filas.columns:
                 raise ValueError(f"{nombre}: {c.archivo} no tiene la columna {col!r}")
             filas = filas[filas[col] == v]
+        if (
+            c.columna == N_FILAS
+        ):  # cuántas filas cumplen los filtros (p. ej., las variables que entran)
+            return FORMATOS[c.formato](float(len(filas)))
         if c.columna not in datos.columns:
             raise Pendiente(f"{c.archivo}: {c.columna}")
         if len(filas) == 0:

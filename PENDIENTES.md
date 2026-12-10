@@ -32,7 +32,7 @@ Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y n
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen) | IA | El cierre de la Fase 2 | `PLAN.md` §9.5 | ⛔ (espera el #2) |
+| 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen). **Hecho el 2026-12-10** (`03` §7, `eda.py`): ninguna diferencia excluye el 0; H3 y H6 no se sostienen | IA | El cierre de la Fase 2 | `PLAN.md` §9.5 | ✅ |
 | 28 | Cierre de la Fase 2: se cierra **con la etiqueta congelada**, después de volver a correr el EDA con ella (unos minutos) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⛔ (espera el #2) |
 
 ## Fase 3 (en curso desde el 2026-12-09)
@@ -59,7 +59,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | 41 | **Aprobar D24** (precisiones de implementación de las Fases 4 a 6, `PLAN.md` §4): la lista de variables congelada con su SHA-256; la incertidumbre de la ficha con las p de los remuestreos por celda; las razones en la escala del modelo; los vacíos no cuentan para el dominio; la robustez sin volver a medir la etiqueta contra 11/2024 y 11/2026; el monitoreo en `09`; la alcaldía de B2b por polígono; los empates del top k con peso proporcional; la referencia del PSI (entrenamiento y, al abrir el test, toda la cohorte A); el mapa con dos capas; la ficha sin rango con otro perfil | Alfredo | Nada por ahora (el código ya las usa; si alguna no se aprueba, se cambia antes del Gate 0) | `PLAN.md` D24 | ✅ (aprobada el 2026-12-10) |
 | 42 | **Pendientes del Nv1 de las Fases 5 y 6 que el código todavía no hace:** robustez con la cohorte completa y con la etiqueta medida contra 11/2024 y 11/2026 (§12.5); en el tornado, la sensibilidad de "251 y más" con 500 y el ajuste por truncamiento (que se declaró imposible: el VE es una cota superior) (§12.3); la ficha técnica en HTML en `docs/` (hoy solo `model_card.md`); el video de respaldo del mapa (§13.2); la línea de comando de la ficha [Nv2] | IA | El cierre de las Fases 5 y 6 | `PLAN.md` §12.3, §12.5, §13.2 a §13.4 | ⬜ |
 | 43 | **Calibrar el bootstrap por bloques antes de abrir el test:** simular con el entrenamiento (12 bloques al azar como test falso y un score sin señal, unas 500 veces) qué tan seguido T0 y N1 "excluyen" sin que haya señal. Si pasa de 5%, cambiar el método (por ejemplo, una prueba de permutación por bloques) con una nota fechada en el preregistro, **antes** de abrir el test. Motivo: la duda del revisor y que, en un ensayo con etiquetas al azar, N1 salió ✔ por $1,940 (T0 no, y la lectura fue "no concluyente") | IA | Abrir el test | Revisión del PR #20 | ✅ |
-| 44 | **Redactar lo pendiente del reporte** (`reports/reporte.md`, marcado con "Pendiente"): resumen ejecutivo, interpretación de cada figura, calidad (F2), EDA de H1 a H6 (#26), variables y selección (F3), F4 a F6, limitaciones y conclusiones. Las cifras ya se llenan solas (`just pdf`); se cierra cuando `just pdf --final` pasa y otra persona revisó cada sección (§15.1) | IA + equipo | El Gate 0 y la apertura del test | `PLAN.md` §15.1 y §15.3 | ⬜ |
+| 44 | *(2026-12-10: redactadas la interpretación de la figura del enlace, la auditoría (§2.4), la calidad (§2.5), el EDA (§2.6), las variables (§3.2) y la selección (§3.4), con sus cifras desde las tablas; faltan el resumen ejecutivo, la figura de t\* (§1.2), F4 a F6, las limitaciones y las conclusiones.)* **Redactar lo pendiente del reporte** (`reports/reporte.md`, marcado con "Pendiente"): resumen ejecutivo, interpretación de cada figura, calidad (F2), EDA de H1 a H6 (#26), variables y selección (F3), F4 a F6, limitaciones y conclusiones. Las cifras ya se llenan solas (`just pdf`); se cierra cuando `just pdf --final` pasa y otra persona revisó cada sección (§15.1) | IA + equipo | El Gate 0 y la apertura del test | `PLAN.md` §15.1 y §15.3 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Tag `preregistro`** en `main` y **notebook 05** lanzado, desacoplado de la sesión (13:41). Reporte: §2.3 a §3.4 redactadas (#44). Double ML: sensibilidad de recorte [0.01, 0.99] decidida en la etapa de diseño |
 | 2026-12-10 | **Modelo B congelado** (#12): M4a con 26 variables, AUC 0.58 en la CV de B; SHA-256 en el preregistro §12 |
 | 2026-12-10 | **Zonas K-Means [Nv2]** (`07`): K = 4; **Double ML [Nv3]** programado (`10`, corre tras abrir el test); **ficha por línea de comando** (`just ficha`); evaluación del **backtest** programada en el `06` §10 |
 | 2026-12-10 | **Variables congeladas** (#33, #37 paso 2): entran 37 de 54; la afluencia no entra. **Cohorte B armada** (#12): 2,616 cafeterías; H2 descriptiva |

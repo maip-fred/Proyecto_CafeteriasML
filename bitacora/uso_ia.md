@@ -631,3 +631,12 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - En 2007 estaba repartida en dos clases.
     - Ningún cambio cruza la frontera de una familia de demanda.
 - **Límite:** la búsqueda de cruces es por línea del texto extraído. Una fila partida en varias líneas podría escaparse, y por eso se apoya en la comparación con los datos de 05/2025 que ya existía.
+
+## 2026-12-10: ensayo completo y etapa de diseño del Double ML
+
+- **El ensayo** (`just ensayo`, con etiquetas al azar) recorrió los 16 pasos en 21 minutos, incluidos los nuevos (`04b`, `05b`, el backtest del `06`, `07` y `10`). Todos los AUC quedaron entre 0.49 y 0.51, sin señal de fuga, y el repositorio quedó intacto.
+- **El Double ML recortaba 69% de la muestra en el ensayo.** Como el recorte depende solo de X y D, la IA lo revisó con los datos reales y **sin la etiqueta**, que es la etapa de diseño de un análisis causal:
+    - con LightGBM se recorta 70%, y con una logística 58%;
+    - es estructura real, porque casi todas las recortadas están lejos de cualquier cadena.
+- **Qué se cambió:** se agregó como sensibilidad un recorte de [0.01, 0.99] antes de ver resultados, y se anotó que θ se refiere a las zonas comerciales.
+- **Además:** tag `preregistro` puesto en `main` (13:19 CST) y notebook 05 lanzado.

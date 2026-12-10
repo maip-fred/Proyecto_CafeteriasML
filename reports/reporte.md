@@ -106,7 +106,9 @@ Cada cafetería de 11/2020 se busca en el DENUE 05/2025 [@inegi_denue_2025_05]. 
 
 ![Desplazamiento y similitud de nombre de los pares enlazados por clave. Fuente: elaboración propia con datos de INEGI, DENUE 11/2020 y 05/2025.](figuras/gate0_desplazamiento_similitud.png)
 
-> **Pendiente:** la interpretación de la figura.
+**Cómo se lee.**
+- **Izquierda:** casi todas las cafeterías que conservan su clave aparecen en el mismo punto o a pocos metros. El radio r\* solo deja fuera la cola de las que se mudaron lejos, que ya no son "la misma cafetería en el mismo lugar".
+- **Derecha:** la mayoría conserva el nombre casi idéntico. Las de nombre muy distinto son los posibles reemplazos, y la auditoría decide qué son.
 
 ### 2.4 Auditoría manual y Gate 0
 
@@ -122,15 +124,62 @@ Como la etiqueta sale de un directorio, puede heredar sus errores (negocios cerr
 
 **Gate 0, condición 1** (precision y recall de las cuatro cifras ≥ 0.90): {{ gate0.condicion1 }}.
 
-> **Pendiente de la auditoría:** precision y recall ponderados con su IC y sus cotas, el kappa entre revisiones, la regla de los posibles reemplazos, la etiqueta que se congela y la interpretación.
+Los resultados de la etiqueta `y_id`, ponderados por el tamaño de cada estrato en la cohorte, con su IC al 95% y la cota pesimista (si los {{ auditoria.no_verificables }} casos no verificables fueran todos errores):
+
+| Cifra | Estimación | Límite inferior del IC | Cota pesimista |
+|---|---|---|---|
+| Precision de "cerró" | {{ auditoria.precision_cerro }} | {{ auditoria.precision_cerro_inf }} | {{ auditoria.precision_cerro_peor }} |
+| Recall de "cerró" | {{ auditoria.recall_cerro }} | {{ auditoria.recall_cerro_inf }} | {{ auditoria.recall_cerro_peor }} |
+| Precision de "sobrevivió" | {{ auditoria.precision_sobrevivio }} | {{ auditoria.precision_sobrevivio_inf }} | {{ auditoria.precision_sobrevivio_peor }} |
+| Recall de "sobrevivió" | {{ auditoria.recall_sobrevivio }} | {{ auditoria.recall_sobrevivio_inf }} | {{ auditoria.recall_sobrevivio_peor }} |
+
+Fuente: elaboración propia con datos de INEGI, DENUE 11/2020 y 05/2025, y la auditoría en Street View (`gate0_condicion1.csv`).
+
+- **La etiqueta que se congela** es `y_id`: la regla escrita antes de la auditoría (`PLAN.md` §7.4) elige la más simple que cumpla la condición 1, y `y_id` la cumple: sus cuatro cifras superan el mínimo de 0.90. Su tasa de cierre es {{ gate0.cierre }} en {{ gate0.n }} cafeterías, y quedó en el preregistro (§3) antes de entrenar cualquier modelo.
+- **Los posibles reemplazos** se decidieron con una mitad de los casos ({{ auditoria.regla_n }}) y se midieron con la otra. La regla resultante es contarlos como "{{ auditoria.regla }}". No cambia la etiqueta elegida, porque `y_id` no los rescata.
+- **Las dos revisiones** de los 40 casos dobles coincidieron en todos, así que el kappa es 1. Por eso no se reporta como evidencia de independencia: las fechas de la segunda no cuadran con la primera, y lo dejamos escrito (`PLAN.md` §7.4). El resultado usa la primera revisión y no depende de la segunda.
+
+**Qué significa.** Cuando el directorio dice que una cafetería cerró, acierta con una precision de {{ auditoria.precision_cerro }}; cuando dice que sobrevivió, de {{ auditoria.precision_sobrevivio }}. Es la diferencia más importante con el paper de referencia, que no valida su variable de respuesta.
 
 ### 2.5 Calidad de los datos
 
-> **Pendiente:** el resumen de `03_eda_calidad` (duplicados, puntos aproximados, vacíos, fuera de la CDMX, fechas de alta por edición), con la figura `calidad_fecha_alta.png` y su interpretación.
+El notebook `03_eda_calidad` revisa cada edición del DENUE. Los hallazgos que importan para el modelo:
+
+- **Coordenadas fuera de la CDMX:** {{ calidad.fuera_2020 }} de {{ calidad.filas_2020 }} registros en 11/2020, casi todos en un mismo punto del océano Pacífico, un error de esa edición. Ninguno es de la cohorte, y se quitan del universo de las variables.
+- **Registros repetidos:** {{ calidad.dup_registros }} registros comparten nombre y coordenadas con otro, y {{ calidad.dup_mercado }} están en un mercado, plaza o centro comercial: son locales distintos de un mismo edificio, no duplicados.
+- **Puntos aproximados:** {{ calidad.cafes_compartido }} de las cafeterías de entrenamiento comparten el punto con 3 o más negocios. El INEGI ubica a veces el edificio o la manzana, no el local, y por eso las variables se cuentan en anillos de 250 m o más y no a unos metros.
+- **Vacíos:** las columnas que usa el proyecto están casi completas (`calidad_vacios.csv`).
+
+![Año de incorporación al DENUE 11/2020. Fuente: elaboración propia con datos de INEGI, DENUE 11/2020.](figuras/calidad_fecha_alta.png)
+
+**Cómo se lee.** `fecha_alta` no es la fecha de apertura, sino la de entrada al directorio, y se amontona en los años de los censos (2010, 2014 y 2019). Por eso "entrante" se define comparando ediciones (la clave no estaba en el DENUE 2015) y no solo con la fecha, y la edad de cada cafetería en t0 no se conoce con precisión. Esa es una de las razones de que el VE sea una cota superior (§1.2).
 
 ### 2.6 Análisis exploratorio guiado por hipótesis
 
-> **Pendiente (PENDIENTES #26, usa la etiqueta congelada):** las hipótesis H1 a H6 de `bitacora/hipotesis.md`, cada una con su figura, su prueba y lo que encontramos.
+Cada hipótesis se escribió antes de ver los datos (`bitacora/hipotesis.md`) y se prueba **solo con el entrenamiento**, con la etiqueta congelada.
+- **Las barras** llevan el intervalo de Wilson.
+- **Las diferencias** se juzgan con un IC al 95% por bootstrap de bloques: las cafeterías vecinas se parecen, y sin eso una diferencia de pocos puntos parecería real.
+- **Todo es asociación, no causa.**
+
+| Hipótesis | Qué comparamos | Diferencia en el cierre (IC 95%) | Lectura |
+|---|---|---|---|
+| H1: una cadena cercana cambia la supervivencia | Con cadena a 250 m o menos contra sin cadena | {{ eda.h1 }} ({{ eda.h1_inf }} a {{ eda.h1_sup }}) | No es clara; la curva tiene forma de U |
+| H2: las zonas de oficinas cerraron más | El quintil con más oficinas contra el resto | {{ eda.h2 }} ({{ eda.h2_inf }} a {{ eda.h2_sup }}) | Sin efecto en A; la comparación con B, en el §4 |
+| H3: las cafeterías profesionalizadas sobreviven más | Con teléfono contra sin él | {{ eda.h3_tel }} ({{ eda.h3_tel_inf }} a {{ eda.h3_tel_sup }}) | No se sostiene |
+| | Con correo | {{ eda.h3_correo }} ({{ eda.h3_correo_inf }} a {{ eda.h3_correo_sup }}) | |
+| | Con página web | {{ eda.h3_web }} ({{ eda.h3_web_inf }} a {{ eda.h3_web_sup }}) | |
+| H4: la historia de cierres de la zona predice | Pendiente del cierre contra `cierre_hist_500` | {{ eda.h4 }} ({{ eda.h4_inf }} a {{ eda.h4_sup }}) | No se ve sola; el modelo la conserva |
+| H6: paradoja de Simpson con la competencia | Mucha contra poca competencia, en toda la muestra | {{ eda.h6 }} ({{ eda.h6_inf }} a {{ eda.h6_sup }}) | No hay cambio de signo entre los cuartiles de población diurna |
+
+Fuente: elaboración propia con datos de INEGI (DENUE 11/2020 y 05/2025, Censo 2020) y SEMOVI (`eda_diferencias.csv`, `eda_h3.csv` y `eda_h6.csv`). H5 se prueba con los modelos (§4 y §5).
+
+![H1: cierre por distancia a la cadena más cercana. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/eda_h1.png)
+
+**Cómo se lee H1.** Con una cadena a 250 m o menos cierra {{ eda.h1_250 }}, pero también cierra {{ eda.h1_lejos }} a más de 2 km de cualquier cadena: las cafeterías del medio sobreviven más. Una explicación posible es que, muy cerca, la cadena compite por los mismos clientes, y muy lejos falta la demanda que atrae a las cadenas. El EDA no puede separar las dos; el efecto causal se estima en la Fase 7.
+
+**Supervivencia por cohorte.** Sobrevivió el {{ eda.sup_b }} de la cohorte B (2014 → 2019) y el {{ eda.sup_a }} del entrenamiento de A (2019 → 2025): el periodo del COVID fue más duro.
+
+**Qué nos dice el EDA.** Ninguna idea simple separa por sí sola a las cafeterías que cierran de las que sobreviven. Si hay señal, está en la combinación de variables, que es lo que busca el modelo. También nos da una vara: un modelo con resultados espectaculares sería sospechoso de fuga. Para el cliente, la advertencia es honesta: no hay una regla de dedo ("ponla cerca de oficinas") que garantice sobrevivir.
 
 ## 3. Fase 3: Preparación de los datos
 
@@ -140,7 +189,22 @@ Cada variable se calcula con lo que existía el 31 de diciembre de 2019: el DENU
 
 ### 3.2 Variables
 
-> **Pendiente:** la tabla de las familias (competencia, cadenas, demanda, residentes, movilidad, historia, geografía y del establecimiento), con el diccionario completo como anexo (`diccionario.csv`), y la figura `variables_correlaciones.png` con su interpretación.
+Hay {{ seleccion.candidatas }} variables candidatas, en ocho familias. El diccionario completo, con la fuente, la unidad y la fórmula de cada una, va en el anexo (`diccionario.csv`).
+
+| Familia | Qué mide | Ejemplos |
+|---|---|---|
+| Competencia independiente | Cafeterías independientes cerca | `comp_indep_a1` a `a3` (anillos de 0–250, 250–500 y 500–1000 m), `dist_indep`, `semifijos_500` |
+| Cadenas | Cafeterías de cadena cerca | `cadenas_a1` a `a3`, `dist_cadena`, `cadena_250` |
+| Demanda | Negocios que traen clientes: oficinas, escuelas, universidades, salud, gimnasios, comercio, restaurantes y hoteles | `oficinas_a1`, `univ_a2`, `comercio_a3`; `oficinas_pd_500` y `pob_diurna_500` (personal ocupado) |
+| Residentes | Quién vive cerca, del Censo 2020 [@inegi_cpv2020_ageb] | `pob_500`, `p18a24_500`, `escolaridad_500`, `internet_500`, `auto_500` |
+| Movilidad | Metro y Metrobús [@semovi_metro] | `dist_metro`, `dist_mb`, `n_est_800`, `afluencia_metro` [@stc_afluencia_2019] |
+| Historia de la zona | Cómo cambió y cuánto cerró entre 2015 y t0 | `delta_estab_500`, `cierre_hist_500` |
+| Geografía | La alcaldía | `alcaldia` |
+| Del establecimiento | Lo que dice el registro de la propia cafetería | `estrato`, `tiene_tel`, `tiene_correo`, `tiene_web`, `subtipo`, `multi_unidad` |
+
+![Correlaciones entre las variables candidatas. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/variables_correlaciones.png)
+
+**Cómo se lee.** Las variables de una misma familia en anillos vecinos se parecen mucho, y las de demanda se parecen entre sí, porque las zonas comerciales concentran de todo. Por eso el paso 1 de la selección (§3.4) quita las casi repetidas antes de entrenar.
 
 ### 3.3 Partición espacial
 
@@ -152,7 +216,17 @@ Las cafeterías cercanas comparten entorno, así que una partición al azar dar�
 
 ### 3.4 Selección de variables
 
-> **Pendiente:** paso 1 (correlación, hecho), pasos 2 y 3 (L1 y permutación, al congelar la etiqueta), y la lista final de {{ modelo.n_variables }} variables.
+La regla se fijó antes de ver la etiqueta (D23) y se aplicó una sola vez, con el entrenamiento y la etiqueta congelada (`04_variables` §14):
+
+1. **Correlación:** de cada par con |r| de Spearman mayor que 0.9 se queda una. Salen `cadenas_a1` (casi igual a `cadena_250`, que usa H1), `internet_500` y `auto_500` (casi iguales a `escolaridad_500`, que usa el paper).
+2. **Ruta L1:** una logística con penalización L1, con la penalización que elige la CV espacial, deja en cero las variables que no ayudan.
+3. **Permutación:** en un random forest preliminar, cuánto empeora el log-loss de la validación al barajar cada variable.
+
+Una variable entra si la L1 la conserva **o** si su permutación mejora el log-loss. **Entran {{ seleccion.entran }} de {{ seleccion.candidatas }}.** La lista y el SHA-256 de su tabla quedaron en el preregistro (§7) antes de entrenar los modelos.
+
+La afluencia del Metro [Nv2] no entra: la L1 la deja en cero y barajarla no empeora el log-loss. Ser más concurrida no le dice al modelo nada que la distancia a la estación y la demanda no le digan ya.
+
+![Ruta L1: coeficientes contra la penalización. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/seleccion_ruta_l1.png)
 
 ### 3.5 Pipeline reproducible
 
