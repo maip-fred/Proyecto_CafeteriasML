@@ -146,9 +146,9 @@ La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas
 
 **Lista congelada** (la escribe `uv run python -m cafes.preregistro variables` después de correr los pasos 2 y 3 en `04_variables` §14; el notebook `05` solo entrena con esta lista y solo si la tabla conserva su SHA-256):
 
-**Variables del modelo:** _(pendiente de los pasos 2 y 3)_
+**Variables del modelo (37):** `comp_indep_a1`, `comp_indep_a3`, `dist_indep`, `cadenas_a2`, `cadenas_a3`, `dist_cadena`, `cadena_250`, `oficinas_a1`, `educ_a1`, `educ_a2`, `educ_a3`, `univ_a1`, `univ_a2`, `salud_a1`, `salud_a2`, `gimnasios_a2`, `comercio_a1`, `comercio_a3`, `restaurantes_a3`, `hoteles_a1`, `hoteles_a2`, `hoteles_a3`, `oficinas_pd_500`, `pob_diurna_500`, `delta_estab_500`, `cierre_hist_500`, `estrato`, `tiene_tel`, `tiene_correo`, `tiene_web`, `subtipo`, `multi_unidad`, `alcaldia`, `pob_500`, `escolaridad_500`, `dist_mb`, `n_est_800`
 
-**SHA-256 de `reports/tablas/seleccion_variables.csv`:** _(pendiente)_
+**SHA-256 de `reports/tablas/seleccion_variables.csv`:** `57b1d6284ac2bda12fccbae5c5a2be30a577f0c59c85b06b5a30961064e9bba5`
 
 ## 8. Modelos y regla de selección
 

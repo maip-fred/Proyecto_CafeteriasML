@@ -54,7 +54,8 @@
     "auto_500",
     "dist_metro",
     "dist_mb",
-    "n_est_800"
+    "n_est_800",
+    "afluencia_metro"
   ],
-  "sha256_x_test": "5204d4b78bc55ac1e8173547378bfeaa4580df03aeb404c39bfd226c818c380d"
+  "sha256_x_test": "98cf4546448c3a8627f586b63f7f17d5a8b70417701a4eedb9b757b58bcc8340"
 }
