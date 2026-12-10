@@ -232,7 +232,9 @@ INEGI. (2023b). *Estructura del Sistema de Clasificación Industrial de América
 
 INEGI. (2023c). *Tablas comparativas: SCIAN México 2023 – SCIAN México 2018*. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/app/scian/tablaxv.pdf>
 
-INEGI. (2024). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2024: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2024_11/denue_09_1124_csv.zip>
+INEGI. (2024a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 11_2024: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2024_11/denue_09_1124_csv.zip>
+
+INEGI. (2024b). *Estudio sobre la Demografía de los Negocios (EDN) 2023* \[Comunicado de prensa número 68/24\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2024/EDN/EDN2023.pdf>
 
 INEGI. (2025a). *Directorio Estadístico Nacional de Unidades Económicas (DENUE) 05_2025: entidad 09* \[Conjunto de datos\]. Instituto Nacional de Estadística y Geografía. <https://www.inegi.org.mx/contenidos/masiva/denue/2025_05/denue_09_0525_csv.zip>
 

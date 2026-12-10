@@ -591,3 +591,13 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué deben revisar las personas:**
     - **Los nombres de las zonas:** son automáticos.
     - **La silueta baja (0.23):** las zonas no son grupos bien separados.
+
+## 2026-12-10: validación externa con el EDN [Nv2]
+
+- **Qué hizo la IA:**
+    - Bajó y leyó el comunicado del EDN 2023, la presentación del EDN 2021 y el boletín de esperanza de vida de 2015. Extrajo el texto de cada PDF en una carpeta aislada.
+    - Anotó cada cifra con su página o lámina en `referencias.bib`.
+    - Programó la comparación con tasas anualizadas.
+- **Lo que encontró:**
+    - El EDN 2023 ya no tiene resultados por entidad, así que la cifra de la CDMX sale del EDN 2021, que cubre la pandemia.
+    - Las cohortes cierran más rápido que el promedio del EDN y más despacio que un negocio en su primer año. Es lo esperado para negocios de 0 a 4 años.

@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -1410,9 +1410,17 @@ Se reporta en `robustez.csv`:
 
 ### 12.6 Validación externa con el EDN [Nv2]
 
-- [ ] Tasa de cierre anualizada de la cohorte: 1 − (supervivencia a 5 años)^(1/5). Supone un riesgo constante.
-- [ ] Compararla con la tasa de muerte de negocios del sector servicios en la CDMX (EDN) y con el simulador de esperanza de vida.
-- [ ] Si la diferencia es grande, se revisa el enlace y se anota.
+> **Programado el 2026-12-10** (`edn.py`; preliminar en el `04b` §4 y final en el `06` §11):
+> - **Las referencias del INEGI:**
+>     - EDN 2023: servicios privados no financieros, nacional; 32.19% de muertes en 49 meses [@inegi_edn2023]. Esa edición ya no da resultados por entidad.
+>     - EDN 2021: CDMX, 23.9% de los establecimientos formales y 32.3% de los informales en 27 meses [@inegi_edn2021].
+>     - Esperanza de vida al nacer de 8.0 años y 64% que sobrevive el primer año, en servicios [@inegi_evn2015].
+> - **Resultado preliminar:** la B cierra 14.8% al año y el entrenamiento de A 16.8%, contra 9.1% del EDN 2023 (todas las edades) y 36% del primer año de vida. Las dos quedan en el rango esperado para negocios jóvenes, así que no hay señal de un problema del enlace.
+> - **Diferencia con el plan:** se anualiza con el horizonte real de cada cohorte (54 y 57 meses), no con 5 años.
+
+- [x] Tasa de cierre anualizada de la cohorte: 1 − (supervivencia)^(12/meses), con el horizonte real. Supone un riesgo constante.
+- [x] Compararla con la tasa de muerte de negocios del sector servicios en la CDMX (EDN) y con la esperanza de vida de los negocios. *(El simulador interactivo no se usa: el boletín da la esperanza de vida al nacer y la supervivencia del primer año por sector.)*
+- [x] Si la diferencia es grande, se revisa el enlace y se anota. *(Preliminar: queda en el rango; se confirma con toda A en el `06` §11.)*
 
 ### 12.7 Interpretación
 
@@ -1838,6 +1846,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.38: **Validación externa con el EDN [Nv2]** (`edn.py`, `04b` §4 preliminar y `06` §11 final): cohortes anualizadas con su horizonte real (14.8% B, 16.8% entrenamiento de A) contra el EDN 2023 (9.1%), el EDN 2021 de la CDMX y la esperanza de vida de los negocios; en el rango esperado. Nueva referencia `inegi_edn2023` | F5 |
 | 2026-12-10 | v1.37: **Zonas K-Means [Nv2]** (`zonas.py`, `07_zonas`): K = 4 por silueta; cierre por zona con IC; zonas en la malla, en los popups y en la ficha. **Double ML [Nv3] programado** (`causal.py`, `10_dml_cadenas`): `dml()` del capítulo 9 con folds y error estándar por bloque, traslape, placebo y sensibilidad. **Ficha por línea de comando** (`just ficha LAT LON`). **Backtest:** evaluación en toda A programada en el `06` §10 (`backtest.evaluar_en_a`, `cambio_importancia`); el modelo B se entrena en el `05b`. El ensayo corre 04b, 05b, 07 y 10 | F5, F6 y F7 |
 | 2026-12-10 | v1.36: **Selección de variables con la etiqueta congelada** (`04_variables` §14, 54 candidatas con la afluencia): **entran 37**; la afluencia no entra (la L1 la deja en cero y su permutación no mejora el log-loss). Lista y SHA-256 congelados en el preregistro §7. X del test reconstruida sin abrir etiquetas (690 × 54). **Cohorte B** armada (`04b_cohorte_b`, `backtest.py`): 2,616 cafeterías, 46.8% sobrevive; H2 descriptiva sin diferencia de pendiente. Línea del SHA-256 del modelo B en el preregistro §12 | Fase 3 y Nv2 |
 | 2026-12-10 | v1.35: **Cohorte B [Nv2]** (D27, aprobada): 2,616 entrantes; etiqueta `y_id` contra 11/2019; Censo 2010 con polígonos del Marco 2020 de la misma clave; cierre de 2014 de la Línea 12. **Backtest preregistrado** en el preregistro §12 antes de entrenar. `cohortes.embudo_cohorte_b`, `matriz.contexto_b`, `censo.leer_ageb(2010)` | Fase 3 y Nv2 |
