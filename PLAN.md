@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-09 (v1.27: modelado, evaluación, mapa y monitoreo listos para correr al congelar la etiqueta, ensayados de punta a punta y corregidos tras una revisión independiente; el bootstrap calibrado, y los criterios que se deciden con un intervalo pasan al intervalo t; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-09 (v1.28: modelado, evaluación, mapa y monitoreo listos para correr al congelar la etiqueta y ensayados; bootstrap calibrado (intervalos t); esqueleto del reporte y guion de la exposición con cifras que se llenan solas; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -25,7 +25,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | ⬜ Pendiente | — | — | — | `fase-7` |
-| 8 | Entregables: reporte, README final y exposición | Nv1 | ⬜ Pendiente | — | — | — | `v1.0-entrega` |
+| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 En curso: esqueleto del reporte (`reports/reporte.md`, F1 a F3 redactadas, `just pdf`) y guion de la exposición (`reports/exposicion.md`); el resto espera los resultados | 2026-12-09 | — | — | `v1.0-entrega` |
 
 **Leyenda:**
 
@@ -231,7 +231,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D8 | Ediciones del DENUE | **t0 de A:** 11/2020. Sus metadatos dicen que se actualizó con los resultados definitivos de los CE 2019. **Etiqueta de A:** 05/2025; robustez con 11/2024 y 11/2026. **t0 de B:** 2015 (archivo del 25/02/2015, CE 2014). **Etiqueta de B:** 11/2020. **Historia de la zona de B:** 2010. **Despliegue:** 05/2025. **11/2026** solo para monitoreo y como sensibilidad | El CE 2024 entra en la edición 11/2024 (mismo `fecha_alta` = 2024-11), y la 05/2025 conserva el 98.6% de sus `id`. Las ediciones intermedias casi no dan de baja negocios pequeños: de 05/2025 a 11/2026 se conserva el 99.8% de los `id`. Calcular las variables del mapa con 11/2026 contaría como competencia a cafeterías ya cerradas. Por eso el despliegue usa la edición con calidad de censo más reciente | 2026-12-08 |
 | D9 | Cómo se detecta un entrante | **A:** su `id` no existe en el DENUE 2015 en ninguna clase, **y** 2016-01 ≤ `fecha_alta` ≤ 2019-11. Las que tienen `fecha_alta` 2020-04 o 2020-11 (unas 69) entraron después del censo y se reportan aparte. **B:** `fecha_alta` posterior a JULIO 2010 en el DENUE 2015, es decir, MARZO 2011, JUNIO 2012, JULIO 2013 o DICIEMBRE 2014. La edición 2010 no tiene `id`, así que no se puede usar el otro criterio | Verificado (§4.2) | 2026-12-08 |
 | D10 | Bitácora narrativa | `bitacora/readme.md` | Para que no choque con `README.md` (§1.3) | 2026-12-08 |
-| D11 | Formato del reporte | Markdown → PDF, con el generador de la propuesta (weasyprint) y marcadores que se llenan con las tablas (§1.4.8) | Una sola fuente de verdad, en git; ningún número se copia a mano | 2026-12-08 |
+| D11 | Formato del reporte | Markdown → PDF, con el generador de la propuesta (weasyprint) y marcadores que se llenan con las tablas (§1.4.8). *2026-12-09: `cafes.pdf` (común a la propuesta y al reporte) y `cafes.reporte` (`just pdf`; en borrador lo que falta sale resaltado y `--final` falla)* | Una sola fuente de verdad, en git; ningún número se copia a mano | 2026-12-08 |
 | D12 | Alcaldía como variable | One-hot de las 16 alcaldías, en lugar de la codificación por objetivo de la propuesta | Más simple, sin riesgo de fuga, y con unos 3,000 casos 16 niveles no son problema | 2026-12-08 |
 | D13 | Orden de los notebooks | El enlace (02) va antes del EDA (03) | El EDA necesita la etiqueta | 2026-12-08 |
 | D14 | Modelo de despliegue | Al abrir el test, el modelo se reentrena con **toda** la cohorte A (entrenamiento y test, sin banda), con los hiperparámetros congelados y el calibrador reajustado con las predicciones fuera de fold de toda A | Las métricas de test describen al modelo de entrenamiento. Sin este paso, el mapa dejaría en gris las zonas de test, porque la banda de exclusión quita las cafeterías de entrenamiento cercanas | 2026-12-08 |
@@ -457,7 +457,8 @@ __pycache__/
 | `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`. La línea de comando [Nv2] queda pendiente |
 | `monitoreo.py` | PSI de las variables y las entrantes entre ediciones censales (§13.5) | `psi()`, `psi_categorica()`, `tabla_psi()`, `nivel()`, `entrantes()` |
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
-| `monitoreo.py` | PSI y chequeos de calidad del dato | `psi()`, `reporte_drift()` |
+| `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
+| `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
 | `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `dml_plr()` |
 
 ### 5.3 Notebooks
@@ -498,6 +499,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_seleccion.py` | Los pares se miden por rangos; de cada par se queda la protegida o, si no, la primera del diccionario; un par ya resuelto no quita otra variable; las protegidas existen en el diccionario; con datos de juguete, la L1 y la permutación encuentran la variable con señal; en la tabla final una variable sale solo si las dos señales coinciden; la tabla final ignora las filas del paso 1 sin variable que sale |
 | `test_evaluacion.py` | El ECE contra un valor calculado a mano; la PR-AUC usa "cierra" como clase positiva; el error estándar entre folds; el top k desempata en orden; deciles, lift y captura; la matriz de confusión y el reporte en un umbral; el intervalo unilateral es el percentil 5 |
 | `test_criterios.py` | Las cifras contra un cálculo a mano; con señal se cumplen T0, N1, T1 y T2 y sin señal T0 no; sin un baseline, N3 y T2 quedan sin decidir; H5 compara al paper con B1 y se rechaza si el paper es el modelo con señal; los pesos no salen como "$-0"; la lectura es la del preregistro; el bootstrap remuestrea bloques completos; el AUC por rangos es el de scikit-learn con empates; T0 y N1 usan el límite t y T2 el intervalo t; sin señal, la calibración da pocos falsos positivos; el score nulo no usa la etiqueta y se parece dentro del bloque |
+| `test_reporte.py` | Una cifra se lee de un CSV con filtros o de un JSON, con su formato; lo que no existe es pendiente y un filtro ambiguo es error; sin "$-0"; el borrador marca las pendientes y el final falla; cada marcador del reporte y de la exposición está registrado; toda cifra cuya tabla ya existe se resuelve |
 | `test_preregistro.py` | La etiqueta, la lista de variables y el hash del modelo se escriben una vez y no se reemplazan; si la tabla de la selección cambia después de congelarla, se detecta, pero no por los finales de línea de Windows; el preregistro real tiene cada línea pendiente una vez |
 | `test_modelado.py` | `estimador_fijo` reproduce al modelo final en M1–M4b; la importancia en CV encuentra la variable con señal; `guardar_modelo` no reemplaza uno congelado y, en un clon limpio, solo guarda el reentrenado si tiene el SHA-256 congelado; la caché calcula una vez y su clave cambia con la etiqueta y los ajustes; la CV anidada repite la selección de variables en cada fold |
 | `test_mapa.py` | La decisión usa t\*; las razones encuentran la variable con señal (M1, M3 y M4a); el dominio marca lo lejano, lo fuera de rango y la categoría nueva; el mapa sale idéntico en dos corridas y con los avisos; los remuestreos dan un rango; el PSI vale 0 sin cambio y pasa 0.25 con un corrimiento de una desviación |
@@ -1617,14 +1619,14 @@ Se reporta en `robustez.csv`:
 
 ### 15.1 Reporte (`reports/reporte.md` → `reporte.pdf`)
 
-- [ ] Estructura, con un objetivo de 25 páginas o menos más anexos:
+- [ ] Estructura, con un objetivo de 25 páginas o menos más anexos. *(2026-12-09: esqueleto en `reports/reporte.md` con todas las secciones; F1 a F3 redactadas con cifras reales; lo demás marcado como pendiente. 8 páginas.)*
     1. Resumen ejecutivo de una página.
     2. F1 a F6.
     3. Limitaciones.
     4. Conclusiones y recomendaciones.
     5. Anexos: diccionario de datos, auditoría del enlace, preregistro, bitácora de hipótesis, ficha técnica del modelo y nota de uso de IA.
 - [ ] Cada figura con un párrafo de interpretación. Cada decisión técnica justificada. Las conclusiones orientadas al negocio.
-- [ ] Todos los números entran por marcadores que se llenan con las tablas (§1.4.8).
+- [ ] Todos los números entran por marcadores que se llenan con las tablas (§1.4.8). *(2026-12-09: el mecanismo está hecho y probado, `cafes.reporte.CIFRAS`; con las tablas de un ensayo se llenan todas.)*
 - [ ] **Citas** (§1.4.12):
     - cada cifra externa y cada método llevan `[@clave]`;
     - cada figura lleva su pie de fuente;
@@ -1651,7 +1653,7 @@ Se reporta en `robustez.csv`:
 
 ### 15.3 Exposición de 10 minutos
 
-- [ ] **Diapositivas:** unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
+- [ ] **Diapositivas:** unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. Sin la cohorte B no hay backtest: su minuto pasa al plan de mantenimiento.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
 - [ ] Demo del mapa y la ficha, con el video de respaldo.
 - [ ] **Tres ensayos cronometrados**, anotando el tiempo de cada uno. Si alguno pasa de 9:45, se recorta.
 - [ ] Preparar 20 preguntas probables con su respuesta. Por ejemplo:
@@ -1818,6 +1820,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-09 | v1.28: **Esqueleto del reporte final y guion de la exposición** (PR #22). `cafes.reporte`: cada número es un marcador que se llena con las tablas; en borrador lo que falta sale resaltado y `just pdf --final` falla. `cafes.pdf`: la conversión común a la propuesta y al reporte (el HTML de la propuesta sale idéntico). `reports/reporte.md` con las 6 fases (F1 a F3 redactadas) y `reports/exposicion.md` con 12 diapositivas y 20 preguntas. Se quita una fila vieja y repetida de `monitoreo.py` en la tabla de módulos | Fase 8 |
 | 2026-12-09 | v1.27: **Calibración del bootstrap por bloques (PENDIENTES #43, notebook 05 §0).** Antes de correrla se fijó y subió la regla. Con 400 tests falsos de 12 bloques del entrenamiento y scores sin señal, el percentil 5 decía "hay señal" hasta 8.2% de las veces (no cumple) y el límite t, hasta 6.5% (cumple: el mayor límite inferior de su IC fue 0.043). T0 y N1 se deciden con el límite t, y por coherencia los IC que deciden la meta de N3, la de T1, T2 y H5 son t (`criterios.intervalo_t`). Los percentiles se siguen reportando | Fases 5 y 6 |
 | 2026-12-09 | v1.26: **Revisión independiente del PR #20** (subagente) y sus correcciones: H5 en el test; la CV anidada repite la selección de variables; Optuna y la caché con la huella del experimento; el modelo de despliegue con la banda; el candado exige la apertura registrada; el 05 en un clon limpio; el ensayo con banda y con `--modelos`. Preregistro §1, §7, §8 y §11 precisados antes de ver la etiqueta. D24 con (10) y (11) | Fases 3 a 6 |
 | 2026-12-09 | v1.25: **Fases 4 a 6 listas para correr al congelar la etiqueta.** Pasos 2 y 3 de la selección en `04` §14; notebooks `05_modelado`, `06_evaluacion`, `08_despliegue` y `09_monitoreo`; módulos `preregistro.py`, `modelado.py`, `criterios.py`, `mapa.py`, `ficha.py`, `monitoreo.py` y `ensayo.py`; recetas `just congelar`, `just evaluar-test` (con `registro_test.csv`) y `just ensayo`. **Ensayo de punta a punta** con etiquetas al azar en una copia aislada. El PSI de las entrantes 11/2020 → 05/2025 ya tiene valores reales (`delta_estab_500` pide acción). D24 (precisiones de implementación, por aprobar) | Fases 3 a 6 |
