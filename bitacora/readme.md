@@ -142,3 +142,48 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - `reports/figuras/negocio_*.png`;
 - `preregistro.md`, secciones 1, 2, 9 y 10;
 - `data/manual/inpc_mensual.csv`.
+
+## Gate 0: la etiqueta pasa la auditoría (2026-12-08 a 2026-12-10)
+
+**En una frase:** comprobamos a mano, en Street View, si lo que dice el directorio del INEGI sobre qué cafeterías siguen abiertas coincide con la realidad, y sí coincide: en más de 93 de cada 100 casos.
+
+**Qué hicimos:**
+
+- Elegimos al azar 200 cafeterías nuevas y las revisamos en Street View, sin saber qué decía el algoritmo de cada una. Tomamos más casos de los grupos donde el algoritmo se podía equivocar más.
+- Una persona de fuera del equipo revisó otra vez 40 de esos casos.
+- Comparamos lo que vimos con las cuatro formas de medir si una cafetería sobrevivió, y elegimos la que dicta la regla que habíamos fijado antes.
+
+**Por qué lo hicimos:** el modelo aprende de la etiqueta. Si el directorio dijera "abierta" de cafeterías que ya cerraron, el modelo aprendería eso y no la supervivencia real.
+
+**Qué encontramos:**
+
+- La forma más simple de medir, "la misma clave del INEGI sigue a menos de 120 m", acierta en más de 93% de los casos, tanto en las que cerraron como en las que sobrevivieron (`reports/tablas/gate0_condicion1.csv`). Es la etiqueta del proyecto.
+- Con esa etiqueta, de las 3,345 cafeterías nuevas, 45 de cada 100 seguían abiertas cinco años después. Para que convenga abrir hacen falta 53: abrir al azar no conviene, y el valor está en elegir bien el lugar.
+- Cuando la clave sigue pero el nombre y el dueño cambian (los "posibles reemplazos"), casi siempre era la misma cafetería con otro nombre.
+- La medida de respaldo, "hay alguna cafetería a 70 m", no sirve como etiqueta: en una zona con muchas cafeterías casi siempre hay una cerca, aunque la nuestra haya cerrado.
+
+**Qué le aporta al proyecto:** una etiqueta validada contra la realidad, que es lo que le faltaba al paper de referencia.
+
+**Cómo ayuda al cliente:** las probabilidades del modelo van a hablar de cierres reales, no de errores del directorio.
+
+**Decisiones que tomamos y por qué:** la etiqueta la eligió la regla escrita antes de la auditoría (`PLAN.md` §7.4); no la elegimos nosotros al ver los resultados.
+
+**Qué salió mal o nos sorprendió:**
+
+- La hoja pedía el año de cada imagen de Street View, pero todos anotamos los años de las ediciones del INEGI (2020 y 2025). No cambia ninguna cifra, pero no podemos fechar los casos dudosos.
+- Las dos revisiones de los 40 casos dobles coincidieron en todo, hasta en la confianza, y las fechas de la segunda no cuadran con la primera. Lo dejamos escrito tal cual (`PLAN.md` §7.4); como no hubo desacuerdos, el resultado usa la primera revisión y no depende de la segunda.
+- El notebook del Gate 0 tenía un error en una parte que nunca se había corrido, porque la auditoría estaba vacía. Se corrigió.
+
+**Qué propuso la IA y qué hicimos con eso:**
+
+- La IA preparó la muestra, las hojas y el cálculo.
+- Al importar las hojas, revisó si había señales de que no fueran independientes y las planteó. Una de sus preocupaciones estaba mal razonada, y lo reconoció.
+- El equipo explicó cómo se hizo la auditoría. Todo quedó documentado en `bitacora/uso_ia.md`.
+
+**Dónde está:**
+
+- `notebooks/02_enlace_etiqueta.ipynb`;
+- `data/manual/auditoria_*.csv`;
+- `reports/tablas/gate0_*.csv`;
+- `preregistro.md` §3.
+

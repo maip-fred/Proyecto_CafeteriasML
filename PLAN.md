@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.30: revisiones 1 y 2 de la auditoría importadas y congeladas; faltan las resoluciones de los desacuerdos. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.31: **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -17,7 +17,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 |---|---|---|---|---|---|---|---|
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
 | 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
-| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | 🟡 En curso: enlace y muestra listos; falta la auditoría | 2026-12-08 | — | — | `gate-0` |
+| G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | 🟡 En curso: test sellado (D22), fuentes, calidad, variables del DENUE y diccionario listos; falta el EDA, que espera la etiqueta congelada | 2026-12-09 | — | — | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 En curso: Censo, movilidad, matriz completa, auditoría de fugas, X del test sellada, variables casi repetidas, atípicos, `Pipeline` y malla H3 del despliegue listos; los pasos 2 y 3 de la selección ya están en `04` §14 y corren al congelar la etiqueta; sigue la revisión de la tabla de fugas por otra persona | 2026-12-09 | — | — | `fase-3`, `preregistro` |
@@ -740,7 +740,7 @@ Se aplica a la edición de t0 de cada uso (11/2020 para A, 2015 para B y 05/2025
 - [x] **Paso 4, rescate.** Para los `id` que se perdieron, se buscan `id` nuevos del 05/2025 (que no existían en 11/2020) a r\* o menos.
     - Condición: similitud ≥ s\* o la misma razón social.
     - Si se cumple, sobrevivió con otra clave.
-- [ ] **Paso 5, posible reemplazo.** Son los enlaces por `id` con similitud < 50 **y** distinta razón social, haya o no cambio de clase.
+- [x] **Paso 5, posible reemplazo.** *(2026-12-10: en la mitad que decide sobrevivieron 4 de 8, empate → regla "cierre" (`y_enlace_rc`); en la mitad que mide acertó 1 de 9, es decir, la mayoría de los posibles reemplazos sí sobrevivió. No afecta a la etiqueta principal, `y_id`, que los cuenta como supervivencia porque conservan la clave; se reporta como hallazgo.)* Son los enlaces por `id` con similitud < 50 **y** distinta razón social, haya o no cambio de clase.
     - La regla para tratarlos (¿cierre o supervivencia?) se decide con la mitad de la auditoría (§7.4).
     - Los que no se auditan se etiquetan **con la regla**, no con la auditoría.
     - *Fijado el 2026-12-09, antes de ver respuestas* (`auditoria.regla_reemplazo`):
@@ -811,7 +811,7 @@ Las métricas se pueden recalcular **solo con los dos archivos publicados** (`au
     - Intervalos por **bootstrap estratificado** con 2,000 réplicas.
     - **No verificables:** se reportan cotas, contándolos todos como acierto y todos como error.
 - [ ] **Regla de "posible reemplazo".** Se decide con una mitad aleatoria de cada estrato y se mide con la otra mitad.
-- [ ] **Etiqueta principal.** Gana la de mayor F1 en la clase "cerró". Hay empate si |ΔF1| < 0.02, y en empate gana la más simple (`y_id`, luego `y_enlace`, luego `y_sitio`).
+- [x] **Etiqueta principal: `y_id`** *(2026-12-10, `gate0_auditoria.csv`: F1 de cerró 0.949 contra 0.946 de `y_enlace` (variante `rc`) y 0.701 de `y_sitio`; gana `y_id`, que además es la más simple. Congelada en `preregistro.md` §3.)* Gana la de mayor F1 en la clase "cerró". Hay empate si |ΔF1| < 0.02, y en empate gana la más simple (`y_id`, luego `y_enlace`, luego `y_sitio`).
 
 ### 7.5 Decisión del Gate 0
 
@@ -1823,6 +1823,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.31: **Gate 0 aprobado.** Con las 240 respuestas (sin desacuerdos: manda la revisión 1), la condición 1 se cumple con `y_id`: precision y recall de cerró 0.945 y 0.953, de sobrevivió 0.944 y 0.935; ningún límite inferior debajo de 0.85 (D17). Por la regla preregistrada (mayor F1 de cerró; en empate, la más simple) la etiqueta es `y_id`, congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate, aunque en la mitad que mide acertó 1 de 9. Plan B (`y_sitio`) coincide en 96.0% con lo visto en el sitio. T4: mínimo sí, meta (≥ 0.95) no | Gate 0 |
 | 2026-12-10 | v1.30: **Revisión 2 de la auditoría importada y congelada** (40 de 40, persona externa). Se corrige el importador, que reescribía los años como `2020.0` al volver a guardar | Gate 0 |
 | 2026-12-10 | v1.29: **Revisión 1 de la auditoría importada y congelada** (200 de 200, tres integrantes). Se declaran sus salvedades en la §7.4: los años de imagen son los de las ediciones (2020 y 2025) y no los de captura; no hay notas; 66 respuestas se actualizaron el 2026-12-10. El Gate 0 espera la decisión sobre la revisión 2 | Gate 0 |
 | 2026-12-09 | v1.28: **Esqueleto del reporte final y guion de la exposición** (PR #22). `cafes.reporte`: cada número es un marcador que se llena con las tablas; en borrador lo que falta sale resaltado y `just pdf --final` falla. `cafes.pdf`: la conversión común a la propuesta y al reporte (el HTML de la propuesta sale idéntico). `reports/reporte.md` con las 6 fases (F1 a F3 redactadas) y `reports/exposicion.md` con 12 diapositivas y 20 preguntas. Se quita una fila vieja y repetida de `monitoreo.py` en la tabla de módulos | Fase 8 |

@@ -516,3 +516,14 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **El resultado del Gate 0 no depende de la revisión 2:** sin desacuerdos, el protocolo usa la revisión 1.
     - **Los hechos quedan documentados tal cual** en `PLAN.md` §7.4 y van en el reporte.
     - **El kappa de 1.0 se reporta, pero no como evidencia** de concordancia entre revisores independientes.
+
+## 2026-12-10: Gate 0
+
+- **Qué hizo la IA:**
+    - Corrió el notebook 02 con las 240 respuestas.
+    - Corrigió un error de programación en la celda del Gate 0, que nunca se había ejecutado.
+    - Comprobó que la elección de la etiqueta siguiera la regla preregistrada (`auditoria.elegir_etiqueta`) y la congeló con `just congelar etiqueta y_id`.
+    - El archivo sellado de la cohorte (`cohorte_a_completa.parquet`) quedó byte a byte igual.
+- **Lo que la IA no decidió:**
+    - la etiqueta, que sale de la regla;
+    - la publicación de la sal, que es irreversible y queda para que Alfredo la confirme (#45).
