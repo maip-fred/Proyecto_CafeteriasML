@@ -12,8 +12,8 @@ Todos se miden en test, con IC por bootstrap de bloques (al 95%; unilateral en T
 
 | # | Criterio mínimo | Meta |
 |---|---|---|
-| T0 | **El modelo ordena mejor que el azar:** AUC > 0.5, con un IC unilateral al 95% (percentil 5 del bootstrap) que excluye 0.5, con todo el test (D21) | — |
-| N1 | ΔVE_10 > 0 con un IC **unilateral** al 95% que excluye el 0, en el escenario base (D21) | Cierre del top 10% ≤ 0.8 × el cierre del test |
+| T0 | **El modelo ordena mejor que el azar:** AUC > 0.5, con un IC unilateral al 95% que excluye 0.5, con todo el test (D21). El IC es el **límite t** del bootstrap por bloques (resultado de la calibración, abajo) | — |
+| N1 | ΔVE_10 > 0 con un IC **unilateral** al 95% (límite t) que excluye el 0, en el escenario base (D21) | Cierre del top 10% ≤ 0.8 × el cierre del test |
 | N2 | VE_top 10 > 0 con la tasa desfavorable (r = 15% real): p̄_top 10 > 0.598 | VE_top 10 > 0 también con el horizonte corto (n = 3 años): p̄_top 10 > 0.697 |
 | N3 | VE_top 10 del modelo > VE_top 10 de B1, de B2a y de B2b (estimación puntual) | IC de la diferencia con B1 que excluye el 0 |
 | T1 | Log-loss del modelo < log-loss de B0 | IC de la diferencia que excluye el 0 |
@@ -28,12 +28,17 @@ Todos se miden en test, con IC por bootstrap de bloques (al 95%; unilateral en T
 - VE_top 10 = p̄_top 10·(G + V5 − R) − (I − R). VE_azar = p̄·(G + V5 − R) − (I − R).
 - Valor de la política con la opción de no abrir: max(VE_top 10, 0) − max(VE_azar, 0).
 - ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|, con 10 bins de igual ancho.
-- **El bootstrap por bloques tiene un límite:** con 12 bloques de test hay pocas combinaciones distintas, y el intervalo percentil puede salir más estrecho de lo que debería. Por eso se reportan también los intervalos de la CV (error estándar entre folds) y la CV anidada, y se dice como limitación.
+- **El bootstrap por bloques tiene un límite:** con 12 bloques de test hay pocas combinaciones distintas, y el intervalo percentil puede salir más estrecho de lo que debería. La calibración de abajo lo midió y lo corrigió con el intervalo t. Además, se reportan los intervalos de la CV (error estándar entre folds) y la CV anidada.
 - **Calibración del bootstrap (PENDIENTES #43; regla fijada el 2026-12-09, antes de correr la simulación y antes de ver la etiqueta):** se simulan 400 tests falsos de 12 bloques tomados del entrenamiento, calificados con scores sin ninguna relación con la etiqueta (uno independiente por cafetería y otro que se parece dentro de cada bloque), con las cuatro etiquetas candidatas y 500 réplicas (`criterios.calibrar_bootstrap`, notebook `05` §0). Con un método bien calibrado, T0 y N1 "excluyen" alrededor de 5% de las veces.
     - Si en **todas** las combinaciones el límite inferior del IC exacto al 95% de la tasa de falsos positivos de T0 y de N1 queda en 5% o menos, se conserva el **percentil 5 del bootstrap**.
     - Si no, T0 y N1 usan el **límite t**: estimación − t(0.95, G − 1) × el error estándar del bootstrap, con G = 12 bloques, siempre que su propia calibración cumpla la misma regla.
     - Si ninguno de los dos cumple, se usa el más conservador y se declara como limitación.
     - El resultado se anota aquí, con su fecha, antes de abrir el test.
+    - **Resultado (2026-12-09, 19:13 CST; antes de ver la etiqueta congelada y con el test sellado; `reports/tablas/calibracion_bootstrap.csv`):**
+        - **El percentil 5 no cumple.** Con el score independiente, T0 dijo "hay señal" entre 6.2% y 8.2% de las veces según la etiqueta, y el mayor límite inferior de su IC fue 0.057.
+        - **El límite t sí cumple:** su mayor tasa fue 6.5% y el mayor límite inferior, 0.043.
+        - **Por lo tanto, T0 y N1 se deciden con el límite t.** Su condición fue que el límite t cumpliera la regla, y la cumplió.
+    - **Precisión de coherencia (misma fecha, antes de ver la etiqueta):** los demás IC que deciden un criterio también son t: estimación ± t(0.975, G − 1) × el error estándar del bootstrap (`criterios.intervalo_t`). Son la meta de N3, la meta de T1, T2 y H5. Motivo: si el percentil es optimista en una cola, también lo es en un intervalo de dos colas, y no tendría sentido corregir solo T0 y N1. Los IC percentiles se siguen reportando, y son los que se muestran para N2 y T3, que se deciden con la estimación puntual.
 - **Empates (precisión del 2026-12-09, antes de ver la etiqueta):** si el corte del top k cae dentro de un grupo de cafeterías con la misma p, ese grupo entra con un peso proporcional a los lugares que quedan, es decir, el valor esperado de desempatar al azar (`evaluacion.media_top`). Importa en modelos con pocos valores distintos de p, como el árbol M2; sin empates, es la media de las round(k·n) cafeterías con mayor p.
 - **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC. Mandan los valores exactos que calcula la fórmula (0.5976 y 0.6974); 0.598 y 0.697 son su redondeo.
 - **Malla de (I, G):** solo descriptiva (mapa de calor de la §12.3 del plan), con los 7 valores de `finanzas.ESCALAS_MALLA` (0.5 a 2 en escala logarítmica).

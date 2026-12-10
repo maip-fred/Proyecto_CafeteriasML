@@ -72,6 +72,10 @@ RAPIDOS = {
             '        ("min_samples_leaf", (10, 20)),\n',
         ),
     ],
+    "src/cafes/criterios.py": [
+        ("SIMULACIONES_CALIBRACION = 400\n", "SIMULACIONES_CALIBRACION = 10\n"),
+        ("REPLICAS_CALIBRACION = 500\n", "REPLICAS_CALIBRACION = 100\n"),
+    ],
     "src/cafes/evaluacion.py": [("N_BOOTSTRAP = 1000\n", "N_BOOTSTRAP = 100\n")],
     "src/cafes/ficha.py": [("N_REMUESTREOS = 50\n", "N_REMUESTREOS = 5\n")],
     "src/cafes/modelado.py": [

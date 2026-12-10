@@ -426,3 +426,25 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **No está en el repositorio** (está en la carpeta de descargas de Alfredo), y no se puede importar: sus id no existen en la plantilla.
     - La mezcla de estados del ejemplo es arbitraria y no sugiere cuántas cafeterías deberían haber cerrado.
 - **Una limitación:** no se pudieron recalcular sus fórmulas en esta máquina (no hay LibreOffice y se negó instalar un evaluador). Se verificaron contra un cálculo independiente en Python, y el archivo pide a Excel que las calcule al abrirlo.
+
+## 2026-12-09: calibración del bootstrap por bloques (PENDIENTES #43)
+
+- **Por qué:**
+    - el revisor dudó de que un bootstrap con solo 12 bloques diera intervalos confiables;
+    - en un ensayo con etiquetas al azar, N1 dijo "hay señal".
+- **Qué hizo la IA, en este orden:**
+    1. Escribió la regla de decisión en el preregistro §1 y la subió en un commit **antes** de correr nada: qué método se usa según el resultado. Así el resultado no puede elegir la regla.
+    2. Programó la simulación (`criterios.calibrar_bootstrap`, notebook 05 §0):
+        - 400 tests falsos de 12 bloques del entrenamiento, con las cuatro etiquetas candidatas;
+        - dos tipos de score **sin ninguna relación con la etiqueta**: uno independiente por cafetería y otro que se parece dentro de cada bloque.
+    3. Midió cuántas veces T0 y N1 dicen "hay señal" sin haberla, con dos métodos: el percentil 5 y el límite t.
+- **Resultado:**
+    - **El percentil 5 no cumple:** con el score independiente llegó a 8.2%, en lugar del 5% nominal.
+    - **El límite t sí cumple:** hasta 6.5%, dentro del error de la simulación.
+    - Por la regla, T0 y N1 se deciden con el límite t.
+- **Decisión adicional de la IA, por aprobar (va con D24, #41):** por coherencia, también son t los demás intervalos que deciden un criterio: la meta de N3, la de T1, T2 y H5. Se anotó en el preregistro con su fecha, antes de ver la etiqueta.
+- **Costo:** el intervalo t es algo más ancho, así que T0 y N1 tienen un poco menos de poder. Es el precio de no declarar señal donde no la hay.
+- **Qué revisó la IA:**
+    - que el AUC rápido por rangos da lo mismo que el de scikit-learn (200 casos con empates);
+    - que el score nulo no usa la etiqueta;
+    - que la calibración se reproduce byte a byte al correrla dos veces.
