@@ -496,3 +496,45 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - La IA importó la revisión 1 con `just auditoria-importar`. Solo cambiaron las 200 filas de la revisión 1.
     - La congeló en un commit **antes** de calcular el Gate 0.
     - Para la revisión de integridad calculó el acuerdo con la clave, pero no lo registró ni lo usó para decidir nada. El cálculo oficial lo hace el notebook 02.
+
+## 2026-12-10: importación de la revisión 2
+
+- **Validación:** la IA validó el formato igual que en la revisión 1: 40 de 40 casos, los `id` de la plantilla y ningún valor fuera de las listas. Comprobó además que el revisor no es ninguno de los tres de la revisión 1.
+- **Salvedades:** son las mismas de la revisión 1 (años 2020 y 2025 en todos los casos, sin notas). Se declaran sin más.
+- **Un error del importador, encontrado por la IA:** al volver a escribir el archivo de respuestas, cambiaba los años ya congelados de la revisión 1 de `2020` a `2020.0`. No cambiaba el significado, pero sí los bytes de algo congelado.
+    - Se corrigió (`leer_respuestas`) y se agregó una prueba de que una segunda importación solo cambia las filas nuevas.
+    - Se volvió a importar, y la revisión 1 quedó byte por byte igual que en su commit.
+
+## 2026-12-10: concordancia entre la revisión 1 y la 2
+
+- **Qué encontró la IA:** al buscar los desacuerdos para la tercera persona, vio que en los 40 casos la revisión 2 es idéntica a la revisión 1 en todas las columnas, incluida la confianza.
+    - Además, la revisión 2 está fechada antes que 14 respuestas de la revisión 1 que se actualizaron el día siguiente, y aun así coincide con la versión actualizada.
+    - Lo planteó como un posible problema de independencia y propuso repetir la revisión 2 con otra persona.
+- **Lo que respondió el equipo:** las dos revisiones fueron honestas, y puede haber un error en las fechas.
+- **Cómo se resolvió:**
+    - La IA no insistió.
+    - **El resultado del Gate 0 no depende de la revisión 2:** sin desacuerdos, el protocolo usa la revisión 1.
+    - **Los hechos quedan documentados tal cual** en `PLAN.md` §7.4 y van en el reporte.
+    - **El kappa de 1.0 se reporta, pero no como evidencia** de concordancia entre revisores independientes.
+
+## 2026-12-10: Gate 0
+
+- **Qué hizo la IA:**
+    - Corrió el notebook 02 con las 240 respuestas.
+    - Corrigió un error de programación en la celda del Gate 0, que nunca se había ejecutado.
+    - Comprobó que la elección de la etiqueta siguiera la regla preregistrada (`auditoria.elegir_etiqueta`) y la congeló con `just congelar etiqueta y_id`.
+    - El archivo sellado de la cohorte (`cohorte_a_completa.parquet`) quedó byte a byte igual.
+- **Lo que la IA no decidió:**
+    - la etiqueta, que sale de la regla;
+    - la publicación de la sal, que es irreversible y queda para que Alfredo la confirme (#45).
+
+## 2026-12-10: D24 aprobada, sal publicada y tag `preregistro`
+
+- **Decisiones de Alfredo:**
+    - aprobó D24, que incluye los intervalos t;
+    - pidió publicar la sal;
+    - pidió poner el tag `preregistro` aunque un compañero todavía no ha revisado la tabla de fugas (#32). Se declara.
+- **Qué hizo la IA:**
+    - Escribió la sal en `data/manual/auditoria_sal.txt` a partir de `.env`, sin imprimirla.
+    - Hizo que `auditoria.sal()` la lea cuando no hay `.env`, y que falle si las dos no coinciden. Lo cubrió con pruebas.
+    - El tag se pone en `main` sobre el commit que contiene la etiqueta y la lista de variables congeladas.

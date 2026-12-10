@@ -94,7 +94,7 @@ La meta de N1 equivale a un AUC de apenas unos 0.56. Con bootstrap por bloques, 
 
 _(Principal y alternativas; resultado del Gate 0.)_
 
-**Etiqueta principal:** _(pendiente del Gate 0)_
+**Etiqueta principal:** `y_id`
 
 *`etiqueta.congelada()` lee esta línea: la selección con la etiqueta (§7) y el modelado solo corren cuando aquí aparezca la etiqueta elegida por la regla del Gate 0, entre comillas invertidas.*
 
