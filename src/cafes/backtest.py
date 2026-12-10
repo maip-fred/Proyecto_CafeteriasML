@@ -12,6 +12,8 @@ Las variables son las comunes a A y B: todas menos `cierre_hist_500`, que no exi
 2010 usa SCIAN 2007 y no tiene la clase 722515).
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -132,3 +134,139 @@ def cierre_por_quintil(X: pd.DataFrame, y, variable: str = "oficinas_pd_500") ->
         )
         .reset_index()
     )
+
+
+def guardar_modelo(final: modelos.ModeloFinal, ruta: Path = RUTA_MODELO) -> dict:
+    """Guarda el modelo B con la misma lógica que el principal (`modelado.guardar_modelo`).
+
+    - Sin SHA-256 en el preregistro §12: escribe `ruta` (antes de congelarlo).
+    - Con SHA-256 y el archivo en disco: no lo toca.
+    - Con SHA-256 y sin el archivo (un clon limpio): guarda el reentrenado solo si tiene ese SHA-256.
+
+    Raises:
+        FileNotFoundError: si falta el modelo congelado y el reentrenado no tiene su SHA-256.
+    """
+    import joblib
+
+    from cafes import preregistro
+
+    registrado = preregistro.hash_modelo_b()
+    if registrado is not None and ruta.exists():
+        return {"guardado": False, "sha256": preregistro.sha256(ruta), "congelado": True}
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    if registrado is None:
+        joblib.dump(final, ruta)
+        return {"guardado": True, "sha256": preregistro.sha256(ruta), "congelado": False}
+    temporal = ruta.with_suffix(".reentrenado.joblib")
+    joblib.dump(final, temporal)
+    if preregistro.sha256(temporal) != registrado:
+        temporal.unlink()
+        raise FileNotFoundError(
+            "Falta models/modelo_b.joblib y el reentrenado no tiene el SHA-256 congelado (§12)"
+        )
+    temporal.replace(ruta)
+    return {"guardado": True, "sha256": registrado, "congelado": True}
+
+
+BASELINES_B = ("B0", "B1", "B1b", "B2a")
+"""Los baselines de referencia del backtest (preregistro §12), ajustados en B."""
+
+
+def evaluar_en_a(
+    final_b, d_b: modelos.Datos, X_a: pd.DataFrame, y_a, bloque_a, s, n: int | None = None
+) -> dict:  # noqa: N803
+    """El backtest del preregistro §12: el modelo B, congelado, en toda la cohorte A.
+
+    Args:
+        final_b: el modelo B congelado (`models/modelo_b.joblib`).
+        d_b: los datos de B (para ajustar los baselines de referencia en B).
+        X_a: la X de toda la cohorte A (entrenamiento, test y banda).
+        y_a: su etiqueta congelada.
+        bloque_a: su bloque, para el bootstrap.
+        s: el escenario financiero base (`finanzas.Supuestos`).
+        n: réplicas del bootstrap; si falta, las de `criterios.evaluar` (1,000).
+
+    Returns:
+        `puntual` y `replicas` (de `criterios.evaluar`, bootstrap por bloques de A), `tabla` (las
+        cifras del §12 con su IC y su límite t) y `lectura`.
+    """
+    from cafes import baselines, criterios
+
+    y_a = np.asarray(y_a, dtype=int)
+    probs = {"modelo": final_b.predict_proba(X_a)[:, 1]}
+    for b in BASELINES_B:
+        probs[b] = baselines.BASELINES[b]().fit(d_b.X, d_b.y).predict_proba(X_a)[:, 1]
+    puntual, rep = criterios.evaluar(y_a, probs, bloque_a, s, **({} if n is None else {"n": n}))
+    res = criterios.resumen(puntual, rep).set_index("cifra")
+    filas = [
+        ("AUC del modelo B en A (principal)", "auc_modelo"),
+        ("Log-loss del modelo B", "log_loss_modelo"),
+        ("Log-loss de la tasa base de B (B0)", "log_loss_B0"),
+        ("Diferencia de log-loss contra B0", "dif_log_loss_B0"),
+        ("ECE", "ece_modelo"),
+        ("ΔVE_10 (pesos)", "delta_ve10_modelo"),
+        *((f"AUC de {b} (ajustado en B)", f"auc_{b}") for b in BASELINES_B if b != "B0"),
+    ]
+    tabla = pd.DataFrame(
+        [
+            {
+                "cifra": nombre,
+                "clave": c,
+                "valor": res.loc[c, "valor"],
+                "ic_inf": res.loc[c, "ic_t_inf"],
+                "ic_sup": res.loc[c, "ic_t_sup"],
+                "limite_t": res.loc[c, "limite_t"],
+            }
+            for nombre, c in filas
+            if c in res.index
+        ]
+    )
+    deriva = float(probs["modelo"].mean() - y_a.mean())
+    tabla.loc[len(tabla)] = {
+        "cifra": "Supervivencia media predicha − observada (drift)",
+        "clave": "deriva",
+        "valor": deriva,
+        "ic_inf": np.nan,
+        "ic_sup": np.nan,
+        "limite_t": np.nan,
+    }
+    ordena = bool(res.loc["auc_modelo", "limite_t"] > 0.5)
+    lectura = (
+        "El modelo entrenado con la cohorte B (2014 → 2019) ordena mejor que el azar a la cohorte A "
+        "(2019 → 2024): el límite t del AUC queda arriba de 0.5."
+        if ordena
+        else "No hay evidencia de que el modelo entrenado con la cohorte B ordene mejor que el azar a "
+        "la cohorte A: el límite t del AUC no queda arriba de 0.5."
+    )
+    return {"puntual": puntual, "replicas": rep, "tabla": tabla, "lectura": lectura}
+
+
+def cambio_importancia(
+    final_b, d_b: modelos.Datos, X_a: pd.DataFrame, y_a, repeticiones: int = 10
+) -> pd.DataFrame:  # noqa: N803
+    """H2 con el modelo: la importancia por permutación del modelo B en la CV de B y en toda A.
+
+    En B se mide en los folds de validación (`modelado.importancia_cv`); en A, con el estimador del
+    modelo B congelado (toda A está fuera de su muestra), sin el calibrador, como en el `06`. Una variable que pierde o gana mucha importancia
+    entre épocas es un cambio de la ciudad (o de la fuente) que el modelo no anticipó.
+    """
+    from sklearn.inspection import permutation_importance
+
+    from cafes import modelado
+
+    splits, _ = modelos.folds(d_b)
+    en_b = modelado.importancia_cv(final_b, d_b, splits, repeticiones).set_index("variable")
+    r = permutation_importance(
+        final_b.estimador,
+        X_a[d_b.vars_modelo],
+        np.asarray(y_a, dtype=int),
+        scoring="neg_log_loss",
+        n_repeats=repeticiones,
+        random_state=config.SEMILLA,
+    )
+    en_a = pd.Series(r.importances_mean, index=d_b.vars_modelo, name="importancia_a")
+    out = en_b[["importancia"]].rename(columns={"importancia": "importancia_b"}).join(en_a)
+    out["rango_b"] = out["importancia_b"].rank(ascending=False).astype(int)
+    out["rango_a"] = out["importancia_a"].rank(ascending=False).astype(int)
+    out["cambio"] = out["importancia_a"] - out["importancia_b"]
+    return out.sort_values("importancia_b", ascending=False).rename_axis("variable").reset_index()

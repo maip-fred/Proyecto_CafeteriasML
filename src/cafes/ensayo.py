@@ -2,8 +2,9 @@
 
 Corre, en orden, lo que se correrá al congelar la etiqueta (PENDIENTES #37): el notebook `04`
 (con su §14, los pasos 2 y 3 de la selección), congelar la lista de variables y el tag
-`preregistro`, el notebook `05` (modelado), congelar el modelo y el tag `modelo-congelado`, abrir
-el test con el candado (`--abrir-test`) y los notebooks `06`, `08` y `09`.
+`preregistro`, el notebook `05` (modelado), congelar el modelo y el tag `modelo-congelado`, la
+cohorte B y su modelo [Nv2] (`04b`, `05b` y congelarlo), abrir el test con el candado
+(`--abrir-test`) y los notebooks `06` (con el backtest), `08` y `09`.
 
 **Nada de esto toca este repositorio**:
 
@@ -306,6 +307,9 @@ def pasos(destino: Path) -> list[tuple[str, list[str]]]:
         ("notebook 05 (modelado)", nb("05_modelado")),
         ("congelar el modelo", [py, "-m", "cafes.preregistro", "modelo"]),
         ("tag modelo-congelado", ["git", "tag", "modelo-congelado"]),
+        ("notebook 04b (cohorte B) [Nv2]", nb("04b_cohorte_b")),
+        ("notebook 05b (modelo B) [Nv2]", nb("05b_modelo_b")),
+        ("congelar el modelo B [Nv2]", [py, "-m", "cafes.preregistro", "modelo-b"]),
         ("abrir el test", [py, "-m", "cafes.particion", "--abrir-test"]),
         ("notebook 06 (evaluación)", nb("06_evaluacion")),
         ("notebook 08 (despliegue)", nb("08_despliegue")),
