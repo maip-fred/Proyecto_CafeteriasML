@@ -91,7 +91,7 @@ Entre `00_datos` y `03_eda_calidad`, `just notebooks` corre `just sellar`, que p
 
 - Sin la sal, el notebook `02` usa los archivos de auditoría publicados en `data/manual/` y calcula las mismas métricas.
 - Con la sal, vuelve a generar la muestra y comprueba que coincida con la publicada; nunca la sobrescribe.
-- Al cerrar el Gate 0, la sal se publica (`PLAN.md` D20), para que cualquiera pueda rehacer también la muestra.
+- Al cerrar el Gate 0 (2026-12-10) se publicó en `data/manual/auditoria_sal.txt` (`PLAN.md` D20): cualquiera puede rehacer también la muestra. Sin `.env`, el código usa la publicada.
 
 **Notas por sistema:**
 

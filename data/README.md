@@ -98,4 +98,4 @@ Lo que sí se sube son sus resúmenes sin datos: `reports/tablas/particion_resum
 
 Los compañeros **no necesitan la sal ni el repositorio** para auditar: solo la hoja compartida. La sal solo hace falta para regenerar la hoja o para unir los resultados con la cohorte.
 
-**Para replicar tampoco hace falta la sal.** Sin ella, el notebook `02` usa los dos archivos publicados de `manual/`, que se unen por `id_cifrado`, y calcula las mismas métricas; nunca los regenera ni los sobrescribe. Al cerrar el Gate 0, la sal se publica en `manual/auditoria_sal.txt` (`PLAN.md` D20), y desde entonces cualquiera puede rehacer también la muestra.
+**Para replicar tampoco hace falta la sal.** Sin ella, el notebook `02` usa los dos archivos publicados de `manual/`, que se unen por `id_cifrado`, y calcula las mismas métricas; nunca los regenera ni los sobrescribe. Al cerrar el Gate 0 (2026-12-10), la sal se publicó en `manual/auditoria_sal.txt` (`PLAN.md` D20), y desde entonces cualquiera puede rehacer también la muestra.

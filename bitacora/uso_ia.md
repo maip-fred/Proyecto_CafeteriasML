@@ -527,3 +527,14 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Lo que la IA no decidió:**
     - la etiqueta, que sale de la regla;
     - la publicación de la sal, que es irreversible y queda para que Alfredo la confirme (#45).
+
+## 2026-12-10: D24 aprobada, sal publicada y tag `preregistro`
+
+- **Decisiones de Alfredo:**
+    - aprobó D24, que incluye los intervalos t;
+    - pidió publicar la sal;
+    - pidió poner el tag `preregistro` aunque un compañero todavía no ha revisado la tabla de fugas (#32). Se declara.
+- **Qué hizo la IA:**
+    - Escribió la sal en `data/manual/auditoria_sal.txt` a partir de `.env`, sin imprimirla.
+    - Hizo que `auditoria.sal()` la lea cuando no hay `.env`, y que falle si las dos no coinciden. Lo cubrió con pruebas.
+    - El tag se pone en `main` sobre el commit que contiene la etiqueta y la lista de variables congeladas.

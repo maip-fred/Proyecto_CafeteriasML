@@ -1,0 +1,4 @@
+# Sal de la auditoría del Gate 0 (PLAN.md D20). Se publicó el 2026-12-10, al cerrar el Gate 0.
+# Con ella, `auditoria.cifrar_id` convierte cada id del DENUE en su id_cifrado, y el notebook 02
+# vuelve a generar la muestra y comprueba que coincide con la publicada (nunca la sobrescribe).
+fd8a3f83915728e726576008c41aa0cf

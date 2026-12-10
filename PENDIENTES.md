@@ -41,7 +41,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 32 | **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
+| 32 | *(2026-12-10: el tag `preregistro` se pone sin esta revisión, por decisión de Alfredo; se declara en el reporte. Sigue valiendo hacerla antes de abrir el test.)* **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
 | 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **Los pasos 2 y 3 y la tabla final ya están en `04_variables` §14** (2026-12-09), con su regla en `preregistro.md` §7 (D23); corren solos en cuanto se congele la etiqueta, y `just congelar variables` escribe la lista y el SHA-256 de su tabla en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ⛔ (espera el #2) |
 
 ## Fases 4 a 6 (notebooks listos y ensayados; corren con la etiqueta congelada)
@@ -56,10 +56,9 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 |---|---|---|---|---|---|
 | 39 | Sensibilidad del mapa con el DENUE 11/2026 (§10.6): `matriz.contexto_despliegue("2026_11", fecha=…)` y correlación de rangos con el mapa base. Necesita el modelo congelado | IA | — | `PLAN.md` §10.6 | ⛔ (espera el modelo) |
 | 40 | Dominio de aplicabilidad del mapa. **Programado** (`mapa.dominio()`, `08_despliegue` §2): fuera de soporte si no hay cafeterías de la cohorte a 1 km o si alguna de las 10 variables principales cae fuera de p1–p99; corre con el modelo de despliegue | IA | El mapa final | `PLAN.md` §13.1 | ⛔ (espera el modelo) |
-| 41 | **Aprobar D24** (precisiones de implementación de las Fases 4 a 6, `PLAN.md` §4): la lista de variables congelada con su SHA-256; la incertidumbre de la ficha con las p de los remuestreos por celda; las razones en la escala del modelo; los vacíos no cuentan para el dominio; la robustez sin volver a medir la etiqueta contra 11/2024 y 11/2026; el monitoreo en `09`; la alcaldía de B2b por polígono; los empates del top k con peso proporcional; la referencia del PSI (entrenamiento y, al abrir el test, toda la cohorte A); el mapa con dos capas; la ficha sin rango con otro perfil | Alfredo | Nada por ahora (el código ya las usa; si alguna no se aprueba, se cambia antes del Gate 0) | `PLAN.md` D24 | ⬜ |
+| 41 | **Aprobar D24** (precisiones de implementación de las Fases 4 a 6, `PLAN.md` §4): la lista de variables congelada con su SHA-256; la incertidumbre de la ficha con las p de los remuestreos por celda; las razones en la escala del modelo; los vacíos no cuentan para el dominio; la robustez sin volver a medir la etiqueta contra 11/2024 y 11/2026; el monitoreo en `09`; la alcaldía de B2b por polígono; los empates del top k con peso proporcional; la referencia del PSI (entrenamiento y, al abrir el test, toda la cohorte A); el mapa con dos capas; la ficha sin rango con otro perfil | Alfredo | Nada por ahora (el código ya las usa; si alguna no se aprueba, se cambia antes del Gate 0) | `PLAN.md` D24 | ✅ (aprobada el 2026-12-10) |
 | 42 | **Pendientes del Nv1 de las Fases 5 y 6 que el código todavía no hace:** robustez con la cohorte completa y con la etiqueta medida contra 11/2024 y 11/2026 (§12.5); en el tornado, la sensibilidad de "251 y más" con 500 y el ajuste por truncamiento (que se declaró imposible: el VE es una cota superior) (§12.3); la ficha técnica en HTML en `docs/` (hoy solo `model_card.md`); el video de respaldo del mapa (§13.2); la línea de comando de la ficha [Nv2] | IA | El cierre de las Fases 5 y 6 | `PLAN.md` §12.3, §12.5, §13.2 a §13.4 | ⬜ |
 | 43 | **Calibrar el bootstrap por bloques antes de abrir el test:** simular con el entrenamiento (12 bloques al azar como test falso y un score sin señal, unas 500 veces) qué tan seguido T0 y N1 "excluyen" sin que haya señal. Si pasa de 5%, cambiar el método (por ejemplo, una prueba de permutación por bloques) con una nota fechada en el preregistro, **antes** de abrir el test. Motivo: la duda del revisor y que, en un ensayo con etiquetas al azar, N1 salió ✔ por $1,940 (T0 no, y la lectura fue "no concluyente") | IA | Abrir el test | Revisión del PR #20 | ✅ |
-| 45 | **Publicar la sal de la auditoría** (D20) en `data/manual/auditoria_sal.txt`, ya cerrado el Gate 0, para que cualquiera pueda rehacer la muestra. Es irreversible: se confirma antes con Alfredo | IA, con permiso de Alfredo | La reproducibilidad completa del Gate 0 | `PLAN.md` D20 | ⬜ |
 | 44 | **Redactar lo pendiente del reporte** (`reports/reporte.md`, marcado con "Pendiente"): resumen ejecutivo, interpretación de cada figura, calidad (F2), EDA de H1 a H6 (#26), variables y selección (F3), F4 a F6, limitaciones y conclusiones. Las cifras ya se llenan solas (`just pdf`); se cierra cuando `just pdf --final` pasa y otra persona revisó cada sección (§15.1) | IA + equipo | El Gate 0 y la apertura del test | `PLAN.md` §15.1 y §15.3 | ⬜ |
 
 ## Gate 0 (después de la auditoría)
@@ -68,7 +67,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 |---|---|---|---|---|---|
 | 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
 | 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
-| 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ⛔ (espera el #11) |
+| 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | 🟡 (2026-12-10: bitácora, tablero y sal hechos; falta el tag `gate-0` sobre `main`) |
 
 ## Puede avanzar ya, en paralelo a la auditoría
 
@@ -90,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **D24 aprobada** (#41) y **sal publicada** (#13, D20) en `data/manual/auditoria_sal.txt` |
 | 2026-12-10 | **Gate 0 aprobado** (#2, #37 paso 1): la etiqueta `y_id` pasa la auditoría (precision y recall entre 0.935 y 0.953) y queda congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate |
 | 2026-12-10 | **Revisión 2 de la auditoría importada y congelada** (#2): 40 de 40, persona externa, mismas salvedades que la revisión 1. Corregido el importador (años como `2020.0`) |
 | 2026-12-10 | **Revisión 1 de la auditoría importada y congelada** (#2): 200 de 200, sin valores fuera de las listas, ids iguales a la plantilla. Salvedades declaradas en `PLAN.md` §7.4 |
