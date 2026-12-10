@@ -28,11 +28,12 @@ Todos se miden en test, con IC por bootstrap de bloques (al 95%; unilateral en T
 - VE_top 10 = p̄_top 10·(G + V5 − R) − (I − R). VE_azar = p̄·(G + V5 − R) − (I − R).
 - Valor de la política con la opción de no abrir: max(VE_top 10, 0) − max(VE_azar, 0).
 - ECE = Σ_b (n_b / N)·|ȳ_b − p̄_b|, con 10 bins de igual ancho.
+- **El bootstrap por bloques tiene un límite:** con 12 bloques de test hay pocas combinaciones distintas, y el intervalo percentil puede salir más estrecho de lo que debería. Por eso se reportan también los intervalos de la CV (error estándar entre folds) y la CV anidada, y se dice como limitación.
 - **Empates (precisión del 2026-12-09, antes de ver la etiqueta):** si el corte del top k cae dentro de un grupo de cafeterías con la misma p, ese grupo entra con un peso proporcional a los lugares que quedan, es decir, el valor esperado de desempatar al azar (`evaluacion.media_top`). Importa en modelos con pocos valores distintos de p, como el árbol M2; sin empates, es la media de las round(k·n) cafeterías con mayor p.
-- **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC.
+- **Umbrales de N2 (D18, `finanzas.umbrales_n2`):** t\* con r = 15% real (extremo alto de D4) = **0.598**; t\* con n = 3 años (extremo corto de D3), expresado como supervivencia a 5 años con p_n = p5^(n/5) = **0.697**. Se decide con la estimación puntual de p̄_top 10 y se reporta su IC. Mandan los valores exactos que calcula la fórmula (0.5976 y 0.6974); 0.598 y 0.697 son su redondeo.
 - **Malla de (I, G):** solo descriptiva (mapa de calor de la §12.3 del plan), con los 7 valores de `finanzas.ESCALAS_MALLA` (0.5 a 2 en escala logarítmica).
 
-**Segunda fuente de evidencia (D21).** Las predicciones fuera de fold de una **CV espacial anidada** en el entrenamiento (`PLAN.md` §11.1). En cada fold externo se repite toda la selección del modelo (Optuna y la regla de un error estándar) usando solo los folds internos, así que esas predicciones no participaron en elegir el modelo.
+**Segunda fuente de evidencia (D21).** Las predicciones fuera de fold de una **CV espacial anidada** en el entrenamiento (`PLAN.md` §11.1). En cada fold externo se repite toda la selección usando solo los folds internos: los pasos 2 y 3 de la selección de variables (con la regla D23 de la §7), Optuna, la calibración y la regla de un error estándar. Así, esas predicciones no participaron ni en elegir las variables ni en elegir el modelo. *(Precisión del 2026-12-09, antes de ver la etiqueta: la primera versión del código no repetía la selección de variables; lo detectó la revisión independiente del PR #20.)*
 
 **Cómo se lee el resultado** (fijado antes de ver el test):
 
@@ -127,6 +128,8 @@ _(Lista final, con la regla de t0 verificada.)_
 1. **Paso 1 (sin la etiqueta, ya aplicado):** de cada par con |r| de Spearman > 0.9 se queda la variable que usa una hipótesis o un baseline (`seleccion.PROTEGIDAS`); si las dos o ninguna, la primera del diccionario. Salieron `cadenas_a1`, `internet_500` y `auto_500`; quedan 50 (`reports/tablas/seleccion_correlacion.csv`).
 2. **Paso 2:** ruta L1 de una logística (`l1_ratios=(1,)`, `saga`, 20 valores de C, log-loss), con los folds de `GroupKFoldConBanda` del entrenamiento.
 3. **Paso 3:** importancia por permutación (log-loss, 10 repeticiones) de un RF preliminar (500 árboles, `max_features="sqrt"`, `min_samples_leaf=10`) en los folds de validación.
+*Sesgo menor, declarado:* la ruta L1 ajusta el preprocesamiento con todo el entrenamiento antes de su CV interna (como en M1, §8); solo afecta la elección de C.
+
 4. **Regla final (D23, aprobada por el equipo el 2026-12-09):** una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la L1 la deja en cero en el C elegido **y** su importancia por permutación media es ≤ 0. Las protegidas se quedan siempre. La tabla se guarda en `reports/tablas/seleccion_variables.csv`.
 
 La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas.csv` (PLAN.md §10.3).
@@ -146,7 +149,8 @@ La auditoría de fugas de cada variable está en `reports/tablas/auditoria_fugas
 - **Modelos y espacios:** los de la §11.3 del plan, con los valores de `modelos.Ajustes()` (100 trials de Optuna con `TPESampler(seed=2026)` y `MedianPruner`; 500 árboles en M3; hasta 2,000 en M4 con early stopping de 50 en el 15% de los bloques del entrenamiento del fold). M2: profundidad máxima 5 y `ccp_alpha` elegido entre 20 cuantiles de su ruta de poda. Los estudios se guardan en `reports/optuna/` y, si existen, se cargan sin volver a optimizar.
 - **Calibración:** para cada modelo, sin calibrar, Platt o isotónica, la de menor log-loss con el calibrador ajustado en 4 folds y medido en el quinto. Las probabilidades se acotan a [0.001, 0.999].
 - **Regla de selección:** gana el menor log-loss medio; si uno más simple queda a menos de un error estándar, gana el más simple (M1 < M2 < M3 < M4a < M4b). El modelo final se reentrena con todo el entrenamiento (en boosting, con la mediana de los árboles de los 5 folds) y el calibrador con todas las predicciones fuera de fold.
-- **CV anidada (D21):** en cada fold externo se repite toda la selección, sin baselines, y el elegido predice ese fold.
+- **CV anidada (D21):** en cada fold externo se repite toda la selección, incluidos los pasos 2 y 3 de la selección de variables y sin baselines, y el elegido predice ese fold.
+- **Estudios de Optuna y caché:** se guardan en una carpeta con la huella del experimento (datos, etiqueta, variables, ajustes, semilla y código), así que un cambio nunca reutiliza un estudio viejo.
 
 ## 9. Escenario financiero base
 
@@ -175,7 +179,7 @@ El top 5% y el top 20% se reportan como secundarios.
 
 *Escrito el 2026-12-09, antes de ver la etiqueta. El código (`criterios.py`, notebook `06`) se ensayó solo con etiquetas al azar (`just ensayo`).*
 
-- **Principales (confirmatorios), en el test y una sola vez:** los criterios T0 a T4 y N1 a N3 de la §1, en los puntos de operación de la §10, con bootstrap por bloques del test (1,000 réplicas); la lectura de la §1, con N1 de la CV anidada como segunda fuente; y H5 (el AUC de B1 contra el de B2a y el de B2b) en el test.
+- **Principales (confirmatorios), en el test y una sola vez:** los criterios T0 a T4 y N1 a N3 de la §1, en los puntos de operación de la §10, con bootstrap por bloques del test (1,000 réplicas); la lectura de la §1, con N1 de la CV anidada como segunda fuente; y H5 en el test: **H5 se sostiene** si el IC pareado al 95% de AUC(B2a) − AUC(B1) no queda arriba de 0, y lo mismo con B2b (es decir, el paper no supera a la regla simple); si alguno queda arriba de 0, H5 se rechaza.
 - **Secundarios (se reportan; no deciden):** el top 5% y el 20%; PR-AUC, Brier, la curva de confiabilidad, los deciles con lift y la matriz de confusión; el estado de resultados en t\*; la curva de beneficio (su máximo es descriptivo); el mapa de calor de I y G y el tornado; el paper contra la realidad (diferencias pareadas, correlación de Spearman y el mapa agregado de desacuerdos).
 - **Exploratorios (se dicen exploratorios):** la robustez (etiquetas alternativas, solo el subtipo café, sin la alcaldía, con las coordenadas crudas); t\* por alcaldía; la interpretación (permutación en test y en CV, SHAP, dependencia parcial, razones de momios de M1 y reglas de M2); la ética por quintil de escolaridad y por alcaldía; y cualquier análisis posterior a la apertura del test que cambie el modelo.
 

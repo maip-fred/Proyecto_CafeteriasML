@@ -84,3 +84,10 @@ def test_el_preregistro_real_tiene_las_lineas_pendientes_una_vez():
         (preregistro.PENDIENTE_HASH_MODELO, particion.hash_registrado() is not None),
     ):
         assert texto.count(linea) == (0 if congelada else 1), linea
+
+
+def test_el_hash_de_la_tabla_no_cambia_con_finales_crlf(rutas):
+    ruta, tabla = rutas
+    preregistro.escribir_variables(tabla, ruta)
+    tabla.write_bytes(tabla.read_bytes().replace(b"\n", b"\r\n"))  # como en un clon de Windows
+    assert preregistro.variables_congeladas(tabla, ruta) == ["dist_metro", "cadena_250"]

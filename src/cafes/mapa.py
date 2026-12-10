@@ -221,6 +221,7 @@ def _ids_deterministas(html: str) -> str:
     vistos: dict[str, str] = {}
 
     def cambiar(m: re.Match) -> str:
+        """El identificador fijo que le toca a este (el mismo si ya apareció)."""
         return vistos.setdefault(m.group(0), f"{len(vistos):032x}")
 
     return re.sub(r"(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])", cambiar, html)

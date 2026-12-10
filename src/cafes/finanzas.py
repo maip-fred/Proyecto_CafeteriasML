@@ -383,7 +383,7 @@ def estado_resultados(y, p, umbral_p: float, s: Supuestos = PRELIMINARES_CE2019)
             for c, q, m, v, cuenta in celdas
         ]
     )
-    out["total"] = out["casos"] * out["valor_por_caso"]
+    out["total"] = out["casos"] * out["valor_por_caso"] + 0.0  # + 0.0: sin "-0" sin casos
     return out
 
 

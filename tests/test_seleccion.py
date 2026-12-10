@@ -89,3 +89,19 @@ def test_columna_a_variable():
     assert (
         seleccion._variable_de_columna("faltante__missingindicator_dist_metro", vs) == "dist_metro"
     )
+
+
+def test_tabla_final_ignora_las_filas_del_paso_1_sin_variable_que_sale():
+    salidas = pd.DataFrame(
+        {
+            "a": ["x", "y"],
+            "b": ["z", "w"],
+            "r": [0.95, 0.91],
+            "se_queda": ["x", np.nan],
+            "sale": ["z", np.nan],
+        }
+    )
+    l1 = pd.DataFrame({"l1_la_conserva": [True]}, index=["x"])
+    perm = pd.DataFrame({"importancia": [0.01]}, index=["x"])
+    t = seleccion.tabla_final(["x"], l1, perm, salidas, protegidas={})
+    assert t["variable"].tolist() == ["x", "z"]

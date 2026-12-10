@@ -159,7 +159,9 @@ def ruta_l1(X, y, vars_modelo: list[str], cv, cs: int = CS_L1, n_jobs: int = 8):
     Z = modelo[0].transform(X)
     filas = []
     for c in lrcv.Cs_:
-        lr = LogisticRegression(C=c, l1_ratio=1, solver="saga", max_iter=5000)
+        lr = LogisticRegression(
+            C=c, l1_ratio=1, solver="saga", max_iter=5000, random_state=config.SEMILLA
+        )
         lr.fit(Z, y)
         filas.append(pd.Series(lr.coef_[0], index=Z.columns, name=c))
     ruta = pd.DataFrame(filas).rename_axis("C")
@@ -249,7 +251,7 @@ def tabla_final(
                 "importancia": imp,
             }
         )
-    for _, r in salidas_paso1[salidas_paso1["sale"] != ""].iterrows():
+    for _, r in salidas_paso1[salidas_paso1["sale"].fillna("") != ""].iterrows():
         filas.append(
             {
                 "variable": r["sale"],
@@ -260,6 +262,35 @@ def tabla_final(
             }
         )
     return pd.DataFrame(filas)
+
+
+def pasos_2_y_3(d, vars_paso1: list[str], salidas_paso1: pd.DataFrame, n_jobs: int = 8) -> dict:
+    """Los pasos 2 y 3 de la selección y la tabla final (D23) en el entrenamiento `d`.
+
+    Lo usan el notebook `04` §14 (con todo el entrenamiento) y la CV anidada (dentro de cada fold
+    externo, para que la selección de variables tampoco vea ese fold).
+
+    Args:
+        d: un `modelos.Datos` (X, etiqueta, coordenadas y bloques).
+        vars_paso1: las variables que dejó el paso 1 (sin la etiqueta).
+        salidas_paso1: la tabla del paso 1 (`quitar_correlacionadas`).
+        n_jobs: procesos en paralelo.
+
+    Returns:
+        `tabla` (la de `tabla_final`), `vars` (las que entran), `l1` y `perm`.
+    """
+    from cafes import modelos  # aquí, porque `modelos` no depende de este módulo
+
+    cv, _ = modelos.folds(d)
+    l1 = ruta_l1(d.X, d.y, vars_paso1, cv, n_jobs=n_jobs)
+    perm = permutacion_rf(d.X, d.y, vars_paso1, cv, n_jobs=n_jobs)
+    tabla = tabla_final(vars_paso1, l1["por_variable"], perm, salidas_paso1)
+    return {
+        "tabla": tabla,
+        "vars": tabla.loc[tabla["entra"], "variable"].tolist(),
+        "l1": l1,
+        "perm": perm,
+    }
 
 
 def figura_ruta_l1(res: dict, top: int = 12) -> plt.Figure:

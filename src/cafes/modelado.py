@@ -7,8 +7,9 @@
   usan la importancia por permutación en CV, el modelo de despliegue (§12.11) y los remuestreos de
   la ficha (§13.3), para que todos sean el mismo modelo.
 - `guardar_modelo()`: escribe `models/modelo_final.joblib`, salvo que ya haya uno congelado.
-- `en_cache()`: la CV anidada tarda horas; su resultado se guarda en `data/interim/cache/` con una
-  clave que cambia si cambian los datos, la etiqueta, las variables, los ajustes o el código.
+- `clave_experimento()` y `en_cache()`: la CV anidada tarda horas; su resultado se guarda en
+  `data/interim/cache/`, y los estudios de Optuna en `reports/optuna/<clave>/`, con una clave que
+  cambia si cambian los datos, la etiqueta, las variables, los ajustes, la semilla o el código.
 """
 
 import hashlib
@@ -31,6 +32,7 @@ from cafes import (
     baselines,
     cohortes,
     config,
+    evaluacion,
     graficas,
     malla,
     matriz,
@@ -38,6 +40,7 @@ from cafes import (
     particion,
     pipeline,
     preregistro,
+    seleccion,
 )
 
 RUTA_OPTUNA = config.REPORTS / "optuna"
@@ -221,14 +224,35 @@ def guardar_modelo(
 ) -> dict:
     """Guarda el modelo final, salvo que ya haya uno congelado (su SHA-256 en el preregistro, §13).
 
+    - Sin hash registrado: escribe `ruta` (la primera corrida, antes de congelar).
+    - Con hash registrado y el archivo en disco: no lo toca.
+    - Con hash registrado y **sin** el archivo (un clon limpio: el modelo va como *release*):
+      guarda el reentrenado solo si su SHA-256 es el registrado.
+
     Returns:
-        `guardado` (si escribió el archivo) y `sha256` (el del archivo en disco).
+        `guardado` (si escribió el archivo), `sha256` (el del archivo en disco) y `congelado`.
+
+    Raises:
+        FileNotFoundError: si falta el modelo congelado y el reentrenado no tiene su SHA-256 (hay
+            que bajar `modelo_final.joblib` de la *release* de GitHub a `models/`).
     """
-    if particion.hash_registrado(ruta_preregistro) is not None:
-        return {"guardado": False, "sha256": preregistro.sha256(ruta)}
+    registrado = particion.hash_registrado(ruta_preregistro)
+    if registrado is not None and ruta.exists():
+        return {"guardado": False, "sha256": preregistro.sha256(ruta), "congelado": True}
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(final, ruta)
-    return {"guardado": True, "sha256": preregistro.sha256(ruta)}
+    if registrado is None:
+        joblib.dump(final, ruta)
+        return {"guardado": True, "sha256": preregistro.sha256(ruta), "congelado": False}
+    temporal = ruta.with_suffix(".reentrenado.joblib")
+    joblib.dump(final, temporal)
+    if preregistro.sha256(temporal) != registrado:
+        temporal.unlink()
+        raise FileNotFoundError(
+            "Falta models/modelo_final.joblib y el reentrenado no tiene el SHA-256 congelado: "
+            "bájalo de la release de GitHub (tag modelo-congelado) a models/."
+        )
+    temporal.replace(ruta)
+    return {"guardado": True, "sha256": registrado, "congelado": True}
 
 
 def cargar_modelo(ruta: Path = particion.RUTA_MODELO) -> modelos.ModeloFinal:
@@ -267,8 +291,12 @@ def en_cache(
     return df, False
 
 
-def clave_anidada(d: modelos.Datos, y: str, aj: modelos.Ajustes) -> str:
-    """La clave de caché de la CV anidada: datos, etiqueta, variables, ajustes y código."""
+def clave_experimento(d: modelos.Datos, y: str, aj: modelos.Ajustes) -> str:
+    """La huella de un experimento: datos, etiqueta, variables, ajustes, semilla y código.
+
+    Nombra la carpeta de los estudios de Optuna (`reports/optuna/<clave>/`) y la caché de la CV
+    anidada: si algo de eso cambia, no se reutiliza un estudio ni una CV viejos sin avisar.
+    """
     return clave_cache(
         y=y,
         vars=d.vars_modelo,
@@ -278,7 +306,10 @@ def clave_anidada(d: modelos.Datos, y: str, aj: modelos.Ajustes) -> str:
         ).hexdigest(),
         etiqueta=hashlib.sha256(d.y.tobytes()).hexdigest(),
         bloques=hashlib.sha256(np.asarray(d.bloque).tobytes()).hexdigest(),
-        codigo=huella_codigo(modelos, baselines, pipeline, particion),
+        semilla=config.SEMILLA,
+        codigo=huella_codigo(
+            modelos, baselines, pipeline, particion, evaluacion, seleccion, config
+        ),
     )
 
 

@@ -15,6 +15,7 @@ bootstrap por bloques. `tabla()` aplica las reglas **tal como están escritas en
 | T2 | AUC del modelo > el de B1, B2a y B2b, cada IC pareado excluye el 0 | — |
 | T3 | ECE ≤ 0.05 (puntual, con su IC) | ECE ≤ 0.03 |
 | T4 | precision y recall de la etiqueta ≥ 0.90 (Gate 0) | ≥ 0.95 |
+| H5 | el paper no supera a la regla simple: el IC pareado de AUC(B2a) − AUC(B1), y el de B2b, no quedan arriba de 0 | — |
 
 Los IC bilaterales son al 95% (percentiles 2.5 y 97.5); los unilaterales, el percentil 5.
 """
@@ -71,6 +72,9 @@ def cifras(y, probs: dict[str, np.ndarray], s: finanzas.Supuestos) -> dict[str, 
             out[f"dif_auc_{b}"] = out[f"auc_{MODELO}"] - out[f"auc_{b}"]
             out[f"dif_log_loss_{b}"] = out[f"log_loss_{MODELO}"] - out[f"log_loss_{b}"]
             out[f"dif_ve_top10_{b}"] = out[f"ve_top10_{MODELO}"] - out[f"ve_top10_{b}"]
+    for b in ("B2a", "B2b"):  # H5: el paper contra la regla simple
+        if "B1" in probs and b in probs:
+            out[f"h5_dif_auc_{b}"] = out[f"auc_{b}"] - out["auc_B1"]
     return out
 
 
@@ -107,6 +111,12 @@ def resumen(puntual: dict, replicas: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(filas)
+
+
+def pesos(x: float) -> str:
+    """Pesos redondeados, sin "$-0"."""
+    v = round(float(x))
+    return f"${v:,.0f}" if v != 0 else "$0"
 
 
 def _fila(criterio, valor, ic, minimo, meta, regla, nota=""):
@@ -160,8 +170,8 @@ def tabla(
     filas.append(
         _fila(
             "N1",
-            f"ΔVE_10 = ${dve:,.0f}",
-            f"p5 = ${p5(f'delta_ve10_{m}'):,.0f}",
+            f"ΔVE_10 = {pesos(dve)}",
+            f"p5 = {pesos(p5(f'delta_ve10_{m}'))}",
             p5(f"delta_ve10_{m}") > 0,
             cierre_top <= RELATIVO_N1_META * cierre,
             "percentil 5 de ΔVE_10 > 0; meta: cierre del top 10% ≤ 0.8 × cierre",
@@ -191,9 +201,9 @@ def tabla(
     filas.append(
         _fila(
             "N3",
-            "; ".join(f"vs {b}: ${puntual[f'dif_ve_top10_{b}']:,.0f}" for b in presentes),
+            "; ".join(f"vs {b}: {pesos(puntual[f'dif_ve_top10_{b}'])}" for b in presentes),
             "vs B1: "
-            + ("${:,.0f} a ${:,.0f}".format(*q("dif_ve_top10_B1")) if "B1" in presentes else "—"),
+            + (" a ".join(pesos(x) for x in q("dif_ve_top10_B1")) if "B1" in presentes else "—"),
             n3_min,
             n3_meta,
             "VE_top 10 del modelo > el de cada baseline; meta: IC vs B1 > 0",
@@ -229,6 +239,22 @@ def tabla(
             nota_faltan,
         )
     )
+
+    h5 = [b for b in ("B2a", "B2b") if f"h5_dif_auc_{b}" in puntual]
+    if h5:
+        # H5 se sostiene con un baseline del paper si su IC pareado no queda arriba de 0
+        se_sostiene = all(q(f"h5_dif_auc_{b}")[0] <= 0 for b in h5)
+        filas.append(
+            _fila(
+                "H5",
+                "; ".join(f"AUC {b} − AUC B1: {puntual[f'h5_dif_auc_{b}']:+.3f}" for b in h5),
+                "; ".join(f"{b}: {fmt_ic(*q(f'h5_dif_auc_{b}'))}" for b in h5),
+                se_sostiene,
+                None,
+                "el paper no supera a B1: el IC pareado de AUC(paper) − AUC(B1) no queda arriba de 0",
+                "" if len(h5) == 2 else "falta B2a o B2b",
+            )
+        )
 
     e = puntual[f"ece_{m}"]
     filas.append(

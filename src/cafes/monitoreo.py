@@ -36,6 +36,7 @@ def psi(ref, comp, n_bins: int = N_BINS) -> float:
     bordes = np.concatenate([[-np.inf], cortes, [np.inf]])
 
     def proporciones(x: pd.Series) -> np.ndarray:
+        """La fracción de casos en cada bin, más la de vacíos al final."""
         conteo = np.histogram(x.dropna(), bins=bordes)[0]
         return np.append(conteo, x.isna().sum()) / len(x)
 

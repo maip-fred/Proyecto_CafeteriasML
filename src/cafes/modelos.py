@@ -27,6 +27,7 @@ con ese mismo entrenamiento. Los dos solo afectan la elección de un hiperparám
 fold externo. M3, M4 y los baselines reajustan el preprocesamiento en cada fold interno.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -502,17 +503,41 @@ def cv_anidada(
     aj: Ajustes = Ajustes(),  # noqa: B008
     modelos: tuple[str, ...] = ORDEN_SIMPLICIDAD,
     ruta_optuna: Path | None = None,
+    elegir_variables: Callable[[Datos], list[str]] | None = None,
 ) -> pd.DataFrame:
     """D21: en cada fold externo se repite toda la selección y el elegido predice ese fold.
 
+    Args:
+        d: el entrenamiento.
+        aj: las perillas de cómputo.
+        modelos: los modelos que compiten.
+        ruta_optuna: la carpeta de los estudios de cada fold externo; None, en memoria.
+        elegir_variables: si se da, recibe el entrenamiento del fold externo y devuelve sus
+            variables (los pasos 2 y 3 de la selección, `seleccion.pasos_2_y_3`). Así la
+            selección de variables tampoco ve el fold externo.
+
     Returns:
-        Una fila por cafetería validada: `fold`, el modelo elegido en su fold y su probabilidad.
+        Una fila por cafetería validada: `fold`, el modelo elegido en su fold, cuántas variables
+        usó y su probabilidad.
     """
     splits, _ = folds(d, aj.n_splits)
     filas = []
     for k, (tr, va) in enumerate(splits):
         ruta = None if ruta_optuna is None else ruta_optuna / f"externo_{k}"
-        s = seleccionar(d.sub(tr), aj, modelos, comparar_con=(), ruta_optuna=ruta)
+        d_tr = d.sub(tr)
+        if elegir_variables is not None:
+            d_tr = replace(d_tr, vars_modelo=list(elegir_variables(d_tr)))
+        s = seleccionar(d_tr, aj, modelos, comparar_con=(), ruta_optuna=ruta)
         p = s.final.predict_proba(d.X.iloc[va])[:, 1]
-        filas.append(pd.DataFrame({"pos": va, "fold": k, "elegido": s.elegido, "p": p}))
+        filas.append(
+            pd.DataFrame(
+                {
+                    "pos": va,
+                    "fold": k,
+                    "elegido": s.elegido,
+                    "n_variables": len(d_tr.vars_modelo),
+                    "p": p,
+                }
+            )
+        )
     return pd.concat(filas).sort_values("pos").reset_index(drop=True)

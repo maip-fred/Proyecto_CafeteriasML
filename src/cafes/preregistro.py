@@ -48,6 +48,14 @@ def sha256(ruta: Path) -> str:
     return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
 
 
+def sha256_texto(ruta: Path) -> str:
+    """El SHA-256 de un archivo de texto con los finales de línea normalizados a LF.
+
+    Así, la tabla de la selección da el mismo hash en un clon de Windows (`core.autocrlf`).
+    """
+    return hashlib.sha256(Path(ruta).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def _reemplazar(ruta: Path, viejo: str, nuevo: str) -> None:
     """Cambia la línea `viejo` (que debe aparecer exactamente una vez) por `nuevo`."""
     texto = ruta.read_text(encoding="utf-8")
@@ -85,7 +93,7 @@ def escribir_variables(ruta_tabla: Path = RUTA_SELECCION, ruta: Path = RUTA) -> 
     Raises:
         ValueError: si ya hay otra lista congelada.
     """
-    lista, h = lista_de_tabla(ruta_tabla), sha256(ruta_tabla)
+    lista, h = lista_de_tabla(ruta_tabla), sha256_texto(ruta_tabla)
     texto = ruta.read_text(encoding="utf-8")
     m = _PATRON_HASH_VARIABLES.search(texto)
     if m is not None:
@@ -114,7 +122,7 @@ def variables_congeladas(ruta_tabla: Path = RUTA_SELECCION, ruta: Path = RUTA) -
     m = _PATRON_HASH_VARIABLES.search(texto)
     if m is None:
         return None
-    if not Path(ruta_tabla).exists() or sha256(ruta_tabla) != m.group(1):
+    if not Path(ruta_tabla).exists() or sha256_texto(ruta_tabla) != m.group(1):
         raise ValueError(
             "La tabla de la selección cambió después de congelar la lista de variables"
         )

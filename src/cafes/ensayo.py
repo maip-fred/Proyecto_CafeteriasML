@@ -13,7 +13,10 @@ el test con el candado (`--abrir-test`) y los notebooks `06`, `08` y `09`.
 - `data/raw` se enlaza (solo se lee). `data/interim` y los archivos de `data/processed` que hacen
   falta se copian.
 - El test sellado, su X y la cohorte completa **no se copian**. El "test" del ensayo son 10 bloques
-  del entrenamiento elegidos al azar, sin banda.
+  del entrenamiento elegidos al azar, y la "banda" son otros 2 (para ejercitar el modelo de
+  despliegue con toda la cohorte); la "cohorte completa" de la copia es la unión de los tres.
+- Con `--modelos M4b` (por ejemplo) solo compiten esos modelos: así se ensaya el camino de los
+  árboles (SHAP, dependencia parcial, razones), que con etiquetas al azar la logística no recorre.
 - Las cuatro etiquetas candidatas se reemplazan por 0/1 al azar: los modelos no deben aprender
   nada (AUC cerca de 0.5). Si alguno aprendiera, habría una fuga en el código.
 - Al final se comprueba que los archivos sellados y las salidas de este repositorio no cambiaron
@@ -41,6 +44,7 @@ from cafes import config, particion
 
 ETIQUETA = "y_enlace_rs"
 BLOQUES_TEST_FALSO = 10
+BLOQUES_BANDA_FALSA = 2
 
 SELLADOS = (
     config.PROCESSED / "test_sellado.parquet",
@@ -74,6 +78,7 @@ RAPIDOS = {
         ("REPETICIONES_PERMUTACION = 10\n", "REPETICIONES_PERMUTACION = 2\n")
     ],
     "src/cafes/seleccion.py": [
+        ("CS_L1 = 20\n", "CS_L1 = 5\n"),
         ("ARBOLES_RF = 500\n", "ARBOLES_RF = 50\n"),
         ("REPETICIONES_PERMUTACION = 10\n", "REPETICIONES_PERMUTACION = 2\n"),
     ],
@@ -98,8 +103,19 @@ def _git(*args: str, cwd: Path) -> str:
     return r.stdout
 
 
-def preparar(destino: Path, semilla: int = config.SEMILLA, rapido: bool = True) -> dict:
-    """Arma la copia aislada con etiquetas al azar y un test falso.
+def preparar(
+    destino: Path,
+    semilla: int = config.SEMILLA,
+    rapido: bool = True,
+    modelos: tuple[str, ...] | None = None,
+) -> dict:
+    """Arma la copia aislada con etiquetas al azar, un test falso y una banda falsa.
+
+    Args:
+        destino: la carpeta nueva de la copia.
+        semilla: la del proyecto.
+        rapido: con los ajustes chicos (`RAPIDOS`).
+        modelos: si se da, solo compiten esos modelos (por ejemplo, `("M4b",)`).
 
     Returns:
         Cuántas cafeterías quedan en el entrenamiento y en el test falso, y sus bloques.
@@ -127,10 +143,16 @@ def preparar(destino: Path, semilla: int = config.SEMILLA, rapido: bool = True) 
         raise ValueError("La X y la cohorte de entrenamiento no están alineadas")
     for e in particion.ETIQUETAS_CANDIDATAS:
         tr[e] = rng.binomial(1, 0.48, len(tr))
-    falsos = rng.choice(np.unique(tr["bloque"]), size=BLOQUES_TEST_FALSO, replace=False)
+    elegidos = rng.choice(
+        np.unique(tr["bloque"]), size=BLOQUES_TEST_FALSO + BLOQUES_BANDA_FALSA, replace=False
+    )
+    falsos, banda = elegidos[:BLOQUES_TEST_FALSO], elegidos[BLOQUES_TEST_FALSO:]
     es_test = tr["bloque"].isin(falsos).to_numpy()
-    tr[~es_test].reset_index(drop=True).to_parquet(proc / "cohorte_a_train.parquet")
-    X[~es_test].reset_index(drop=True).to_parquet(proc / "X_a_train.parquet")
+    es_banda = tr["bloque"].isin(banda).to_numpy()
+    queda = ~es_test & ~es_banda
+    tr.reset_index(drop=True).to_parquet(proc / "cohorte_a_completa.parquet")
+    tr[queda].reset_index(drop=True).to_parquet(proc / "cohorte_a_train.parquet")
+    X[queda].reset_index(drop=True).to_parquet(proc / "X_a_train.parquet")
     tr[es_test].reset_index(drop=True).to_parquet(proc / "test_sellado.parquet")
     X[es_test].reset_index(drop=True).to_parquet(proc / "X_a_test.parquet")
     bloques = pd.read_csv(destino / "data" / "manual" / "bloques.csv")
@@ -146,14 +168,25 @@ def preparar(destino: Path, semilla: int = config.SEMILLA, rapido: bool = True) 
                     raise ValueError(f"{ruta}: no encuentro una sola vez {viejo!r}")
                 texto = texto.replace(viejo, nuevo)
             p.write_text(texto, encoding="utf-8")
+    if modelos:
+        p = destino / "src" / "cafes" / "modelos.py"
+        viejo = 'ORDEN_SIMPLICIDAD = ("M1", "M2", "M3", "M4a", "M4b")\n'
+        texto = p.read_text(encoding="utf-8")
+        if texto.count(viejo) != 1:
+            raise ValueError("modelos.py: no encuentro ORDEN_SIMPLICIDAD")
+        p.write_text(
+            texto.replace(viejo, f"ORDEN_SIMPLICIDAD = {tuple(modelos)!r}\n"), encoding="utf-8"
+        )
 
     _git("init", "-q", cwd=destino)
     _git("add", "-A", cwd=destino)
     _commit(destino, "ensayo: copia con etiquetas al azar")
     return {
-        "entrenamiento": int((~es_test).sum()),
+        "entrenamiento": int(queda.sum()),
         "test_falso": int(es_test.sum()),
+        "banda_falsa": int(es_banda.sum()),
         "bloques_test": sorted(falsos.tolist()),
+        "modelos": list(modelos) if modelos else "todos",
     }
 
 
@@ -258,6 +291,7 @@ def pasos(destino: Path) -> list[tuple[str, list[str]]]:
     py = str(destino / ".venv" / "bin" / "python")
 
     def nb(nombre: str) -> list[str]:
+        """El comando que ejecuta `notebooks/<nombre>.ipynb` en la copia."""
         return _nb(destino, f"notebooks/{nombre}.ipynb")
 
     return [
@@ -324,6 +358,7 @@ def main(argv: list[str] | None = None) -> int:
     """`just ensayo [--completo] [--destino carpeta]`."""
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--completo", action="store_true", help="con los ajustes del plan (horas)")
+    p.add_argument("--modelos", help="solo estos modelos, separados por comas (p. ej. M4b o M2,M3)")
     p.add_argument(
         "--destino", type=Path, help="carpeta nueva para la copia (por defecto, una temporal)"
     )
@@ -331,7 +366,8 @@ def main(argv: list[str] | None = None) -> int:
     destino = a.destino or Path(tempfile.mkdtemp(prefix="cafes_ensayo_")) / "repo"
     antes = huellas(), instantanea()
     print(f"Copia aislada en {destino}", flush=True)
-    print(preparar(destino, rapido=not a.completo), flush=True)
+    elegidos = tuple(a.modelos.split(",")) if a.modelos else None
+    print(preparar(destino, rapido=not a.completo, modelos=elegidos), flush=True)
     sync = subprocess.run(
         ["uv", "sync", "--offline", "--frozen", "--quiet"],
         cwd=destino,

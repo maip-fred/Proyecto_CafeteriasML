@@ -380,3 +380,49 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - el mapa pesó 4.9 MB, dentro del límite de 15 MB;
     - el ensayo final, desde cero y con todo el código corregido, pasó los 11 pasos, con el aislamiento verificado y este repositorio intacto.
 - **Decisiones que propuso y que el equipo debe aprobar:** D24 (`PLAN.md` §4, PENDIENTES #41).
+
+## 2026-12-09: revisión independiente del PR #20 y sus correcciones
+
+- **Qué pedimos:** que, al terminar las Fases 4 a 6, un subagente revisara que todo se hizo bien.
+- **Cómo se revisó:**
+    - Un subagente con instrucciones estrictas: no modificar nada, no abrir el test ni las etiquetas, y no correr notebooks en el repositorio.
+    - Comparó el código contra el preregistro y el plan, corrió las pruebas y el lint, y leyó el registro y los notebooks del ensayo.
+- **Qué confirmó:**
+    - las reglas T0 a T4 y N1 a N3, y la tabla de lectura;
+    - las fórmulas financieras;
+    - el candado del test;
+    - el congelamiento;
+    - el aislamiento del ensayo.
+- **Qué encontró, y se corrigió:**
+    - **Crítico:** faltaba **H5 en el test**, que el preregistro §11 pone entre los análisis confirmatorios. Ya está, y su regla quedó escrita en el preregistro antes de ver la etiqueta: el IC pareado de AUC(paper) − AUC(B1) no debe quedar arriba de 0.
+    - **La CV anidada no repetía la selección de variables:** la lista se elegía con todo el entrenamiento, así que N1 de la CV anidada salía algo optimista. Ahora, en cada fold externo, se repiten también los pasos 2 y 3.
+    - **El modelo de despliegue no incluía las 394 cafeterías de la banda**, aunque D14 pide toda la cohorte A. Ahora se cargan con el mismo candado que el test.
+    - **Los estudios de Optuna nunca se invalidaban.** Ahora viven en una carpeta con la huella del experimento.
+    - **El candado del test pedía el modelo congelado, pero no la apertura registrada.** Ahora pide las dos cosas.
+    - **En un clon limpio sin el modelo** (va como *release*), el 05 se caía. Además, el SHA de la tabla de la selección habría cambiado con los finales de línea de Windows.
+    - **Menores:** docstrings, una figura sin semilla, salidas que dependían de la caché, el perfil de la ficha y otras cuatro.
+- **Dudas que dejó y cómo se atendieron:**
+    - El bootstrap con 12 bloques puede dar intervalos estrechos: se declaró como limitación y se muestran también los de la CV.
+    - La logística de los baselines podría invertir el signo del paper: se agregó el AUC del score crudo con el signo del paper.
+    - El `id` del DENUE no es del todo estable para definir entrantes: se declaró en el notebook 09.
+- **Lo que no se hizo y quedó en PENDIENTES #42:**
+    - el tornado con "251 y más";
+    - el ajuste por truncamiento;
+    - la robustez con la cohorte completa;
+    - la ficha técnica en HTML;
+    - el video.
+- **Ensayos después de corregir** (los dos con etiquetas al azar, aislados, 11 de 11 pasos y este repositorio intacto):
+    - **Con todos los modelos:** eligió el árbol M2; AUC en la CV entre 0.49 y 0.52.
+    - **Solo con XGBoost (`--modelos M4b`):** recorrió el camino de los árboles (SHAP, dependencia parcial y razones).
+    - **Un falso positivo:** en el segundo, N1 salió ✔ por $1,940 con etiquetas al azar. T0 no pasó y la lectura fue "no concluyente", como debía. Es consistente con el 5% de error de una prueba unilateral, pero también con la duda del revisor sobre el bootstrap con pocos bloques. Quedó como PENDIENTES #43: calibrarlo por simulación antes de abrir el test.
+- **Lección:** una revisión independiente encontró un análisis preregistrado sin programar. Si se hubiera abierto el test así, H5 habría tenido que calcularse después de verlo.
+
+## 2026-12-09: ejemplo ficticio de una auditoría "ideal"
+
+- **Qué pedimos:** un archivo que muestre cómo se ve una auditoría bien contestada.
+- **Qué hizo la IA:**
+    - Un Excel **con casos inventados**: nombres, direcciones e id ficticios, que no salen de la muestra ni de sus etiquetas. Así no rompe la ceguera de la auditoría.
+    - Tiene las mismas columnas y listas que la hoja real, 9 errores comunes contestados mal y bien, y fórmulas de control de calidad.
+    - **No está en el repositorio** (está en la carpeta de descargas de Alfredo), y no se puede importar: sus id no existen en la plantilla.
+    - La mezcla de estados del ejemplo es arbitraria y no sugiere cuántas cafeterías deberían haber cerrado.
+- **Una limitación:** no se pudieron recalcular sus fórmulas en esta máquina (no hay LibreOffice y se negó instalar un evaluador). Se verificaron contra un cálculo independiente en Python, y el archivo pide a Excel que las calcule al abrirlo.

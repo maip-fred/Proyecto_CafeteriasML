@@ -76,3 +76,22 @@ def test_el_bootstrap_remuestrea_bloques_completos():
     # cada réplica junta 5 bloques completos: su tamaño es una suma de 5 tamaños de bloque
     assert (rep["unicos"] <= 5).all() and (rep["n"] >= 5).all() and (rep["n"] <= 25).all()
     assert rep["n"].nunique() > 1
+
+
+def test_h5_compara_al_paper_con_la_regla_simple():
+    y, probs, bloque = _muestra()
+    puntual, rep = criterios.evaluar(y, probs, bloque, S, n=200)
+    assert puntual["h5_dif_auc_B2a"] == pytest.approx(puntual["auc_B2a"] - puntual["auc_B1"])
+    t = criterios.tabla(puntual, rep, finanzas.umbrales_n2(S)).set_index("criterio")
+    assert "H5" in t.index and t.loc["H5", "minimo"] in ("✔", "✘")
+    # si el "paper" fuera el modelo con señal, le ganaría a B1 y H5 no se sostendría
+    probs2 = {**probs, "B2a": probs["modelo"], "B2b": probs["modelo"]}
+    p2, r2 = criterios.evaluar(y, probs2, bloque, S, n=200)
+    assert (
+        criterios.tabla(p2, r2, finanzas.umbrales_n2(S)).set_index("criterio").loc["H5", "minimo"]
+        == "✘"
+    )
+
+
+def test_pesos_sin_menos_cero():
+    assert criterios.pesos(-0.4) == "$0" and criterios.pesos(-1234.6) == "$-1,235"

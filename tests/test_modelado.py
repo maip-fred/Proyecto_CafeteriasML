@@ -66,8 +66,38 @@ def test_la_cache_solo_calcula_una_vez(tmp_path):
 
 def test_la_clave_de_la_cv_anidada_cambia_con_la_etiqueta_y_los_ajustes():
     d = datos_de_juguete(200)
-    k = modelado.clave_anidada(d, "y_enlace_rs", RAPIDO)
-    assert k == modelado.clave_anidada(d, "y_enlace_rs", RAPIDO)
-    assert k != modelado.clave_anidada(d, "y_id", RAPIDO)
+    k = modelado.clave_experimento(d, "y_enlace_rs", RAPIDO)
+    assert k == modelado.clave_experimento(d, "y_enlace_rs", RAPIDO)
+    assert k != modelado.clave_experimento(d, "y_id", RAPIDO)
     d2 = modelos.Datos(d.X, 1 - d.y, d.lat, d.lon, d.bloque, d.vars_modelo)
-    assert k != modelado.clave_anidada(d2, "y_enlace_rs", RAPIDO)
+    assert k != modelado.clave_experimento(d2, "y_enlace_rs", RAPIDO)
+
+
+def test_guardar_modelo_en_un_clon_limpio_exige_el_mismo_sha(seleccion_juguete, tmp_path):
+    _, s = seleccion_juguete
+    prereg = tmp_path / "preregistro.md"
+    prereg.write_text(preregistro.PENDIENTE_HASH_MODELO + "\n", encoding="utf-8")
+    ruta = tmp_path / "modelo_final.joblib"
+    modelado.guardar_modelo(s.final, ruta, prereg)
+    preregistro.escribir_hash_modelo(ruta, prereg)
+    ruta.unlink()  # el clon limpio no trae el modelo (va como release)
+    r = modelado.guardar_modelo(s.final, ruta, prereg)  # el mismo modelo: mismo SHA
+    assert r["guardado"] and r["sha256"] == particion.hash_registrado(prereg)
+    ruta.unlink()
+    otro = modelos.ModeloFinal("M1", None, s.final.calibrador, ["x"])
+    with pytest.raises(FileNotFoundError, match="release"):
+        modelado.guardar_modelo(otro, ruta, prereg)
+    assert not ruta.exists()
+
+
+def test_la_cv_anidada_repite_la_seleccion_de_variables_en_cada_fold():
+    d = datos_de_juguete(300)
+    vistos = []
+
+    def elegir(d_tr):
+        vistos.append(len(d_tr.y))
+        return ["dist_metro", "alcaldia"]
+
+    r = modelos.cv_anidada(d, RAPIDO, modelos=("M1",), elegir_variables=elegir)
+    assert len(vistos) == RAPIDO.n_splits and max(vistos) < len(d.y)
+    assert (r["n_variables"] == 2).all() and r["p"].notna().all()

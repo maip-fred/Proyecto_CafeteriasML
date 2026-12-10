@@ -73,10 +73,10 @@ Se rehacen con `just notebooks` (README, "Reproducir todo"):
 | `X_a_test.parquet` | `just sellar-variables`, con la misma función, sin mostrarlo | solo `particion.cargar_x_test()`, con el modelo congelado (notebook `06`) |
 | `malla_r9.parquet` | notebook `04` §13 (`malla.construir`), con la información al 2025-05-31 | el mapa y la ficha de la Fase 6 |
 | `cafes_t0_ubicacion.parquet` | notebook `05` (`modelado.cafes_t0_ubicacion`): la X de ubicación de todas las cafeterías fijas de t0, con su marca de cadena y su bloque | B2b, en `05` y `06` |
-| `a_despliegue.parquet` | notebook `06` §9: la X y las coordenadas de toda la cohorte A, **sin etiquetas** | el dominio de aplicabilidad y la ficha (`08`) |
+| `a_despliegue.parquet` | notebook `06` §9: la X y las coordenadas de toda la cohorte A (entrenamiento, test y banda), **sin etiquetas** | el dominio de aplicabilidad y la ficha (`08`) |
 | `malla_remuestreos.parquet` | notebook `06` §9 (`ficha.remuestreos`): la p de 50 modelos reentrenados con remuestreos por bloques, en cada celda | la incertidumbre de la ficha (`08`) |
 
-En `data/interim/cache/` (no se sube) queda la CV anidada del notebook `05`, con una clave que cambia si cambian los datos, la etiqueta, las variables, los ajustes o el código. En `models/` (no se sube) quedan `modelo_final.joblib` (el congelado, con su SHA-256 en el preregistro, y publicado como *release*) y `modelo_despliegue.joblib`.
+En `data/interim/cache/` (no se sube) queda la CV anidada del notebook `05`, con una clave que cambia si cambian los datos, la etiqueta, las variables, los ajustes o el código. En `models/` (no se sube) quedan `modelo_final.joblib` (el congelado, con su SHA-256 en el preregistro, y publicado como *release*: en un clon limpio se baja de ahí, o el `05` lo reentrena y solo lo acepta con el mismo SHA-256) y `modelo_despliegue.joblib`. Los estudios de Optuna van en `reports/optuna/<clave del experimento>/`.
 
 Lo que sí se sube son sus resúmenes sin datos: `reports/tablas/particion_resumen.json` (bloques, tamaños y SHA-256) y `reports/tablas/x_test_resumen.json` (filas, columnas y SHA-256 de la X del test). Si el SHA-256 cambia en un PR, cambió la X del test.
 

@@ -262,17 +262,39 @@ def _exigir_modelo_congelado(ruta_modelo: Path, ruta_preregistro: Path) -> None:
         raise PermissionError("El test sigue sellado: el modelo no es el que quedó congelado")
 
 
+RUTA_REGISTRO = config.TABLAS / "registro_test.csv"
+"""Cada apertura del test (PLAN.md §12.1): fecha, SHA-256 del modelo y motivo."""
+
+RUTA_COMPLETA = config.PROCESSED / "cohorte_a_completa.parquet"
+
+
+def _exigir_apertura(ruta_registro: Path, ruta_preregistro: Path) -> None:
+    """La otra mitad del candado: la apertura quedó registrada con el modelo congelado de hoy.
+
+    Raises:
+        PermissionError: si no hay una apertura registrada (`just evaluar-test`) con el SHA-256
+            del modelo que está en el preregistro.
+    """
+    registrado = hash_registrado(ruta_preregistro)
+    if registrado not in set(aperturas(ruta_registro)["sha256_modelo"]):
+        raise PermissionError(
+            "El test sigue sellado: su apertura no está registrada con este modelo (just evaluar-test)"
+        )
+
+
 def cargar_test(
     ruta: Path = RUTA_TEST,
     ruta_modelo: Path = RUTA_MODELO,
     ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
 ) -> pd.DataFrame:
-    """Abre el test sellado. Solo funciona con el modelo congelado (PLAN.md §1.4, regla 2).
+    """Abre el test sellado (PLAN.md §1.4, regla 2): con el modelo congelado y la apertura registrada.
 
     Raises:
-        PermissionError: ver `_exigir_modelo_congelado`.
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
     """
     _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
     return pd.read_parquet(ruta)
 
 
@@ -280,18 +302,47 @@ def cargar_x_test(
     ruta: Path = RUTA_X_TEST,
     ruta_modelo: Path = RUTA_MODELO,
     ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
 ) -> pd.DataFrame:
     """Abre la X del test (la de `sellar_variables`), con el mismo candado que `cargar_test`.
 
     Raises:
-        PermissionError: ver `_exigir_modelo_congelado`.
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
     """
     _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
     return pd.read_parquet(ruta)
 
 
-RUTA_REGISTRO = config.TABLAS / "registro_test.csv"
-"""Cada apertura del test (PLAN.md §12.1): fecha, SHA-256 del modelo y motivo."""
+def cargar_banda(
+    ruta: Path = RUTA_COMPLETA,
+    ruta_train: Path = RUTA_TRAIN,
+    ruta_test: Path = RUTA_TEST,
+    ruta_bloques: Path = RUTA_BLOQUES,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
+) -> pd.DataFrame:
+    """Las cafeterías de la banda (ni entrenamiento ni test), para el modelo de despliegue (D14).
+
+    Tienen el mismo candado que el test: solo se usan después de abrirlo, para reentrenar con
+    **toda** la cohorte A.
+
+    Returns:
+        Sus filas de la cohorte completa, con su `bloque` (el centroide más cercano).
+
+    Raises:
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
+    """
+    _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
+    completa = pd.read_parquet(ruta)
+    fuera = set(pd.read_parquet(ruta_train, columns=["id"])["id"]) | set(
+        pd.read_parquet(ruta_test, columns=["id"])["id"]
+    )
+    banda = completa[~completa["id"].isin(fuera)].reset_index(drop=True)
+    banda["bloque"] = asignar_bloques(banda["lat"], banda["lon"], pd.read_csv(ruta_bloques))
+    return banda
 
 
 def aperturas(ruta: Path = RUTA_REGISTRO) -> pd.DataFrame:

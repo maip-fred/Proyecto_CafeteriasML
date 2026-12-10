@@ -113,7 +113,12 @@ def test_el_test_no_se_abre_sin_el_modelo_congelado(tmp_path, monkeypatch):
     prereg.write_text(
         "**SHA-256 de `models/modelo_final.joblib`:** _(pendiente)_", encoding="utf-8"
     )
-    kw = {"ruta": ruta_test, "ruta_modelo": modelo, "ruta_preregistro": prereg}
+    kw = {
+        "ruta": ruta_test,
+        "ruta_modelo": modelo,
+        "ruta_preregistro": prereg,
+        "ruta_registro": tmp_path / "registro_test.csv",
+    }
     monkeypatch.setattr(particion, "_tag_existe", lambda tag: False)
     with pytest.raises(PermissionError):
         particion.cargar_test(**kw)
@@ -127,6 +132,11 @@ def test_el_test_no_se_abre_sin_el_modelo_congelado(tmp_path, monkeypatch):
         particion.cargar_test(**kw)
     h = hashlib.sha256(modelo.read_bytes()).hexdigest()
     prereg.write_text(f"**SHA-256 de `models/modelo_final.joblib`:** `{h}`", encoding="utf-8")
+    with pytest.raises(PermissionError, match="apertura"):  # falta registrar la apertura
+        particion.cargar_test(**kw)
+    particion.registrar_apertura(
+        ruta=kw["ruta_registro"], ruta_modelo=modelo, ruta_preregistro=prereg
+    )
     assert len(particion.cargar_test(**kw)) == 10
 
 
@@ -149,6 +159,37 @@ def test_la_apertura_del_test_se_registra_una_vez(tmp_path, monkeypatch):
         particion.registrar_apertura(**kw)
     r = particion.registrar_apertura(forzar=True, **kw)
     assert len(r) == 2 and r["motivo"].iloc[1].startswith("forzada")
+
+
+def test_la_banda_es_lo_que_no_es_entrenamiento_ni_test_y_tiene_el_candado(tmp_path, monkeypatch):
+    c = _cohorte(30)
+    rutas = {k: tmp_path / f"{k}.parquet" for k in ("ruta", "ruta_train", "ruta_test")}
+    c.to_parquet(rutas["ruta"])
+    c.iloc[:20].to_parquet(rutas["ruta_train"])
+    c.iloc[20:25].to_parquet(rutas["ruta_test"])
+    bloques = particion.crear_bloques(c["lat"], c["lon"], k=3)
+    rutas["ruta_bloques"] = tmp_path / "bloques.csv"
+    bloques.to_csv(rutas["ruta_bloques"], index=False)
+    modelo = tmp_path / "modelo.joblib"
+    modelo.write_bytes(b"modelo de juguete")
+    prereg = tmp_path / "preregistro.md"
+    h = hashlib.sha256(modelo.read_bytes()).hexdigest()
+    prereg.write_text(f"**SHA-256 de `models/modelo_final.joblib`:** `{h}`", encoding="utf-8")
+    kw = {
+        **rutas,
+        "ruta_modelo": modelo,
+        "ruta_preregistro": prereg,
+        "ruta_registro": tmp_path / "r.csv",
+    }
+    monkeypatch.setattr(particion, "_tag_existe", lambda tag: True)
+    with pytest.raises(PermissionError):  # sin la apertura registrada
+        particion.cargar_banda(**kw)
+    particion.registrar_apertura(
+        ruta=kw["ruta_registro"], ruta_modelo=modelo, ruta_preregistro=prereg
+    )
+    banda = particion.cargar_banda(**kw)
+    assert banda["id"].tolist() == c["id"].iloc[25:].tolist()
+    assert banda["bloque"].isin(bloques["bloque"]).all()
 
 
 def test_cv_con_banda_por_fuerza_bruta():

@@ -55,7 +55,7 @@ Desde un clon limpio, un solo comando rehace todos los resultados:
 just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
-Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 5 horas la primera vez (la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
 
 **Por qué es reproducible:**
 
@@ -77,7 +77,7 @@ Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostra
 | `05_modelado` | La etiqueta y la lista de variables congeladas en `preregistro.md`, con el tag `preregistro` | La selección del modelo (`reports/tablas/modelos_cv.csv`), la CV anidada, la importancia en CV y `models/modelo_final.joblib` (no se sube: va como *release*) |
 | `06_evaluacion` | El modelo congelado (tag `modelo-congelado` y su SHA-256 en el preregistro) y la apertura registrada con `just evaluar-test` | Los criterios del preregistro en el test, la evaluación financiera, la robustez, la interpretación, la ética y el modelo de despliegue |
 | `08_despliegue` | El modelo de despliegue y la malla | El mapa (`docs/index.html`), la ficha por ubicación y `model_card.md` |
-| `09_monitoreo` | El entrenamiento y el DENUE 05/2025 | El drift (`reports/tablas/psi.csv`) y la calidad del dato entre ediciones. Ya tiene valores reales |
+| `09_monitoreo` | El entrenamiento y el DENUE 05/2025 | El drift (`reports/tablas/psi_entrenamiento.csv`; al abrir el test, `psi_cohorte_a.csv`) y la calidad del dato entre ediciones. Ya tiene valores reales |
 
 **Mientras la etiqueta no esté congelada**, `05`, `06` y `08` solo dicen que están pendientes (y `04` §14 también). El orden para correrlos de verdad está en `PENDIENTES.md` #37: `just congelar etiqueta`, `just congelar variables`, `just congelar modelo` y `just evaluar-test`, que abre el test **una sola vez** y lo anota en `reports/tablas/registro_test.csv`. `just ensayo` corre todo ese flujo con **etiquetas al azar** en una copia aislada del repositorio, para comprobar que funciona sin tocar el test ni este repositorio.
 

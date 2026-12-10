@@ -90,7 +90,7 @@ def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None =
     dom = mapa.dominio(puntos, X, r.ref_puntos, r.X_ref, r.vars_dominio).iloc[0]
     celda = puntos["h3"].iloc[0]
     rango = None
-    if celda in r.remuestreos.index:
+    if not perfil and celda in r.remuestreos.index:  # los remuestreos son con el perfil típico
         v = r.remuestreos.loc[celda].to_numpy()
         rango = (float(np.quantile(v, 0.05)), float(np.quantile(v, 0.95)))
     return {
@@ -119,7 +119,7 @@ def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None =
 def como_tabla(f: dict) -> pd.DataFrame:
     """La ficha como tabla de dos columnas, para mostrarla."""
     rango = (
-        ""
+        " (sin rango: los remuestreos solo existen para el perfil típico)"
         if f["p_rango_90"] is None
         else " (90% de los remuestreos: {:.0%} a {:.0%})".format(*f["p_rango_90"])
     )
