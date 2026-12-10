@@ -340,3 +340,89 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **Un descuido anterior:** al agregar `estaciones_sin_anio.csv` hace dos PR no volvió a correr el notebook `00`, así que la tabla de fuentes no la incluía. Ya se corrigió.
     - Estimó mal el tamaño de una celda H3 (0.1 km²): en la latitud de la CDMX mide 0.12 km² en promedio. Lo comprobó contra la superficie de la ciudad.
 - **Qué cuidó a propósito:** la historia 11/2020 → 05/2025 del mapa incluye el desenlace de cafeterías del test. No es una fuga, porque el mapa no evalúa, pero no muestra ese dato por zona ni como tasa antes de congelar el modelo.
+
+## 2026-12-09: Fases 4 a 6 listas para correr al congelar la etiqueta
+
+- **Qué pedimos:** dejar listos el modelado, la evaluación y el mapa, para que después del Gate 0 todo sea correr y escribir. Al terminar, que un subagente revise que todo se hizo bien.
+- **Qué hizo la IA:**
+    - **Código:**
+        - los pasos 2 y 3 de la selección (`04` §14);
+        - los notebooks `05_modelado`, `06_evaluacion`, `08_despliegue` y `09_monitoreo`;
+        - siete módulos: `preregistro`, `modelado`, `criterios`, `mapa`, `ficha`, `monitoreo` y `ensayo`;
+        - las recetas `just congelar`, `just evaluar-test` y `just ensayo`;
+        - 43 pruebas nuevas (201 en total).
+    - **Ensayo de punta a punta** con etiquetas al azar en una copia aislada del repositorio.
+- **Qué cuidó a propósito:**
+    - Los criterios se calculan con las reglas exactas del preregistro (§1), escritas antes de ver el test.
+    - El test real nunca se copia al ensayo: el "test" del ensayo son bloques del entrenamiento.
+    - El modelo congelado no se reemplaza al volver a correr.
+- **Dónde se equivocó la IA:**
+    - **El primer ensayo no estaba aislado.** El comando `python -m jupyter nbconvert` busca `jupyter-nbconvert` en el PATH. Encontró el de este repositorio, y el notebook 04 de la copia corrió con el código y los datos reales.
+        - **Cómo se detectó:** la copia había escrito la etiqueta en su preregistro, pero el notebook la vio pendiente.
+        - **Qué tan grave fue:** poco. Como leyó los datos reales y no los de la copia, solo reescribió las salidas normales del 04 con el mismo contenido, y no tocó ningún archivo sellado. Se comprobó con dos corridas del 04: mismo SHA-256 de `X_a_train` y de la malla, y ninguna tabla versionada cambió.
+        - **La corrección:** el ensayo llama a `nbconvert` con el Python de la copia y fija su entorno. Una **sonda** exige, antes de correr nada, que el kernel use el Python y el código de la copia. Al final compara el estado de este repositorio antes y después.
+    - **La IA corrió el notebook 04 en este repositorio mientras corría el ensayo.** Eso confundió la verificación, que marcó cambios, y partió una salida en dos bloques. No hay que correr nada aquí mientras dura `just ensayo`, y así quedó escrito.
+    - **Errores de programación que las pruebas detectaron:**
+        - un color armado con bytes en lugar de números;
+        - una comparación de una serie con `pytest.approx`;
+        - en M1, la tolerancia de `saga`: las probabilidades coinciden a la milésima, no al bit.
+    - **Errores que el ensayo detectó:**
+        - La dependencia parcial no acepta columnas enteras: se pasan a punto flotante y se excluyen las 0/1.
+        - Cuando el modelo no distingue nada (con etiquetas al azar, la logística L1 deja todos los coeficientes en cero), las "razones" del mapa salían de las primeras columnas. Ahora lo dice.
+        - Las razones usaban la descripción completa del diccionario, demasiado larga para el mapa.
+- **Lo que el ensayo enseñó y cambió el diseño:**
+    - **Empates en el top 10%.** Un modelo con pocos valores distintos de p, como el árbol M2, parte un grupo empatado en el corte, y el resultado dependía del orden de las filas. Ahora el grupo entra con peso proporcional, que es el valor esperado de desempatar al azar (`evaluacion.media_top`). Quedó escrito en el preregistro §1 antes de ver la etiqueta.
+    - **La referencia del drift.** Las cafeterías entrantes de 2025 se ven mucho más céntricas que el entrenamiento (Cuauhtémoc: 15.5% contra 6.6%). Pero el entrenamiento excluye a propósito los 12 bloques de test y la banda, así que parte de esa diferencia es la exclusión, no el tiempo. Al abrir el test, el notebook 09 usa toda la cohorte A como referencia.
+- **El resultado del ensayo, con etiquetas al azar,** fue el esperado:
+    - todos los modelos y los baselines quedaron entre 0.48 y 0.51 de AUC en la CV;
+    - ninguno encendió la alarma de fuga;
+    - la lectura del preregistro salió "no concluyente";
+    - el mapa pesó 4.9 MB, dentro del límite de 15 MB;
+    - el ensayo final, desde cero y con todo el código corregido, pasó los 11 pasos, con el aislamiento verificado y este repositorio intacto.
+- **Decisiones que propuso y que el equipo debe aprobar:** D24 (`PLAN.md` §4, PENDIENTES #41).
+
+## 2026-12-09: revisión independiente del PR #20 y sus correcciones
+
+- **Qué pedimos:** que, al terminar las Fases 4 a 6, un subagente revisara que todo se hizo bien.
+- **Cómo se revisó:**
+    - Un subagente con instrucciones estrictas: no modificar nada, no abrir el test ni las etiquetas, y no correr notebooks en el repositorio.
+    - Comparó el código contra el preregistro y el plan, corrió las pruebas y el lint, y leyó el registro y los notebooks del ensayo.
+- **Qué confirmó:**
+    - las reglas T0 a T4 y N1 a N3, y la tabla de lectura;
+    - las fórmulas financieras;
+    - el candado del test;
+    - el congelamiento;
+    - el aislamiento del ensayo.
+- **Qué encontró, y se corrigió:**
+    - **Crítico:** faltaba **H5 en el test**, que el preregistro §11 pone entre los análisis confirmatorios. Ya está, y su regla quedó escrita en el preregistro antes de ver la etiqueta: el IC pareado de AUC(paper) − AUC(B1) no debe quedar arriba de 0.
+    - **La CV anidada no repetía la selección de variables:** la lista se elegía con todo el entrenamiento, así que N1 de la CV anidada salía algo optimista. Ahora, en cada fold externo, se repiten también los pasos 2 y 3.
+    - **El modelo de despliegue no incluía las 394 cafeterías de la banda**, aunque D14 pide toda la cohorte A. Ahora se cargan con el mismo candado que el test.
+    - **Los estudios de Optuna nunca se invalidaban.** Ahora viven en una carpeta con la huella del experimento.
+    - **El candado del test pedía el modelo congelado, pero no la apertura registrada.** Ahora pide las dos cosas.
+    - **En un clon limpio sin el modelo** (va como *release*), el 05 se caía. Además, el SHA de la tabla de la selección habría cambiado con los finales de línea de Windows.
+    - **Menores:** docstrings, una figura sin semilla, salidas que dependían de la caché, el perfil de la ficha y otras cuatro.
+- **Dudas que dejó y cómo se atendieron:**
+    - El bootstrap con 12 bloques puede dar intervalos estrechos: se declaró como limitación y se muestran también los de la CV.
+    - La logística de los baselines podría invertir el signo del paper: se agregó el AUC del score crudo con el signo del paper.
+    - El `id` del DENUE no es del todo estable para definir entrantes: se declaró en el notebook 09.
+- **Lo que no se hizo y quedó en PENDIENTES #42:**
+    - el tornado con "251 y más";
+    - el ajuste por truncamiento;
+    - la robustez con la cohorte completa;
+    - la ficha técnica en HTML;
+    - el video.
+- **Ensayos después de corregir** (los dos con etiquetas al azar, aislados, 11 de 11 pasos y este repositorio intacto):
+    - **Con todos los modelos:** eligió el árbol M2; AUC en la CV entre 0.49 y 0.52.
+    - **Solo con XGBoost (`--modelos M4b`):** recorrió el camino de los árboles (SHAP, dependencia parcial y razones).
+    - **Un falso positivo:** en el segundo, N1 salió ✔ por $1,940 con etiquetas al azar. T0 no pasó y la lectura fue "no concluyente", como debía. Es consistente con el 5% de error de una prueba unilateral, pero también con la duda del revisor sobre el bootstrap con pocos bloques. Quedó como PENDIENTES #43: calibrarlo por simulación antes de abrir el test.
+- **Lección:** una revisión independiente encontró un análisis preregistrado sin programar. Si se hubiera abierto el test así, H5 habría tenido que calcularse después de verlo.
+
+## 2026-12-09: ejemplo ficticio de una auditoría "ideal"
+
+- **Qué pedimos:** un archivo que muestre cómo se ve una auditoría bien contestada.
+- **Qué hizo la IA:**
+    - Un Excel **con casos inventados**: nombres, direcciones e id ficticios, que no salen de la muestra ni de sus etiquetas. Así no rompe la ceguera de la auditoría.
+    - Tiene las mismas columnas y listas que la hoja real, 9 errores comunes contestados mal y bien, y fórmulas de control de calidad.
+    - **No está en el repositorio** (está en la carpeta de descargas de Alfredo), y no se puede importar: sus id no existen en la plantilla.
+    - La mezcla de estados del ejemplo es arbitraria y no sugiere cuántas cafeterías deberían haber cerrado.
+- **Una limitación:** no se pudieron recalcular sus fórmulas en esta máquina (no hay LibreOffice y se negó instalar un evaluador). Se verificaron contra un cálculo independiente en Python, y el archivo pide a Excel que las calcule al abrirlo.

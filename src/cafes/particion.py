@@ -262,17 +262,39 @@ def _exigir_modelo_congelado(ruta_modelo: Path, ruta_preregistro: Path) -> None:
         raise PermissionError("El test sigue sellado: el modelo no es el que quedó congelado")
 
 
+RUTA_REGISTRO = config.TABLAS / "registro_test.csv"
+"""Cada apertura del test (PLAN.md §12.1): fecha, SHA-256 del modelo y motivo."""
+
+RUTA_COMPLETA = config.PROCESSED / "cohorte_a_completa.parquet"
+
+
+def _exigir_apertura(ruta_registro: Path, ruta_preregistro: Path) -> None:
+    """La otra mitad del candado: la apertura quedó registrada con el modelo congelado de hoy.
+
+    Raises:
+        PermissionError: si no hay una apertura registrada (`just evaluar-test`) con el SHA-256
+            del modelo que está en el preregistro.
+    """
+    registrado = hash_registrado(ruta_preregistro)
+    if registrado not in set(aperturas(ruta_registro)["sha256_modelo"]):
+        raise PermissionError(
+            "El test sigue sellado: su apertura no está registrada con este modelo (just evaluar-test)"
+        )
+
+
 def cargar_test(
     ruta: Path = RUTA_TEST,
     ruta_modelo: Path = RUTA_MODELO,
     ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
 ) -> pd.DataFrame:
-    """Abre el test sellado. Solo funciona con el modelo congelado (PLAN.md §1.4, regla 2).
+    """Abre el test sellado (PLAN.md §1.4, regla 2): con el modelo congelado y la apertura registrada.
 
     Raises:
-        PermissionError: ver `_exigir_modelo_congelado`.
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
     """
     _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
     return pd.read_parquet(ruta)
 
 
@@ -280,14 +302,89 @@ def cargar_x_test(
     ruta: Path = RUTA_X_TEST,
     ruta_modelo: Path = RUTA_MODELO,
     ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
 ) -> pd.DataFrame:
     """Abre la X del test (la de `sellar_variables`), con el mismo candado que `cargar_test`.
 
     Raises:
-        PermissionError: ver `_exigir_modelo_congelado`.
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
     """
     _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
     return pd.read_parquet(ruta)
+
+
+def cargar_banda(
+    ruta: Path = RUTA_COMPLETA,
+    ruta_train: Path = RUTA_TRAIN,
+    ruta_test: Path = RUTA_TEST,
+    ruta_bloques: Path = RUTA_BLOQUES,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+    ruta_registro: Path = RUTA_REGISTRO,
+) -> pd.DataFrame:
+    """Las cafeterías de la banda (ni entrenamiento ni test), para el modelo de despliegue (D14).
+
+    Tienen el mismo candado que el test: solo se usan después de abrirlo, para reentrenar con
+    **toda** la cohorte A.
+
+    Returns:
+        Sus filas de la cohorte completa, con su `bloque` (el centroide más cercano).
+
+    Raises:
+        PermissionError: ver `_exigir_modelo_congelado` y `_exigir_apertura`.
+    """
+    _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    _exigir_apertura(ruta_registro, ruta_preregistro)
+    completa = pd.read_parquet(ruta)
+    fuera = set(pd.read_parquet(ruta_train, columns=["id"])["id"]) | set(
+        pd.read_parquet(ruta_test, columns=["id"])["id"]
+    )
+    banda = completa[~completa["id"].isin(fuera)].reset_index(drop=True)
+    banda["bloque"] = asignar_bloques(banda["lat"], banda["lon"], pd.read_csv(ruta_bloques))
+    return banda
+
+
+def aperturas(ruta: Path = RUTA_REGISTRO) -> pd.DataFrame:
+    """Las aperturas registradas del test (vacío si nunca se abrió)."""
+    if not ruta.exists():
+        return pd.DataFrame(columns=["fecha", "sha256_modelo", "motivo"])
+    return pd.read_csv(ruta, dtype=str)
+
+
+def registrar_apertura(
+    forzar: bool = False,
+    motivo: str = "evaluación final (§12.1)",
+    ruta: Path = RUTA_REGISTRO,
+    ruta_modelo: Path = RUTA_MODELO,
+    ruta_preregistro: Path = config.RAIZ / "preregistro.md",
+) -> pd.DataFrame:
+    """Anota la apertura del test, la primera vez. Después se niega, salvo con `forzar`.
+
+    Raises:
+        PermissionError: si el modelo no está congelado (`_exigir_modelo_congelado`) o si el test
+            ya se abrió y no se pidió `forzar`.
+    """
+    _exigir_modelo_congelado(ruta_modelo, ruta_preregistro)
+    previas = aperturas(ruta)
+    if len(previas) and not forzar:
+        raise PermissionError(
+            f"El test ya se abrió el {previas['fecha'].iloc[0]}; para volver a abrirlo usa --forzar "
+            "(queda registrado y lo que salga se reporta como exploratorio)"
+        )
+    fila = pd.DataFrame(
+        [
+            {
+                "fecha": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+                "sha256_modelo": hash_registrado(ruta_preregistro),
+                "motivo": motivo if not len(previas) else f"forzada: {motivo}",
+            }
+        ]
+    )
+    out = pd.concat([previas, fila], ignore_index=True)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(ruta, index=False)
+    return out
 
 
 def sellar_variables(
@@ -385,16 +482,29 @@ class GroupKFoldConBanda:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Punto de entrada de `python -m cafes.particion` (recetas `just sellar` y `just sellar-variables`).
+    """Punto de entrada de `python -m cafes.particion` (`just sellar`, `just sellar-variables` y `just evaluar-test`).
 
     Sin opciones, lee `cohorte_a_completa.parquet` (el único lugar de `src/`, además del notebook
     `02`, que lo lee), sella el test y escribe `reports/tablas/particion_resumen.json`. Con
-    `--variables`, escribe la X del test (`sellar_variables`) e imprime solo su resumen.
+    `--variables`, escribe la X del test (`sellar_variables`) e imprime solo su resumen. Con
+    `--abrir-test`, registra la apertura del test (`registrar_apertura`; con `--forzar`, otra vez).
     """
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--variables", action="store_true", help="escribe la X del test sin mostrarla")
-    if p.parse_args(argv).variables:
+    p.add_argument(
+        "--abrir-test", action="store_true", help="registra la apertura del test (§12.1)"
+    )
+    p.add_argument("--forzar", action="store_true", help="con --abrir-test: abrirlo otra vez")
+    a = p.parse_args(argv)
+    if a.variables:
         print(json.dumps(sellar_variables(), indent=2, ensure_ascii=False))
+        return 0
+    if a.abrir_test:
+        try:
+            print(registrar_apertura(forzar=a.forzar).to_string(index=False))
+        except PermissionError as e:
+            print(e)
+            return 1
         return 0
     ruta = config.PROCESSED / "cohorte_a_completa.parquet"
     if not ruta.exists():

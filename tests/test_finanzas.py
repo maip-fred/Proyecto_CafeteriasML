@@ -180,3 +180,30 @@ def test_ce2019_reproduce_las_cifras_del_plan():
     assert round(c.residual_max) == 155_799
     unidades = ce[(ce["municipio"] == "total") & (ce["estrato"] != "total")]["UE"].sum()
     assert unidades == 8_605
+
+
+def test_estado_resultados_no_cuenta_dos_veces_los_no_abiertos():
+    s = finanzas.PRELIMINARES_CE2019
+    y = np.array([1, 0, 1, 0])
+    p = np.array([0.9, 0.8, 0.2, 0.1])
+    er = finanzas.estado_resultados(y, p, 0.5, s).set_index("celda")
+    assert er.loc["TP", "total"] == pytest.approx(s.g - s.inversion)
+    assert er.loc["FP", "total"] == pytest.approx(-s.inversion)
+    suma = er.loc[er["cuenta"] == "suma", "total"].sum()
+    assert suma == pytest.approx(s.g - 2 * s.inversion)
+
+
+def test_curva_de_beneficio_acumula_en_orden_de_p():
+    s = finanzas.PRELIMINARES_CE2019
+    c = finanzas.curva_beneficio(np.array([0, 1]), np.array([0.2, 0.8]), s)
+    assert c["beneficio"].iloc[0] == pytest.approx(s.g - s.inversion)  # primero la de p = 0.8
+    assert c["beneficio"].iloc[1] == pytest.approx(s.g - 2 * s.inversion)
+
+
+def test_tornado_en_el_escenario_base_da_el_ve_base():
+    s = finanzas.PRELIMINARES_CE2019
+    cifras = finanzas.CifrasCE(1, 1e6, 4e5, 2e5, 2, 1, 1, 3e5, 3e4)
+    t = finanzas.tornado_ve(0.6, cifras, s)
+    assert np.allclose(t["ve_base"], finanzas.ve(0.6, s))
+    r = t.set_index("supuesto").loc["R, recuperación al cerrar"]
+    assert r["ve_extremo_bajo"] == pytest.approx(finanzas.ve(0.6, s))

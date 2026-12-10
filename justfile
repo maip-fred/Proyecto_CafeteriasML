@@ -67,6 +67,10 @@ notebooks:
     just nb 04_variables
     just sellar-variables
     just nb 03_eda_calidad
+    just nb 05_modelado
+    just nb 06_evaluacion
+    just nb 08_despliegue
+    just nb 09_monitoreo
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
@@ -75,6 +79,19 @@ sellar:
 # Escribe la X del test con el mismo código que la del entrenamiento, sin mostrarla (PLAN.md §10.5); imprime solo filas, columnas y SHA-256
 sellar-variables:
     uv run python -m cafes.particion --variables
+
+# Congela en preregistro.md la etiqueta (just congelar etiqueta y_enlace_rs), la lista de variables (just congelar variables) o el modelo (just congelar modelo)
+congelar *args:
+    uv run python -m cafes.preregistro {{args}}
+
+# Abre el test UNA vez (PLAN.md §12.1): exige el modelo congelado, lo anota en reports/tablas/registro_test.csv y corre el notebook 06. Con --forzar lo abre otra vez (queda registrado)
+evaluar-test *args:
+    uv run python -m cafes.particion --abrir-test {{args}}
+    just nb 06_evaluacion
+
+# Ensayo de punta a punta de las Fases 3 (§14) a 6 con etiquetas AL AZAR y un test falso, en una copia aislada del repositorio (no toca este). Con --completo usa los ajustes del plan (horas)
+ensayo *args:
+    uv run python -m cafes.ensayo {{args}}
 
 # Reproduce todo desde un clon limpio: entorno, datos verificados, pruebas y notebooks
 reproducir:

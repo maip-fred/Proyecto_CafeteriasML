@@ -55,7 +55,7 @@ Desde un clon limpio, un solo comando rehace todos los resultados:
 just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
-Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 5 horas la primera vez (la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
 
 **Por qué es reproducible:**
 
@@ -74,6 +74,12 @@ Tarda unos 10 minutos más la descarga. Al terminar, `git status` no debe mostra
 | `00_datos` | `data/manifest.csv`, `data/raw`, `data/interim` y `data/manual` | La tabla de fuentes (`reports/tablas/fuentes.csv`) |
 | `04_variables` | El DENUE 2015 y 11/2020, el Censo 2020, el Marco Geoestadístico, las estaciones de SEMOVI con `estaciones_sin_anio.csv` y el entrenamiento | Las 53 variables del entrenamiento (`data/processed/X_a_train.parquet`, no se sube), su resumen, el diccionario de datos, la auditoría de fugas (`reports/tablas/auditoria_fugas.csv`), las variables casi repetidas que salen, los atípicos, el mapa de calor de correlaciones y la malla H3 del mapa (`data/processed/malla_r9.parquet`) |
 | `03_eda_calidad` | `data/interim`, el entrenamiento (después de `just sellar`) y `gate0_*.csv` | La calidad de los datos (`reports/tablas/calidad_*.csv`) y, con la etiqueta congelada, el EDA |
+| `05_modelado` | La etiqueta y la lista de variables congeladas en `preregistro.md`, con el tag `preregistro` | La selección del modelo (`reports/tablas/modelos_cv.csv`), la CV anidada, la importancia en CV y `models/modelo_final.joblib` (no se sube: va como *release*) |
+| `06_evaluacion` | El modelo congelado (tag `modelo-congelado` y su SHA-256 en el preregistro) y la apertura registrada con `just evaluar-test` | Los criterios del preregistro en el test, la evaluación financiera, la robustez, la interpretación, la ética y el modelo de despliegue |
+| `08_despliegue` | El modelo de despliegue y la malla | El mapa (`docs/index.html`), la ficha por ubicación y `model_card.md` |
+| `09_monitoreo` | El entrenamiento y el DENUE 05/2025 | El drift (`reports/tablas/psi_entrenamiento.csv`; al abrir el test, `psi_cohorte_a.csv`) y la calidad del dato entre ediciones. Ya tiene valores reales |
+
+**Mientras la etiqueta no esté congelada**, `05`, `06` y `08` solo dicen que están pendientes (y `04` §14 también). El orden para correrlos de verdad está en `PENDIENTES.md` #37: `just congelar etiqueta`, `just congelar variables`, `just congelar modelo` y `just evaluar-test`, que abre el test **una sola vez** y lo anota en `reports/tablas/registro_test.csv`. `just ensayo` corre todo ese flujo con **etiquetas al azar** en una copia aislada del repositorio, para comprobar que funciona sin tocar el test ni este repositorio.
 
 Entre `00_datos` y `03_eda_calidad`, `just notebooks` corre `just sellar`, que parte la cohorte en entrenamiento y test sellado (`PLAN.md` §9.1). Usa los bloques de `data/manual/bloques.csv`, así que en cualquier máquina da el mismo test. El test solo se abre con `particion.cargar_test()`, cuando el modelo esté congelado. Después de `04_variables`, `just sellar-variables` escribe la X del test con la misma función que la del entrenamiento, sin mostrarla (`PLAN.md` §10.5).
 

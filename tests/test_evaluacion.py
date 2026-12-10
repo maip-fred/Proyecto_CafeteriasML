@@ -30,3 +30,45 @@ def test_resumen_por_fold():
     r = evaluacion.resumen(pf)
     assert r["log_loss"] == pytest.approx(0.7)
     assert r["log_loss_ee"] == pytest.approx(0.1 / np.sqrt(3))
+
+
+def test_top_toma_el_k_con_mayor_p_y_desempata_en_orden():
+    p = np.array([0.2, 0.9, 0.9, 0.1, 0.5])
+    assert evaluacion.top(p, 0.4).tolist() == [False, True, True, False, False]
+    assert evaluacion.top(p, 0.01).sum() == 1  # al menos uno
+
+
+def test_deciles_lift_y_captura():
+    y = np.array([1] * 10 + [0] * 10 + [1] * 5 + [0] * 75)
+    p = np.linspace(1, 0, 100)
+    d = evaluacion.deciles(y, p)
+    assert d["n"].tolist() == [10] * 10
+    assert d.loc[0, "supervivencia"] == 1.0 and d.loc[0, "lift"] == pytest.approx(1 / 0.15)
+    assert d["captura_acumulada"].iloc[-1] == pytest.approx(1.0)
+
+
+def test_confusion_y_reporte_en_un_umbral():
+    y = np.array([1, 0, 1, 0])
+    p = np.array([0.9, 0.8, 0.2, 0.1])
+    assert evaluacion.confusion(y, p, 0.5) == {"TP": 1, "FP": 1, "FN": 1, "TN": 1}
+    r = evaluacion.reporte_clasificacion(y, p >= 0.5)
+    assert r.loc["sobrevive", "precision"] == 0.5 and r.loc["cierra", "recall"] == 0.5
+
+
+def test_intervalo_unilateral_es_el_percentil_5():
+    r = np.arange(1, 101)
+    assert evaluacion.intervalo(r, unilateral=True)[0] == pytest.approx(np.quantile(r, 0.05))
+    a, b = evaluacion.intervalo(r)
+    assert a == pytest.approx(np.quantile(r, 0.025)) and b == pytest.approx(np.quantile(r, 0.975))
+
+
+def test_media_top_no_depende_del_orden_en_los_empates():
+    y = np.array([1, 0, 1, 0, 0, 1, 0, 0, 0, 0])
+    p = np.array([0.9, 0.5, 0.5, 0.5, 0.5, 0.1, 0.1, 0.1, 0.1, 0.1])
+    # top 30%: entra el 0.9 y 2 de los 4 empatados en 0.5 (media 1/4): (1 + 2 × 0.25) / 3
+    assert evaluacion.media_top(y, p, 0.3) == pytest.approx(0.5)
+    orden = np.random.default_rng(0).permutation(10)
+    assert evaluacion.media_top(y[orden], p[orden], 0.3) == pytest.approx(0.5)
+    # sin empates, es la media de los mejores
+    q = np.linspace(1, 0, 10)
+    assert evaluacion.media_top(y, q, 0.3) == pytest.approx(y[:3].mean())
