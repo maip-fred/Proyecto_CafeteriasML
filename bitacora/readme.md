@@ -159,7 +159,7 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 
 - La forma más simple de medir, "la misma clave del INEGI sigue a menos de 120 m", acierta en más de 93% de los casos, tanto en las que cerraron como en las que sobrevivieron (`reports/tablas/gate0_condicion1.csv`). Es la etiqueta del proyecto.
 - Con esa etiqueta, de las 3,345 cafeterías nuevas, 45 de cada 100 seguían abiertas cinco años después. Para que convenga abrir hacen falta 53: abrir al azar no conviene, y el valor está en elegir bien el lugar.
-- Cuando la clave sigue pero el nombre y el dueño cambian (los "posibles reemplazos"), casi siempre era la misma cafetería con otro nombre.
+- Cuando la clave sigue pero el nombre y el dueño cambian (los "posibles reemplazos"), la mayoría de las veces (12 de 17 verificables) era la misma cafetería con otro nombre.
 - La medida de respaldo, "hay alguna cafetería a 70 m", no sirve como etiqueta: en una zona con muchas cafeterías casi siempre hay una cerca, aunque la nuestra haya cerrado.
 
 **Qué le aporta al proyecto:** una etiqueta validada contra la realidad, que es lo que le faltaba al paper de referencia.
