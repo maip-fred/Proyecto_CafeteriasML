@@ -10,6 +10,8 @@
   estrato (H6).
 - `por_clase()`: la estadística descriptiva de cada variable para las que sobrevivieron y las que
   cerraron.
+- `punto_compartido()`: qué mide `dist_indep`, la variable que más pesa en el modelo: compartir el
+  punto con otra independiente y estar en un mercado o plaza (`06_evaluacion` §6.1).
 
 Todo es descriptivo: son asociaciones, no causas (la causa de H1 se busca en la Fase 7).
 """
@@ -139,3 +141,74 @@ def por_clase(X: pd.DataFrame, y) -> pd.DataFrame:  # noqa: N803
     )
     out.index.name = "variable"
     return out.sort_values("dif_estandarizada", key=np.abs, ascending=False)
+
+
+RADIO_PUNTO = 5.0
+"""Metros: a esta distancia o menos, dos cafeterías comparten el punto (casi siempre, la misma coordenada)."""
+
+
+def punto_compartido(
+    dist,
+    en_plaza,
+    sobrevivio,
+    bloque,
+    radio: float = RADIO_PUNTO,
+    n: int = evaluacion.N_BOOTSTRAP,
+) -> pd.DataFrame:
+    """Qué mide `dist_indep`: compartir el punto con otra independiente y estar en un mercado o plaza.
+
+    Args:
+        dist: la distancia de cada cafetería a la independiente fija más cercana, en metros.
+        en_plaza: si el DENUE registró un centro comercial, mercado o plaza (`denue.direcciones`).
+        sobrevivio: la etiqueta (1 = sobrevivió).
+        bloque: el bloque espacial de cada cafetería, para el bootstrap.
+        radio: metros a los que dos cafeterías comparten el punto.
+        n: réplicas del bootstrap por bloques.
+
+    Returns:
+        Una fila por grupo (`todas`, `comparte`, `no comparte` y los cuatro cruces con la plaza o el
+        mercado), con `n`, `fraccion` (de todas), `en_plaza` (fracción del grupo), `supervivencia` y
+        su intervalo de Wilson. La última fila, `comparte - no comparte`, trae la diferencia de
+        supervivencia y su IC al 95% por bootstrap de bloques.
+    """
+    d = np.asarray(dist, dtype=float)
+    p = np.asarray(en_plaza, dtype=bool)
+    s = np.asarray(sobrevivio, dtype=int)
+    comparte = d <= radio  # una distancia vacía no comparte
+    grupos = {
+        "todas": np.ones(len(d), dtype=bool),
+        "comparte": comparte,
+        "no comparte": ~comparte,
+        "comparte, en plaza o mercado": comparte & p,
+        "comparte, sin plaza ni mercado": comparte & ~p,
+        "no comparte, en plaza o mercado": ~comparte & p,
+        "no comparte, sin plaza ni mercado": ~comparte & ~p,
+    }
+    filas = []
+    for nombre, m in grupos.items():
+        k = int(m.sum())
+        lo, hi = wilson(int(s[m].sum()), k) if k else (np.nan, np.nan)
+        filas.append(
+            {
+                "grupo": nombre,
+                "n": k,
+                "fraccion": k / len(d),
+                "en_plaza": float(p[m].mean()) if k else np.nan,
+                "supervivencia": float(s[m].mean()) if k else np.nan,
+                "ic_inf": lo,
+                "ic_sup": hi,
+            }
+        )
+    dif = diferencia(comparte, s, bloque, n=n)  # funciona con cualquier etiqueta 0/1
+    filas.append(
+        {
+            "grupo": "comparte - no comparte",
+            "n": len(d),
+            "fraccion": 1.0,
+            "en_plaza": np.nan,
+            "supervivencia": dif["dif"],
+            "ic_inf": dif["ic_inf"],
+            "ic_sup": dif["ic_sup"],
+        }
+    )
+    return pd.DataFrame(filas)
