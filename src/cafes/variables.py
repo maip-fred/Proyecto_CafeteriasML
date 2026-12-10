@@ -357,10 +357,18 @@ def diccionario() -> pd.DataFrame:
         "sí: edición de t0, sin negocios que entraron después de 2019-12",
         "variables.construir_variables",
     )
+    por_variable = {
+        "afluencia_metro": (
+            "STC, Afluencia de estación por línea 2019 (2014 en B); en el despliegue, la afluencia "
+            "diaria del Portal de Datos Abiertos de la CDMX (2024)",
+            "sí: afluencia del año 2019, que termina en t0",
+            "movilidad.variables_movilidad",
+        ),
+    }
     filas = []
     for v, (desc, unidad) in {**DICCIONARIO, **censo.DICCIONARIO, **movilidad.DICCIONARIO}.items():
         fam = familia(v)
-        fuente, valida, calcula = fuentes.get(fam, otra)
+        fuente, valida, calcula = por_variable.get(v, fuentes.get(fam, otra))
         filas.append(
             {
                 "variable": v,

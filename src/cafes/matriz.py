@@ -22,7 +22,7 @@ from dataclasses import dataclass
 import geopandas as gpd
 import pandas as pd
 
-from cafes import calidad, censo, config, movilidad, variables
+from cafes import afluencia, calidad, censo, config, movilidad, variables
 
 EDICION_T0_A = "2020_11"
 """Edición del DENUE de t0 de la cohorte A (PLAN.md §1.4.1), sin las altas posteriores a t0."""
@@ -52,6 +52,7 @@ class Contexto:
         r_hist: el radio r con el que se calculó `y_hist`, en metros (solo se reporta).
         ageb: polígonos de AGEB con sus datos del Censo, en EPSG:6372 (`censo.ageb_con_datos`).
         estaciones: estaciones de Metro y Metrobús abiertas en t0.
+        afluencia: afluencia diaria por estación en el año de t0 (`afluencia.por_estacion`) [Nv2].
     """
 
     t0: pd.DataFrame
@@ -61,6 +62,7 @@ class Contexto:
     r_hist: float
     ageb: gpd.GeoDataFrame
     estaciones: pd.DataFrame
+    afluencia: pd.Series | None = None
 
 
 def contexto_a() -> Contexto:
@@ -77,6 +79,7 @@ def contexto_a() -> Contexto:
         r_hist=r_hist,
         ageb=censo.ageb_con_datos(),
         estaciones=movilidad.abiertas_en_t0_a(movilidad.estaciones()),
+        afluencia=afluencia.por_estacion(afluencia.ANIOS["A"]),
     )
 
 
@@ -109,6 +112,7 @@ def contexto_despliegue(
         r_hist=r_hist,
         ageb=censo.ageb_con_datos(),
         estaciones=movilidad.abiertas_en(e, fecha, movilidad.cierres()),
+        afluencia=afluencia.por_estacion(int(fecha[:4]) - 1),
     )
 
 
@@ -159,6 +163,6 @@ def construir(puntos: pd.DataFrame, ctx: Contexto, solo_ubicacion: bool = False)
     """
     X = variables.construir_variables(puntos, ctx.t0, ctx.anterior, ctx.anios, ctx.y_hist)
     X = X.join(censo.interpolar(puntos, ctx.ageb).drop(columns="cobertura_500"))
-    X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones))
+    X = X.join(movilidad.variables_movilidad(puntos, ctx.estaciones, ctx.afluencia))
     verificar_columnas(X, exigir_orden=False, solo_ubicacion=solo_ubicacion)
     return X[columnas(solo_ubicacion)]

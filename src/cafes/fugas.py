@@ -116,6 +116,13 @@ REGLAS = {
 """Familia del diccionario → la auditoría que comparten sus variables."""
 
 AJUSTES = {
+    "afluencia_metro": {
+        "fecha_del_dato": "Entradas de 2019 por estación y línea (STC, tablas trimestrales)",
+        "disponible_hoy": "sí: el despliegue usa 2024 del archivo diario del portal de la CDMX (la "
+        "misma medida, otra publicación); una estación con 0 entradas en el año cuenta como faltante",
+        "riesgo_residual": "No hay un año común para comparar las dos fuentes; los nombres de 2019 "
+        "cambiaron a mitad de año (data/manual/afluencia_nombres.csv)",
+    },
     "cierre_hist_500": {
         "fecha_del_dato": "Cafeterías independientes de 2015 que ya no están en 11/2020",
         "riesgo_residual": "Una cafetería de 2015 que salió del directorio durante 2020 cuenta "

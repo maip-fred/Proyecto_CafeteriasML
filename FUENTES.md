@@ -308,6 +308,10 @@ Secretaría de Movilidad de la Ciudad de México. (2026c). *Ubicación de línea
 
 Simpson, E. H. (1951). The interpretation of interaction in contingency tables. *Journal of the Royal Statistical Society: Series B (Methodological)*, *13*(2), 238–241. <https://doi.org/10.1111/j.2517-6161.1951.tb00088.x>
 
+Sistema de Transporte Colectivo. (s. f.-a). *Afluencia de estación por línea 2014*. Sistema de Transporte Colectivo Metro. Recuperado el 10 de diciembre de 2026, de <https://metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-2014>
+
+Sistema de Transporte Colectivo. (s. f.-b). *Afluencia de estación por línea 2019*. Sistema de Transporte Colectivo Metro. Recuperado el 10 de diciembre de 2026, de <https://metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-2019>
+
 Story, R. (2026). *folium* (Versión 1.0.0) \[Software\]. <https://pypi.org/project/folium/1.0.0/>
 
 Vega, E. (2025). Reabren en su totalidad la nueva Línea 1 del Metro en CDMX, tras más de tres años de remodelaciones. *Por Esto*. <https://www.poresto.com/mexico/sucesos/2025/11/16/reabren-en-su-totalidad-la-nueva-linea-1-del-metro-en-cdmx-tras-mas-de-tres-anos-de-remodelaciones.html>

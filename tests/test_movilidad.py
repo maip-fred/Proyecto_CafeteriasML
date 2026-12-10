@@ -104,3 +104,35 @@ def test_abiertas_en_coincide_con_la_regla_de_la_cohorte_a():
     linea1 = set(d.loc[(d["sistema"] == "Metro") & (d["linea"] == "01"), "nombre"])
     assert {"Juanacatlán", "Tacubaya", "Observatorio"}.isdisjoint(linea1) and len(linea1) == 17
     assert ((d["sistema"] == "Metro") & (d["nombre"] == "Tacubaya")).sum() == 2  # Líneas 7 y 9
+
+
+def test_afluencia_de_la_estacion_de_metro_mas_cercana():
+    a = movilidad.abiertas_en_t0_a(_estaciones(), 2019)
+    puntos = pd.DataFrame({"lat": [LAT, LAT + 0.0021], "lon": [LON, LON]})
+    sin = movilidad.variables_movilidad(puntos, a)
+    assert sin["afluencia_metro"].isna().all()  # sin la tabla de afluencia, queda vacía
+    con = movilidad.variables_movilidad(puntos, a, pd.Series({"centro": 12_000.0}))
+    assert con["afluencia_metro"].tolist() == [12_000.0, 12_000.0]  # la única de Metro: Centro
+    vacia = movilidad.variables_movilidad(puntos, a, pd.Series({"otra": 5.0}))
+    assert vacia["afluencia_metro"].isna().all()  # una estación sin dato queda faltante
+
+
+@pytest.mark.datos
+def test_afluencia_real_empareja_todas_las_estaciones():
+    from cafes import afluencia
+
+    e = movilidad.estaciones()
+    capa = set(e.loc[e["sistema"] == "Metro", "nombre"].map(afluencia.normalizar))
+    for anio in (2014, 2019, 2024):
+        s = afluencia.por_estacion(anio)
+        assert set(s.index) == capa, anio
+    sin_dato = set(afluencia.por_estacion(2024).index[afluencia.por_estacion(2024).isna()])
+    # el tramo poniente de la Línea 1, cerrado todo 2024; Tacubaya no, porque tiene las líneas 7 y 9
+    assert sin_dato == {
+        "chapultepec",
+        "cuauhtemoc",
+        "insurgentes",
+        "juanacatlan",
+        "observatorio",
+        "sevilla",
+    }

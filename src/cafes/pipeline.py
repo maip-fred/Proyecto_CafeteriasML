@@ -40,6 +40,7 @@ PERCENTILES = (1.0, 99.0)
 UNIDAD_A_TIPO = {
     "conteo": "conteo",
     "personas": "conteo",
+    "personas/día": "conteo",  # afluencia_metro: sesgada como un conteo, entra con log(1 + x)
     "0/1": "binaria",
     "categoría": "categorica",
 }

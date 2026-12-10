@@ -1,0 +1,781 @@
+anio,linea,estacion,afluencia_anual,dias,fuente
+2014,1,balbuena,5442959,365,STC
+2014,1,balderas,8113226,365,STC
+2014,1,boulevard puerto aereo,10768640,365,STC
+2014,1,candelaria,9308818,365,STC
+2014,1,chapultepec,20433581,365,STC
+2014,1,cuauhtemoc,7842706,365,STC
+2014,1,gomez farias,15350466,365,STC
+2014,1,insurgentes,22607506,365,STC
+2014,1,isabel la catolica,8731440,365,STC
+2014,1,juanacatlan,4672595,365,STC
+2014,1,merced,19652429,365,STC
+2014,1,moctezuma,9642142,365,STC
+2014,1,observatorio,27036330,365,STC
+2014,1,pantitlan,17153569,365,STC
+2014,1,pino suarez,12276607,365,STC
+2014,1,salto del agua,9151061,365,STC
+2014,1,san lazaro,11285786,365,STC
+2014,1,sevilla,11700900,365,STC
+2014,1,tacubaya,12881925,365,STC
+2014,1,zaragoza,19655974,365,STC
+2014,12,atlalilco,14544147,365,STC
+2014,12,calle 11,858889,365,STC
+2014,12,culhuacan,798544,365,STC
+2014,12,eje central,2434342,365,STC
+2014,12,ermita,2527169,365,STC
+2014,12,hospital 20 de noviembre,3607568,365,STC
+2014,12,insurgentes sur,8350246,365,STC
+2014,12,lomas estrella,561677,365,STC
+2014,12,mexicaltzingo,4212259,365,STC
+2014,12,mixcoac,4046498,365,STC
+2014,12,nopalera,1044607,365,STC
+2014,12,olivos,913054,365,STC
+2014,12,parque de los venados,2863417,365,STC
+2014,12,periferico oriente,1558004,365,STC
+2014,12,san andres tomatlan,638775,365,STC
+2014,12,tezonco,1234198,365,STC
+2014,12,tlahuac,2646806,365,STC
+2014,12,tlaltenco,148671,365,STC
+2014,12,zapata,3721709,365,STC
+2014,12,zapotitlan,785447,365,STC
+2014,2,allende,12681968,365,STC
+2014,2,bellas artes,10174401,365,STC
+2014,2,chabacano,9872380,365,STC
+2014,2,colegio militar,5774657,365,STC
+2014,2,cuatro caminos,41904523,365,STC
+2014,2,cuitlahuac,7228431,365,STC
+2014,2,ermita,6204256,365,STC
+2014,2,general anaya,11993457,365,STC
+2014,2,hidalgo,12862130,365,STC
+2014,2,nativitas,8077264,365,STC
+2014,2,normal,13353961,365,STC
+2014,2,panteones,4902826,365,STC
+2014,2,pino suarez,9579924,365,STC
+2014,2,popotla,3729954,365,STC
+2014,2,portales,7954929,365,STC
+2014,2,revolucion,9037751,365,STC
+2014,2,san antonio abad,8712209,365,STC
+2014,2,san cosme,10729878,365,STC
+2014,2,tacuba,13798522,365,STC
+2014,2,tasquena,31847185,365,STC
+2014,2,viaducto,7903530,365,STC
+2014,2,villa de cortes,6974986,365,STC
+2014,2,xola,7539018,365,STC
+2014,2,zocalo tenochtitlan,26402602,365,STC
+2014,3,balderas,3174677,365,STC
+2014,3,centro medico,7853706,365,STC
+2014,3,copilco,14898388,365,STC
+2014,3,coyoacan,9679497,365,STC
+2014,3,deportivo 18 de marzo,15047813,365,STC
+2014,3,division del norte,7247832,365,STC
+2014,3,etiopia plaza de la transparencia,10921783,365,STC
+2014,3,eugenia,6658355,365,STC
+2014,3,guerrero,4678297,365,STC
+2014,3,hidalgo,6813719,365,STC
+2014,3,hospital general,8815281,365,STC
+2014,3,indios verdes,44066501,365,STC
+2014,3,juarez,7037722,365,STC
+2014,3,la raza,11974008,365,STC
+2014,3,miguel angel de quevedo,11243904,365,STC
+2014,3,ninos heroes poder judicial cdmx,6880404,365,STC
+2014,3,potrero,7184004,365,STC
+2014,3,tlatelolco,7815836,365,STC
+2014,3,universidad,26205477,365,STC
+2014,3,viveros derechos humanos,8676216,365,STC
+2014,3,zapata,10521875,365,STC
+2014,4,bondojito,2323324,365,STC
+2014,4,canal del norte,3305855,365,STC
+2014,4,candelaria,2717641,365,STC
+2014,4,consulado,1633327,365,STC
+2014,4,fray servando,2884276,365,STC
+2014,4,jamaica,2699955,365,STC
+2014,4,martin carrera,8513869,365,STC
+2014,4,morelos,2946711,365,STC
+2014,4,santa anita,1063158,365,STC
+2014,4,talisman,2248090,365,STC
+2014,5,aragon,2703820,365,STC
+2014,5,autobuses del norte,8637817,365,STC
+2014,5,consulado,1826820,365,STC
+2014,5,eduardo molina,2704567,365,STC
+2014,5,hangares,1784681,365,STC
+2014,5,instituto del petroleo,2066254,365,STC
+2014,5,la raza,3719585,365,STC
+2014,5,misterios,3049586,365,STC
+2014,5,oceania,3065959,365,STC
+2014,5,pantitlan,34359591,365,STC
+2014,5,politecnico,12274639,365,STC
+2014,5,terminal aerea,5734509,365,STC
+2014,5,valle gomez,1607802,365,STC
+2014,6,deportivo 18 de marzo,979763,365,STC
+2014,6,el rosario,5982793,365,STC
+2014,6,ferreria arena ciudad de mexico,7843776,365,STC
+2014,6,instituto del petroleo,1314717,365,STC
+2014,6,la villa basilica,5302469,365,STC
+2014,6,lindavista,4870684,365,STC
+2014,6,martin carrera,11210767,365,STC
+2014,6,norte 45,2506044,365,STC
+2014,6,tezozomoc,2071986,365,STC
+2014,6,uam azcapotzalco,2834420,365,STC
+2014,6,vallejo,2499407,365,STC
+2014,7,aquiles serdan,5904210,365,STC
+2014,7,auditorio,11063269,365,STC
+2014,7,barranca del muerto,13282149,365,STC
+2014,7,camarones,5420195,365,STC
+2014,7,constituyentes,3516304,365,STC
+2014,7,el rosario,13810282,365,STC
+2014,7,mixcoac,7755298,365,STC
+2014,7,polanco,10307974,365,STC
+2014,7,refineria,3525684,365,STC
+2014,7,san antonio,5328111,365,STC
+2014,7,san joaquin,8118882,365,STC
+2014,7,san pedro de los pinos,4541571,365,STC
+2014,7,tacuba,2908439,365,STC
+2014,7,tacubaya,2507020,365,STC
+2014,8,aculco,3416587,365,STC
+2014,8,apatlaco,4811139,365,STC
+2014,8,atlalilco,5425564,365,STC
+2014,8,bellas artes,7906233,365,STC
+2014,8,cerro de la estrella,4152718,365,STC
+2014,8,chabacano,1395094,365,STC
+2014,8,constitucion de 1917,31817841,365,STC
+2014,8,coyuya,7267919,365,STC
+2014,8,doctores,4330179,365,STC
+2014,8,escuadron 201,8444834,365,STC
+2014,8,garibaldi lagunilla,7985645,365,STC
+2014,8,iztacalco,7604880,365,STC
+2014,8,iztapalapa,3227677,365,STC
+2014,8,la viga,2470567,365,STC
+2014,8,obrera,4801866,365,STC
+2014,8,salto del agua,6921771,365,STC
+2014,8,san juan de letran,10763293,365,STC
+2014,8,santa anita,2449436,365,STC
+2014,8,uam i,9234074,365,STC
+2014,9,centro medico,4991549,365,STC
+2014,9,chabacano,3728213,365,STC
+2014,9,chilpancingo,15546166,365,STC
+2014,9,ciudad deportiva,3107334,365,STC
+2014,9,jamaica,3995844,365,STC
+2014,9,lazaro cardenas,4566074,365,STC
+2014,9,mixhiuca,7351812,365,STC
+2014,9,pantitlan,35361877,365,STC
+2014,9,patriotismo,6702496,365,STC
+2014,9,puebla,11776278,365,STC
+2014,9,tacubaya,17653034,365,STC
+2014,9,velodromo,3215791,365,STC
+2014,A,acatitla,4961783,365,STC
+2014,A,agricola oriental,3874686,365,STC
+2014,A,canal de san juan,4829138,365,STC
+2014,A,guelatao,6376070,365,STC
+2014,A,la paz,12778556,365,STC
+2014,A,los reyes,6890741,365,STC
+2014,A,pantitlan,35637785,365,STC
+2014,A,penon viejo,4608747,365,STC
+2014,A,santa marta,9415574,365,STC
+2014,A,tepalcates,5399036,365,STC
+2014,B,bosque de aragon,2439730,365,STC
+2014,B,buenavista,20722413,365,STC
+2014,B,ciudad azteca,22693910,365,STC
+2014,B,deportivo oceania,5987504,365,STC
+2014,B,ecatepec,10138694,365,STC
+2014,B,garibaldi lagunilla,3032460,365,STC
+2014,B,guerrero,1982617,365,STC
+2014,B,impulsora,9418656,365,STC
+2014,B,lagunilla,10025696,365,STC
+2014,B,morelos,1714483,365,STC
+2014,B,muzquiz,12078962,365,STC
+2014,B,nezahualcoyotl,8803387,365,STC
+2014,B,oceania,3812581,365,STC
+2014,B,olimpica,6842105,365,STC
+2014,B,plaza aragon,7463033,365,STC
+2014,B,ricardo flores magon,2376216,365,STC
+2014,B,rio de los remedios,8131707,365,STC
+2014,B,romero rubio,3431783,365,STC
+2014,B,san lazaro,5308122,365,STC
+2014,B,tepito,8634901,365,STC
+2014,B,villa de aragon,4979959,365,STC
+2019,1,balbuena,4902639,365,STC
+2019,1,balderas,7825656,365,STC
+2019,1,boulevard puerto aereo,8429972,365,STC
+2019,1,candelaria,8554561,365,STC
+2019,1,chapultepec,19388677,365,STC
+2019,1,cuauhtemoc,8311511,365,STC
+2019,1,gomez farias,10360851,365,STC
+2019,1,insurgentes,20753676,365,STC
+2019,1,isabel la catolica,8262282,365,STC
+2019,1,juanacatlan,4259229,365,STC
+2019,1,merced,18129244,365,STC
+2019,1,moctezuma,8050035,365,STC
+2019,1,observatorio,26388110,365,STC
+2019,1,pantitlan,17860457,365,STC
+2019,1,pino suarez,11456022,365,STC
+2019,1,salto del agua,7482564,365,STC
+2019,1,san lazaro,11915094,365,STC
+2019,1,sevilla,11123527,365,STC
+2019,1,tacubaya,12369808,365,STC
+2019,1,zaragoza,16963497,365,STC
+2019,12,atlalilco,5112833,365,STC
+2019,12,calle 11,5309588,365,STC
+2019,12,culhuacan,5583585,365,STC
+2019,12,eje central,4077416,365,STC
+2019,12,ermita,3904630,365,STC
+2019,12,hospital 20 de noviembre,4290490,365,STC
+2019,12,insurgentes sur,12976044,365,STC
+2019,12,lomas estrella,4481178,365,STC
+2019,12,mexicaltzingo,6981386,365,STC
+2019,12,mixcoac,5956326,365,STC
+2019,12,nopalera,8209571,365,STC
+2019,12,olivos,6513892,365,STC
+2019,12,parque de los venados,4249439,365,STC
+2019,12,periferico oriente,12095813,365,STC
+2019,12,san andres tomatlan,4514716,365,STC
+2019,12,tezonco,8443023,365,STC
+2019,12,tlahuac,20743670,365,STC
+2019,12,tlaltenco,1274784,365,STC
+2019,12,zapata,5187865,365,STC
+2019,12,zapotitlan,4994118,365,STC
+2019,2,allende,10538474,365,STC
+2019,2,bellas artes,11057441,365,STC
+2019,2,chabacano,10452786,365,STC
+2019,2,colegio militar,5575408,365,STC
+2019,2,cuatro caminos,39378128,365,STC
+2019,2,cuitlahuac,6794715,365,STC
+2019,2,ermita,5962152,365,STC
+2019,2,general anaya,8881306,365,STC
+2019,2,hidalgo,9967554,365,STC
+2019,2,nativitas,7163027,365,STC
+2019,2,normal,12870083,365,STC
+2019,2,panteones,4929735,365,STC
+2019,2,pino suarez,9540733,365,STC
+2019,2,popotla,3650212,365,STC
+2019,2,portales,8201726,365,STC
+2019,2,revolucion,10775619,365,STC
+2019,2,san antonio abad,7897611,365,STC
+2019,2,san cosme,8355454,365,STC
+2019,2,tacuba,12081287,365,STC
+2019,2,tasquena,26905368,365,STC
+2019,2,viaducto,7543940,365,STC
+2019,2,villa de cortes,6341507,365,STC
+2019,2,xola,8146220,365,STC
+2019,2,zocalo tenochtitlan,26138960,365,STC
+2019,3,balderas,2840045,365,STC
+2019,3,centro medico,7395505,365,STC
+2019,3,copilco,14030121,365,STC
+2019,3,coyoacan,9780261,365,STC
+2019,3,deportivo 18 de marzo,12397054,365,STC
+2019,3,division del norte,6552063,365,STC
+2019,3,etiopia plaza de la transparencia,10885701,365,STC
+2019,3,eugenia,6700579,365,STC
+2019,3,guerrero,3893901,365,STC
+2019,3,hidalgo,6378926,365,STC
+2019,3,hospital general,7478953,365,STC
+2019,3,indios verdes,39192273,365,STC
+2019,3,juarez,6320737,365,STC
+2019,3,la raza,11364171,365,STC
+2019,3,miguel angel de quevedo,12101570,365,STC
+2019,3,ninos heroes poder judicial cdmx,7865930,365,STC
+2019,3,potrero,6317545,365,STC
+2019,3,tlatelolco,7562593,365,STC
+2019,3,universidad,26555624,365,STC
+2019,3,viveros derechos humanos,7727513,365,STC
+2019,3,zapata,9027192,365,STC
+2019,4,bondojito,2371742,365,STC
+2019,4,canal del norte,3303152,365,STC
+2019,4,candelaria,2953147,365,STC
+2019,4,consulado,1608777,365,STC
+2019,4,fray servando,3239953,365,STC
+2019,4,jamaica,2876658,365,STC
+2019,4,martin carrera,6818051,365,STC
+2019,4,morelos,3020965,365,STC
+2019,4,santa anita,854706,365,STC
+2019,4,talisman,1965881,365,STC
+2019,5,aragon,2754754,365,STC
+2019,5,autobuses del norte,8280147,365,STC
+2019,5,consulado,1799502,365,STC
+2019,5,eduardo molina,2486165,365,STC
+2019,5,hangares,1772609,365,STC
+2019,5,instituto del petroleo,2215325,365,STC
+2019,5,la raza,3578110,365,STC
+2019,5,misterios,2953802,365,STC
+2019,5,oceania,3129656,365,STC
+2019,5,pantitlan,36594748,365,STC
+2019,5,politecnico,12624212,365,STC
+2019,5,terminal aerea,6712062,365,STC
+2019,5,valle gomez,1611907,365,STC
+2019,6,deportivo 18 de marzo,644226,365,STC
+2019,6,el rosario,5864983,365,STC
+2019,6,ferreria arena ciudad de mexico,8679563,365,STC
+2019,6,instituto del petroleo,1182817,365,STC
+2019,6,la villa basilica,5440130,365,STC
+2019,6,lindavista,6525784,365,STC
+2019,6,martin carrera,11038852,365,STC
+2019,6,norte 45,2597226,365,STC
+2019,6,tezozomoc,2101647,365,STC
+2019,6,uam azcapotzalco,2947847,365,STC
+2019,6,vallejo,2922747,365,STC
+2019,7,aquiles serdan,5785502,365,STC
+2019,7,auditorio,12503639,365,STC
+2019,7,barranca del muerto,16681529,365,STC
+2019,7,camarones,5697048,365,STC
+2019,7,constituyentes,3042974,365,STC
+2019,7,el rosario,12792425,365,STC
+2019,7,mixcoac,8073781,365,STC
+2019,7,polanco,13028555,365,STC
+2019,7,refineria,3980593,365,STC
+2019,7,san antonio,5293530,365,STC
+2019,7,san joaquin,10755360,365,STC
+2019,7,san pedro de los pinos,4993274,365,STC
+2019,7,tacuba,3173516,365,STC
+2019,7,tacubaya,2350325,365,STC
+2019,8,aculco,3524731,365,STC
+2019,8,apatlaco,5100848,365,STC
+2019,8,atlalilco,5611383,365,STC
+2019,8,bellas artes,7718079,365,STC
+2019,8,cerro de la estrella,4074999,365,STC
+2019,8,chabacano,1554977,365,STC
+2019,8,constitucion de 1917,32255313,365,STC
+2019,8,coyuya,8501595,365,STC
+2019,8,doctores,4502133,365,STC
+2019,8,escuadron 201,8047639,365,STC
+2019,8,garibaldi lagunilla,6304770,365,STC
+2019,8,iztacalco,8002058,365,STC
+2019,8,iztapalapa,4140807,365,STC
+2019,8,la viga,2805291,365,STC
+2019,8,obrera,4452999,365,STC
+2019,8,salto del agua,5454216,365,STC
+2019,8,san juan de letran,9962243,365,STC
+2019,8,santa anita,2402874,365,STC
+2019,8,uam i,9203724,365,STC
+2019,9,centro medico,5143782,365,STC
+2019,9,chabacano,3912641,365,STC
+2019,9,chilpancingo,15212533,365,STC
+2019,9,ciudad deportiva,2598847,365,STC
+2019,9,jamaica,4561989,365,STC
+2019,9,lazaro cardenas,4363376,365,STC
+2019,9,mixhiuca,6694736,365,STC
+2019,9,pantitlan,32839328,365,STC
+2019,9,patriotismo,6628532,365,STC
+2019,9,puebla,12185200,365,STC
+2019,9,tacubaya,16335719,365,STC
+2019,9,velodromo,3288845,365,STC
+2019,A,acatitla,5846455,365,STC
+2019,A,agricola oriental,4130829,365,STC
+2019,A,canal de san juan,4813813,365,STC
+2019,A,guelatao,7898506,365,STC
+2019,A,la paz,15636790,365,STC
+2019,A,los reyes,6242517,365,STC
+2019,A,pantitlan,45550938,365,STC
+2019,A,penon viejo,5025958,365,STC
+2019,A,santa marta,10088191,365,STC
+2019,A,tepalcates,7054067,365,STC
+2019,B,bosque de aragon,2193804,365,STC
+2019,B,buenavista,21907761,365,STC
+2019,B,ciudad azteca,21410326,365,STC
+2019,B,deportivo oceania,5731450,365,STC
+2019,B,ecatepec,9740169,365,STC
+2019,B,garibaldi lagunilla,2709631,365,STC
+2019,B,guerrero,2090890,365,STC
+2019,B,impulsora,9105811,365,STC
+2019,B,lagunilla,8394391,365,STC
+2019,B,morelos,1972909,365,STC
+2019,B,muzquiz,11246650,365,STC
+2019,B,nezahualcoyotl,8378849,365,STC
+2019,B,oceania,3788470,365,STC
+2019,B,olimpica,6112152,365,STC
+2019,B,plaza aragon,7198356,365,STC
+2019,B,ricardo flores magon,2142619,365,STC
+2019,B,rio de los remedios,7330993,365,STC
+2019,B,romero rubio,2925132,365,STC
+2019,B,san lazaro,4533326,365,STC
+2019,B,tepito,8233487,365,STC
+2019,B,villa de aragon,5398782,365,STC
+2024,1,balbuena,2161715,366,Portal de Datos Abiertos CDMX
+2024,1,balderas,1574684,366,Portal de Datos Abiertos CDMX
+2024,1,boulevard puerto aereo,5098387,366,Portal de Datos Abiertos CDMX
+2024,1,candelaria,5117108,366,Portal de Datos Abiertos CDMX
+2024,1,chapultepec,0,366,Portal de Datos Abiertos CDMX
+2024,1,cuauhtemoc,0,366,Portal de Datos Abiertos CDMX
+2024,1,gomez farias,5557948,366,Portal de Datos Abiertos CDMX
+2024,1,insurgentes,0,366,Portal de Datos Abiertos CDMX
+2024,1,isabel la catolica,1152679,366,Portal de Datos Abiertos CDMX
+2024,1,juanacatlan,0,366,Portal de Datos Abiertos CDMX
+2024,1,merced,9740418,366,Portal de Datos Abiertos CDMX
+2024,1,moctezuma,4887368,366,Portal de Datos Abiertos CDMX
+2024,1,observatorio,0,366,Portal de Datos Abiertos CDMX
+2024,1,pantitlan,10147353,366,Portal de Datos Abiertos CDMX
+2024,1,pino suarez,9304360,366,Portal de Datos Abiertos CDMX
+2024,1,salto del agua,858711,366,Portal de Datos Abiertos CDMX
+2024,1,san lazaro,5009771,366,Portal de Datos Abiertos CDMX
+2024,1,sevilla,0,366,Portal de Datos Abiertos CDMX
+2024,1,tacubaya,0,366,Portal de Datos Abiertos CDMX
+2024,1,zaragoza,7188568,366,Portal de Datos Abiertos CDMX
+2024,12,atlalilco,4207604,366,Portal de Datos Abiertos CDMX
+2024,12,calle 11,3841365,366,Portal de Datos Abiertos CDMX
+2024,12,culhuacan,4842322,366,Portal de Datos Abiertos CDMX
+2024,12,eje central,3703377,366,Portal de Datos Abiertos CDMX
+2024,12,ermita,2851579,366,Portal de Datos Abiertos CDMX
+2024,12,hospital 20 de noviembre,3398621,366,Portal de Datos Abiertos CDMX
+2024,12,insurgentes sur,10683601,366,Portal de Datos Abiertos CDMX
+2024,12,lomas estrella,2782711,366,Portal de Datos Abiertos CDMX
+2024,12,mexicaltzingo,5119525,366,Portal de Datos Abiertos CDMX
+2024,12,mixcoac,4639093,366,Portal de Datos Abiertos CDMX
+2024,12,nopalera,6235518,366,Portal de Datos Abiertos CDMX
+2024,12,olivos,4275325,366,Portal de Datos Abiertos CDMX
+2024,12,parque de los venados,3193548,366,Portal de Datos Abiertos CDMX
+2024,12,periferico oriente,11061651,366,Portal de Datos Abiertos CDMX
+2024,12,san andres tomatlan,3263031,366,Portal de Datos Abiertos CDMX
+2024,12,tezonco,6067056,366,Portal de Datos Abiertos CDMX
+2024,12,tlahuac,15555130,366,Portal de Datos Abiertos CDMX
+2024,12,tlaltenco,1293829,366,Portal de Datos Abiertos CDMX
+2024,12,zapata,4324975,366,Portal de Datos Abiertos CDMX
+2024,12,zapotitlan,3690741,366,Portal de Datos Abiertos CDMX
+2024,2,allende,9452158,366,Portal de Datos Abiertos CDMX
+2024,2,bellas artes,8475302,366,Portal de Datos Abiertos CDMX
+2024,2,chabacano,7057566,366,Portal de Datos Abiertos CDMX
+2024,2,colegio militar,4766052,366,Portal de Datos Abiertos CDMX
+2024,2,cuatro caminos,32300741,366,Portal de Datos Abiertos CDMX
+2024,2,cuitlahuac,4831060,366,Portal de Datos Abiertos CDMX
+2024,2,ermita,4682835,366,Portal de Datos Abiertos CDMX
+2024,2,general anaya,6647930,366,Portal de Datos Abiertos CDMX
+2024,2,hidalgo,10881676,366,Portal de Datos Abiertos CDMX
+2024,2,nativitas,6030879,366,Portal de Datos Abiertos CDMX
+2024,2,normal,10640982,366,Portal de Datos Abiertos CDMX
+2024,2,panteones,3829017,366,Portal de Datos Abiertos CDMX
+2024,2,pino suarez,11265780,366,Portal de Datos Abiertos CDMX
+2024,2,popotla,2957321,366,Portal de Datos Abiertos CDMX
+2024,2,portales,6106836,366,Portal de Datos Abiertos CDMX
+2024,2,revolucion,9401897,366,Portal de Datos Abiertos CDMX
+2024,2,san antonio abad,6289623,366,Portal de Datos Abiertos CDMX
+2024,2,san cosme,6569630,366,Portal de Datos Abiertos CDMX
+2024,2,tacuba,10674781,366,Portal de Datos Abiertos CDMX
+2024,2,tasquena,18243171,366,Portal de Datos Abiertos CDMX
+2024,2,viaducto,5433299,366,Portal de Datos Abiertos CDMX
+2024,2,villa de cortes,5191292,366,Portal de Datos Abiertos CDMX
+2024,2,xola,6454326,366,Portal de Datos Abiertos CDMX
+2024,2,zocalo tenochtitlan,14048881,366,Portal de Datos Abiertos CDMX
+2024,3,balderas,6056327,366,Portal de Datos Abiertos CDMX
+2024,3,centro medico,5375430,366,Portal de Datos Abiertos CDMX
+2024,3,copilco,11420379,366,Portal de Datos Abiertos CDMX
+2024,3,coyoacan,8678323,366,Portal de Datos Abiertos CDMX
+2024,3,deportivo 18 de marzo,9453739,366,Portal de Datos Abiertos CDMX
+2024,3,division del norte,4474022,366,Portal de Datos Abiertos CDMX
+2024,3,etiopia plaza de la transparencia,7939065,366,Portal de Datos Abiertos CDMX
+2024,3,eugenia,4342498,366,Portal de Datos Abiertos CDMX
+2024,3,guerrero,2737056,366,Portal de Datos Abiertos CDMX
+2024,3,hidalgo,4400870,366,Portal de Datos Abiertos CDMX
+2024,3,hospital general,5888424,366,Portal de Datos Abiertos CDMX
+2024,3,indios verdes,29859194,366,Portal de Datos Abiertos CDMX
+2024,3,juarez,5194260,366,Portal de Datos Abiertos CDMX
+2024,3,la raza,9428172,366,Portal de Datos Abiertos CDMX
+2024,3,miguel angel de quevedo,10694043,366,Portal de Datos Abiertos CDMX
+2024,3,ninos heroes poder judicial cdmx,6398570,366,Portal de Datos Abiertos CDMX
+2024,3,potrero,4465441,366,Portal de Datos Abiertos CDMX
+2024,3,tlatelolco,5024119,366,Portal de Datos Abiertos CDMX
+2024,3,universidad,18267530,366,Portal de Datos Abiertos CDMX
+2024,3,viveros derechos humanos,6230936,366,Portal de Datos Abiertos CDMX
+2024,3,zapata,5987397,366,Portal de Datos Abiertos CDMX
+2024,4,bondojito,1822523,366,Portal de Datos Abiertos CDMX
+2024,4,canal del norte,2395850,366,Portal de Datos Abiertos CDMX
+2024,4,candelaria,3039796,366,Portal de Datos Abiertos CDMX
+2024,4,consulado,1141658,366,Portal de Datos Abiertos CDMX
+2024,4,fray servando,2990448,366,Portal de Datos Abiertos CDMX
+2024,4,jamaica,2177713,366,Portal de Datos Abiertos CDMX
+2024,4,martin carrera,7157992,366,Portal de Datos Abiertos CDMX
+2024,4,morelos,2312884,366,Portal de Datos Abiertos CDMX
+2024,4,santa anita,706344,366,Portal de Datos Abiertos CDMX
+2024,4,talisman,1113424,366,Portal de Datos Abiertos CDMX
+2024,5,aragon,2257969,366,Portal de Datos Abiertos CDMX
+2024,5,autobuses del norte,6914785,366,Portal de Datos Abiertos CDMX
+2024,5,consulado,1667574,366,Portal de Datos Abiertos CDMX
+2024,5,eduardo molina,2302701,366,Portal de Datos Abiertos CDMX
+2024,5,hangares,1606130,366,Portal de Datos Abiertos CDMX
+2024,5,instituto del petroleo,1826472,366,Portal de Datos Abiertos CDMX
+2024,5,la raza,3352554,366,Portal de Datos Abiertos CDMX
+2024,5,misterios,2520516,366,Portal de Datos Abiertos CDMX
+2024,5,oceania,2895727,366,Portal de Datos Abiertos CDMX
+2024,5,pantitlan,18498753,366,Portal de Datos Abiertos CDMX
+2024,5,politecnico,9278142,366,Portal de Datos Abiertos CDMX
+2024,5,terminal aerea,5102670,366,Portal de Datos Abiertos CDMX
+2024,5,valle gomez,1415483,366,Portal de Datos Abiertos CDMX
+2024,6,deportivo 18 de marzo,475357,366,Portal de Datos Abiertos CDMX
+2024,6,el rosario,5162525,366,Portal de Datos Abiertos CDMX
+2024,6,ferreria arena ciudad de mexico,6610102,366,Portal de Datos Abiertos CDMX
+2024,6,instituto del petroleo,945495,366,Portal de Datos Abiertos CDMX
+2024,6,la villa basilica,3786430,366,Portal de Datos Abiertos CDMX
+2024,6,lindavista,5098291,366,Portal de Datos Abiertos CDMX
+2024,6,martin carrera,8080888,366,Portal de Datos Abiertos CDMX
+2024,6,norte 45,1955874,366,Portal de Datos Abiertos CDMX
+2024,6,tezozomoc,1886169,366,Portal de Datos Abiertos CDMX
+2024,6,uam azcapotzalco,2462340,366,Portal de Datos Abiertos CDMX
+2024,6,vallejo,2345333,366,Portal de Datos Abiertos CDMX
+2024,7,aquiles serdan,4209686,366,Portal de Datos Abiertos CDMX
+2024,7,auditorio,11636000,366,Portal de Datos Abiertos CDMX
+2024,7,barranca del muerto,11103749,366,Portal de Datos Abiertos CDMX
+2024,7,camarones,4352893,366,Portal de Datos Abiertos CDMX
+2024,7,constituyentes,3951640,366,Portal de Datos Abiertos CDMX
+2024,7,el rosario,9389267,366,Portal de Datos Abiertos CDMX
+2024,7,mixcoac,5937843,366,Portal de Datos Abiertos CDMX
+2024,7,polanco,11803141,366,Portal de Datos Abiertos CDMX
+2024,7,refineria,3238659,366,Portal de Datos Abiertos CDMX
+2024,7,san antonio,3968985,366,Portal de Datos Abiertos CDMX
+2024,7,san joaquin,7577938,366,Portal de Datos Abiertos CDMX
+2024,7,san pedro de los pinos,3665312,366,Portal de Datos Abiertos CDMX
+2024,7,tacuba,2518411,366,Portal de Datos Abiertos CDMX
+2024,7,tacubaya,2253311,366,Portal de Datos Abiertos CDMX
+2024,8,aculco,2895841,366,Portal de Datos Abiertos CDMX
+2024,8,apatlaco,4253939,366,Portal de Datos Abiertos CDMX
+2024,8,atlalilco,4867571,366,Portal de Datos Abiertos CDMX
+2024,8,bellas artes,6616541,366,Portal de Datos Abiertos CDMX
+2024,8,cerro de la estrella,3729360,366,Portal de Datos Abiertos CDMX
+2024,8,chabacano,1283378,366,Portal de Datos Abiertos CDMX
+2024,8,constitucion de 1917,34866831,366,Portal de Datos Abiertos CDMX
+2024,8,coyuya,8976978,366,Portal de Datos Abiertos CDMX
+2024,8,doctores,3921067,366,Portal de Datos Abiertos CDMX
+2024,8,escuadron 201,6720518,366,Portal de Datos Abiertos CDMX
+2024,8,garibaldi lagunilla,6987952,366,Portal de Datos Abiertos CDMX
+2024,8,iztacalco,6150238,366,Portal de Datos Abiertos CDMX
+2024,8,iztapalapa,3299121,366,Portal de Datos Abiertos CDMX
+2024,8,la viga,2326313,366,Portal de Datos Abiertos CDMX
+2024,8,obrera,4495822,366,Portal de Datos Abiertos CDMX
+2024,8,salto del agua,5155400,366,Portal de Datos Abiertos CDMX
+2024,8,san juan de letran,8458803,366,Portal de Datos Abiertos CDMX
+2024,8,santa anita,1662234,366,Portal de Datos Abiertos CDMX
+2024,8,uam i,7944244,366,Portal de Datos Abiertos CDMX
+2024,9,centro medico,4505783,366,Portal de Datos Abiertos CDMX
+2024,9,chabacano,2401683,366,Portal de Datos Abiertos CDMX
+2024,9,chilpancingo,12757437,366,Portal de Datos Abiertos CDMX
+2024,9,ciudad deportiva,684450,366,Portal de Datos Abiertos CDMX
+2024,9,jamaica,2822809,366,Portal de Datos Abiertos CDMX
+2024,9,lazaro cardenas,3253621,366,Portal de Datos Abiertos CDMX
+2024,9,mixhiuca,7413757,366,Portal de Datos Abiertos CDMX
+2024,9,pantitlan,4416447,366,Portal de Datos Abiertos CDMX
+2024,9,patriotismo,5741128,366,Portal de Datos Abiertos CDMX
+2024,9,puebla,2715718,366,Portal de Datos Abiertos CDMX
+2024,9,tacubaya,21125323,366,Portal de Datos Abiertos CDMX
+2024,9,velodromo,12793922,366,Portal de Datos Abiertos CDMX
+2024,A,acatitla,4875822,366,Portal de Datos Abiertos CDMX
+2024,A,agricola oriental,3913047,366,Portal de Datos Abiertos CDMX
+2024,A,canal de san juan,3812423,366,Portal de Datos Abiertos CDMX
+2024,A,guelatao,6108164,366,Portal de Datos Abiertos CDMX
+2024,A,la paz,13846348,366,Portal de Datos Abiertos CDMX
+2024,A,los reyes,6699124,366,Portal de Datos Abiertos CDMX
+2024,A,pantitlan,8483628,366,Portal de Datos Abiertos CDMX
+2024,A,penon viejo,4062865,366,Portal de Datos Abiertos CDMX
+2024,A,santa marta,10529826,366,Portal de Datos Abiertos CDMX
+2024,A,tepalcates,9351995,366,Portal de Datos Abiertos CDMX
+2024,B,bosque de aragon,1854542,366,Portal de Datos Abiertos CDMX
+2024,B,buenavista,18137887,366,Portal de Datos Abiertos CDMX
+2024,B,ciudad azteca,15205029,366,Portal de Datos Abiertos CDMX
+2024,B,deportivo oceania,4614355,366,Portal de Datos Abiertos CDMX
+2024,B,ecatepec,7842430,366,Portal de Datos Abiertos CDMX
+2024,B,garibaldi lagunilla,2330712,366,Portal de Datos Abiertos CDMX
+2024,B,guerrero,2212414,366,Portal de Datos Abiertos CDMX
+2024,B,impulsora,7142436,366,Portal de Datos Abiertos CDMX
+2024,B,lagunilla,6895882,366,Portal de Datos Abiertos CDMX
+2024,B,morelos,1737715,366,Portal de Datos Abiertos CDMX
+2024,B,muzquiz,8784836,366,Portal de Datos Abiertos CDMX
+2024,B,nezahualcoyotl,6733659,366,Portal de Datos Abiertos CDMX
+2024,B,oceania,3013790,366,Portal de Datos Abiertos CDMX
+2024,B,olimpica,5140915,366,Portal de Datos Abiertos CDMX
+2024,B,plaza aragon,5642518,366,Portal de Datos Abiertos CDMX
+2024,B,ricardo flores magon,2353532,366,Portal de Datos Abiertos CDMX
+2024,B,rio de los remedios,5692103,366,Portal de Datos Abiertos CDMX
+2024,B,romero rubio,5233057,366,Portal de Datos Abiertos CDMX
+2024,B,san lazaro,5949148,366,Portal de Datos Abiertos CDMX
+2024,B,tepito,7429955,366,Portal de Datos Abiertos CDMX
+2024,B,villa de aragon,4692478,366,Portal de Datos Abiertos CDMX
+2025,1,balbuena,2722907,365,Portal de Datos Abiertos CDMX
+2025,1,balderas,5884404,365,Portal de Datos Abiertos CDMX
+2025,1,boulevard puerto aereo,6025128,365,Portal de Datos Abiertos CDMX
+2025,1,candelaria,6163377,365,Portal de Datos Abiertos CDMX
+2025,1,chapultepec,10346229,365,Portal de Datos Abiertos CDMX
+2025,1,cuauhtemoc,3103823,365,Portal de Datos Abiertos CDMX
+2025,1,gomez farias,7276809,365,Portal de Datos Abiertos CDMX
+2025,1,insurgentes,7792395,365,Portal de Datos Abiertos CDMX
+2025,1,isabel la catolica,4888517,365,Portal de Datos Abiertos CDMX
+2025,1,juanacatlan,242089,365,Portal de Datos Abiertos CDMX
+2025,1,merced,12668453,365,Portal de Datos Abiertos CDMX
+2025,1,moctezuma,6071223,365,Portal de Datos Abiertos CDMX
+2025,1,observatorio,1405966,365,Portal de Datos Abiertos CDMX
+2025,1,pantitlan,11519216,365,Portal de Datos Abiertos CDMX
+2025,1,pino suarez,8953719,365,Portal de Datos Abiertos CDMX
+2025,1,salto del agua,4216549,365,Portal de Datos Abiertos CDMX
+2025,1,san lazaro,7054009,365,Portal de Datos Abiertos CDMX
+2025,1,sevilla,4625612,365,Portal de Datos Abiertos CDMX
+2025,1,tacubaya,660778,365,Portal de Datos Abiertos CDMX
+2025,1,zaragoza,8434364,365,Portal de Datos Abiertos CDMX
+2025,12,atlalilco,4360932,365,Portal de Datos Abiertos CDMX
+2025,12,calle 11,4276275,365,Portal de Datos Abiertos CDMX
+2025,12,culhuacan,5442736,365,Portal de Datos Abiertos CDMX
+2025,12,eje central,3907654,365,Portal de Datos Abiertos CDMX
+2025,12,ermita,3046483,365,Portal de Datos Abiertos CDMX
+2025,12,hospital 20 de noviembre,3493593,365,Portal de Datos Abiertos CDMX
+2025,12,insurgentes sur,11423375,365,Portal de Datos Abiertos CDMX
+2025,12,lomas estrella,3125513,365,Portal de Datos Abiertos CDMX
+2025,12,mexicaltzingo,5509441,365,Portal de Datos Abiertos CDMX
+2025,12,mixcoac,5245428,365,Portal de Datos Abiertos CDMX
+2025,12,nopalera,7813431,365,Portal de Datos Abiertos CDMX
+2025,12,olivos,5321907,365,Portal de Datos Abiertos CDMX
+2025,12,parque de los venados,3481138,365,Portal de Datos Abiertos CDMX
+2025,12,periferico oriente,11261165,365,Portal de Datos Abiertos CDMX
+2025,12,san andres tomatlan,3446063,365,Portal de Datos Abiertos CDMX
+2025,12,tezonco,7483245,365,Portal de Datos Abiertos CDMX
+2025,12,tlahuac,19442307,365,Portal de Datos Abiertos CDMX
+2025,12,tlaltenco,1693684,365,Portal de Datos Abiertos CDMX
+2025,12,zapata,4531365,365,Portal de Datos Abiertos CDMX
+2025,12,zapotitlan,4324687,365,Portal de Datos Abiertos CDMX
+2025,2,allende,9887251,365,Portal de Datos Abiertos CDMX
+2025,2,bellas artes,9577017,365,Portal de Datos Abiertos CDMX
+2025,2,chabacano,8028803,365,Portal de Datos Abiertos CDMX
+2025,2,colegio militar,4826598,365,Portal de Datos Abiertos CDMX
+2025,2,cuatro caminos,35149370,365,Portal de Datos Abiertos CDMX
+2025,2,cuitlahuac,4891791,365,Portal de Datos Abiertos CDMX
+2025,2,ermita,4890730,365,Portal de Datos Abiertos CDMX
+2025,2,general anaya,6735749,365,Portal de Datos Abiertos CDMX
+2025,2,hidalgo,9423264,365,Portal de Datos Abiertos CDMX
+2025,2,nativitas,6206342,365,Portal de Datos Abiertos CDMX
+2025,2,normal,10266123,365,Portal de Datos Abiertos CDMX
+2025,2,panteones,3726746,365,Portal de Datos Abiertos CDMX
+2025,2,pino suarez,10987499,365,Portal de Datos Abiertos CDMX
+2025,2,popotla,2945035,365,Portal de Datos Abiertos CDMX
+2025,2,portales,6410670,365,Portal de Datos Abiertos CDMX
+2025,2,revolucion,9396895,365,Portal de Datos Abiertos CDMX
+2025,2,san antonio abad,5967015,365,Portal de Datos Abiertos CDMX
+2025,2,san cosme,6748974,365,Portal de Datos Abiertos CDMX
+2025,2,tacuba,10736966,365,Portal de Datos Abiertos CDMX
+2025,2,tasquena,19399878,365,Portal de Datos Abiertos CDMX
+2025,2,viaducto,5462208,365,Portal de Datos Abiertos CDMX
+2025,2,villa de cortes,5529402,365,Portal de Datos Abiertos CDMX
+2025,2,xola,6363584,365,Portal de Datos Abiertos CDMX
+2025,2,zocalo tenochtitlan,13446478,365,Portal de Datos Abiertos CDMX
+2025,3,balderas,4096244,365,Portal de Datos Abiertos CDMX
+2025,3,centro medico,5611357,365,Portal de Datos Abiertos CDMX
+2025,3,copilco,11003970,365,Portal de Datos Abiertos CDMX
+2025,3,coyoacan,8984916,365,Portal de Datos Abiertos CDMX
+2025,3,deportivo 18 de marzo,9342720,365,Portal de Datos Abiertos CDMX
+2025,3,division del norte,4602360,365,Portal de Datos Abiertos CDMX
+2025,3,etiopia plaza de la transparencia,7829102,365,Portal de Datos Abiertos CDMX
+2025,3,eugenia,4213179,365,Portal de Datos Abiertos CDMX
+2025,3,guerrero,2701765,365,Portal de Datos Abiertos CDMX
+2025,3,hidalgo,5701862,365,Portal de Datos Abiertos CDMX
+2025,3,hospital general,5866377,365,Portal de Datos Abiertos CDMX
+2025,3,indios verdes,32375391,365,Portal de Datos Abiertos CDMX
+2025,3,juarez,4788106,365,Portal de Datos Abiertos CDMX
+2025,3,la raza,10081207,365,Portal de Datos Abiertos CDMX
+2025,3,miguel angel de quevedo,10751018,365,Portal de Datos Abiertos CDMX
+2025,3,ninos heroes poder judicial cdmx,6356995,365,Portal de Datos Abiertos CDMX
+2025,3,potrero,4584191,365,Portal de Datos Abiertos CDMX
+2025,3,tlatelolco,5319164,365,Portal de Datos Abiertos CDMX
+2025,3,universidad,18872050,365,Portal de Datos Abiertos CDMX
+2025,3,viveros derechos humanos,6291884,365,Portal de Datos Abiertos CDMX
+2025,3,zapata,5688290,365,Portal de Datos Abiertos CDMX
+2025,4,bondojito,1860784,365,Portal de Datos Abiertos CDMX
+2025,4,canal del norte,2449122,365,Portal de Datos Abiertos CDMX
+2025,4,candelaria,2883240,365,Portal de Datos Abiertos CDMX
+2025,4,consulado,1162969,365,Portal de Datos Abiertos CDMX
+2025,4,fray servando,2867782,365,Portal de Datos Abiertos CDMX
+2025,4,jamaica,2323059,365,Portal de Datos Abiertos CDMX
+2025,4,martin carrera,7512114,365,Portal de Datos Abiertos CDMX
+2025,4,morelos,2287562,365,Portal de Datos Abiertos CDMX
+2025,4,santa anita,647661,365,Portal de Datos Abiertos CDMX
+2025,4,talisman,1103300,365,Portal de Datos Abiertos CDMX
+2025,5,aragon,2274874,365,Portal de Datos Abiertos CDMX
+2025,5,autobuses del norte,6634946,365,Portal de Datos Abiertos CDMX
+2025,5,consulado,1546989,365,Portal de Datos Abiertos CDMX
+2025,5,eduardo molina,2216308,365,Portal de Datos Abiertos CDMX
+2025,5,hangares,1619714,365,Portal de Datos Abiertos CDMX
+2025,5,instituto del petroleo,1825303,365,Portal de Datos Abiertos CDMX
+2025,5,la raza,3099507,365,Portal de Datos Abiertos CDMX
+2025,5,misterios,2426919,365,Portal de Datos Abiertos CDMX
+2025,5,oceania,2700258,365,Portal de Datos Abiertos CDMX
+2025,5,pantitlan,16671020,365,Portal de Datos Abiertos CDMX
+2025,5,politecnico,8942293,365,Portal de Datos Abiertos CDMX
+2025,5,terminal aerea,5355557,365,Portal de Datos Abiertos CDMX
+2025,5,valle gomez,1430509,365,Portal de Datos Abiertos CDMX
+2025,6,deportivo 18 de marzo,494088,365,Portal de Datos Abiertos CDMX
+2025,6,el rosario,5090259,365,Portal de Datos Abiertos CDMX
+2025,6,ferreria arena ciudad de mexico,6679259,365,Portal de Datos Abiertos CDMX
+2025,6,instituto del petroleo,971939,365,Portal de Datos Abiertos CDMX
+2025,6,la villa basilica,3877810,365,Portal de Datos Abiertos CDMX
+2025,6,lindavista,5074222,365,Portal de Datos Abiertos CDMX
+2025,6,martin carrera,7970062,365,Portal de Datos Abiertos CDMX
+2025,6,norte 45,1929793,365,Portal de Datos Abiertos CDMX
+2025,6,tezozomoc,1863894,365,Portal de Datos Abiertos CDMX
+2025,6,uam azcapotzalco,2473697,365,Portal de Datos Abiertos CDMX
+2025,6,vallejo,2411268,365,Portal de Datos Abiertos CDMX
+2025,7,aquiles serdan,4312115,365,Portal de Datos Abiertos CDMX
+2025,7,auditorio,11322369,365,Portal de Datos Abiertos CDMX
+2025,7,barranca del muerto,11532347,365,Portal de Datos Abiertos CDMX
+2025,7,camarones,4395275,365,Portal de Datos Abiertos CDMX
+2025,7,constituyentes,4860583,365,Portal de Datos Abiertos CDMX
+2025,7,el rosario,9909084,365,Portal de Datos Abiertos CDMX
+2025,7,mixcoac,6042570,365,Portal de Datos Abiertos CDMX
+2025,7,polanco,12287591,365,Portal de Datos Abiertos CDMX
+2025,7,refineria,3209588,365,Portal de Datos Abiertos CDMX
+2025,7,san antonio,4019242,365,Portal de Datos Abiertos CDMX
+2025,7,san joaquin,8340453,365,Portal de Datos Abiertos CDMX
+2025,7,san pedro de los pinos,3790276,365,Portal de Datos Abiertos CDMX
+2025,7,tacuba,2634510,365,Portal de Datos Abiertos CDMX
+2025,7,tacubaya,2274513,365,Portal de Datos Abiertos CDMX
+2025,8,aculco,2766155,365,Portal de Datos Abiertos CDMX
+2025,8,apatlaco,4104884,365,Portal de Datos Abiertos CDMX
+2025,8,atlalilco,4626445,365,Portal de Datos Abiertos CDMX
+2025,8,bellas artes,6211550,365,Portal de Datos Abiertos CDMX
+2025,8,cerro de la estrella,3620255,365,Portal de Datos Abiertos CDMX
+2025,8,chabacano,1291159,365,Portal de Datos Abiertos CDMX
+2025,8,constitucion de 1917,33565010,365,Portal de Datos Abiertos CDMX
+2025,8,coyuya,8625706,365,Portal de Datos Abiertos CDMX
+2025,8,doctores,3580686,365,Portal de Datos Abiertos CDMX
+2025,8,escuadron 201,6548055,365,Portal de Datos Abiertos CDMX
+2025,8,garibaldi lagunilla,6045016,365,Portal de Datos Abiertos CDMX
+2025,8,iztacalco,5603104,365,Portal de Datos Abiertos CDMX
+2025,8,iztapalapa,3383872,365,Portal de Datos Abiertos CDMX
+2025,8,la viga,2301016,365,Portal de Datos Abiertos CDMX
+2025,8,obrera,4123299,365,Portal de Datos Abiertos CDMX
+2025,8,salto del agua,4487164,365,Portal de Datos Abiertos CDMX
+2025,8,san juan de letran,8092273,365,Portal de Datos Abiertos CDMX
+2025,8,santa anita,1491505,365,Portal de Datos Abiertos CDMX
+2025,8,uam i,7689817,365,Portal de Datos Abiertos CDMX
+2025,9,centro medico,4800425,365,Portal de Datos Abiertos CDMX
+2025,9,chabacano,2801857,365,Portal de Datos Abiertos CDMX
+2025,9,chilpancingo,13479359,365,Portal de Datos Abiertos CDMX
+2025,9,ciudad deportiva,2270404,365,Portal de Datos Abiertos CDMX
+2025,9,jamaica,3924395,365,Portal de Datos Abiertos CDMX
+2025,9,lazaro cardenas,3855215,365,Portal de Datos Abiertos CDMX
+2025,9,mixhiuca,7083662,365,Portal de Datos Abiertos CDMX
+2025,9,pantitlan,16359383,365,Portal de Datos Abiertos CDMX
+2025,9,patriotismo,5973653,365,Portal de Datos Abiertos CDMX
+2025,9,puebla,9341442,365,Portal de Datos Abiertos CDMX
+2025,9,tacubaya,21694680,365,Portal de Datos Abiertos CDMX
+2025,9,velodromo,2899217,365,Portal de Datos Abiertos CDMX
+2025,A,acatitla,5038262,365,Portal de Datos Abiertos CDMX
+2025,A,agricola oriental,3703662,365,Portal de Datos Abiertos CDMX
+2025,A,canal de san juan,4073516,365,Portal de Datos Abiertos CDMX
+2025,A,guelatao,6342357,365,Portal de Datos Abiertos CDMX
+2025,A,la paz,14392733,365,Portal de Datos Abiertos CDMX
+2025,A,los reyes,6836028,365,Portal de Datos Abiertos CDMX
+2025,A,pantitlan,11072684,365,Portal de Datos Abiertos CDMX
+2025,A,penon viejo,4218264,365,Portal de Datos Abiertos CDMX
+2025,A,santa marta,12893127,365,Portal de Datos Abiertos CDMX
+2025,A,tepalcates,8479506,365,Portal de Datos Abiertos CDMX
+2025,B,bosque de aragon,1921129,365,Portal de Datos Abiertos CDMX
+2025,B,buenavista,17365205,365,Portal de Datos Abiertos CDMX
+2025,B,ciudad azteca,15045286,365,Portal de Datos Abiertos CDMX
+2025,B,deportivo oceania,4411117,365,Portal de Datos Abiertos CDMX
+2025,B,ecatepec,7835628,365,Portal de Datos Abiertos CDMX
+2025,B,garibaldi lagunilla,2341922,365,Portal de Datos Abiertos CDMX
+2025,B,guerrero,2219042,365,Portal de Datos Abiertos CDMX
+2025,B,impulsora,7205450,365,Portal de Datos Abiertos CDMX
+2025,B,lagunilla,6643320,365,Portal de Datos Abiertos CDMX
+2025,B,morelos,1638227,365,Portal de Datos Abiertos CDMX
+2025,B,muzquiz,8737675,365,Portal de Datos Abiertos CDMX
+2025,B,nezahualcoyotl,6654636,365,Portal de Datos Abiertos CDMX
+2025,B,oceania,2790788,365,Portal de Datos Abiertos CDMX
+2025,B,olimpica,5348246,365,Portal de Datos Abiertos CDMX
+2025,B,plaza aragon,5752437,365,Portal de Datos Abiertos CDMX
+2025,B,ricardo flores magon,2086568,365,Portal de Datos Abiertos CDMX
+2025,B,rio de los remedios,5506549,365,Portal de Datos Abiertos CDMX
+2025,B,romero rubio,5104462,365,Portal de Datos Abiertos CDMX
+2025,B,san lazaro,5198567,365,Portal de Datos Abiertos CDMX
+2025,B,tepito,6862870,365,Portal de Datos Abiertos CDMX
+2025,B,villa de aragon,4649544,365,Portal de Datos Abiertos CDMX
