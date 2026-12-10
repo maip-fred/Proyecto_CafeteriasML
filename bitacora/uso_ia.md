@@ -504,3 +504,15 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Un error del importador, encontrado por la IA:** al volver a escribir el archivo de respuestas, cambiaba los años ya congelados de la revisión 1 de `2020` a `2020.0`. No cambiaba el significado, pero sí los bytes de algo congelado.
     - Se corrigió (`leer_respuestas`) y se agregó una prueba de que una segunda importación solo cambia las filas nuevas.
     - Se volvió a importar, y la revisión 1 quedó byte por byte igual que en su commit.
+
+## 2026-12-10: concordancia entre la revisión 1 y la 2
+
+- **Qué encontró la IA:** al buscar los desacuerdos para la tercera persona, vio que en los 40 casos la revisión 2 es idéntica a la revisión 1 en todas las columnas, incluida la confianza.
+    - Además, la revisión 2 está fechada antes que 14 respuestas de la revisión 1 que se actualizaron el día siguiente, y aun así coincide con la versión actualizada.
+    - Lo planteó como un posible problema de independencia y propuso repetir la revisión 2 con otra persona.
+- **Lo que respondió el equipo:** las dos revisiones fueron honestas, y puede haber un error en las fechas.
+- **Cómo se resolvió:**
+    - La IA no insistió.
+    - **El resultado del Gate 0 no depende de la revisión 2:** sin desacuerdos, el protocolo usa la revisión 1.
+    - **Los hechos quedan documentados tal cual** en `PLAN.md` §7.4 y van en el reporte.
+    - **El kappa de 1.0 se reporta, pero no como evidencia** de concordancia entre revisores independientes.

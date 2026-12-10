@@ -14,8 +14,8 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace.** **Revisión 1: hecha y congelada el 2026-12-10** (200 de 200, tres integrantes; salvedades en `PLAN.md` §7.4). **Revisión 2: hecha y congelada el 2026-12-10** (40 de 40, persona externa). Falta resolver los desacuerdos (#38) y correr el Gate 0 (notebook 02) | Alfredo / persona externa | Todo lo demás | `PLAN.md` §7.4 | 🟡 |
-| 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ⬜ |
+| 2 | **Auditoría manual del enlace.** **Revisión 1: hecha y congelada el 2026-12-10** (200 de 200, tres integrantes; salvedades en `PLAN.md` §7.4). **Revisión 2: hecha y congelada el 2026-12-10** (40 de 40, persona externa). No hubo desacuerdos (0 de 40; ver la nota de concordancia en `PLAN.md` §7.4). Falta correr el Gate 0 (notebook 02) | Alfredo / persona externa | Todo lo demás | `PLAN.md` §7.4 | 🟡 |
+| 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ✅ (no hubo desacuerdos: 0 de 40) |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
 ## Fase 0 (para cerrarla)
