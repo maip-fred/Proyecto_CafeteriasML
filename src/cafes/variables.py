@@ -208,6 +208,33 @@ def _suma_en_radio(vecinos, valores: np.ndarray, mascara: np.ndarray, radio: flo
     return np.array([v[k][mascara[k] & (dk <= radio)].sum() for k, dk in vecinos])
 
 
+def personal_500(puntos: pd.DataFrame, t0: pd.DataFrame, valor_251: float = 300.0) -> pd.DataFrame:
+    """`oficinas_pd_500` y `pob_diurna_500` con otro valor para el estrato "251 y más personas".
+
+    Es la sensibilidad de `denue.PUNTO_MEDIO` (PLAN.md §6.3 y §12.5): con `valor_251=300` da lo
+    mismo que `construir_variables`; con 500, el personal de los negocios grandes pesa más.
+
+    Args:
+        puntos: con `id`, `lat` y `lon`.
+        t0: `preparar_universo()` de la edición de t0.
+        valor_251: el personal ocupado que se le asigna a "251 y más personas".
+
+    Returns:
+        Un DataFrame con el índice de `puntos` y las dos columnas.
+    """
+    po = t0["per_ocu_medio"].to_numpy(dtype=float).copy()
+    po[po == denue.PUNTO_MEDIO[denue.ESTRATOS[-1]]] = valor_251  # 300 solo lo tiene ese estrato
+    vec = _vecinos(puntos, t0, ANILLOS[1])
+    ofi = en_familia(t0["codigo_act"], *FAMILIAS["oficinas"])
+    return pd.DataFrame(
+        {
+            "oficinas_pd_500": _suma_en_radio(vec, po, ofi, ANILLOS[1]),
+            "pob_diurna_500": _suma_en_radio(vec, po, np.ones(len(t0), dtype=bool), ANILLOS[1]),
+        },
+        index=puntos.index,
+    )
+
+
 def cierre_historico(anterior: pd.DataFrame, t0: pd.DataFrame) -> tuple[pd.Series, float]:
     """`y_id` de las cafeterías independientes fijas de la edición anterior, vistas en t0.
 

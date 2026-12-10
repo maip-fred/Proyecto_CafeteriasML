@@ -630,7 +630,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
     - `per_ocu` como categoría ordenada.
     - **`per_ocu_medio`**: 0–5 → 3, 6–10 → 8, 11–30 → 20.5, 31–50 → 40.5, 51–100 → 75.5, 101–250 → 175.5, 251 y más → 300.
         - En el primer estrato se usa 3, el punto medio de 1–5, porque un negocio en operación tiene al menos una persona.
-        - El valor de "251 y más" se prueba también con 500, como sensibilidad.
+        - El valor de "251 y más" se prueba también con 500, como sensibilidad. *(2026-12-10: variante de robustez del `06` §5 con `variables.personal_500`, que reproduce exactamente `oficinas_pd_500` y `pob_diurna_500` con 300; con 500, su correlación de rangos en el entrenamiento es de 0.998 y 0.996. Va en la robustez del modelo, no en el tornado, porque no toca los supuestos financieros.)*
     - Salida: `data/interim/denue_<ed>.parquet`.
 - [x] **`data/manual/aperturas_estaciones.csv`**: sistema, línea, estación, fecha de apertura y fuente. *(2026-12-08: creada con las seis filas verificadas, por tramo. **Reemplazada el 2026-12-09:** el archivo de SEMOVI trae el `AÑO` de cada estación; las que no lo traen están en `estaciones_sin_anio.csv` y los cierres temporales en `cierres_temporales.csv`, todas con fuente. El código ya no la usa.)*
     - Si la línea abrió por tramos, la fecha es la del tramo.
