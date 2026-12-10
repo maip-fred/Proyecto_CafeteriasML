@@ -81,7 +81,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Origen | Estado |
 |---|---|---|---|---|
-| 16 | Afluencia del Metro: resolver la URL mensual con la API CKAN | IA | `data/README.md` | ⬜ |
+| 16 | Afluencia del Metro. **Hecho el 2026-12-10** (D25): el portal empieza en 2021, así que 2014 y 2019 salen del STC; `just afluencia`, `data/manual/afluencia_metro_anual.csv` | IA | `data/README.md` | ✅ |
 | 17 | Marco Geoestadístico 2010 (cohorte B) | IA | `PLAN.md` §4.3 | ⬜ |
 | 7 | **Censos Económicos 2024 (opcional, D19):** exportar del manejador en línea del INEGI la clase 722515 de la CDMX, estrato de 0 a 10 personas, para una sensibilidad de π e I | Quien tenga tiempo | `PLAN.md` D19 | ⬜ |
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Afluencia del Metro** (#16, D25): variable `afluencia_metro` y baseline B1b; tag `gate-0` puesto. D26: el tag `preregistro` irá sin la revisión de #32 |
 | 2026-12-10 | **Decisión: se hacen los tres niveles del plan.** La afluencia del Metro y la cohorte B van antes de congelar variables y modelo |
 | 2026-12-10 | **D24 aprobada** (#41) y **sal publicada** (#13, D20) en `data/manual/auditoria_sal.txt` |
 | 2026-12-10 | **Gate 0 aprobado** (#2, #37 paso 1): la etiqueta `y_id` pasa la auditoría (precision y recall entre 0.935 y 0.953) y queda congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate |

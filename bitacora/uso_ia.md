@@ -538,3 +538,22 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Escribió la sal en `data/manual/auditoria_sal.txt` a partir de `.env`, sin imprimirla.
     - Hizo que `auditoria.sal()` la lea cuando no hay `.env`, y que falle si las dos no coinciden. Lo cubrió con pruebas.
     - El tag se pone en `main` sobre el commit que contiene la etiqueta y la lista de variables congeladas.
+
+## 2026-12-10: afluencia del Metro [Nv2] (D25)
+
+- **Qué pedimos:** hacer todo el plan, incluido el nivel 2. La afluencia del Metro tenía que entrar antes de congelar las variables.
+- **Qué encontró la IA:**
+    - El conjunto del portal de la CDMX que el plan daba por bueno **solo tiene datos desde 2021**. El plan pedía revisarlo, y no alcanza para 2014 ni 2019.
+    - Usar 2021 habría violado la regla de t0 y además es un año de COVID.
+    - Buscó y encontró las páginas oficiales del Metro (STC), que publican la afluencia por estación y línea de 2014 y 2019.
+- **Qué hizo:**
+    - Un lector de esas páginas que **solo las acepta si cuadran**: en cada trimestre, la suma de las estaciones tiene que ser igual a los totales por línea y al gran total publicado. 2019 da 1,655 millones de entradas, la cifra oficial del año.
+    - **La primera versión de la IA contaba la fila "GRAN TOTAL" como si fuera una estación.** La propia validación lo detectó antes de usar el dato.
+    - Una tabla de equivalencias de nombres (`data/manual/afluencia_nombres.csv`), porque en 2019 el Metro renombró estaciones a mitad de año.
+    - La reparación del texto mal codificado del portal.
+    - El tratamiento de las estaciones cerradas todo el año como dato faltante.
+    - El baseline B1b, y las pruebas.
+- **Dónde se equivocó:**
+    - En dos pruebas suyas: un caso de prueba con un número negativo, y el conteo de las estaciones sin dato en 2024 (son 6, no 4). Las corrigió.
+    - El inventario de fuentes suponía que toda descarga es un zip. Se ajustó.
+- **Lo que queda como supuesto:** el STC y el portal miden lo mismo (entradas por torniquete), pero no hay un año común para comprobarlo.
