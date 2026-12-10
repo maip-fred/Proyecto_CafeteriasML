@@ -321,6 +321,17 @@ def leer_excel(ruta: Path) -> pd.DataFrame:
     return df
 
 
+def leer_respuestas(ruta: Path = RESPUESTAS) -> pd.DataFrame:
+    """Lee `auditoria_respuestas.csv` con sus tipos: los años como enteros, aunque haya vacíos.
+
+    Así, volver a escribirlo no cambia `2020` por `2020.0` en las respuestas ya congeladas.
+    """
+    return pd.read_csv(
+        ruta,
+        dtype={"id_cifrado": str, "anio_imagen_inicial": "Int64", "anio_imagen_final": "Int64"},
+    )
+
+
 def combinar(actual: pd.DataFrame, nuevas: pd.DataFrame, forzar: bool = False) -> pd.DataFrame:
     """Llena las respuestas vacías de `actual` con las de `nuevas`, sin borrar ninguna capturada.
 
@@ -366,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
             ruta = config.PROCESSED / f"auditoria_revision{rev}.xlsx"
             print(f"{ruta.relative_to(config.RAIZ)}: {exportar(hoja, ruta, rev)} casos")
         return 0
-    actual = pd.read_csv(RESPUESTAS, dtype={"id_cifrado": str})
+    actual = leer_respuestas()
     nuevas = pd.concat([leer_excel(r) for r in a.archivos], ignore_index=True)
     combinado = combinar(actual, nuevas, a.forzar)
     combinado.to_csv(RESPUESTAS, index=False)

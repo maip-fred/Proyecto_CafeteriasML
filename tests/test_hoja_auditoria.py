@@ -155,3 +155,26 @@ def test_la_direccion_lleva_enlace_de_busqueda(tmp_path):
     c = hoja_auditoria.COLUMNAS.index("direccion_2020") + 1
     assert ws.cell(row=2, column=c).value == "CALLE 1 10, COLONIA CENTRO"
     assert "query=CALLE+1+10" in ws.cell(row=2, column=c).hyperlink.target
+
+
+def test_una_segunda_importacion_no_cambia_los_bytes_de_lo_ya_congelado(tmp_path):
+    hoja = _hoja()
+    csv = tmp_path / "respuestas.csv"
+    r1, r2 = tmp_path / "r1.xlsx", tmp_path / "r2.xlsx"
+    hoja_auditoria.exportar(hoja, r1, 1)
+    hoja_auditoria.exportar(hoja, r2, 2)
+    _llenar(r1, {1: {"estado_real": "opera_mismo_negocio", "anio_imagen_inicial": 2019,
+                     "anio_imagen_final": 2024}})  # fmt: skip
+    _llenar(r2, {1: {"estado_real": "cerro_local_vacio", "anio_imagen_inicial": 2020,
+                     "anio_imagen_final": 2025}})  # fmt: skip
+    hoja_auditoria.combinar(_plantilla(hoja), hoja_auditoria.leer_excel(r1)).to_csv(
+        csv, index=False
+    )
+    antes = csv.read_text(encoding="utf-8").splitlines()
+    hoja_auditoria.combinar(
+        hoja_auditoria.leer_respuestas(csv), hoja_auditoria.leer_excel(r2)
+    ).to_csv(csv, index=False)
+    despues = csv.read_text(encoding="utf-8").splitlines()
+    assert ",2019,2024," in antes[1]
+    cambiaron = [(a, b) for a, b in zip(antes, despues, strict=True) if a != b]
+    assert len(cambiaron) == 1 and ",2," in cambiaron[0][1]  # solo la fila de la revisión 2
