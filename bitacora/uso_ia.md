@@ -468,3 +468,16 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué falta revisar:**
     - **El aspecto del PDF:** en esta máquina no hay cómo convertirlo a imagen, así que lo debe abrir una persona.
     - **El texto:** la redacción la tiene que revisar el equipo, cada sección alguien que no la escribió (§15.1). Cada integrante debe poder explicarla.
+
+## 2026-12-09: la clave del algoritmo, entregada al terminar la auditoría
+
+- **Qué pedimos:** con la auditoría ya terminada, un archivo con lo que dice el algoritmo de cada caso, para compararlo a mano con nuestras respuestas.
+- **Qué hizo la IA:** dos archivos fuera del repositorio, en la carpeta de descargas de Alfredo.
+    - **El primero (18:39 CST):** las etiquetas del algoritmo junto a una pestaña para pegar las respuestas, con fórmulas de coincidencia.
+    - **El segundo (21:30 CST):** el mismo contenido en el **formato exacto de la hoja de auditoría**, sobre la misma plantilla: mismas columnas, orden, filas, enlaces y listas. Las etiquetas están traducidas al vocabulario de `estado_real`.
+        - En los posibles reemplazos, el algoritmo no distingue entre "cambio de nombre" y "otro negocio".
+        - En los cierres sin enlace, no distingue entre local vacío, otro negocio o mudanza.
+        - Esos dos casos se marcan con color.
+- **Por qué se anota:** las respuestas **todavía no estaban congeladas** en el repositorio cuando se entregó la clave. La regla es que no se cambia ninguna respuesta después de verla, y la IA lo pidió por escrito. Al importar las hojas se revisará que la fecha de cada respuesta sea anterior a esta entrega.
+- **La clave no se comparte** con la persona de la revisión 2 ni con quien resuelva los desacuerdos: los dos deben seguir a ciegas.
+- **La IA no leyó ninguna respuesta** de la auditoría para hacer estos archivos. Comprobó que la plantilla usada estuviera vacía.
