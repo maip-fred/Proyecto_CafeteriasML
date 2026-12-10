@@ -568,3 +568,15 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **Verificó con prensa el cierre de 2014 de la Línea 12.**
     - **Propuso D27 y Alfredo la aprobó.** Después escribió el preregistro del backtest (§12) **antes** de construir la X de B con su etiqueta y de entrenar nada.
 - **Un error que encontró en el código:** la marca de cadenas fallaba con una edición sin cafeterías (el DENUE 2010 usa SCIAN 2007). Se corrigió.
+
+## 2026-12-10: variables congeladas y cohorte B armada
+
+- **Qué hizo la IA:**
+    - Corrió la selección de variables con la etiqueta congelada y la afluencia: entran 37 de 54, y **la afluencia no entra**.
+    - Reconstruyó la X del test sellada sin abrir etiquetas.
+    - Congeló la lista en el preregistro.
+    - Armó el notebook de la cohorte B (`04b`).
+- **Lo que encontró:**
+    - Un ajuste que faltaba: el notebook 04 armaba la movilidad sin la afluencia, y su propia comprobación (la matriz por partes contra `matriz.construir`) lo detectó.
+    - En B, el mayor cambio respecto a A es el internet en casa (37% contra 78%, de un censo al otro).
+    - H2, en lo descriptivo, no muestra un efecto especial de las zonas de oficinas.

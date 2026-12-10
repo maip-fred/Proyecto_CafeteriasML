@@ -48,7 +48,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 37 | **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (4) `just evaluar-test` (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ⛔ (espera el #2) |
+| 37 | **(1) y (2) hechos el 2026-12-10: etiqueta `y_id` y 37 variables congeladas (falta el tag `preregistro` al fusionar).** **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (4) `just evaluar-test` (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ⛔ (espera el #2) |
 
 ## Fase 6 (mapa y despliegue)
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Variables congeladas** (#33, #37 paso 2): entran 37 de 54; la afluencia no entra. **Cohorte B armada** (#12): 2,616 cafeterías; H2 descriptiva |
 | 2026-12-10 | **Cohorte B [Nv2]** (#17, #22, D27 aprobada): 2,616 entrantes; etiqueta contra 11/2019; Censo 2010 con polígonos de 2020; cierre de 2014 de la Línea 12; **backtest preregistrado** (§12) antes de entrenar |
 | 2026-12-10 | **Afluencia del Metro** (#16, D25): variable `afluencia_metro` y baseline B1b; tag `gate-0` puesto. D26: el tag `preregistro` irá sin la revisión de #32 |
 | 2026-12-10 | **Decisión: se hacen los tres niveles del plan.** La afluencia del Metro y la cohorte B van antes de congelar variables y modelo |

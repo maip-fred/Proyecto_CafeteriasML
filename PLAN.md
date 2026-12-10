@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.35: cohorte B [Nv2] y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -460,6 +460,7 @@ __pycache__/
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, razones (SHAP o coeficiente × valor) y el mapa de folium (§13.1 y §13.2) | `calificar()`, `dominio()`, `contribuciones()`, `razones()`, `resumen_res8()`, `mapa_html()` |
 | `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`. La línea de comando [Nv2] queda pendiente |
 | `monitoreo.py` | PSI de las variables y las entrantes entre ediciones censales (§13.5) | `psi()`, `psi_categorica()`, `tabla_psi()`, `nivel()`, `entrantes()` |
+| `backtest.py` [Nv2] | La cohorte B (población, etiquetas contra 11/2019 y 11/2020, bloques), sus datos, la selección de variables con el procedimiento de A y la parte descriptiva de H2 | `construir_cohorte()`, `variables_candidatas()`, `datos()`, `seleccionar_variables()`, `cierre_por_quintil()` |
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
 | `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
 | `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
@@ -1206,10 +1207,10 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 10.7 Cohorte B [Nv2] (antes de congelar el modelo)
 
-- [ ] Población y etiqueta según §7.5 (`fecha_alta` posterior a JULIO 2010; enlace con 11/2020).
-- [ ] Variables con t0 = 2015 (estaciones al 2014-12-31), el Censo 2010 con los polígonos de 2010, y la historia 2010→2015 calculada solo con el total de establecimientos, porque 2010 usa SCIAN 2007.
-- [ ] **Variables comunes a A y B** para el backtest: todas menos `cierre_hist_500`, y menos `afluencia_metro` si no hay datos de 2014.
-- [ ] Completar H2 (la comparación de A contra B).
+- [x] Población y etiqueta según §7.5 (D27). *(2026-12-10, `04b_cohorte_b`, `backtest.construir_cohorte`: 2,616 cafeterías en 60 bloques; sobrevive 46.8% contra 11/2019 y 48.5% contra 11/2020; las dos etiquetas coinciden en 97.8%.)*
+- [x] Variables con t0 = 2015 (estaciones al 2014-12-31, sin el tramo de la Línea 12 cerrado), el Censo 2010 con los polígonos del Marco 2020 de la misma clave (D27) y la historia 2010→2015 solo con el total de establecimientos. *(2026-12-10, `matriz.contexto_b`; `X_b.parquet`: 2,616 × 54; `cierre_hist_500` vacía. La comparación con A está en `b_contra_a.csv`: el mayor cambio es el internet en casa, 37% contra 78%.)*
+- [x] **Variables comunes a A y B** para el backtest: todas menos `cierre_hist_500` (`backtest.variables_candidatas`); la afluencia sí entra porque hay 2014 (D25).
+- [ ] Completar H2 (la comparación de A contra B). *(2026-12-10, parte descriptiva en `04b` §3 y `h2_quintiles.csv`: el cierre en el quintil de más oficinas sube de 48.6% en B a 56.2% en A, pero también sube en el de menos, y la pendiente entre quintiles es igual (−3.5 y −3.4 puntos). La prueba con el modelo va en el backtest.)*
 
 ### 10.8 Salidas y criterio de salida
 
@@ -1830,6 +1831,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.36: **Selección de variables con la etiqueta congelada** (`04_variables` §14, 54 candidatas con la afluencia): **entran 37**; la afluencia no entra (la L1 la deja en cero y su permutación no mejora el log-loss). Lista y SHA-256 congelados en el preregistro §7. X del test reconstruida sin abrir etiquetas (690 × 54). **Cohorte B** armada (`04b_cohorte_b`, `backtest.py`): 2,616 cafeterías, 46.8% sobrevive; H2 descriptiva sin diferencia de pendiente. Línea del SHA-256 del modelo B en el preregistro §12 | Fase 3 y Nv2 |
 | 2026-12-10 | v1.35: **Cohorte B [Nv2]** (D27, aprobada): 2,616 entrantes; etiqueta `y_id` contra 11/2019; Censo 2010 con polígonos del Marco 2020 de la misma clave; cierre de 2014 de la Línea 12. **Backtest preregistrado** en el preregistro §12 antes de entrenar. `cohortes.embudo_cohorte_b`, `matriz.contexto_b`, `censo.leer_ageb(2010)` | Fase 3 y Nv2 |
 | 2026-12-10 | v1.34: **Afluencia del Metro [Nv2]** (D25, `afluencia.py`, `just afluencia`): 2014 y 2019 del STC validados contra sus totales, 2024 del portal; 163 de 163 estaciones emparejadas; la variable `afluencia_metro` (54 variables) y el baseline descriptivo B1b. D26: tag `preregistro` sin la revisión de #32. §16.1 al día con lo programado y lo que se agregó (bootstrap, CV) | Fase 3 y Nv2 |
 | 2026-12-10 | v1.33: **Se hacen los tres niveles** (P3). Nuevo orden: afluencia del Metro y cohorte B antes de congelar variables y modelo (§1.1); la selección con la etiqueta congelada se repite con la afluencia | Fases 3 a 7 |
