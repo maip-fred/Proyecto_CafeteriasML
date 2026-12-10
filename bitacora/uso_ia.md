@@ -557,3 +557,4 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - En dos pruebas suyas: un caso de prueba con un número negativo, y el conteo de las estaciones sin dato en 2024 (son 6, no 4). Las corrigió.
     - El inventario de fuentes suponía que toda descarga es un zip. Se ajustó.
 - **Lo que queda como supuesto:** el STC y el portal miden lo mismo (entradas por torniquete), pero no hay un año común para comprobarlo.
+- **Aprobación:** Alfredo aprobó D25 el 2026-12-10, después de ver las alternativas de cada punto y el riesgo de que el STC y el portal midan distinto. Ese riesgo se mitiga porque el modelo solo aprende con datos del STC, y porque el monitoreo (PSI) detectaría un cambio de nivel.
