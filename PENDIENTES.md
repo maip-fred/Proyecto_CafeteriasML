@@ -14,7 +14,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 2 | **Auditoría manual del enlace.** **Revisión 1: hecha y congelada el 2026-12-10** (200 de 200, tres integrantes; salvedades en `PLAN.md` §7.4). **Revisión 2** (40 casos, persona externa): pendiente. Al tenerla: importarla (`just auditoria-importar`), ver los desacuerdos (#38) y correr el Gate 0 (notebook 02). Si no llega a tiempo, decidir si el Gate 0 se corre solo con la revisión 1 y declararlo | Alfredo / persona externa | Todo lo demás | `PLAN.md` §7.4 | 🟡 |
+| 2 | **Auditoría manual del enlace.** **Revisión 1: hecha y congelada el 2026-12-10** (200 de 200, tres integrantes; salvedades en `PLAN.md` §7.4). **Revisión 2: hecha y congelada el 2026-12-10** (40 de 40, persona externa). Falta resolver los desacuerdos (#38) y correr el Gate 0 (notebook 02) | Alfredo / persona externa | Todo lo demás | `PLAN.md` §7.4 | 🟡 |
 | 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ⬜ |
 | 3 | Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ⬜ |
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Revisión 2 de la auditoría importada y congelada** (#2): 40 de 40, persona externa, mismas salvedades que la revisión 1. Corregido el importador (años como `2020.0`) |
 | 2026-12-10 | **Revisión 1 de la auditoría importada y congelada** (#2): 200 de 200, sin valores fuera de las listas, ids iguales a la plantilla. Salvedades declaradas en `PLAN.md` §7.4 |
 | 2026-12-09 | **Esqueleto del reporte y guion de la exposición** (PR #22): `just pdf` llena cada número desde las tablas (lo pendiente sale resaltado; `--final` falla); F1 a F3 redactadas con cifras reales; 12 diapositivas y 20 preguntas probables. Queda #44 |
 | 2026-12-09 | **#43, bootstrap calibrado** (notebook 05 §0, la regla subida antes de correrla): el percentil 5 decía "hay señal" sin señal hasta 8.2% de las veces y no cumple; el límite t, hasta 6.5%, sí. T0 y N1 se deciden con el límite t, y los IC que deciden la meta de N3, la de T1, T2 y H5, con el intervalo t. Anotado en el preregistro §1 con su fecha |

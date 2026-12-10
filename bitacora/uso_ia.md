@@ -496,3 +496,11 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - La IA importó la revisión 1 con `just auditoria-importar`. Solo cambiaron las 200 filas de la revisión 1.
     - La congeló en un commit **antes** de calcular el Gate 0.
     - Para la revisión de integridad calculó el acuerdo con la clave, pero no lo registró ni lo usó para decidir nada. El cálculo oficial lo hace el notebook 02.
+
+## 2026-12-10: importación de la revisión 2
+
+- **Validación:** la IA validó el formato igual que en la revisión 1: 40 de 40 casos, los `id` de la plantilla y ningún valor fuera de las listas. Comprobó además que el revisor no es ninguno de los tres de la revisión 1.
+- **Salvedades:** son las mismas de la revisión 1 (años 2020 y 2025 en todos los casos, sin notas). Se declaran sin más.
+- **Un error del importador, encontrado por la IA:** al volver a escribir el archivo de respuestas, cambiaba los años ya congelados de la revisión 1 de `2020` a `2020.0`. No cambiaba el significado, pero sí los bytes de algo congelado.
+    - Se corrigió (`leer_respuestas`) y se agregó una prueba de que una segunda importación solo cambia las filas nuevas.
+    - Se volvió a importar, y la revisión 1 quedó byte por byte igual que en su commit.
