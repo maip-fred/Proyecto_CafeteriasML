@@ -152,3 +152,19 @@ def test_sin_contribuciones_no_inventa_razones():
     c = pd.DataFrame({"a": [0.0, 0.2], "b": [0.0, -0.5]})
     r = mapa.razones(c)
     assert r.iloc[0].startswith("ninguna") and r.iloc[1] == "b (baja); a (sube)"
+
+
+def test_sensibilidad_igual_e_invertida():
+    p = np.linspace(0.1, 0.9, 100)
+    base = pd.DataFrame({"p": p, "abrir": p >= 0.5})
+    soporte = np.arange(100) < 40  # ninguna de estas pasa de 0.5
+    igual = mapa.sensibilidad(base, base, soporte).set_index("celdas")
+    assert igual.loc["todas", "n"] == 100 and igual.loc["con soporte", "n"] == 40
+    assert igual["spearman"].round(9).eq(1).all() and igual["top10_en_comun"].eq(1).all()
+    assert igual["cambia_decision"].eq(0).all() and igual["dif_abs_p95"].eq(0).all()
+    otra = pd.DataFrame({"p": p[::-1], "abrir": p[::-1] >= 0.5})
+    inv = mapa.sensibilidad(base, otra, soporte).set_index("celdas")
+    assert inv.loc["todas", "spearman"] == pytest.approx(-1)
+    assert inv.loc["todas", "top10_en_comun"] == 0 and inv.loc["todas", "cambia_decision"] == 1
+    with pytest.raises(ValueError):
+        mapa.sensibilidad(base, otra.iloc[:5], soporte)

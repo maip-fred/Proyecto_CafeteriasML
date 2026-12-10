@@ -21,7 +21,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 Todo listo (37 variables congeladas, X de A, B y la malla, afluencia del Metro, `Pipeline`) **salvo la revisión de la tabla de fugas por otra persona del equipo** (PENDIENTES #32); al hacerla se cierra | 2026-12-09 | — | — | `fase-3`, `preregistro` |
-| 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). El tag y la release se ponen al fusionar | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
+| 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). Tag y *release* publicados | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | 🟡 Programado: `causal.py` (el `dml()` del capítulo 9 con folds y error estándar por bloque) y notebook `10`, probados con datos simulados; corre después de abrir el test | 2026-12-10 | — | — | `fase-7` |
@@ -1344,11 +1344,11 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
     - En boosting, el número de árboles es la mediana del `best_iteration` de los 5 folds.
     - El calibrador se ajusta con todas las OOF.
 - [x] **Desbalance:** con un cierre de alrededor de 49% no lo hay. Si la etiqueta final queda por debajo de 20% en alguna clase, se usa `class_weight` (y se recalibra) y se ajusta el umbral, sin SMOTE. *(Con `y_id`, 56.2% cierra en el entrenamiento: no hay desbalance)*
-- [ ] **Congelar:**
+- [x] **Congelar:**
     1. [x] Guardar `models/modelo_final.joblib`.
     2. [x] Escribir su SHA-256 en `preregistro.md` y hacer commit. *(2026-12-10)*
-    3. [ ] Poner el tag **`modelo-congelado`** y subirlo. *(al fusionar el PR, sobre `main`)*
-    4. [ ] Publicar el modelo como *release* de GitHub, con `modelo_final.joblib` y `modelo_b.joblib`.
+    3. [x] Poner el tag **`modelo-congelado`** y subirlo. *(2026-12-10, sobre `main`, PR #26)*
+    4. [x] Publicar el modelo como *release* de GitHub, con `modelo_final.joblib` y `modelo_b.joblib`. *(2026-12-10)*
 
 ### 11.7 Salidas y criterio de salida
 

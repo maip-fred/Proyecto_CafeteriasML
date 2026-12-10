@@ -49,6 +49,43 @@ def calificar(modelo, X: pd.DataFrame, s: finanzas.Supuestos) -> pd.DataFrame:  
     )
 
 
+def sensibilidad(base: pd.DataFrame, otra: pd.DataFrame, con_soporte) -> pd.DataFrame:
+    """Cuánto cambia el mapa si se mide con otra edición del DENUE (§10.6).
+
+    Args:
+        base: `calificar()` de la malla del mapa.
+        otra: `calificar()` de las mismas celdas, en el mismo orden, con la otra edición.
+        con_soporte: qué celdas tienen score en el mapa (no están fuera de soporte).
+
+    Returns:
+        Una fila para todas las celdas y otra para las que tienen soporte: `n`, `spearman` (la
+        correlación de rangos de p), `top10_en_comun` (qué parte del 10% mejor del mapa base sigue
+        en el 10% mejor), `dif_abs_mediana` y `dif_abs_p95` (de p), y `cambia_decision` (la
+        fracción de celdas que cruza t*).
+    """
+    if len(base) != len(otra):
+        raise ValueError("Las dos calificaciones no tienen las mismas celdas")
+    filas = []
+    grupos = {"todas": np.ones(len(base), dtype=bool), "con soporte": np.asarray(con_soporte, bool)}
+    for nombre, m in grupos.items():
+        a, b = base[m].reset_index(drop=True), otra[m].reset_index(drop=True)
+        k = max(1, round(0.1 * len(a)))
+        top_a, top_b = set(a["p"].nlargest(k).index), set(b["p"].nlargest(k).index)
+        dif = (a["p"] - b["p"]).abs()
+        filas.append(
+            {
+                "celdas": nombre,
+                "n": len(a),
+                "spearman": float(a["p"].corr(b["p"], method="spearman")),
+                "top10_en_comun": len(top_a & top_b) / k,
+                "dif_abs_mediana": float(dif.median()),
+                "dif_abs_p95": float(dif.quantile(0.95)),
+                "cambia_decision": float((a["abrir"] != b["abrir"]).mean()),
+            }
+        )
+    return pd.DataFrame(filas)
+
+
 def dominio(
     puntos: pd.DataFrame,
     X: pd.DataFrame,  # noqa: N803
