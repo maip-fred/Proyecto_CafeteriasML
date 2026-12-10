@@ -57,6 +57,17 @@ SELLADOS = (
 
 PROCESSED = ("cohorte_a_train.parquet", "X_a_train.parquet", "malla_r9.parquet")
 
+SIN_ETIQUETAS_REALES = {
+    "src/cafes/robustez.py": [
+        (
+            "    cc[etiqueta] = et[etiqueta].to_numpy().astype(int)  # ETIQUETA_REAL (el ensayo la cambia)\n",
+            "    cc[etiqueta] = np.random.default_rng(0).binomial(1, 0.48, len(cc))  # ensayo: al azar\n",
+        )
+    ],
+}
+"""Lo que en la copia se cambia siempre (rápido o completo): el código que recalcula una etiqueta
+desde el DENUE, que en los bloques de test sería la real, usa una al azar como las demás."""
+
 RAPIDOS = {
     "src/cafes/modelos.py": [
         ("    n_trials: int = 100\n", "    n_trials: int = 4\n"),
@@ -165,6 +176,14 @@ def preparar(
     bloques["es_test"] = bloques["es_test"] | bloques["bloque"].isin(falsos)
     bloques.to_csv(destino / "data" / "manual" / "bloques.csv", index=False)
 
+    for ruta, pares in SIN_ETIQUETAS_REALES.items():
+        p = destino / ruta
+        texto = p.read_text(encoding="utf-8")
+        for viejo, nuevo in pares:
+            if texto.count(viejo) != 1:
+                raise ValueError(f"{ruta}: no encuentro una sola vez {viejo!r}")
+            texto = texto.replace(viejo, nuevo)
+        p.write_text(texto, encoding="utf-8")
     if rapido:
         for ruta, pares in RAPIDOS.items():
             p = destino / ruta

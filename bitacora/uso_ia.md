@@ -640,3 +640,16 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - es estructura real, porque casi todas las recortadas están lejos de cualquier cadena.
 - **Qué se cambió:** se agregó como sensibilidad un recorte de [0.01, 0.99] antes de ver resultados, y se anotó que θ se refiere a las zonas comerciales.
 - **Además:** tag `preregistro` puesto en `main` (13:19 CST) y notebook 05 lanzado.
+
+## 2026-12-10: robustez completa programada y un candado nuevo
+
+- **Qué hizo la IA:**
+    - Programó la robustez de la cohorte completa (`robustez.py`, `06` §5.1).
+    - Programó la de "251 y más" con 500 personas (`variables.personal_500`, que reproduce exactamente la X guardada con 300).
+    - Agregó `--inversion` y `--utilidad` a la ficha, para que el reporte no prometa algo que la ficha no hacía.
+    - Publicó la ficha técnica en HTML.
+- **El riesgo que encontró:** la cohorte completa recalcula la etiqueta desde el DENUE, también la de los bloques de test. Sin candado, el ensayo (y cualquiera que corriera la función antes de tiempo) habría calculado el resultado real del test.
+- **Cómo lo cerró:**
+    - La función se niega a correr sin una apertura registrada.
+    - El ensayo reemplaza, en su copia, esa etiqueta por una al azar.
+    - Una prueba (`test_ensayo`) asegura que el reemplazo siga encontrando el código.
