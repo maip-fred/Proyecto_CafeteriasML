@@ -48,7 +48,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 37 | **(1) hecho el 2026-12-10: etiqueta `y_id` congelada.** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (4) `just evaluar-test` (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ⛔ (espera el #2) |
+| 37 | **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (4) `just evaluar-test` (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ⛔ (espera el #2) |
 
 ## Fase 6 (mapa y despliegue)
 
@@ -65,7 +65,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ⛔ (espera el #2) |
+| 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ✅ (Gate 0 aprobado el 2026-12-10) |
 | 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | 🟡 (2026-12-10: bitácora, tablero y sal hechos; falta el tag `gate-0` sobre `main`) |
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Decisión: se hacen los tres niveles del plan.** La afluencia del Metro y la cohorte B van antes de congelar variables y modelo |
 | 2026-12-10 | **D24 aprobada** (#41) y **sal publicada** (#13, D20) en `data/manual/auditoria_sal.txt` |
 | 2026-12-10 | **Gate 0 aprobado** (#2, #37 paso 1): la etiqueta `y_id` pasa la auditoría (precision y recall entre 0.935 y 0.953) y queda congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate |
 | 2026-12-10 | **Revisión 2 de la auditoría importada y congelada** (#2): 40 de 40, persona externa, mismas salvedades que la revisión 1. Corregido el importador (años como `2020.0`) |

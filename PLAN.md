@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.32: **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.33: se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -251,7 +251,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | # | Decisión | Opciones | Cuándo |
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
-| P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* |
+| P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* *2026-12-10: **el equipo decide hacer todo el plan (Nv1, Nv2 y Nv3).** Por la §1.1, la afluencia del Metro y la cohorte B van antes de congelar las variables y el modelo; se detuvo la corrida de los pasos 2 y 3 de la selección (`04_variables` §14) antes de que terminara, sin escribir resultados, para repetirla con la afluencia.* |
 
 Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17). Resuelta el 2026-12-08: **P6** (poder de la evaluación, ver D21).
 
@@ -1823,6 +1823,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.33: **Se hacen los tres niveles** (P3). Nuevo orden: afluencia del Metro y cohorte B antes de congelar variables y modelo (§1.1); la selección con la etiqueta congelada se repite con la afluencia | Fases 3 a 7 |
 | 2026-12-10 | v1.32: **D24 aprobada** por el equipo, antes de abrir el test. **Sal de la auditoría publicada** (D20) en `data/manual/auditoria_sal.txt`; `auditoria.sal()` la usa si no hay `.env`. El tag `preregistro` se pone sin la revisión de la tabla de fugas por un compañero (#32), por decisión de Alfredo; queda declarada como pendiente | Gate 0 y Fase 3 |
 | 2026-12-10 | v1.31: **Gate 0 aprobado.** Con las 240 respuestas (sin desacuerdos: manda la revisión 1), la condición 1 se cumple con `y_id`: precision y recall de cerró 0.945 y 0.953, de sobrevivió 0.944 y 0.935; ningún límite inferior debajo de 0.85 (D17). Por la regla preregistrada (mayor F1 de cerró; en empate, la más simple) la etiqueta es `y_id`, congelada en el preregistro. Regla de posible reemplazo: "cierre" por empate, aunque en la mitad que mide acertó 1 de 9. Plan B (`y_sitio`) coincide en 96.0% con lo visto en el sitio. T4: mínimo sí, meta (≥ 0.95) no | Gate 0 |
 | 2026-12-10 | v1.30: **Revisión 2 de la auditoría importada y congelada** (40 de 40, persona externa). Se corrige el importador, que reescribía los años como `2020.0` al volver a guardar | Gate 0 |
