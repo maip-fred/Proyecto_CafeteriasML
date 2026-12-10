@@ -120,6 +120,8 @@ def marcar_cadenas_universo(d: pd.DataFrame) -> pd.DataFrame:
     d = d.copy()
     d["es_cadena"] = False
     cafe = d["codigo_act"] == cohortes.CLASE
+    if not cafe.any():  # el DENUE 2010 usa SCIAN 2007: no tiene la clase 722515 (cohorte B)
+        return d
     cad = nombres.marcar_cadenas(
         d[cafe], nombres.cargar_genericos(), revisadas=cohortes.cargar_revisadas()
     )
@@ -167,7 +169,7 @@ def _vecinos(puntos: pd.DataFrame, universo: pd.DataFrame, radio: float):
     """Vecinos de cada punto a `radio` o menos: índices en el universo y distancias, sin él mismo."""
     tree = geo.arbol(universo["lat"], universo["lon"])
     ind, dist = geo.vecinos_en_radio(tree, puntos["lat"], puntos["lon"], radio)
-    uid = universo["id"].to_numpy()
+    uid = universo["id"].fillna("").to_numpy(dtype=object)  # el DENUE 2010 no trae `id`
     out = []
     for i, pid in enumerate(puntos["id"].to_numpy()):
         k, dk = ind[i], np.asarray(dist[i], dtype=float)

@@ -558,3 +558,13 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - El inventario de fuentes suponía que toda descarga es un zip. Se ajustó.
 - **Lo que queda como supuesto:** el STC y el portal miden lo mismo (entradas por torniquete), pero no hay un año común para comprobarlo.
 - **Aprobación:** Alfredo aprobó D25 el 2026-12-10, después de ver las alternativas de cada punto y el riesgo de que el STC y el portal midan distinto. Ese riesgo se mitiga porque el modelo solo aprende con datos del STC, y porque el monitoreo (PSI) detectaría un cambio de nivel.
+
+## 2026-12-10: cohorte B y preregistro del backtest [Nv2] (D27)
+
+- **Qué hizo la IA:**
+    - **El embudo de la cohorte B:** 2,616 entrantes.
+    - **Su etiqueta contra 11/2019 y contra 11/2020.** Encontró que contra 2020 salen menos cierres, aunque el plazo es más largo.
+    - **Buscó el Marco Geoestadístico 2010** y comprobó que ya no se descarga: el INEGI responde con su página de "no existe". Como alternativa, midió que las claves de AGEB se conservan en el 100% de la población.
+    - **Verificó con prensa el cierre de 2014 de la Línea 12.**
+    - **Propuso D27 y Alfredo la aprobó.** Después escribió el preregistro del backtest (§12) **antes** de construir la X de B con su etiqueta y de entrenar nada.
+- **Un error que encontró en el código:** la marca de cadenas fallaba con una edición sin cafeterías (el DENUE 2010 usa SCIAN 2007). Se corrigió.

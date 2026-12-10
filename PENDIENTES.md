@@ -66,7 +66,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 11 | Concordancia (kappa), métricas con IC y cotas, regla de "posible reemplazo", etiqueta principal y decisión del Gate 0. **El código ya está y se ensayó** (`auditoria.decidir_gate0`, notebook `02` §4 y §5): al terminar la auditoría solo hay que importar las respuestas, resolver los desacuerdos y correr el notebook | IA | Congelar la etiqueta. El test ya está sellado (D22); al congelarla, se vuelven a correr el EDA y lo demás con ella | `PLAN.md` §7.4–7.5 | ✅ (Gate 0 aprobado el 2026-12-10) |
-| 12 | Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
+| 12 | *(2026-12-10: preregistrado en el §12; falta la X de B, el modelo B congelado antes de abrir el test y su evaluación en toda A.)* Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ⬜ |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | 🟡 (2026-12-10: bitácora, tablero y sal hechos; falta el tag `gate-0` sobre `main`) |
 
 ## Puede avanzar ya, en paralelo a la auditoría
@@ -75,20 +75,21 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 |---|---|---|---|---|---|
 | 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
 | 20 | **Puntos aproximados en el DENUE:** ya reportado en `03_eda_calidad` §5: 25.2% del entrenamiento comparte el punto exacto con 3 o más negocios, y 58% de esas están en un mercado o plaza. En la Fase 3, evaluar `en_plaza_o_mercado` (del DENUE 11/2020, válida en t0) como variable candidata y si las variables por radio necesitan un ajuste | IA | — | Revisión de la hoja de auditoría (2026-12-09) | 🟡 |
-| 22 | Cohorte B, embudo preliminar [Nv2]: no necesita la auditoría (su etiqueta no se audita) | IA | El backtest B → A (D21) | `PLAN.md` §7.5 | ⬜ |
+| 22 | Cohorte B, embudo preliminar [Nv2]. **Hecho el 2026-12-10:** 2,616 entrantes; cierre `y_id` de 53.2% contra 11/2019 (D27) | IA | El backtest B → A (D21) | `PLAN.md` §7.5 | ✅ |
 
 ## Nivel 2 y 3 (no bloquean el núcleo)
 
 | # | Pendiente | Responsable | Origen | Estado |
 |---|---|---|---|---|
 | 16 | Afluencia del Metro. **Hecho el 2026-12-10** (D25): el portal empieza en 2021, así que 2014 y 2019 salen del STC; `just afluencia`, `data/manual/afluencia_metro_anual.csv` | IA | `data/README.md` | ✅ |
-| 17 | Marco Geoestadístico 2010 (cohorte B) | IA | `PLAN.md` §4.3 | ⬜ |
+| 17 | Marco Geoestadístico 2010 (cohorte B). **Resuelto el 2026-12-10 (D27):** ya no se puede bajar del INEGI; se usan los polígonos del Marco 2020 con la misma clave (2,430 de 2,432 AGEB) | IA | `PLAN.md` D27 | ✅ |
 | 7 | **Censos Económicos 2024 (opcional, D19):** exportar del manejador en línea del INEGI la clase 722515 de la CDMX, estrato de 0 a 10 personas, para una sensibilidad de π e I | Quien tenga tiempo | `PLAN.md` D19 | ⬜ |
 
 ## Hechos recientemente
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Cohorte B [Nv2]** (#17, #22, D27 aprobada): 2,616 entrantes; etiqueta contra 11/2019; Censo 2010 con polígonos de 2020; cierre de 2014 de la Línea 12; **backtest preregistrado** (§12) antes de entrenar |
 | 2026-12-10 | **Afluencia del Metro** (#16, D25): variable `afluencia_metro` y baseline B1b; tag `gate-0` puesto. D26: el tag `preregistro` irá sin la revisión de #32 |
 | 2026-12-10 | **Decisión: se hacen los tres niveles del plan.** La afluencia del Metro y la cohorte B van antes de congelar variables y modelo |
 | 2026-12-10 | **D24 aprobada** (#41) y **sal publicada** (#13, D20) en `data/manual/auditoria_sal.txt` |

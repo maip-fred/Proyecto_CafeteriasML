@@ -1,4 +1,4 @@
-"""Selección de cohortes: el embudo de la cohorte A (PLAN.md §7.1).
+"""Selección de cohortes: el embudo de la cohorte A (PLAN.md §7.1) y el de la B [Nv2] (§7.5).
 
 La cohorte A son las cafeterías independientes (clase 722515, unidad fija, no cadena) que
 aparecen en el DENUE 11/2020, no estaban en el DENUE 2015 en ninguna clase y se incorporaron
@@ -12,6 +12,9 @@ from cafes import config, denue, geo, nombres
 
 CLASE = "722515"
 ALTA_MIN, ALTA_MAX = pd.Period("2016-01", "M"), pd.Period("2019-11", "M")
+ALTA_MIN_B, ALTA_MAX_B = pd.Period("2010-08", "M"), pd.Period("2014-12", "M")
+"""Cohorte B [Nv2]: alta posterior a julio de 2010 (2010-07 es la censura de "ya existía") y hasta su
+t0, 2014-12-31 (PLAN.md §7.5)."""
 
 
 def ids_edicion(edicion: str) -> set[str]:
@@ -83,3 +86,36 @@ def embudo_cohorte_a(
         drop=True
     )
     return cohorte, embudo, clase_completa
+
+
+def embudo_cohorte_b(t0: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """El embudo de la cohorte B [Nv2] (PLAN.md §7.5), con los mismos filtros que la A.
+
+    Las cafeterías independientes fijas del DENUE 2015 que se incorporaron después de julio de 2010:
+    el DENUE 2010 no tiene `id` comparables, así que "entrante" se define por `fecha_alta` (en 2015,
+    2010-07 quiere decir "ya existía en 2010"). Su etiqueta no se audita (limitación declarada).
+
+    Args:
+        t0: el DENUE 2015 completo, leído con `con_pii=True` (la razón social solo marca cadenas).
+
+    Returns:
+        La cohorte B (sin razón social ni contacto) y la tabla del embudo.
+    """
+    pasos = []
+    c = t0[t0["codigo_act"] == CLASE].copy()
+    pasos.append(("1", "Clase 722515 en el DENUE 2015", len(c)))
+    c = c.join(nombres.marcar_cadenas(c, nombres.cargar_genericos(), revisadas=cargar_revisadas()))
+    c = c[c["tipo_unidad"] == "Fijo"]
+    pasos.append(("2", "Unidad fija (sin semifijos)", len(c)))
+    c = c[geo.dentro_cdmx(c["lat"], c["lon"])]
+    pasos.append(("3", "Coordenadas dentro del contorno de la CDMX", len(c)))
+    c = c[~c["es_cadena"]]
+    pasos.append(("4", "No es cadena (§7.2, con las marcas de 2015)", len(c)))
+    c = c[c["fecha_alta"].between(ALTA_MIN_B, ALTA_MAX_B)]
+    pasos.append(("5", "Entrante: fecha_alta entre 2010-08 y 2014-12", len(c)))
+    embudo = pd.DataFrame(pasos, columns=["paso", "filtro", "quedan"])
+    embudo["se_quitan"] = (-embudo["quedan"].diff()).fillna(0).astype(int)
+    cohorte = c.drop(columns=[x for x in denue.COLUMNAS_PII if x in c.columns]).reset_index(
+        drop=True
+    )
+    return cohorte, embudo

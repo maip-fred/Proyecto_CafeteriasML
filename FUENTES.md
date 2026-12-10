@@ -254,6 +254,10 @@ James, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J. (2023). *An intr
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. <https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html>
 
+La cancelación, a partir de hoy y por seis meses, informa el director del STC. (2014). *La Jornada*. <https://www.jornada.com.mx/2014/03/12/capital/032n1cap>
+
+La Línea 12 reabre todas sus estaciones tras 20 meses. (2015). *Expansión*. <https://expansion.mx/economia/2015/11/28/la-linea-12-reabre-todas-sus-estaciones-tras-20-meses>
+
 La Redacción. (2025). Sheinbaum y Brugada reabren cuatro estaciones de la Línea 1 del Metro. *Proceso*. <https://www.proceso.com.mx/nacional/2025/4/23/sheinbaum-brugada-reabren-cuatro-estaciones-de-la-linea-del-metro-349968.html>
 
 Ley Federal de Protección de Datos Personales en Posesión de los Particulares (2025). <https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf>

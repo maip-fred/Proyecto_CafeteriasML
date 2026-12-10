@@ -195,6 +195,38 @@ El top 5% y el top 20% se reportan como secundarios.
 
 ## 12. Backtest [Nv2]
 
+*Escrito el 2026-12-10, antes de construir la X de la cohorte B con su etiqueta, de entrenar cualquier modelo con ella y de abrir el test (D27, aprobada por el equipo).*
+
+- **Pregunta:** si el modelo se hubiera entrenado antes del COVID, ¿habría ordenado bien a las cafeterías que abrieron después? Es la prueba de lo que le pasará al modelo desplegado: entrenar con el pasado y usarlo en otra época.
+- **Cohorte B:** las cafeterías independientes fijas del DENUE 2015 con fecha de alta de 2010-08 a 2014-12; t0 = 2014-12-31.
+    - **Etiqueta:** `y_id` contra el **DENUE 11/2019**, antes del COVID, con un horizonte de 4.75 años (A tiene 4.5). Se usa el mismo s\* y un r\* reestimado con los pares 2015 → 11/2019 (112.8 m). Contra 11/2020 se reporta como sensibilidad.
+    - **No se audita:** es una limitación declarada.
+- **Variables:** todas las candidatas de la cohorte A menos `cierre_hist_500`, que no existe para B porque el DENUE 2010 no tiene la clase 722515.
+    - El Censo 2010 se dibuja con los polígonos del Marco 2020 de la misma clave (D27).
+    - Las estaciones son las abiertas el 2014-12-31, sin el tramo de la Línea 12 cerrado de 2014 a 2015.
+    - La afluencia es la de 2014.
+- **Procedimiento, el mismo que el de A, aplicado solo a B:**
+    1. la selección de variables, pasos 1 a 3 (D23);
+    2. la CV espacial por bloques con banda;
+    3. los candidatos M1 a M4b con sus espacios de Optuna;
+    4. la regla de selección (§8) y la calibración.
+
+  El modelo B queda congelado, con su SHA-256 en esta sección, **antes** de abrir el test.
+- **Evaluación, después de abrir el test (D22), en toda la cohorte A** (entrenamiento, test y banda: 3,345 cafeterías, todas con la etiqueta congelada `y_id`):
+    - **Lectura principal de esta sección:** el AUC con su límite t unilateral al 95%, por bootstrap de los bloques de A. *El modelo de 2014 ordena mejor que el azar en 2019* si ese límite queda arriba de 0.5.
+    - **Secundarias:**
+        - el log-loss contra la tasa base de B;
+        - la calibración: el ECE y la diferencia entre la supervivencia media predicha y la observada (el drift);
+        - el ΔVE_10 con los supuestos financieros de A;
+        - el AUC de B1, B1b y B2a ajustados en B, como referencia;
+        - el cambio de la importancia por permutación entre la CV de B y la evaluación en A (H2).
+- **Alcance:** es un análisis del nivel 2. No cambia el modelo principal, ni sus criterios (§1), ni su lectura. Se reporta pase lo que pase.
+- **Limitaciones declaradas:**
+    - la etiqueta de B no está auditada;
+    - B usa polígonos de 2020 para datos de 2010;
+    - los horizontes son algo distintos;
+    - las marcas de cadena se cuentan en cada edición.
+
 ## 13. Hash del modelo congelado
 
 _(Se llena en la Fase 4, con el tag `modelo-congelado`.)_
