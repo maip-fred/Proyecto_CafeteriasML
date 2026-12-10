@@ -468,3 +468,31 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué falta revisar:**
     - **El aspecto del PDF:** en esta máquina no hay cómo convertirlo a imagen, así que lo debe abrir una persona.
     - **El texto:** la redacción la tiene que revisar el equipo, cada sección alguien que no la escribió (§15.1). Cada integrante debe poder explicarla.
+
+## 2026-12-10: importación de la revisión 1 de la auditoría
+
+- **Qué pedimos:** importar la revisión 1, ya llena (200 casos).
+- **Qué hizo la IA:**
+    1. Copió el archivo a una carpeta aislada.
+    2. Revisó el formato:
+        - las 16 columnas y los mismos 200 `id` de la plantilla;
+        - ningún valor fuera de las listas y ninguna respuesta vacía;
+        - el año inicial nunca es mayor que el final.
+    3. **Antes de importar, revisó señales de que la hoja no se hubiera llenado con la clave**, que se había entregado la tarde anterior. Encontró:
+        - los años de imagen eran 2020 y 2025 en los 200 casos;
+        - no había notas;
+        - 66 respuestas tenían fecha del mismo día;
+        - 5 de los 6 "se mudó" coincidían con el algoritmo.
+    4. Lo planteó y pidió una explicación antes de congelar nada.
+- **Lo que respondió el equipo:**
+    - la auditoría se hizo de forma honesta en Street View;
+    - las fechas de hoy son de dos compañeros que actualizaron sus respuestas;
+    - esos compañeros nunca recibieron la clave.
+- **Dónde se equivocó la IA:**
+    - **Presentó la coincidencia de los "se mudó" como improbable por azar ("1 en 70 millones"), y el cálculo estaba mal planteado.** Suponía que el auditor elegía al azar. Pero si un negocio de verdad se mudó, el INEGI y quien lo busca por nombre en Maps lo encuentran los dos en otra dirección: es lo que se espera cuando ambos tienen razón.
+    - **La falta de notas tampoco indica copia,** porque la clave sí traía notas.
+- **Lo que queda como salvedad declarada:** los años de imagen dicen 2020 y 2025 en todos los casos. Son los años de las ediciones de referencia, no los de captura de Street View que pedía la hoja. No entran a ninguna métrica, pero no sirven para fechar los desacuerdos.
+- **Qué se hizo después:**
+    - La IA importó la revisión 1 con `just auditoria-importar`. Solo cambiaron las 200 filas de la revisión 1.
+    - La congeló en un commit **antes** de calcular el Gate 0.
+    - Para la revisión de integridad calculó el acuerdo con la clave, pero no lo registró ni lo usó para decidir nada. El cálculo oficial lo hace el notebook 02.
