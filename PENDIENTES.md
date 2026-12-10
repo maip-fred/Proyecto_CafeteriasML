@@ -2,7 +2,7 @@
 
 Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza en cada sesión de trabajo y en cada cierre de fase (`PLAN.md` §1.2, paso 7). El orden general lo da el tablero de `PLAN.md`; aquí está **lo accionable**.
 
-**Última actualización:** 2026-12-09.
+**Última actualización:** 2026-12-10.
 
 **Leyenda:**
 
@@ -48,7 +48,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 37 | **(1) y (2) hechos el 2026-12-10: etiqueta `y_id` y 37 variables congeladas (falta el tag `preregistro` al fusionar).** **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (3b) [Nv2] `just nb 04b_cohorte_b`, `just nb 05b_modelo_b` y `just congelar modelo-b` (el SHA-256 del modelo B en el preregistro §12), con `models/modelo_b.joblib` en la misma *release*; (4) `just evaluar-test` (el `06` incluye el backtest, §10) (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | 🟡 (pasos 1 y 2 hechos; falta el tag `preregistro` al fusionar el PR #25) |
+| 37 | **(1), (2), (3) y (3b) hechos el 2026-12-10: etiqueta `y_id`, 37 variables (tag `preregistro`), modelo B y modelo final M3 congelados (falta el tag `modelo-congelado` y la *release* al fusionar).** **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (3b) [Nv2] `just nb 04b_cohorte_b`, `just nb 05b_modelo_b` y `just congelar modelo-b` (el SHA-256 del modelo B en el preregistro §12), con `models/modelo_b.joblib` en la misma *release*; (4) `just evaluar-test` (el `06` incluye el backtest, §10) (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | 🟡 (pasos 1 a 3b hechos; faltan el tag `modelo-congelado` con su *release* al fusionar, y los pasos 4 a 6) |
 
 ## Fase 6 (mapa y despliegue)
 
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Fase 4 cerrada, modelo congelado** (#37 paso 3): el `05` corrió completo (208 min). Gana **M3** (random forest) a menos de un error estándar de M4b; CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). SHA-256 en el preregistro §13 |
 | 2026-12-10 | **Tag `preregistro`** en `main` y **notebook 05** lanzado, desacoplado de la sesión (13:41). Reporte: §2.3 a §3.4 redactadas (#44). Double ML: sensibilidad de recorte [0.01, 0.99] decidida en la etapa de diseño |
 | 2026-12-10 | **Modelo B congelado** (#12): M4a con 26 variables, AUC 0.58 en la CV de B; SHA-256 en el preregistro §12 |
 | 2026-12-10 | **Zonas K-Means [Nv2]** (`07`): K = 4; **Double ML [Nv3]** programado (`10`, corre tras abrir el test); **ficha por línea de comando** (`just ficha`); evaluación del **backtest** programada en el `06` §10 |

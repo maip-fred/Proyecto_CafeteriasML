@@ -653,3 +653,16 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - La función se niega a correr sin una apertura registrada.
     - El ensayo reemplaza, en su copia, esa etiqueta por una al azar.
     - Una prueba (`test_ensayo`) asegura que el reemplazo siga encontrando el código.
+
+## 2026-12-10: modelo congelado (Fase 4)
+
+- **Qué hizo la IA:**
+    - Corrió el `05` completo, desacoplado de la sesión (208 minutos).
+    - Comprobó que la regla de un error estándar eligiera M3 y que el SHA-256 de `modelo_final.joblib` fuera el de la tabla del notebook.
+    - Lo congeló con `just congelar modelo` y escribió las conclusiones del `05`.
+- **Lo que revisó antes de congelar:** `dist_indep` pesa 3.5 veces la segunda variable, así que buscó una fuga en tres frentes:
+    - que la cafetería no se contara a sí misma (se excluye por `id`);
+    - qué pasaría si cambiara de `id` (empujaría hacia "cerró", al revés de lo observado);
+    - las bajas posteriores a t0 (ya medidas en la Fase 3: 0.005 de AUC como mucho).
+- **Qué encontró:** con el DENUE 11/2020 cruzó el entrenamiento con los mercados y plazas que registra el INEGI. El efecto es de compartir el punto: 68.5% de las cafeterías con otra independiente a 5 m o menos están en un mercado o plaza registrado. No es una fuga, y así se interpreta en el reporte.
+- **Límite:** la revisión de fugas por otra persona del equipo (#32) sigue pendiente; no la sustituye esta revisión.

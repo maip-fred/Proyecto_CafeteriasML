@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.43: robustez completa programada (cohorte completa, "251 y más" con 500), ficha con inversión y utilidad propias y en HTML; v1.42: tag `preregistro` y modelado en curso; reporte F2–F3; v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos y Fase 1 terminadas; Fase 0, Gate 0 (falta la auditoría), Fase 2 (falta el EDA, que espera la etiqueta) y Fase 3 en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.44: **Fase 4 cerrada**: gana M3 (random forest) por la regla de un error estándar y queda congelado; CV anidada con AUC 0.577 y ΔVE₁₀ positivo; v1.43: robustez completa programada (cohorte completa, "251 y más" con 500), ficha con inversión y utilidad propias y en HTML; v1.42: tag `preregistro` y modelado en curso; reporte F2–F3; v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos, Gate 0 y Fases 1, 2 y 4 terminadas; la Fase 3 solo espera la revisión de fugas del equipo (#32); sigue abrir el test (Fase 5) y luego las Fases 6 a 8. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
 
 ---
 
@@ -21,7 +21,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | 🟡 Todo listo (37 variables congeladas, X de A, B y la malla, afluencia del Metro, `Pipeline`) **salvo la revisión de la tabla de fugas por otra persona del equipo** (PENDIENTES #32); al hacerla se cierra | 2026-12-09 | — | — | `fase-3`, `preregistro` |
-| 4 | Modelado | Nv1 | 🟡 Código y notebook `05` listos, ensayados de punta a punta con etiquetas al azar (`just ensayo`); se corre al congelar la etiqueta | 2026-12-09 | — | — | `fase-4`, `modelo-congelado` |
+| 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). El tag y la release se ponen al fusionar | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | 🟡 Notebook `06` listo y ensayado (criterios, finanzas, robustez, interpretación, ética y modelo de despliegue); el test sigue sellado | 2026-12-09 | — | — | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | 🟡 Notebooks `08` (mapa, dominio, ficha y ficha técnica) y `09` (monitoreo) listos y ensayados; el PSI ya tiene valores reales | 2026-12-09 | — | — | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | 🟡 Programado: `causal.py` (el `dml()` del capítulo 9 con folds y error estándar por bloque) y notebook `10`, probados con datos simulados; corre después de abrir el test | 2026-12-10 | — | — | `fase-7` |
@@ -1264,6 +1264,16 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 >
 > **Ensayo de punta a punta (`just ensayo`, `ensayo.py`). Corre los notebooks `04` §14, `05`, `06`, `08` y `09`, con los congelamientos y los tags en orden, en una **copia aislada** del repositorio. Usa etiquetas al azar y un test falso hecho con 10 bloques del entrenamiento; el test real, su X y la cohorte completa no se copian. Una sonda comprueba, antes de correr nada, que el kernel use el Python y el código de la copia. Al final verifica que este repositorio no cambió. Con etiquetas al azar los modelos deben quedar cerca de AUC 0.5: si alguno aprendiera, habría una fuga en el código.
 
+> **Resultado (2026-12-10, `05_modelado`, 208 minutos en 16 núcleos).** Con `y_id` y las 37 variables congeladas:
+>
+> - **Gana M3** (random forest, `max_features` 0.3, `min_samples_leaf` 10, sin calibrar). El menor log-loss es el de M4b (0.6669 ± 0.0082); M3 (0.6725) queda a menos de un error estándar y es más simple. M1 (0.6792) y M2 (0.6852) quedan fuera. Ningún modelo se acerca a la alarma de fuga (el mejor AUC de la CV es 0.61).
+> - **Ningún baseline ordena:** B0 tiene log-loss 0.6856; los AUC de B1, B1b, B2a y B2b van de 0.466 a 0.521. La señal está en la combinación de variables.
+> - **Calibración:** ningún calibrador mejora a M3 en el fold de medición; queda sin calibrar.
+> - **§0 (PENDIENTES #43):** con 12 bloques, el intervalo percentil da hasta 8.2% de falsos positivos y no cumple la regla; el límite t sí (6.5%, límite inferior 0.043). **T0 y N1 se deciden con el límite t.**
+> - **CV anidada:** elige M3 en 3 de 5 folds (M1 y M4b en los otros). AUC **0.577** (IC t 0.549–0.604), log-loss 0.679, **ΔVE₁₀ +90,925 pesos** (IC t 26,626–155,224): T0 y N1 se cumplen en la CV anidada.
+> - **Importancia:** `dist_indep` pesa 3.5 veces la segunda variable. No es fuga (se excluye la propia cafetería por `id`, y las bajas posteriores a t0 mueven el AUC de cada variable 0.005 como mucho): la mueve compartir el punto. El 18% del entrenamiento tiene otra independiente a 5 m o menos, 68.5% de ellas en un mercado o plaza registrado, y sobrevive 55% contra 41%.
+> - El cómputo real quedó dentro de lo estimado (3.5 horas). El SHA-256 del modelo (`895fc7f3…`) está en el preregistro §13.
+
 **Entradas:** `X_a_train.parquet` con su etiqueta, los bloques y `preregistro.md` (con su tag).
 
 **Responsable sugerido:** R2, con R3 en los baselines. **Esfuerzo:** unos 3 días-persona.
@@ -1324,21 +1334,21 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 
 ### 11.6 Selección, modelo final y congelamiento
 
-- [ ] Tabla de todos los modelos (ya calibrados) y de los baselines, en CV: log-loss (media ± error estándar), AUC, PR-AUC ("cierra" como clase positiva), Brier y ECE.
-- [ ] **H5 en CV:** el AUC de B1 contra el de B2a y B2b.
-- [ ] **Regla de selección:**
+- [x] Tabla de todos los modelos (ya calibrados) y de los baselines, en CV: log-loss (media ± error estándar), AUC, PR-AUC ("cierra" como clase positiva), Brier y ECE. *(`modelos_cv.csv`)*
+- [x] **H5 en CV:** el AUC de B1 contra el de B2a y B2b. *(B1 0.466, B2a 0.506, B2b 0.491: ninguno ordena)*
+- [x] **Regla de selección:** *(gana M3, a menos de un error estándar de M4b)*
     1. Gana el menor log-loss.
     2. Si un modelo más simple queda a menos de un error estándar, gana el más simple. El orden de simplicidad es M1 < M2 < M3 < M4.
     3. Si aun así hay empate, el desempate de negocio es el VE en los puntos de operación.
-- [ ] **Modelo final:** se entrena con todas las cafeterías de entrenamiento (las que quedaron fuera de la banda de test), con los hiperparámetros elegidos.
+- [x] **Modelo final:** se entrena con todas las cafeterías de entrenamiento (las que quedaron fuera de la banda de test), con los hiperparámetros elegidos.
     - En boosting, el número de árboles es la mediana del `best_iteration` de los 5 folds.
     - El calibrador se ajusta con todas las OOF.
-- [ ] **Desbalance:** con un cierre de alrededor de 49% no lo hay. Si la etiqueta final queda por debajo de 20% en alguna clase, se usa `class_weight` (y se recalibra) y se ajusta el umbral, sin SMOTE.
+- [x] **Desbalance:** con un cierre de alrededor de 49% no lo hay. Si la etiqueta final queda por debajo de 20% en alguna clase, se usa `class_weight` (y se recalibra) y se ajusta el umbral, sin SMOTE. *(Con `y_id`, 56.2% cierra en el entrenamiento: no hay desbalance)*
 - [ ] **Congelar:**
-    1. Guardar `models/modelo_final.joblib`.
-    2. Escribir su SHA-256 en `preregistro.md` y hacer commit.
-    3. Poner el tag **`modelo-congelado`** y subirlo.
-    4. Publicar el modelo como *release* de GitHub.
+    1. [x] Guardar `models/modelo_final.joblib`.
+    2. [x] Escribir su SHA-256 en `preregistro.md` y hacer commit. *(2026-12-10)*
+    3. [ ] Poner el tag **`modelo-congelado`** y subirlo. *(al fusionar el PR, sobre `main`)*
+    4. [ ] Publicar el modelo como *release* de GitHub, con `modelo_final.joblib` y `modelo_b.joblib`.
 
 ### 11.7 Salidas y criterio de salida
 
