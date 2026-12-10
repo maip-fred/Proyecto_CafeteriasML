@@ -83,6 +83,10 @@ Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga.
 
 Entre `00_datos` y `03_eda_calidad`, `just notebooks` corre `just sellar`, que parte la cohorte en entrenamiento y test sellado (`PLAN.md` §9.1). Usa los bloques de `data/manual/bloques.csv`, así que en cualquier máquina da el mismo test. El test solo se abre con `particion.cargar_test()`, cuando el modelo esté congelado. Después de `04_variables`, `just sellar-variables` escribe la X del test con la misma función que la del entrenamiento, sin mostrarla (`PLAN.md` §10.5).
 
+**El reporte final** se escribe en `reports/reporte.md` y el guion de la exposición en `reports/exposicion.md`. Ningún número se escribe a mano: cada uno es un marcador `{{ nombre }}` que `just pdf` llena con las tablas de `reports/tablas/` (`src/cafes/reporte.py`) para generar `reports/reporte.pdf`.
+- Mientras falten resultados (los del test, por ejemplo), las cifras pendientes salen resaltadas como ⟦nombre⟧.
+- `just pdf --final` falla si queda alguna.
+
 **La sal de la auditoría** (`CAFES_SAL`) **no hace falta para replicar.** Solo sirve para que la auditoría sea ciega.
 
 - Sin la sal, el notebook `02` usa los archivos de auditoría publicados en `data/manual/` y calcula las mismas métricas.

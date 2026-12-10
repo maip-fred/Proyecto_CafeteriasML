@@ -448,3 +448,23 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - que el AUC rápido por rangos da lo mismo que el de scikit-learn (200 casos con empates);
     - que el score nulo no usa la etiqueta;
     - que la calibración se reproduce byte a byte al correrla dos veces.
+
+## 2026-12-09: esqueleto del reporte final y guion de la exposición
+
+- **Qué pedimos:** adelantar lo que no depende de la auditoría, para que después del Gate 0 todo sea correr y escribir.
+- **Qué hizo la IA:**
+    - Programó el llenado del reporte, `cafes.reporte`, como pide el plan: ningún número se escribe a mano.
+        - Cada cifra es un marcador `{{ nombre }}` con su tabla, su filtro y su formato.
+        - Lo que todavía no existe sale resaltado.
+        - La versión final falla si falta algo, y un marcador mal escrito falla siempre.
+    - Separó la conversión a PDF en `cafes.pdf`, para que la propuesta y el reporte usen la misma. Comprobó que el HTML de la propuesta sale idéntico al de antes.
+    - Redactó las Fases 1 a 3 del reporte con cifras reales, a partir de la propuesta, el plan y las tablas. Dejó el resto como esqueleto marcado.
+    - Escribió el guion de la exposición: 12 diapositivas y 20 preguntas probables. Como la cohorte B quedó para después, el minuto del backtest pasa al plan de mantenimiento.
+- **Qué revisó:**
+    - pruebas del llenado;
+    - que cada marcador esté registrado;
+    - que toda cifra cuya tabla ya existe se resuelva;
+    - el llenado completo con las tablas de un ensayo (sin pendientes).
+- **Qué falta revisar:**
+    - **El aspecto del PDF:** en esta máquina no hay cómo convertirlo a imagen, así que lo debe abrir una persona.
+    - **El texto:** la redacción la tiene que revisar el equipo, cada sección alguien que no la escribió (§15.1). Cada integrante debe poder explicarla.
