@@ -227,6 +227,8 @@ El top 5% y el top 20% se reportan como secundarios.
     - los horizontes son algo distintos;
     - las marcas de cadena se cuentan en cada edición.
 
+**SHA-256 de `models/modelo_b.joblib`:** _(pendiente)_
+
 ## 13. Hash del modelo congelado
 
 _(Se llena en la Fase 4, con el tag `modelo-congelado`.)_

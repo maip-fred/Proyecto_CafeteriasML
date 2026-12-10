@@ -91,3 +91,17 @@ def test_el_hash_de_la_tabla_no_cambia_con_finales_crlf(rutas):
     preregistro.escribir_variables(tabla, ruta)
     tabla.write_bytes(tabla.read_bytes().replace(b"\n", b"\r\n"))  # como en un clon de Windows
     assert preregistro.variables_congeladas(tabla, ruta) == ["dist_metro", "cadena_250"]
+
+
+def test_el_hash_del_modelo_b_se_escribe_una_vez(tmp_path):
+    ruta = tmp_path / "preregistro.md"
+    ruta.write_text("## 12\n\n" + preregistro.PENDIENTE_HASH_MODELO_B + "\n", encoding="utf-8")
+    m1, m2 = tmp_path / "b1.joblib", tmp_path / "b2.joblib"
+    m1.write_bytes(b"uno")
+    m2.write_bytes(b"dos")
+    assert preregistro.hash_modelo_b(ruta) is None
+    assert preregistro.escribir_hash_modelo_b(m1, ruta)
+    assert not preregistro.escribir_hash_modelo_b(m1, ruta)
+    assert preregistro.hash_modelo_b(ruta) == preregistro.sha256(m1)
+    with pytest.raises(ValueError, match="otro modelo del backtest"):
+        preregistro.escribir_hash_modelo_b(m2, ruta)
