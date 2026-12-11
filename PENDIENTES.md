@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Segundo ensayo completo** antes de abrir el test, ya con el `06` §6.1: 16 de 16 pasos en 25 minutos; con etiquetas al azar, T0 y N1 salen ✘. Conclusiones del `07`; `08` §2.1 programada (#39); respuestas a las 22 preguntas y borrador de las diapositivas (`just diapositivas`). Alfredo aprobó abrir el test |
 | 2026-12-10 | **Reporte F4 y limitaciones** (#44) redactados con sus cifras desde las tablas. **`06` §6.1** nueva: qué mide `dist_indep` (compartir el punto y estar en un mercado o plaza), con `eda.punto_compartido`. Ensayo completo antes de abrir el test: 16 de 16 pasos en 24 minutos, AUC con etiquetas al azar de 0.475 a 0.512 |
 | 2026-12-10 | **Fase 4 cerrada, modelo congelado** (#37 paso 3): el `05` corrió completo (208 min). Gana **M3** (random forest) a menos de un error estándar de M4b; CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). SHA-256 en el preregistro §13 |
 | 2026-12-10 | **Tag `preregistro`** en `main` y **notebook 05** lanzado, desacoplado de la sesión (13:41). Reporte: §2.3 a §3.4 redactadas (#44). Double ML: sensibilidad de recorte [0.01, 0.99] decidida en la etapa de diseño |
