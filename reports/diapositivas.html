@@ -81,10 +81,10 @@
 <h1>El modelo ordena mejor que el azar, con poca ventaja</h1>
 <table>
 <tr><th style="width:44%">Prueba</th><th style="width:20%">AUC</th><th>Límite que decide (debe pasar de 0.5)</th></tr>
-<tr><td><strong>Test:</strong> {{ particion.test }} cafeterías de zonas nunca vistas</td><td><span class="medio">{{ test.auc }}</span></td><td>{{ test.auc_limite_t4 }}: pasa por muy poco</td></tr>
+<tr><td><strong>Test:</strong> {{ particion.test }} cafeterías de zonas nunca vistas</td><td><span class="medio">{{ test.auc }}</span></td><td>{{ test.auc_limite_t4 }}: en el filo. Con otras semillas pasa en {{ estabilidad.t0_pasa }} de los casos</td></tr>
 <tr><td><strong>Otra época:</strong> aprende de 2010–2014 y se prueba en {{ cohorte.n }} de 2016–2019</td><td><span class="medio">{{ backtest.auc }}</span></td><td>{{ backtest.auc_limite_t }}: pasa con claridad</td></tr>
 </table>
-<p style="margin-top:8mm">Las reglas se escribieron antes de abrir el test. Con ellas, el resultado es <strong>concluyente</strong>. Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y la calibración.</p>
+<p style="margin-top:8mm">Con las reglas escritas antes de abrir el test, el resultado es concluyente, <strong>pero nuestra confianza viene de que las dos pruebas apuntan a lo mismo</strong>. Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y la calibración.</p>
 <p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. 0.5 es el azar y 1 es acertar siempre. Límite t unilateral al 95%, por bootstrap de bloques. La segunda prueba incluye a las cafeterías de la primera.</p>
 </section>
 

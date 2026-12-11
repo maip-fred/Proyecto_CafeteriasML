@@ -12,7 +12,7 @@ Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: _(pendiente, 
 
 **Qué hicimos.** Un modelo que estima esa probabilidad según la ubicación y la traduce a pesos. Aprendió de cierres reales, comprobados a mano en 200 casos, y se evaluó una sola vez con {{ particion.test }} cafeterías de zonas que nunca vio. Las reglas para juzgarlo se escribieron antes.
 
-**¿Sirve?** Sí, como filtro. Con la regla fijada de antemano, el resultado es **concluyente, por un margen mínimo**: el AUC es {{ test.auc }} (0.5 es el azar) y el límite que decide, {{ test.auc_limite_t4 }}. Un segundo modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de {{ backtest.auc }}, más claramente arriba del azar.
+**¿Sirve?** Sí, como filtro. Con la regla fijada de antemano, el resultado es concluyente, pero **en el filo**: el AUC es {{ test.auc }} (0.5 es el azar) y el límite que decide, {{ test.auc_limite_t4 }}. Al repetir el cálculo con otras semillas, el criterio se cumple en {{ estabilidad.t0_pasa }} de los casos. Lo que nos da confianza es el conjunto: la ganancia en pesos se cumple siempre, y un segundo modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de {{ backtest.auc }}, claramente arriba del azar.
 
 **¿Cuánto vale?** En el 10% de lugares mejor calificados sobrevive {{ test.p_top10 }}, contra {{ test.supervivencia }} en general. Son {{ test.dve10 }} más por cafetería que elegir al azar (IC de {{ test.dve10_t_inf }} a {{ test.dve10_t_sup }}). Aun así, la ganancia de abrir ahí puede ser negativa: mejora la apuesta, no la garantiza.
 
@@ -323,10 +323,12 @@ El test se abrió **una sola vez**, el 2026-12-10 a las 18:13, con el modelo ya 
 
 *Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §2 y §8). Límite t unilateral al 95%, por bootstrap de bloques.*
 
-Con la tabla fijada en el preregistro, esa combinación se lee como **concluyente**. Hay que leerla con cuidado, porque **T0 se cumple por muy poco**:
+Con la tabla fijada en el preregistro, esa combinación se lee como **concluyente**. Esa es la lectura oficial, pero **T0 está en el filo** y no la presentamos como una prueba firme:
 
 - Con un intervalo de dos lados, el AUC va de {{ test.auc_t_inf }} a {{ test.auc_t_sup }} y sí incluye el azar.
-- Con 100 semillas distintas del bootstrap, T0 se cumple en {{ estabilidad.t0_pasa }} de ellas (límite de {{ estabilidad.t0_min }} a {{ estabilidad.t0_max }}) y N1 en {{ estabilidad.n1_pasa }}. Esta revisión se agregó después de ver el resultado; es exploratoria y no cambia la lectura (`06` §8.1).
+- **T0 depende de la semilla del bootstrap.** Con 100 semillas distintas se cumple en {{ estabilidad.t0_pasa }} de ellas: el límite va de {{ estabilidad.t0_min }} a {{ estabilidad.t0_max }}, con mediana de {{ estabilidad.t0_mediano }}. Con otra semilla, la lectura oficial pudo haber sido "no concluyente".
+- **N1 no depende de ella:** se cumple en {{ estabilidad.n1_pasa }}, con un límite de {{ estabilidad.n1_min }} a {{ estabilidad.n1_max }}.
+- Esta revisión se agregó después de ver el resultado. Es exploratoria y no cambia la lectura oficial (`06` §8.1).
 - El AUC bajó de {{ cv.auc }} en la CV anidada a {{ test.auc }} en el test.
 
 El modelo no ordena bien toda la ciudad. Donde se distingue es en el extremo: en el 10% mejor calificado sobrevive {{ test.p_top10 }}, contra {{ test.supervivencia }} en general. En los deciles de en medio el orden casi se pierde, y el noveno sobrevive {{ test.decil9 }}, más que varios mejor calificados.

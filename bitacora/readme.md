@@ -287,7 +287,7 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 
 **Qué encontramos:**
 
-- **El modelo ordena mejor que el azar, por un margen mínimo.** El criterio pedía pasar de 0.5 y quedó en 0.5018 (`reports/tablas/test_criterios.csv`).
+- **El modelo ordena mejor que el azar, por un margen mínimo.** El criterio pedía pasar de 0.5 y quedó en 0.5018 (`reports/tablas/test_criterios.csv`). Está en el filo: al repetir el cálculo cambiando solo el sorteo al azar, pasa en 64 de cada 100 intentos. La ganancia en pesos pasa en todos.
 - **Donde más sirve es en los mejores lugares.** De cada 100 cafeterías en el 10% mejor calificado sobreviven 65, contra 48 en general. Eso vale unos 163 mil pesos más por cafetería que elegir al azar.
 - **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa.
 - **La prueba con otra época salió más clara** (0.570, con un límite de 0.547): la señal es pequeña, pero aguantó el COVID (`reports/tablas/backtest.csv`).

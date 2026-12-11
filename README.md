@@ -28,7 +28,7 @@ El detalle de cada fase, sin jerga, está en [`bitacora/readme.md`](bitacora/rea
 
 Medidos con 690 cafeterías de zonas que el modelo nunca vio. El test se abrió una sola vez.
 
-- **El modelo ordena mejor que el azar, con poca ventaja.** El AUC es 0.544 (0.5 es el azar). Pasó el criterio que fijamos de antemano por un margen mínimo.
+- **El modelo ordena mejor que el azar, con poca ventaja.** El AUC es 0.544 (0.5 es el azar). Pasó el criterio que fijamos de antemano, pero en el filo: al repetir el cálculo con otras semillas, pasa en 64 de cada 100.
 - **Elegir bien vale dinero.** En el 10% de lugares mejor calificados sobrevive 65%, contra 48% en general. Son unos $163 mil más por cafetería que elegir al azar.
 - **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa. Sirve para descartar lugares y hacer una lista corta.
 - **La señal aguantó el COVID.** Otro modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de 0.570.
@@ -103,7 +103,7 @@ Desde un clon limpio, un solo comando rehace todos los resultados:
 just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
-Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio. La excepción son algunas tablas del `06`, que pueden cambiar en el decimal 16 porque las sumas se hacen en paralelo.
 
 **Por qué es reproducible:**
 
