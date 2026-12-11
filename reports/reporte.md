@@ -372,7 +372,49 @@ La curva suma lo que se gana o se pierde si se abre en las mejor calificadas, un
 - **En las {{ robustez.cafe_n }} que se identifican como café por palabras clave, el AUC es {{ robustez.cafe }}.** Es el resultado más débil, y es el negocio que más le importa al cliente.
 - Las cafeterías nuevas cierran {{ robustez.cierre_nuevas }} y las que ya existían, {{ robustez.cierre_viejas }}. Mezclarlas habría dado un AUC más alto solo por distinguir viejas de nuevas, que no es la pregunta.
 
-> **Pendiente (al terminar el `06`):** la interpretación (SHAP [@lundberg2017shap], permutación, dependencia parcial), la ética, el backtest [Nv2], la comparación con el EDN [Nv2] y la validación de negocio.
+### 5.5 ¿Habría servido en otra época? El backtest [Nv2]
+
+Es la prueba más parecida a usar el modelo de verdad. Se entrenó otro modelo **solo con cafeterías que abrieron de 2010 a 2014**, se congeló, y después de abrir el test se evaluó en las {{ cohorte.n }} de la cohorte A, que abrieron de 2016 a 2019 y vivieron la pandemia. El diseño y la lectura quedaron escritos antes de entrenarlo (preregistro §12).
+
+- **Ordena mejor que el azar:** AUC de **{{ backtest.auc }}**, con un límite inferior de {{ backtest.auc_limite_t }}. Aquí el margen sobre 0.5 no es dudoso, porque hay casi cinco veces más cafeterías que en el test.
+- **Vale dinero:** el 10% mejor calificado gana {{ backtest.dve10 }} más que el azar por cafetería (IC t de {{ backtest.dve10_inf }} a {{ backtest.dve10_sup }}).
+- **Casi acierta el nivel:** la supervivencia que predice se desvía {{ backtest.deriva }} de la observada, con un ECE de {{ backtest.ece }}.
+- **Las reglas simples no sirven tampoco aquí:** la población diurna tiene un AUC de {{ backtest.b1 }} y el score del paper, {{ backtest.b2a }}.
+- **Las dos variables que más pesan son las mismas en las dos épocas:** la distancia a otra cafetería independiente y el tamaño del negocio.
+
+Dos límites: la etiqueta de ese modelo no se auditó, y sus cafeterías están en las mismas zonas que las que evalúa. Prueba que la señal aguanta **otra época**, no otra ciudad. No cambia la lectura del test (§5.1), pero la respalda con un modelo que aprendió de otras cafeterías. No es una evidencia del todo independiente: las {{ cohorte.n }} incluyen a las del test y a las de la CV anidada.
+
+### 5.6 Qué aprendió el modelo
+
+![Cuánto mueve cada variable la probabilidad, en promedio, en el test (SHAP). Fuente: elaboración propia con datos de INEGI y SEMOVI. Asociación, no causa.](figuras/interpretacion_shap.png)
+
+- **La distancia a otra cafetería independiente es la que más pesa,** por SHAP [@lundberg2017shap] y por permutación. Barajarla empeora el log-loss del test en {{ importancia_test.dist_indep }}, casi lo mismo que en la CV ({{ importancia.dist_indep }}): el patrón se repite en zonas que el modelo no vio. Como se explicó en la §4.4, mide sobre todo compartir el punto en un mercado o plaza.
+- **El tamaño del negocio es la segunda por permutación** ({{ importancia_test.estrato }}): las de 6 personas o más salen mejor que las de 0 a 5. Eso lo decide el dueño, no la ubicación.
+- Las demás mueven poco cada una. No hay un "ingrediente secreto" de la ubicación.
+
+![Dependencia parcial de las cinco variables con mayor importancia en el test. Fuente: elaboración propia con datos de INEGI y SEMOVI. Asociación, no causa.](figuras/interpretacion_pdp.png)
+
+La probabilidad baja de más de 0.5 a cerca de 0.42 entre compartir el punto y tener la siguiente independiente a unos 75 m, y después casi no cambia. Las líneas de las demás variables son casi planas.
+
+### 5.7 A quién podría perjudicar
+
+El riesgo es que el modelo descarte de forma sistemática a las zonas de menor nivel socioeconómico. Se revisó en el test por quintil de escolaridad y por alcaldía (`etica_*.csv`):
+
+- **La zona de menor escolaridad es la que menos se recomienda** ({{ etica.q1_rec }} de sus ubicaciones, contra {{ etica.q5_rec }} en la de mayor). No parece un error del modelo: ahí predice {{ etica.q1_p }} y se observó {{ etica.q1_obs }}. El quintil 4, de escolaridad alta, se recomienda casi igual de poco ({{ etica.q4_rec }}).
+- **Donde sí se equivoca es en la de escolaridad media y en la de mayor,** en sentido pesimista: en el quintil 3 predice {{ etica.q3_p }} y sobrevivió {{ etica.q3_obs }}; en el 5, {{ etica.q5_p }} y {{ etica.q5_obs }}.
+- **En Cuauhtémoc es demasiado pesimista:** esperaba {{ etica.cuauhtemoc_p }} y sobrevivió {{ etica.cuauhtemoc_obs }} de {{ etica.cuauhtemoc_n }}. Ahí descarta lugares que sí funcionan.
+
+Son grupos chicos y sin intervalo, así que indican dónde vigilar, no una conclusión. El mapa no debe usarse para negar crédito o permisos en una zona.
+
+### 5.8 ¿Es creíble tanta mortalidad? Comparación con el INEGI [Nv2]
+
+Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cierre }}. El INEGI reporta {{ edn.inegi_2023 }} al año para los servicios de todas las edades [@inegi_edn2023] y {{ edn.primer_anio }} en el primer año de vida [@inegi_evn2015]. Las dos cohortes quedan en medio, como se espera de negocios jóvenes que ya pasaron sus primeros meses. Los periodos y los giros no son idénticos: es una prueba de que el orden de magnitud es razonable.
+
+### 5.9 La respuesta al cliente
+
+**¿Dónde conviene abrir?** El modelo no señala un lugar ganador, pero sí una lista corta mejor que el azar. La ubicación explica una parte pequeña de la supervivencia; el resto probablemente depende de cosas que no medimos, como la renta, el producto o el servicio.
+
+**Decisión:** se despliega **como filtro para descartar y hacer una lista corta**, con sus avisos, y no como una decisión automática. Lo sostienen tres mediciones que apuntan al mismo lado, aunque comparten cafeterías: la CV anidada, el test y el backtest. Lo limitan los dos criterios que no se cumplieron, T2 y T3, y el poco margen de T0.
 
 ## 6. Fase 6: Despliegue
 

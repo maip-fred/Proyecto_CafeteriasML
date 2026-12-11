@@ -218,6 +218,23 @@ CIFRAS: dict[str, Cifra] = {
     "robustez.rc": _t("robustez.csv", "auc", "dec3", variante="etiqueta y_enlace_rc"),
     "robustez.cierre_nuevas": _t("robustez_cohorte_completa.csv", "cierre", "pct1", grupo="solo las nuevas (la cohorte A)"),
     "robustez.cierre_viejas": _t("robustez_cohorte_completa.csv", "cierre", "pct1", grupo="solo las que ya existían"),
+    "importancia_test.dist_indep": Cifra("importancia_test.csv", "test", (("", "dist_indep"),), "dec4"),
+    "importancia_test.estrato": Cifra("importancia_test.csv", "test", (("", "estrato"),), "dec4"),
+    **{
+        f"etica.{q.lower()}_{k}": _t("etica_escolaridad.csv", col, "pct0", quintil_escolaridad=nombre)
+        for q, nombre in (("Q1", "Q1 (menor)"), ("Q3", "Q3"), ("Q4", "Q4"), ("Q5", "Q5 (mayor)"))
+        for k, col in (("rec", "recomienda"), ("p", "p_media"), ("obs", "observada"))
+    },
+    **{f"etica.cuauhtemoc_{k}": _t("etica_alcaldia.csv", c, f, alcaldia="Cuauhtémoc") for k, c, f in (("p", "p_media", "pct0"), ("obs", "observada", "pct0"), ("n", "n", "entero"), ("rec", "recomienda", "pct0"))},
+    **{
+        f"backtest.{k}{suf}": _t("backtest.csv", col, fmt, clave=clave)
+        for k, clave, fmt in (("auc", "auc_modelo", "dec3"), ("dve10", "delta_ve10_modelo", "pesos"), ("ece", "ece_modelo", "dec3"), ("b1", "auc_B1", "dec3"), ("b2a", "auc_B2a", "dec3"), ("deriva", "deriva", "puntos"), ("auc_2020", "auc_modelo_2020", "dec3"))
+        for suf, col in (("", "valor"), ("_inf", "ic_inf"), ("_sup", "ic_sup"), ("_limite_t", "limite_t"))
+    },
+    "edn.a_cierre": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="Cohorte A completa (2019 → 2025)"),
+    "edn.b_cierre": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="Cohorte B (2014 → 2019)"),
+    "edn.inegi_2023": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="EDN 2023: servicios privados no financieros, nacional"),
+    "edn.primer_anio": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="Primer año de vida: 64% sobrevive, servicios"),
     "estabilidad.t0_pasa": _t("test_estabilidad_semillas.csv", "pasa", "pct0", criterio="T0"),
     "estabilidad.t0_min": _t("test_estabilidad_semillas.csv", "minimo", "dec4", criterio="T0"),
     "estabilidad.t0_max": _t("test_estabilidad_semillas.csv", "maximo", "dec4", criterio="T0"),
