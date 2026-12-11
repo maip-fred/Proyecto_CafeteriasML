@@ -710,3 +710,9 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Errores que encontró al reescribir:** varios textos decían que compartir el punto es «casi siempre» estar en un mercado o plaza. El dato es 68.5%: ahora dice «dos de cada tres». En el primer borrador había dejado fuera el intervalo de dos lados del AUC, que sí incluye el azar, y lo regresó.
 - **Qué no cambió:** ningún análisis, modelo ni resultado.
 - **Qué le toca al equipo:** leer los cuatro documentos, corregir lo que no suene a su voz y ensayar. El guion es una base, no un texto para leer en voz alta.
+
+## 2026-12-11: cierre para la entrega
+
+- **Qué hizo el equipo:** leyó los textos, ensayó tres veces, grabó el video y siguió los pasos 1 a 5 del README en otra computadora.
+- **Qué hizo la IA:** pasó esos avances a los documentos, cerró las Fases 0 y 8 y preparó la versión `v1.0-entrega`.
+- **Límite:** la IA no vio la salida de la prueba en la otra computadora ni los tiempos de los ensayos. Los registra porque Alfredo los informó.

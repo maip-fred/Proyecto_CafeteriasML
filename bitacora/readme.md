@@ -411,3 +411,43 @@ Todo quedó corregido. Ningún resultado cambió.
 **Qué le aporta al proyecto:** ahora cualquiera puede comprobar lo que decimos, con pasos que dicen cómo saber si cada uno salió bien.
 
 **Dónde está:** el [`README.md`](../README.md) (los pasos) y `PLAN.md` §19, versión 1.48 (cada cambio).
+
+## Fase 0: setup (2026-12-08 a 2026-12-11)
+
+**En una frase:** dejamos el proyecto listo para que cualquier persona lo baje, lo instale y compruebe que funciona.
+
+**Qué hicimos:**
+
+- Creamos el repositorio público y fijamos la versión exacta de cada programa que usamos.
+- Escribimos los comandos que bajan las 18 fuentes públicas y comprueban que sean exactamente los mismos archivos que usamos nosotros.
+- Escribimos pruebas automáticas que avisan si algo se rompe.
+- Seguimos los pasos del README en otra computadora, hasta correr las pruebas.
+
+**Por qué lo hicimos:** un resultado que solo sale en la computadora de quien lo hizo no se puede comprobar.
+
+**Por qué se cierra hasta ahora:** casi todo el trabajo se hizo el primer día, pero nos pusimos una condición: que lo probara alguien más, en otra computadora. La prueba llegó al final.
+
+**Qué salió mal o nos sorprendió:** la revisión final encontró que faltaban 5 de las 18 descargas. Si hubiéramos hecho esta prueba al principio, como decía el plan, lo habríamos sabido mucho antes.
+
+**Hasta dónde llega la prueba:** en la otra computadora se instaló todo, se bajaron los datos y se corrieron las pruebas. Rehacer los 13 notebooks desde cero, que toma unas cuatro horas y media, solo lo hicimos en la computadora donde se desarrolló el proyecto, en una carpeta limpia.
+
+**Dónde está:** el [`README.md`](../README.md), pasos 1 a 5, y `notebooks/00_datos.ipynb`.
+
+## Fase 8: entregables (2026-12-09 a 2026-12-11)
+
+**En una frase:** convertimos el análisis en un reporte, una presentación y un mapa que se entienden sin haber estado en el proyecto.
+
+**Qué hicimos:**
+
+- Escribimos el reporte para leerse de corrido: el problema, los datos, el modelo, cuánto vale y qué recomendamos.
+- Hicimos una presentación de 13 diapositivas con el mapa en vivo, un guion con lo que dice cada quien y las respuestas a 26 preguntas probables.
+- Escribimos una explicación corta, sin tecnicismos, de por qué hicimos cada cosa así.
+- Leímos los textos, ensayamos tres veces con cronómetro y grabamos un video del mapa por si falla el internet.
+
+**Por qué lo hicimos:** quien decide dónde abrir una cafetería no va a leer trece notebooks. Necesita saber qué encontramos, cuánto confiar en ello y qué hacer.
+
+**Qué salió mal o nos sorprendió:** al reescribir encontramos una frase exagerada. Decíamos que compartir el punto con otra cafetería era "casi siempre" estar en un mercado o plaza, y el dato es dos de cada tres.
+
+**Qué le aporta al proyecto:** los resultados del reporte y de las diapositivas se llenan desde las tablas del análisis, para que no queden números viejos copiados a mano.
+
+**Dónde está:** la carpeta `reports/` y la [presentación en línea](https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html).

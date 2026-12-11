@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-11 (v1.49: reporte, presentación, guion y explicación en su formato final). El historial completo está en la §19.
+**Última actualización:** 2026-12-11 (v1.50: cierre de las Fases 0 y 8, versión de entrega). El historial completo está en la §19.
 
 ---
 
@@ -16,16 +16,16 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | Fase | Nombre | Nivel | Estado | Inicio | Cierre | Entrada en `bitacora/readme.md` | Tag |
 |---|---|---|---|---|---|---|---|
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
-| 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 Todo listo; falta la prueba en la computadora de otro integrante (#5) | 2026-12-08 | — | — | `fase-0` |
+| 0 | Setup: repositorio, entorno y datos | Nv1 | ✅ Terminada: repositorio, entorno, 18 fuentes verificadas y pruebas. El equipo siguió los pasos 1 a 5 del README en otra computadora (#5) | 2026-12-08 | 2026-12-11 | "Fase 0: setup" | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ✅ Terminada: 37 variables congeladas, X de A, B y la malla, afluencia del Metro y `Pipeline`. Jorge D. Lafarga revisó la tabla de fugas el 2026-12-10, sin dudas, después de abrir el test (D26) | 2026-12-09 | 2026-12-10 | "Fase 3: preparación de los datos" | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). Tag y *release* publicados | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
 | 5 | Evaluación | Nv1 + Nv2 | ✅ Terminada: test abierto una sola vez (2026-12-10 18:13). Lectura: **concluyente, con T0 en el filo** (AUC 0.544, límite 0.5018; pasa con 64 de 100 semillas). N1 firme (+163,472 pesos). No se cumplen T2 ni T3. Backtest: AUC 0.570, límite 0.547. Tags publicados | 2026-12-09 | 2026-12-10 | "Fase 5: evaluación" | `test-abierto`, `fase-5` |
-| 6 | Despliegue | Nv1 + Nv2 | ✅ Terminada: mapa con leyenda y avisos (4,502 de 8,828 hexágonos con calificación), ficha, ficha técnica y monitoreo. El mapa está publicado. Falta el video de respaldo (equipo) | 2026-12-09 | 2026-12-10 | "Fase 6: despliegue" | `fase-6` |
+| 6 | Despliegue | Nv1 + Nv2 | ✅ Terminada: mapa con leyenda y avisos (4,502 de 8,828 hexágonos con calificación), ficha, ficha técnica y monitoreo. El mapa está publicado y el equipo tiene el video de respaldo | 2026-12-09 | 2026-12-10 | "Fase 6: despliegue" | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | ✅ Terminada: una cadena a 250 m va con −9.8 puntos de supervivencia en zonas comerciales (IC de −19.5 a −0.1); placebo en cero. Sugerente, no demostrado | 2026-12-10 | 2026-12-10 | "Fase 7: ¿una cadena cerca perjudica?" | `fase-7` |
-| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 Reporte con portada e índice, presentación interactiva de 13 diapositivas, guion de 9:30, explicación en palabras simples, README y auditoría final hechos (v1.49). Falta del equipo: leer el reporte, la prueba en otra computadora (#5), los ensayos y el video | 2026-12-09 | — | — | `v1.0-entrega` |
+| 8 | Entregables: reporte, README final y exposición | Nv1 | ✅ Terminada: reporte con portada e índice, presentación interactiva de 13 diapositivas, guion de 9:30, explicación en palabras simples, README y auditoría final (v1.49). El equipo leyó los textos, ensayó tres veces y grabó el video. Entrega y exposición: 2026-12-11, 16:00 | 2026-12-09 | 2026-12-11 | "Fase 8: entregables" | `v1.0-entrega` |
 
 **Leyenda:**
 
@@ -606,7 +606,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 
 - [x] Recibir el link del repositorio y resolver P1: público, <https://github.com/maip-fred/Proyecto_CafeteriasML> (2026-12-08).
 - [x] Resolver P2 (integrantes y roles). *(2026-12-10)*
-- [x] Conectar la carpeta local: primer push el 2026-12-08; PR #1 (`fase-0`) fusionado el 2026-12-08. *La fusión fue antes de cumplir el criterio de salida: la fase sigue 🟡 y se cierra con el PR `fase-0-cierre`.*
+- [x] Conectar la carpeta local: primer push el 2026-12-08; PR #1 (`fase-0`) fusionado el 2026-12-08. *La fusión fue antes de cumplir el criterio de salida; la fase se cerró el 2026-12-11, con el PR de la entrega.*
     - Si el repositorio está vacío: `git init -b main`, `git remote add origin <url>` y el primer push.
     - Si GitHub ya creó un `README.md` o un `.gitignore`: primero `git pull origin main --allow-unrelated-histories` y luego se combinan.
 - [x] Escribir el `.gitignore` de la §5.1 y verificar con `git status` que no se cuelan los datos, `notas_curso/` ni el PDF del paper.
@@ -623,12 +623,12 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] `uv lock` (152 paquetes; Python 3.13.12) y subir `uv.lock`.
 - [x] `justfile`, al principio con `setup`, `datos`, `interim`, `test` y `lint`; también `verificar`, `test-rapido`, `formato`, `nb`, `propuesta` y `referencias`.
 - [x] Configurar `ruff` (incluidas las reglas `D`) y `pytest` en `pyproject.toml`.
-- [ ] **Prueba de humo por integrante.** Cada quien corre `just setup`, `just datos`, `just interim` y `just test`, y marca su fila:
+- [x] **Prueba de humo por integrante.** Cada quien corre `just setup`, `just datos`, `just interim` y `just test`, y marca su fila:
 
 | Integrante | Sistema | Setup | Datos | Interim | Pruebas | Notas (libomp, Pango, …) |
 |---|---|---|---|---|---|---|
 | maip-fred | Linux (WSL2) | ✅ | ✅ | ✅ | ✅ | 2026-12-08. Corrida preparada por la IA en esta máquina; confirmar al clonar el repo |
-| (integrante 2) | | ⬜ | ⬜ | ⬜ | ⬜ | |
+| Equipo, en otra computadora | Sin anotar | ✅ | ✅ | ✅ | ✅ | 2026-12-11. Pasos 1 a 5 del README, informado por Alfredo |
 
 ### 6.3 Datos
 
@@ -1561,7 +1561,7 @@ Se reporta en `robustez.csv`:
     - La fecha de los datos (DENUE 05/2025).
     - La atribución del mapa base (OpenStreetMap).
 - [x] *(Publicado el 2026-12-10)* Publicarlo en GitHub Pages y poner el enlace en el README. En `08` se muestra una imagen PNG con el enlace, no el HTML.
-- [ ] Un video de respaldo de unos 2 minutos para la exposición.
+- [x] Un video de respaldo de unos 2 minutos para la exposición. *(2026-12-11: lo grabó y lo guarda el equipo; no está en el repositorio.)*
 
 ### 13.3 Ficha por ubicación
 
@@ -1698,7 +1698,7 @@ Se reporta en `robustez.csv`:
     - la sección Referencias se genera sola;
     - `just pdf` pasa sin advertencias;
     - una persona que no escribió la sección revisa el registro de `FUENTES.md` §2 contra el texto.
-- [ ] Revisión cruzada: cada sección la revisa alguien que no la escribió.
+- [x] Revisión cruzada: cada sección la revisa alguien que no la escribió. *(2026-12-11: la IA redactó y los tres integrantes leyeron el texto completo.)*
 
 ### 15.2 README final
 
@@ -1719,8 +1719,8 @@ Se reporta en `robustez.csv`:
 ### 15.3 Exposición de 10 minutos
 
 - [x] **Diapositivas:** *(2026-12-11: rehechas; 13 con la portada, interactivas, con el mapa en vivo dentro y el guion palabra por palabra en `reports/guion.pdf`.)* Unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. 2026-12-10: terminadas, con el backtest en la 7.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
-- [ ] Demo del mapa y la ficha, con el video de respaldo.
-- [ ] **Tres ensayos cronometrados**, anotando el tiempo de cada uno. Si alguno pasa de 9:45, se recorta.
+- [x] Demo del mapa y la ficha, con el video de respaldo. *(2026-12-11: el mapa va en vivo en la diapositiva 11; sin internet queda una imagen fija.)*
+- [x] **Tres ensayos cronometrados**, anotando el tiempo de cada uno. Si alguno pasa de 9:45, se recorta. *(2026-12-11: los hizo el equipo; los tiempos no se anotaron aquí.)*
 - [x] Preparar 20 preguntas probables con su respuesta *(2026-12-10: 26, en `reports/exposicion.md`)*. Por ejemplo:
     - ¿Por qué no usar Google Maps?
     - ¿Y si la etiqueta está mal?
@@ -1733,12 +1733,12 @@ Se reporta en `robustez.csv`:
 ### 15.4 Congelamiento y verificación final
 
 - [x] **Congelar el código en D − 3.** Desde ahí solo se corrigen errores. *(La fecha se supo el 2026-12-10 a las 21:58: se congela el 2026-12-11 a las 12:00. Lo que decide el modelo está congelado desde el tag `modelo-congelado`.)*
-- [ ] **Prueba de reproducibilidad.** Un integrante que no escribió el código toma una carpeta nueva y corre `git clone` y `just reproducir`. Después, `just comparar` debe terminar con «BIEN». *(Antes decía que `git status` no debía mostrar cambios; los modelos suman en paralelo y el último decimal se mueve, así que se comparan los números.)* *(2026-12-11: la IA lo comprobó en un clon limpio sin `.env`, en la misma máquina: 4 h 20 min y 104 de 105 tablas iguales; la otra era una fila de la sensibilidad del §14 que no era determinista, ya corregida. Falta la prueba de un integrante en otra computadora.)*
+- [x] **Prueba de reproducibilidad.** Un integrante que no escribió el código toma una carpeta nueva y corre `git clone` y `just reproducir`. Después, `just comparar` debe terminar con «BIEN». *(Antes decía que `git status` no debía mostrar cambios; los modelos suman en paralelo y el último decimal se mueve, así que se comparan los números.)* *(2026-12-11: la IA lo comprobó en un clon limpio sin `.env`, en la misma máquina: 4 h 20 min y 104 de 105 tablas iguales; la otra era una fila de la sensibilidad del §14 que no era determinista, ya corregida. Ese mismo día el equipo siguió los pasos 1 a 5 del README en otra computadora: instalar, bajar los datos y correr las pruebas. Rehacer todo desde cero, el paso 6, solo se ha hecho en la máquina de desarrollo.)*
     - Las métricas deben coincidir con las del reporte, con una tolerancia de ±0.005 en el AUC.
     - Se anota cuánto tardó.
 - [x] Revisar la checklist de la §16 completa. *(2026-12-10, auditoría final; v1.48)*
-- [ ] Tag `v1.0-entrega`, y subirlo.
-- [ ] Entregar el link del repositorio, el PDF del reporte y las diapositivas.
+- [x] Tag `v1.0-entrega`, y subirlo. *(Marca el commit de `main` con la fusión del PR de la entrega.)*
+- [ ] Entregar el link del repositorio, el PDF del reporte y las diapositivas. *(Alfredo, el 2026-12-11 antes de las 16:00; es posterior a esta versión.)*
 
 **Salidas:** `reporte.pdf`, `README.md` final, `diapositivas.pdf`, el video de respaldo y el tag `v1.0-entrega`.
 
@@ -1766,10 +1766,10 @@ Se reporta en `robustez.csv`:
 | F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ✅ Reporte §5.10 |
 | F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ✅ Mapa público, ficha y ficha técnica; reporte §6.1 a §6.3 (cómo se integra, paso por paso) |
 | F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.4 y §5.6 |
-| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ✅ 35 páginas, con portada, índice e introducción; cada figura con su lectura. Falta que el equipo lo lea |
-| Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio de la misma máquina, con los 13 notebooks desde cero (2026-12-11); falta otra computadora |
+| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ✅ 35 páginas, con portada, índice e introducción; cada figura con su lectura. Leído por el equipo |
+| Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | ✅ Los 13 notebooks desde cero en un clon limpio de la máquina de desarrollo, y los pasos 1 a 5 (entorno, datos y pruebas) en otra computadora (2026-12-11) |
 | Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | ✅ Todos los notebooks con introducción y conclusiones |
-| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 13 diapositivas, guion de 9:30, reparto y 26 respuestas; faltan los ensayos |
+| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | ✅ 13 diapositivas, guion de 9:30, reparto, 26 respuestas y tres ensayos del equipo |
 | Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ✅ Todas; el test se abrió una sola vez |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ✅ Referencias en APA 7 en el reporte; registro en `FUENTES.md` |
 
@@ -1887,6 +1887,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-11 | v1.50: **Cierre de las Fases 0 y 8 y versión de entrega** (tag `v1.0-entrega`). No cambia ningún análisis, código ni resultado. El equipo informó que leyó los textos, ensayó tres veces, grabó el video y siguió los pasos 1 a 5 del README en otra computadora. **Diferencia con el plan (§15.4):** la prueba en otra computadora llega hasta las pruebas automáticas (paso 5); rehacer los 13 notebooks (paso 6, unas 4 horas y media) solo se hizo en un clon limpio de la máquina de desarrollo | Entrega del 2026-12-11 a las 16:00 |
 | 2026-12-11 | v1.49: **Entregables en su formato final, a petición de Alfredo.** No cambia ningún análisis ni resultado. **Reporte:** portada con el logo del ITAM, índice con páginas, introducción con el contexto, texto justificado y continuo, figuras y tablas numeradas y mencionadas en el texto, cierre de cada fase para el negocio, glosario y anexos (35 páginas). Las claves internas (D21, Nv2) salen del texto y los criterios se nombran con palabras. **Presentación:** 13 diapositivas con la misma identidad, en una página interactiva (`docs/presentacion.html`) con gráficas propias y el mapa en vivo, y en PDF. **Nuevos:** guion palabra por palabra (`guion.pdf`, 9:30) y el proyecto en palabras simples (`explicacion.pdf`, 9 páginas). **Reparto:** Valentina 1–5, Alfredo 6–9 y Jorge 10–13. **Corrección:** «casi siempre en mercados y plazas» pasa a «dos de cada tres» (68.5%) |
 | 2026-12-10 | v1.48: **Auditoría final antes de la entrega.** No cambia la etiqueta, las variables, el modelo, los criterios ni los resultados del test. **Reproducibilidad:** `just datos` baja las 18 fuentes por omisión (antes 13, y `just verificar` fallaba en un clon limpio); una descarga que no da el SHA-256 del manifest es error; `just modelos` baja los modelos congelados; `just notebooks` incluye `05b`; el `04` se puede volver a correr (`archivos.escribir_o_verificar` acepta diferencias de redondeo en las importancias, de 6 × 10⁻¹⁷, y exige idéntico lo que entra); la clave de los estudios de Optuna depende solo del código que decide el modelo (`modelado.codigo_decisivo`), que es idéntico al del tag `modelo-congelado`; `just comparar` dice si una corrida nueva da los mismos resultados. Del `04` al `10` se volvieron a correr el 2026-12-11: ningún resultado cambió (la mayor diferencia relativa es de 10⁻¹²). Después se rehízo todo desde un clon limpio: salió igual salvo una fila de la sensibilidad del Double ML, que no era determinista y se corrigió (θ con RF: de −0.0921 a −0.0923, §14). **Reporte:** matriz de confusión en pesos, precision, recall, F1, PR-AUC y lift; limpieza y transformación; hiperparámetros; medianas por clase; tipos de zona; el contexto y la necesidad (§1.1); cómo se integra en producción y cómo se vigila la degradación (§6.3 y §6.4). **Notebooks:** lecturas y conclusiones del `02`, lectura de la selección en el `04` y textos viejos. **Ficha técnica:** intervalos t, como el reporte. **Mapa y ficha:** el cuadro cabe en la pantalla; `just ficha` tarda 10 segundos desde la segunda vez y no guarda razón social. **Documentos:** README con los pasos para cualquier computadora, casillas de este plan, `data/README.md`, `FUENTES.md` y `PENDIENTES.md`. Nota fechada en el preregistro |
 | 2026-12-10 | v1.47: **Mapa y ficha legibles:** las razones salen en lenguaje claro ("a favor" o "en contra") y, en el mapa, solo las del lugar: el subtipo y el tamaño son iguales en todos los hexágonos y no ayudan a comparar. Las probabilidades, las decisiones y los valores esperados son los mismos. Fecha de entrega: 2026-12-11, 16:00 |

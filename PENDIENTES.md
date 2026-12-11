@@ -12,17 +12,17 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 
 ## Lo que falta para entregar
 
-Entrega y exposición: **viernes 2026-12-11, 16:00**. El análisis, el reporte, las diapositivas, el mapa y la documentación están terminados. Falta lo que solo puede hacer el equipo:
+Entrega y exposición: **viernes 2026-12-11, 16:00**. Todo lo que se podía preparar está hecho; solo queda entregar y exponer.
 
-| # | Qué | Quién | Para cuándo | Estado |
-|---|---|---|---|---|
-| 5 | **Probarlo en otra computadora:** seguir el README, pasos 1 a 5 (unos 15 minutos), y decir si algo no quedó claro | Jorge o Valentina | 10:30 | ⬜ |
-| 45 | **Leer `explicacion.pdf` (9 páginas) y el reporte,** y avisar de lo que no puedan explicar | Los tres | 10:30 | ⬜ |
-| 46 | Grabar el **video de respaldo** del mapa, de unos 2 minutos | Alfredo | 12:00 | ⬜ |
-| 47 | **Tres ensayos con cronómetro** (si pasa de 9:45, se recorta) con `reports/guion.pdf`, que trae el reparto, qué decir y las preguntas. **El reparto cambió:** Valentina 1–5, Alfredo 6–9, Jorge 10–13 | Los tres | 13:30 | ⬜ |
-| 48 | Aceptar la invitación de GitHub | Jorge y Valentina | 10:30 | ✅ (los dos, comprobado el 2026-12-11) |
-| 10 | Cerrar la Fase 0 con el resultado del #5: bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | 12:00 | ⬜ |
-| 49 | PR final, tag `v1.0-entrega` y entregar los enlaces | IA (PR) / Alfredo | 14:30 | ⬜ |
+| # | Qué | Quién | Estado |
+|---|---|---|---|
+| 49 | **Entregar los enlaces** del repositorio, el reporte y la presentación | Alfredo | ⬜ |
+| 5 | Probarlo en otra computadora: pasos 1 a 5 del README | Equipo | ✅ (2026-12-11, informado por Alfredo) |
+| 45 | Leer `explicacion.pdf` y el reporte | Los tres | ✅ (2026-12-11) |
+| 46 | Video de respaldo del mapa; lo guarda el equipo | Alfredo | ✅ (2026-12-11) |
+| 47 | Tres ensayos con cronómetro, con el reparto nuevo: Valentina 1–5, Alfredo 6–9, Jorge 10–13 | Los tres | ✅ (2026-12-11) |
+| 48 | Aceptar la invitación de GitHub | Jorge y Valentina | ✅ (los dos, comprobado el 2026-12-11) |
+| 10 | Cerrar la Fase 0: bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | ✅ (2026-12-11, con el PR de la entrega) |
 
 Todo lo que sigue es el historial: cada tarea, quién la hizo y cuándo se cerró. Las descripciones se dejan como se escribieron; lo que vale es la columna **Estado**.
 
@@ -38,9 +38,9 @@ Todo lo que sigue es el historial: cada tarea, quién la hizo y cuándo se cerr�
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ⬜ (arriba) |
+| 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ✅ (2026-12-11) |
 | 9 | **SCIAN.** Ya se sabe (2026-12-09, `03_eda_calidad` §1.1): los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero 05/2025 ya usa códigos del **SCIAN 2023** en algunos sectores; las nueve clases de 7225 no cambian. Falta: (1) confirmar con la tabla de comparación oficial del INEGI que la 722515 es la misma en 2018 y 2023; (2) la versión de 2015 (cohorte B); (3) revisar si alguna clase de las familias de demanda cambió de prefijo en el SCIAN 2023. Los cambios vistos (931410 → 931411/931412; 511 → 513; 515 → 516) quedan dentro de sus familias, porque estas usan prefijos amplios (`test_variables.py`) | IA | La Fase 3 (variables de demanda) y la Fase 6 (mapa) | `PLAN.md` §6.3 y §9.3 | ✅ (verificado el 2026-12-10 con las tablas comparativas del INEGI, `PLAN.md` v1.41) |
-| 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ (arriba) |
+| 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ✅ (2026-12-11) |
 
 ## Fase 2 (cerrada el 2026-12-10)
 
@@ -101,6 +101,7 @@ Todo lo que sigue es el historial: cada tarea, quién la hizo y cuándo se cerr�
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-11 | **Cierre para la entrega:** Fases 0 y 8 terminadas y versión `v1.0-entrega`. El equipo leyó los textos, ensayó, grabó el video y probó el proyecto en otra computadora |
 | 2026-12-10 | **Auditoría final del proyecto.** Corrige la reproducción en otra computadora (descargas, modelos y `05b`), completa el reporte (matriz de confusión, F1, limpieza, K-Means), los notebooks `02` y `04`, el mapa, la ficha y todos los documentos. El detalle está en `PLAN.md` §19 (v1.48) y en `bitacora/uso_ia.md` |
 | 2026-12-10 | **Mapa y ficha en lenguaje claro:** razones "a favor" o "en contra"; en el mapa, solo las del lugar. Mismas cifras. Checklist del profesor al día (`PLAN.md` §16) |
 | 2026-12-10 | **Fase 3 cerrada** (#32): revisión de fugas de Jorge D. Lafarga, sin dudas. Equipo en la portada y exposición repartida (#3) |
