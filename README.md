@@ -22,7 +22,7 @@ Abrir cuesta unos $493 mil y una cafetería así gana unos $246 mil al año (pes
 6. **Lo traducimos a pesos.** Cada probabilidad se convierte en cuánto se espera ganar o perder.
 7. **Lo evaluamos una sola vez** con 690 cafeterías que estuvieron selladas desde el principio.
 
-El detalle de cada fase, sin jerga, está en [`bitacora/readme.md`](bitacora/readme.md).
+El detalle de cada fase está en [`bitacora/readme.md`](bitacora/readme.md).
 
 ## Resultados
 
