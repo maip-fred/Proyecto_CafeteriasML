@@ -17,6 +17,16 @@ Audiencia ejecutiva: hallazgos, valor generado y recomendaciones de despliegue. 
 | 11 | 8:15–9:15 | **Cómo se mantiene:** dominio de aplicabilidad, monitoreo con PSI y reentrenamiento con cada edición del DENUE | Esquema del ciclo | — |
 | 12 | 9:15–10:00 | **Recomendación y siguiente paso** | Tres viñetas | — |
 
+## Quién expone y explica cada parte
+
+| Responsable | Diapositivas | Tiempo | Tema que debe dominar | Preguntas |
+|---|---|---|---|---|
+| Valentina Covarrubias | 1 a 4 | 3:00 | El negocio: cuánto cuesta abrir, el umbral y qué hace distinto al paper | 1, 6, 11, 12, 13, 14, 17 |
+| Alfredo S. Ibáñez Vargas | 5 a 8 | 3:30 | Los datos y el modelo: la auditoría, las fugas, el AUC "en el filo" y cuánto vale | 2, 3, 4, 5, 8, 9, 10 |
+| Jorge D. Lafarga Axotla | 9 a 12 | 3:30 | El uso: la comparación, el mapa, la ficha, el monitoreo, las cadenas y la recomendación | 7, 15, 16, 19, 20, 21, 22 |
+
+La 18, sobre el uso de IA, la deben poder responder los tres.
+
 ## Preguntas probables y sus respuestas
 
 Cada respuesta está pensada para decirse en unos 20 segundos. Entre paréntesis va dónde está el sustento.

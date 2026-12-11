@@ -680,4 +680,4 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - Presentó el backtest como una segunda prueba sin decir al principio que incluye a las cafeterías del test. Se corrigió en el reporte.
     - El mapa salió sin leyenda, y como archivo mostraba avisos de bloqueo de OpenStreetMap. Lo encontró Alfredo al abrirlo.
     - No evaluó a tiempo "está en un mercado o plaza" (#20).
-- **Límite:** el test se abrió sin la revisión de fugas de otra persona del equipo (#32).
+- **Límite:** el test se abrió sin la revisión de fugas de otra persona del equipo (#32). Jorge D. Lafarga la hizo ese mismo día, después de abrirlo, y no encontró dudas.

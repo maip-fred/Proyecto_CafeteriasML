@@ -52,6 +52,12 @@ No sustituye un estudio de mercado. La lista completa está en la sección 7 del
 
 Usamos Claude (Anthropic) para programar, revisar y redactar. El equipo revisó y aprobó las decisiones, e hizo la auditoría en Street View con una persona externa. Qué pedimos, qué propuso la IA, qué aceptamos y dónde se equivocó está en [`bitacora/uso_ia.md`](bitacora/uso_ia.md).
 
+## Equipo
+
+Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias.
+
+Las decisiones del proyecto se tomaron en equipo, con participación equitativa, y los tres hicieron la auditoría de las 200 cafeterías en Street View. La programación y la redacción se hicieron con apoyo de IA, como se explica arriba.
+
 ## Dónde está cada cosa
 
 | Documento | Qué tiene |

@@ -2,7 +2,7 @@
 
 ## Reporte final del proyecto, con la metodología CRISP-DM
 
-Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: _(pendiente, PENDIENTES #3)_ · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Todos los números de este documento se llenan desde `reports/tablas/` (`just pdf`); los resaltados como ⟦así⟧ todavía no existen porque dependen de la etiqueta congelada o del test, que sigue sellado.
+Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Todos los números de este documento se llenan desde `reports/tablas/` (`just pdf`); los resaltados como ⟦así⟧ todavía no existen porque dependen de la etiqueta congelada o del test, que sigue sellado.
 
 <!-- TOC -->
 
@@ -197,7 +197,7 @@ Fuente: elaboración propia con datos de INEGI (DENUE 11/2020 y 05/2025, Censo 2
 
 ### 3.1 Todo se mide en t0
 
-Cada variable se calcula con lo que existía el 31 de diciembre de 2019: el DENUE 11/2020 sin las altas posteriores, las estaciones abiertas a esa fecha y el Censo 2020. Una auditoría de fugas revisó cada variable: de dónde sale, si existe en t0, si está disponible hoy para el despliegue y si cambia al quitar los negocios posteriores a t0 (`auditoria_fugas.csv`).
+Cada variable se calcula con lo que existía el 31 de diciembre de 2019: el DENUE 11/2020 sin las altas posteriores, las estaciones abiertas a esa fecha y el Censo 2020. Una auditoría de fugas revisó cada variable: de dónde sale, si existe en t0, si está disponible hoy para el despliegue y si cambia al quitar los negocios posteriores a t0 (`auditoria_fugas.csv`). Un integrante que no la elaboró, Jorge D. Lafarga, revisó la tabla el 2026-12-10 y no encontró dudas. Lo declaramos con su límite: la revisión se hizo después de congelar las variables y de abrir el test, así que ya no habría podido cambiar el modelo.
 
 ### 3.2 Variables
 
