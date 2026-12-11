@@ -473,3 +473,67 @@ def resumen_calibracion(sims: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(filas)
+
+
+def estabilidad(
+    y,
+    p,
+    bloque,
+    s: finanzas.Supuestos,
+    semillas: int = 100,
+    n_boot: int = evaluacion.N_BOOTSTRAP,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Qué tan frágiles son T0 y N1: con otras semillas del bootstrap y sin cada bloque. Exploratorio.
+
+    No decide nada: la lectura es la de `tabla()`, con la semilla del proyecto.
+
+    Args:
+        y: la etiqueta (1 = sobrevivió).
+        p: la probabilidad del modelo.
+        bloque: el bloque espacial de cada cafetería.
+        s: los supuestos financieros.
+        semillas: cuántas semillas se prueban (0, 1, 2, …).
+        n_boot: réplicas por semilla.
+
+    Returns:
+        - Una fila por criterio: `valor`, el límite t `minimo`, `mediano` y `maximo` entre las
+          semillas, y `pasa`, la fracción de semillas con las que se cumple.
+        - Una fila por bloque quitado: `bloque`, `n` (sus cafeterías), y el `auc` y el `dve10` del
+          resto.
+    """
+    y, p, bloque = np.asarray(y, dtype=int), np.asarray(p, dtype=float), np.asarray(bloque)
+    margen = s.g + s.residual - s.recuperacion
+
+    def estadistico(i):
+        """El AUC y el ΔVE_10 de las posiciones `i`."""
+        yi, pi = y[i], p[i]
+        dve = (evaluacion.media_top(yi, pi, K_PRINCIPAL) - yi.mean()) * margen
+        return {"auc": auc_rangos(yi, pi), "dve10": dve}
+
+    punto = estadistico(np.arange(len(y)))
+    g = len(np.unique(bloque))
+    limites = []
+    for k in range(semillas):
+        rep = evaluacion.bootstrap_bloques(bloque, estadistico, n=n_boot, semilla=k)
+        limites.append({c: limite_t(punto[c], rep[c], g) for c in punto})
+    lim = pd.DataFrame(limites)
+    por_semilla = pd.DataFrame(
+        [
+            {
+                "criterio": nombre,
+                "valor": punto[c],
+                "minimo": lim[c].min(),
+                "mediano": lim[c].median(),
+                "maximo": lim[c].max(),
+                "pasa": float((lim[c] > contra).mean()),
+            }
+            for nombre, c, contra in (("T0", "auc", 0.5), ("N1", "dve10", 0.0))
+        ]
+    )
+    sin_bloque = pd.DataFrame(
+        [
+            {"bloque": b, "n": int((bloque == b).sum()), **estadistico(np.flatnonzero(bloque != b))}
+            for b in np.unique(bloque)
+        ]
+    )
+    return por_semilla, sin_bloque

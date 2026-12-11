@@ -162,3 +162,19 @@ def test_los_ic_que_deciden_son_t():
     assert res.loc["dif_auc_B1", ["ic_t_inf", "ic_t_sup"]].tolist() == pytest.approx([a, b])
     t = criterios.tabla(puntual, rep, finanzas.umbrales_n2(S)).set_index("criterio")
     assert f"B1: [{a:.3f}, {b:.3f}]" in t.loc["T2", "ic"]
+
+
+def test_estabilidad_con_senal_fuerte_y_sin_senal():
+    rng = np.random.default_rng(3)
+    y = rng.integers(0, 2, 600)
+    bloque = np.repeat(np.arange(12), 50)
+    s = finanzas.supuestos()
+    fuerte, sin = criterios.estabilidad(
+        y, y + rng.normal(0, 0.5, 600), bloque, s, semillas=3, n_boot=80
+    )
+    assert fuerte["pasa"].eq(1).all()
+    assert (fuerte["minimo"] <= fuerte["maximo"]).all()
+    assert (fuerte["maximo"] < fuerte["valor"]).all()
+    assert len(sin) == 12 and sin["n"].sum() == 600 and (sin["auc"] > 0.5).all()
+    nada, _ = criterios.estabilidad(y, np.full(600, 0.5), bloque, s, semillas=3, n_boot=80)
+    assert nada["pasa"].eq(0).all()
