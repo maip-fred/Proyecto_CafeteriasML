@@ -722,3 +722,9 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué pidió Alfredo:** una diapositiva con la tabla de los cinco modelos (log-loss y AUC) y la explicación de por qué se eligió el random forest.
 - **Qué hizo la IA:** la agregó como la 8, con las cifras tomadas de la tabla de la validación cruzada, y escribió su guion y la pregunta 27.
 - **Dónde se equivocó:** para no pasar del tiempo, recortó el texto de otras tres diapositivas sin preguntar. Alfredo pidió no recortar; se devolvió el texto original y él decidió aceptar un guion de 9:55, con 5 segundos de margen.
+
+## 2026-12-11: diapositiva de los datos
+
+- **Qué pidió Alfredo:** una diapositiva sobre los datos: con qué bases se entrenó el modelo, cómo se manipularon y cómo se entrenó.
+- **Qué hizo la IA:** la agregó como la 7, con una barra a escala de la partición, y escribió su guion de 30 segundos.
+- **Lo que advirtió:** que el guion pasaría de 10 minutos. Propuso dejarla de respaldo o acortar el demo del mapa; Alfredo decidió presentarla sin recortar nada, y el guion queda en 10:25.

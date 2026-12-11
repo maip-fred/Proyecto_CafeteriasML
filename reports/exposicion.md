@@ -2,24 +2,24 @@
 
 # Guion de la presentación
 
-**¿Dónde sobrevive una cafetería nueva en la Ciudad de México?** 14 diapositivas, unos 9 minutos 55 segundos. El límite es de 10 minutos y pasarse se penaliza, así que **quedan solo 5 segundos de margen**: nadie debe alargarse.
+**¿Dónde sobrevive una cafetería nueva en la Ciudad de México?** 15 diapositivas, unos 10 minutos 25 segundos. **El límite es de 10 minutos y pasarse se penaliza: así como está, el guion se pasa unos 25 segundos.** El equipo decidió no recortar ninguna diapositiva; para no pasarse hay que hablar un poco más rápido que en los ensayos.
 
 ## Antes de empezar
 
 1. Abrir <https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html> en Chrome o Edge y presionar **F** para pantalla completa.
-2. Avanzar hasta la diapositiva 12, comprobar que el mapa cargó y regresar a la portada con la tecla **Inicio**.
-3. Para ensayar, la tecla **T** muestra un cronómetro que arranca con el primer avance y se pone rojo a los 9:55; **R** lo regresa a cero.
-4. Tener a la mano el respaldo: `reports/diapositivas.pdf`. Si falla el internet, la presentación sigue funcionando y en la diapositiva 12 queda una imagen fija del mapa.
+2. Avanzar hasta la diapositiva 13, comprobar que el mapa cargó y regresar a la portada con la tecla **Inicio**.
+3. Para ensayar, la tecla **T** muestra un cronómetro que arranca con el primer avance y se pone rojo a los 10:00, el límite; **R** lo regresa a cero.
+4. Tener a la mano el respaldo: `reports/diapositivas.pdf`. Si falla el internet, la presentación sigue funcionando y en la diapositiva 13 queda una imagen fija del mapa.
 
-Se avanza con la flecha derecha o la barra espaciadora. La marca [clic]{.clic} indica cuándo. Si una parte se alarga, se recorta la siguiente; nunca la 10 ni la 14.
+Se avanza con la flecha derecha o la barra espaciadora. La marca [clic]{.clic} indica cuándo. Si una parte se alarga, se recorta la siguiente; nunca la 11 ni la 15.
 
 ## Quién dice qué
 
 | Quién | Diapositivas | Tiempo | Tema | Preguntas que contesta |
 |---|---|---|---|---|
 | **Valentina** | 1 a 5 | 0:00 a 2:55 | El problema y los datos | 1, 2, 6, 11, 12, 13, 14, 17 |
-| **Alfredo** | 6 a 10 | 2:55 a 6:40 | El modelo y cuánto vale | 3, 4, 5, 8, 9, 10, 23, 24, 27 |
-| **Jorge** | 11 a 14 | 6:40 a 9:55 | Los hallazgos, el mapa y la recomendación | 7, 15, 16, 19, 20, 21, 22, 25, 26 |
+| **Alfredo** | 6 a 11 | 2:55 a 7:10 | El modelo y cuánto vale | 3, 4, 5, 8, 9, 10, 23, 24, 27 |
+| **Jorge** | 12 a 15 | 7:10 a 10:25 | Los hallazgos, el mapa y la recomendación | 7, 15, 16, 19, 20, 21, 22, 25, 26 |
 
 La 18, sobre el uso de inteligencia artificial, la deben poder contestar los tres.
 
@@ -49,35 +49,39 @@ La 18, sobre el uso de inteligencia artificial, la deben poder contestar los tre
 
 > Primero probamos las ideas de sentido común. Aquí está cuántas cerraron según la distancia a la cadena más cercana. Pegadas a una cadena cierran más. Pero muy lejos de todas, también. [clic]{.clic} Revisamos oficinas, página web, historia de la zona y competencia, y ninguna diferencia supera su margen de error. No hay regla de dedo. Si hay una señal, está en la combinación de muchas cosas, y para eso sirve un modelo. [clic]{.clic}
 
-### 7. Cómo lo probamos · Alfredo · 3:35 a 4:25
+### 7. Así armamos los datos · Alfredo · 3:35 a 4:05
+
+> Para entrenar el modelo armamos una tabla. Partimos del directorio de negocios del INEGI, el Censo y las estaciones de transporte. [clic]{.clic} Filtramos las cafeterías nuevas e independientes, calculamos sus variables con las coordenadas y nos quedamos con {{ modelo.n_variables }}, más la etiqueta: si sobrevivió. [clic]{.clic} Luego la partimos por zonas: con {{ particion.train }} aprende y {{ particion.test }} se apartan para la prueba final. [clic]{.clic}
+
+### 8. Cómo lo probamos · Alfredo · 4:05 a 4:55
 
 > Lo hicimos en cuatro pasos. Describimos cada lugar con {{ modelo.n_variables }} características, como se veían a finales de 2019, para no usar información del futuro. [clic]{.clic} Pusimos a competir cinco modelos. Ganó un random forest, que empató con el mejor y es más sencillo. [clic]{.clic} Lo congelamos junto con los criterios de éxito, para no poder acomodarlos después. [clic]{.clic} Y lo probamos una sola vez, con {{ particion.test }} cafeterías de zonas que nunca vio. Usamos zonas completas porque dos cafeterías de la misma cuadra se parecen, y el modelo podría copiar al vecino. [clic]{.clic}
 
-### 8. Por qué el random forest · Alfredo · 4:25 a 4:50
+### 9. Por qué el random forest · Alfredo · 4:55 a 5:20
 
 > Estos son los cinco modelos, medidos en zonas que no vieron. En el error, menos es mejor; en el AUC, más. [clic]{.clic} XGBoost tuvo el menor error, pero el random forest quedó dentro de su margen: empatan. Y nuestra regla, escrita antes, dice que en un empate gana el más sencillo. [clic]{.clic}
 
-### 9. ¿Funcionó? · Alfredo · 4:50 a 5:45
+### 10. ¿Funcionó? · Alfredo · 5:20 a 6:15
 
 > La línea negra es el azar, y los tres puntos son tres pruebas. Las tres quedan a la derecha. En la prueba final, si comparamos una cafetería que sobrevivió con una que cerró, el modelo acierta cuál es cuál 54 de cada cien veces. Es poco, y lo decimos. [clic]{.clic} Además, esa prueba pasó en el filo. Lo que nos da confianza es la de abajo: un modelo que solo conoció cafeterías de 2010 a 2014 también ordenó bien a las que vivieron la pandemia. Dos criterios no se cumplieron: no ordena mejor que la regla de la gente, y sus probabilidades no son exactas. Sirve para comparar lugares, no para adivinar el futuro. [clic]{.clic}
 
-### 10. Cuánto vale · Alfredo · 5:45 a 6:40
+### 11. Cuánto vale · Alfredo · 6:15 a 7:10
 
 > ¿Una ventaja tan pequeña vale algo? En pesos, sí. Cada barra es lo que se espera ganar o perder por cafetería, si se abre en los mejores lugares según cada regla. La intuición, el método publicado, el azar y las cadenas pierden. El modelo es el único que gana: unos 163 mil pesos más que elegir al azar. [clic]{.clic} En esos lugares sobrevive 65 por ciento, contra 48 en general. Con una advertencia: son pocas cafeterías y el margen de error es amplio. El modelo mejora la apuesta, no la garantiza. Jorge les cuenta qué tienen esos lugares y cómo se usa. [clic]{.clic}
 
-### 11. Qué tienen los lugares que duran · Jorge · 6:40 a 7:20
+### 12. Qué tienen los lugares que duran · Jorge · 7:10 a 7:50
 
 > ¿En qué se fija el modelo? Sobre todo, en si hay otra cafetería en el mismo punto. Suena a mala noticia, pero dos de cada tres de esas están en un mercado, una plaza o un centro comercial. Y sobreviven más: 55 por ciento, contra 41 del resto. [clic]{.clic} Con las cadenas parece pasar lo contrario. Tener una a menos de 250 metros va con unos diez puntos menos, ya descontadas las demás diferencias del lugar. Es una señal, no una demostración, porque nos falta el dato de la renta. [clic]{.clic}
 
-### 12. El mapa en vivo · Jorge · 7:20 a 8:35
+### 13. El mapa en vivo · Jorge · 7:50 a 9:05
 
 > Todo esto ya se puede usar. Este es el mapa, en vivo. Más oscuro es más probabilidad de durar. *(Poner el cursor en un hexágono oscuro del centro.)* Me dice la probabilidad, el valor esperado en pesos, si conviene y las tres razones que más pesan. *(Mover el cursor a uno claro.)* Aquí la respuesta es otra. *(Señalar una zona gris.)* Lo gris es a propósito: son lugares distintos a los que el modelo conoció, y preferimos decir "no sabemos". Con el mapa se descartan zonas. Para un local exacto está la ficha, que acepta la inversión y la utilidad de cada quien. Pueden abrirlo en su teléfono con este código. *(Sacar el cursor del mapa antes de avanzar.)* [clic]{.clic}
 
-### 13. Cómo se mantiene · Jorge · 8:35 a 9:15
+### 14. Cómo se mantiene · Jorge · 9:05 a 9:45
 
 > ¿Y después? El mapa ya está en línea, sin servidor y sin costo. [clic]{.clic} Cada semestre sale un directorio nuevo: se recalcula el mapa y se mide si la ciudad cambió. En la primera revisión, lo que más pesa sigue estable. [clic]{.clic} En 2029, con el próximo Censo Económico, sabremos quién sobrevivió y el modelo se entrena otra vez. [clic]{.clic} Lo que sigue es poner la ficha en una página web, agregar los mercados como variable y conseguir datos de rentas. [clic]{.clic}
 
-### 14. La recomendación · Jorge · 9:15 a 9:55
+### 15. La recomendación · Jorge · 9:45 a 10:25
 
 > Si alguien quiere abrir una cafetería, le diríamos cuatro cosas. Haga sus números. Use el mapa para descartar. Evalúe cada local con la ficha. Y vaya al lugar, porque el modelo no ve la renta ni prueba el café. [clic]{.clic} No encontramos una fórmula. Encontramos un filtro, y sabemos cuánto se le puede creer. Muchas gracias.
 

@@ -21,7 +21,7 @@ Entrega y exposición: **viernes 2026-12-11, 16:00**. Todo lo que se podía prep
 | 45 | Leer `explicacion.pdf` y el reporte | Los tres | ✅ (2026-12-11) |
 | 46 | Video de respaldo del mapa; lo guarda el equipo | Alfredo | ✅ (2026-12-11) |
 | 47 | Tres ensayos con cronómetro, con el reparto nuevo: Valentina 1–5, Alfredo 6–9, Jorge 10–13 | Los tres | ✅ (2026-12-11) |
-| 50 | **Ensayar la nueva diapositiva 8** (por qué el random forest). Ahora son 14: Alfredo 6–10, Jorge 11–14, y el guion dura 9:55, con solo 5 segundos de margen | Alfredo y Jorge | ⬜ |
+| 50 | **Ensayar las diapositivas nuevas:** la 7 (los datos) y la 9 (por qué el random forest). Ahora son 15: Alfredo 6–11, Jorge 12–15. **El guion dura 10:25 y pasa del límite de 10 minutos por unos 25 segundos;** hay que hablar más rápido o se penaliza | Alfredo y Jorge | ⬜ |
 | 48 | Aceptar la invitación de GitHub | Jorge y Valentina | ✅ (los dos, comprobado el 2026-12-11) |
 | 10 | Cerrar la Fase 0: bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | ✅ (2026-12-11, con el PR de la entrega) |
 
@@ -102,6 +102,7 @@ Todo lo que sigue es el historial: cada tarea, quién la hizo y cuándo se cerr�
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-11 | **Diapositiva 7 nueva:** los datos y cómo se partieron para entrenar. Son 15 y el guion dura 10:25, por encima del límite de 10 minutos |
 | 2026-12-11 | **Diapositiva 8 nueva:** los cinco modelos y por qué gana el random forest. Son 14 diapositivas y el guion dura 9:55 |
 | 2026-12-11 | **Cierre para la entrega:** Fases 0 y 8 terminadas y versión `v1.0-entrega`. El equipo leyó los textos, ensayó, grabó el video y probó el proyecto en otra computadora |
 | 2026-12-10 | **Auditoría final del proyecto.** Corrige la reproducción en otra computadora (descargas, modelos y `05b`), completa el reporte (matriz de confusión, F1, limpieza, K-Means), los notebooks `02` y `04`, el mapa, la ficha y todos los documentos. El detalle está en `PLAN.md` §19 (v1.48) y en `bitacora/uso_ia.md` |

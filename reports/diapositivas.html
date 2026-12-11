@@ -87,6 +87,17 @@
 </section>
 
 <section data-parte="3">
+<h1>Así armamos los datos para entrenar el modelo</h1>
+<div class="pasos bajos">
+<div><p class="t">1. Las bases</p><p>Directorio de negocios del INEGI (nueve ediciones), Censo de Población y estaciones de Metro y Metrobús.</p></div>
+<div data-paso="1"><p class="t">2. Filtrar</p><p>De {{ cohorte.clase }} negocios del giro quedan {{ cohorte.n }} cafeterías: fijas, independientes y nuevas. Nada posterior a 2019.</p></div>
+<div data-paso="1"><p class="t">3. Calcular</p><p>{{ seleccion.candidatas }} variables con las coordenadas, en anillos de 250, 500 y 1,000 m. Quedan {{ modelo.n_variables }}.</p></div>
+<div data-paso="1"><p class="t">4. La tabla</p><p>Una fila por cafetería: sus {{ modelo.n_variables }} características y la etiqueta, si sobrevivió o cerró.</p></div>
+</div>
+<div data-paso="2">[[grafica:particion]]<p class="texto" style="margin-top:18px"><strong>Partimos por zonas de la ciudad,</strong> no al azar: el modelo aprende solo con el entrenamiento y la prueba final se abre una sola vez.</p></div>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. La franja son las cafeterías a menos de 1 km de las zonas de prueba, y no se usan. Los faltantes y las transformaciones se calculan solo con el entrenamiento, dentro de un Pipeline.</p>
+</section>
+<section data-parte="3">
 <h1>Probamos el modelo en zonas que nunca vio,<br>con las reglas escritas antes</h1>
 <div class="pasos">
 <div><p class="t">1. Describir</p><p>{{ modelo.n_variables }} características del entorno, como se veían al cierre de 2019: competencia, demanda, residentes y transporte.</p></div>
