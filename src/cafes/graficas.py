@@ -77,7 +77,8 @@ def tabla(df: pd.DataFrame, formatos: dict[str, str], indice: str | None = None)
     """Copia de `df` para mostrar en un notebook, con las columnas de `formatos` como texto.
 
     Se usa en lugar del `Styler` de pandas, cuya salida cambia en cada corrida (le pone un id al
-    azar a la tabla): así, volver a ejecutar un notebook no cambia sus salidas.
+    azar a la tabla): así, volver a ejecutar un notebook no cambia sus salidas. Los pesos negativos
+    salen como "−$1,234".
 
     Args:
         df: la tabla original, que no se modifica.
@@ -86,5 +87,7 @@ def tabla(df: pd.DataFrame, formatos: dict[str, str], indice: str | None = None)
     """
     out = df.copy()
     for col, fmt in formatos.items():
-        out[col] = out[col].map(lambda v, fmt=fmt: "" if pd.isna(v) else fmt.format(v))
+        out[col] = out[col].map(
+            lambda v, fmt=fmt: "" if pd.isna(v) else fmt.format(v).replace("$-", "−$")
+        )
     return out.set_index(indice) if indice else out

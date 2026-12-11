@@ -12,7 +12,7 @@ setup:
     uv sync
     uv run python -m ipykernel install --user --name cafes --display-name "Python (cafes)"
 
-# Descarga las fuentes que faltan y actualiza data/manifest.csv (ej.: just datos --solo denue_2020_11)
+# Descarga las fuentes que faltan (unos 470 MB) y comprueba que sean las mismas del manifest (ej.: just datos --solo denue_2020_11)
 datos *args:
     uv run python -m cafes.descarga {{args}}
 
@@ -31,6 +31,10 @@ auditoria-importar *archivos:
 # Revisa que cada archivo de data/raw coincida con su SHA-256 del manifest
 verificar:
     uv run python -m cafes.descarga --verificar
+
+# Baja a models/ los dos modelos congelados (release `modelo-congelado` de GitHub) y comprueba su SHA-256
+modelos:
+    uv run python -m cafes.descarga --modelos
 
 # Armoniza las ediciones del DENUE a data/interim/denue_<edicion>.parquet
 interim:
@@ -69,6 +73,7 @@ notebooks:
     just sellar-variables
     just nb 03_eda_calidad
     just nb 05_modelado
+    just nb 05b_modelo_b
     just nb 06_evaluacion
     just nb 07_zonas
     just nb 08_despliegue
@@ -83,11 +88,11 @@ sellar:
 sellar-variables:
     uv run python -m cafes.particion --variables
 
-# Congela en preregistro.md la etiqueta (just congelar etiqueta y_enlace_rs), la lista de variables (just congelar variables) o el modelo (just congelar modelo)
-# La ficha de una ubicación [Nv2]: just ficha 19.43 -99.13 --web 1
+# La ficha de una ubicación: just ficha 19.35 -99.1622 (también --inversion, --utilidad, --web, --estrato, …); necesita los notebooks 04 a 07
 ficha lat lon *args:
     uv run python -m cafes.ficha --lat {{lat}} --lon {{lon}} {{args}}
 
+# Congela en preregistro.md la etiqueta (just congelar etiqueta y_enlace_rs), la lista de variables (just congelar variables) o el modelo (just congelar modelo)
 congelar *args:
     uv run python -m cafes.preregistro {{args}}
 
@@ -100,11 +105,12 @@ evaluar-test *args:
 ensayo *args:
     uv run python -m cafes.ensayo {{args}}
 
-# Reproduce todo desde un clon limpio: entorno, datos verificados, pruebas y notebooks
+# Reproduce todo desde un clon limpio: entorno, datos y modelos verificados, pruebas y notebooks
 reproducir:
     just setup
     just datos
     just verificar
+    just modelos
     just interim
     just test
     just notebooks

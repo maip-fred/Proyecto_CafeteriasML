@@ -50,9 +50,9 @@ def variable_entorno(nombre: str, ruta_env: Path | None = None) -> str | None:
     return None
 
 
-CAFES_NIVEL = int(os.environ.get("CAFES_NIVEL", "1"))
+CAFES_NIVEL = int(os.environ.get("CAFES_NIVEL", "3"))
 """Nivel del proyecto (PLAN.md §1.1): 1 = núcleo, 2 = nivel 2, 3 = nivel 3. `just datos` baja hasta este
-nivel, y los notebooks lo leen para decidir qué secciones de Nv2 y Nv3 corren."""
+nivel. Por omisión baja todo, porque `just reproducir` corre los tres niveles."""
 
 # --- Licencias (FUENTES.md §1) -----------------------------------------------------------------
 
@@ -69,7 +69,7 @@ class Fuente:
 
     Attributes:
         clave: identificador corto, único (se usa en `just datos --solo <clave>`).
-        urls: URL a intentar en orden; la primera que entregue un zip válido gana.
+        urls: URL a intentar en orden; la primera que entregue un archivo válido gana.
         destino: ruta del archivo dentro de `data/raw/`.
         licencia: texto de la licencia o términos de uso.
         cita: clave en `referencias.bib`.
@@ -77,6 +77,9 @@ class Fuente:
         nivel: 1, 2 o 3 (PLAN.md §1.1). `just datos` baja hasta `CAFES_NIVEL`.
         edicion_esperada: si se indica (mes/año), la descarga verifica la fecha del diccionario
             de datos del DENUE. Sirve para la URL "vigente", que cambia con cada publicación.
+        es_zip: si es True, lo bajado tiene que ser un zip legible.
+        opcional: el proyecto se reproduce sin ella, porque lo que se usa ya está en `data/manual/`.
+            Si no se puede bajar, o la fuente cambió, `just datos` avisa en lugar de fallar.
     """
 
     clave: str
@@ -87,6 +90,8 @@ class Fuente:
     edicion: str
     nivel: int = 1
     edicion_esperada: str | None = None
+    es_zip: bool = True
+    opcional: bool = False
     notas: str = field(default="", compare=False)
 
 
@@ -225,9 +230,9 @@ FUENTES: list[Fuente] = [
         ),
         RAW / "marco_geo" / "09_ciudaddemexico.zip",
         LICENCIA_INEGI,
-        "inegi_marco_geo_2020",  # pendiente en referencias.bib: confirmar título y versión
+        "inegi_marco_geo_2020",
         "2020",
-        notas="Producto 889463807469; versión por confirmar en la Fase 0 (FUENTES.md §5)",
+        notas="Producto 889463807469; su léeme.txt dice: corte al cierre del Censo 2020",
     ),
     Fuente(
         "metro_estaciones",
@@ -253,8 +258,44 @@ FUENTES: list[Fuente] = [
         "2026-09-01",
         notas="Trae el año de apertura (AÑO); las que no lo traen, en data/manual/estaciones_sin_anio.csv",
     ),
+    *(
+        Fuente(
+            f"metro_afluencia_{anio}",
+            (f"https://metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-{anio}",),
+            RAW / "metro_afluencia" / f"stc_afluencia_estacion_{anio}.html",
+            "Información pública del STC",
+            f"stc_afluencia_{anio}",
+            str(anio),
+            nivel=2,
+            es_zip=False,
+            opcional=True,
+            notas="Su tabla anual ya está en data/manual/afluencia_metro_anual.csv (`just afluencia`)",
+        )
+        for anio in (2014, 2019)
+    ),
+    Fuente(
+        "metro_afluencia_diaria",
+        (
+            _CKAN + "f2046fd5-51b5-4876-b008-bd65d95f9a02/resource/"
+            "0e8ffe58-28bb-4dde-afcd-e5f5b4de4ccb/download/afluenciastc_simple_10_2026.csv",
+        ),
+        RAW / "metro_afluencia" / "afluenciastc_simple_10_2026.csv",
+        "CC BY 4.0",
+        "semovi_afluencia_metro",
+        "10_2026",
+        nivel=2,
+        es_zip=False,
+        opcional=True,
+        notas="El portal la reemplaza cada mes; su tabla anual ya está en data/manual/",
+    ),
 ]
-"""Todo lo que baja `just datos`. Pendientes sin descarga automática: INPC y CE 2024 (data/README.md)."""
+"""Todo lo que baja `just datos`. El INPC ya está en data/manual/ (`just inpc`); el CE 2024 no tiene
+un archivo descargable (data/README.md)."""
+
+URL_MODELOS = (
+    "https://github.com/maip-fred/Proyecto_CafeteriasML/releases/download/modelo-congelado/"
+)
+"""La *release* con los modelos congelados antes de abrir el test (`just modelos`)."""
 
 # --- Fechas de decisión (t0) -------------------------------------------------------------------
 

@@ -63,5 +63,6 @@ def test_fuentes_reales_coinciden_con_el_inventario():
     f = calidad.tabla_fuentes().set_index("fuente")
     assert f.loc["denue_2020_11", "filas"] == "474,328"
     assert f.loc["denue_2010", "filas"] == "416,898"
-    assert (f["tipo"] == "descarga").sum() == 18  # 15 de `just datos` y 3 de `just afluencia`
-    assert f.loc["metro_afluencia_2019", "filas"].startswith("página")
+    assert (f["tipo"] == "descarga").sum() == 18
+    # la afluencia del Metro es opcional: puede no estar en data/raw
+    assert f.loc["metro_afluencia_2019", "filas"].startswith(("página", "falta"))

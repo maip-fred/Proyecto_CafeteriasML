@@ -59,17 +59,22 @@ def _pesos(x: float) -> str:
     return f"−${abs(v):,}" if v < 0 else f"${v:,}"
 
 
+def _signo(texto: str) -> str:
+    """Un número ya redondeado, con signo de menos tipográfico y sin "-0.0"."""
+    return texto.lstrip("-") if float(texto) == 0 else texto.replace("-", "−")
+
+
 FORMATOS = {
     "entero": lambda x: f"{round(x):,}",
-    "dec2": lambda x: f"{x:.2f}",
-    "dec3": lambda x: f"{x:.3f}",
-    "dec4": lambda x: f"{x:.4f}",
+    "dec2": lambda x: _signo(f"{x:.2f}"),
+    "dec3": lambda x: _signo(f"{x:.3f}"),
+    "dec4": lambda x: _signo(f"{x:.4f}"),
     "pct0": lambda x: f"{100 * x:.0f}%",
     "pct1": lambda x: f"{100 * x:.1f}%",
     "pesos": _pesos,
     "miles": lambda x: f"${x / 1000:,.0f} mil",
     "millones": lambda x: f"${x / 1e6:,.1f} millones",
-    "puntos": lambda x: f"{100 * x:.1f} puntos",
+    "puntos": lambda x: f"{_signo(f'{100 * x:.1f}')} puntos",
     "metros": lambda x: f"{x:,.0f} m",
     "texto": str,
 }

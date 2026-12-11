@@ -95,7 +95,7 @@ def test_h5_compara_al_paper_con_la_regla_simple():
 
 
 def test_pesos_sin_menos_cero():
-    assert criterios.pesos(-0.4) == "$0" and criterios.pesos(-1234.6) == "$-1,235"
+    assert criterios.pesos(-0.4) == "$0" and criterios.pesos(-1234.6) == "−$1,235"
 
 
 def test_auc_rangos_es_el_auc_de_scikit_learn_con_empates():
