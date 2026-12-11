@@ -108,7 +108,9 @@ def test_el_indice_lleva_secciones_y_subsecciones():
     assert "No" not in indice
 
 
-@pytest.mark.parametrize("archivo", ["reporte.md", "exposicion.md", "diapositivas.html"])
+@pytest.mark.parametrize(
+    "archivo", ["reporte.md", "exposicion.md", "explicacion.md", "diapositivas.html"]
+)
 def test_cada_marcador_del_reporte_y_la_exposicion_esta_registrado(archivo):
     texto = (reporte.MD.parent / archivo).read_text(encoding="utf-8")
     marcadores = set(reporte.MARCADOR.findall(texto))

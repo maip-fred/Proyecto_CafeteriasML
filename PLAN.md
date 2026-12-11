@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-11 (v1.48: auditoría final del proyecto antes de la entrega). El historial completo está en la §19.
+**Última actualización:** 2026-12-11 (v1.49: reporte, presentación, guion y explicación en su formato final). El historial completo está en la §19.
 
 ---
 
@@ -25,7 +25,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | 5 | Evaluación | Nv1 + Nv2 | ✅ Terminada: test abierto una sola vez (2026-12-10 18:13). Lectura: **concluyente, con T0 en el filo** (AUC 0.544, límite 0.5018; pasa con 64 de 100 semillas). N1 firme (+163,472 pesos). No se cumplen T2 ni T3. Backtest: AUC 0.570, límite 0.547. Tags publicados | 2026-12-09 | 2026-12-10 | "Fase 5: evaluación" | `test-abierto`, `fase-5` |
 | 6 | Despliegue | Nv1 + Nv2 | ✅ Terminada: mapa con leyenda y avisos (4,502 de 8,828 hexágonos con calificación), ficha, ficha técnica y monitoreo. El mapa está publicado. Falta el video de respaldo (equipo) | 2026-12-09 | 2026-12-10 | "Fase 6: despliegue" | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | ✅ Terminada: una cadena a 250 m va con −9.8 puntos de supervivencia en zonas comerciales (IC de −19.5 a −0.1); placebo en cero. Sugerente, no demostrado | 2026-12-10 | 2026-12-10 | "Fase 7: ¿una cadena cerca perjudica?" | `fase-7` |
-| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 Reporte, README, 12 diapositivas (`just diapositivas`) y 26 respuestas escritos, y auditoría final hecha (v1.48). Falta del equipo: leer el reporte, la prueba en otra computadora (#5), los ensayos y el video | 2026-12-09 | — | — | `v1.0-entrega` |
+| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 Reporte con portada e índice, presentación interactiva de 13 diapositivas, guion de 9:30, explicación en palabras simples, README y auditoría final hechos (v1.49). Falta del equipo: leer el reporte, la prueba en otra computadora (#5), los ensayos y el video | 2026-12-09 | — | — | `v1.0-entrega` |
 
 **Leyenda:**
 
@@ -396,12 +396,14 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 ├── models/                     # NO se sube: los dos congelados se bajan con `just modelos`; los demás se regeneran
 ├── reports/
 │   ├── reporte.md · reporte.pdf          # `just pdf`
+│   ├── exposicion.md · guion.pdf         # guion, reparto y preguntas probables (`just pdf`)
+│   ├── explicacion.md · explicacion.pdf  # el proyecto en palabras simples (`just pdf`)
 │   ├── diapositivas.html · diapositivas.pdf   # `just diapositivas`
-│   ├── exposicion.md           # guion, reparto y preguntas probables
+│   ├── recursos/               # logo del ITAM y código QR del mapa
 │   ├── figuras/                # PNG a 200 dpi, generadas por los notebooks
 │   ├── tablas/                 # CSV de todos los números citados en el reporte
 │   └── optuna/                 # estudios de Optuna (SQLite)
-├── docs/                       # GitHub Pages: index.html (mapa) y ficha técnica en HTML
+├── docs/                       # GitHub Pages: index.html (mapa), presentacion.html y ficha técnica en HTML
 └── propuesta/                  # propuesta v2 (md, pdf y generador) y v1/ (el borrador original)
 ```
 
@@ -468,8 +470,8 @@ __pycache__/
 | `backtest.py` [Nv2] | La cohorte B (población, etiquetas contra 11/2019 y 11/2020, bloques), sus datos, la selección de variables con el procedimiento de A y la parte descriptiva de H2 | `construir_cohorte()`, `variables_candidatas()`, `datos()`, `seleccionar_variables()`, `cierre_por_quintil()` |
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
 | `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
-| `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
-| `diapositivas.py` | Llena `reports/diapositivas.html` con las mismas cifras del reporte y genera el PDF (`just diapositivas`) | `armar()`, `generar()` |
+| `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte, el guion y la explicación con las tablas, numera figuras y tablas, arma el índice y genera los tres PDF (`just pdf`) | `CIFRAS`, `DOCUMENTOS`, `valor()`, `llenar()`, `numerar()`, `generar()` |
+| `diapositivas.py` | Llena `reports/diapositivas.html` con las mismas cifras del reporte, dibuja sus gráficas y genera la página interactiva y el PDF (`just diapositivas`) | `GRAFICAS`, `armar()`, `a_web()`, `generar()` |
 | `eda.py` | El EDA de las hipótesis: intervalos de Wilson, diferencias y pendientes con bootstrap por bloques, y qué mide `dist_indep` | `wilson()`, `diferencia()`, `pendiente()`, `simpson()`, `por_clase()`, `punto_compartido()` |
 | `edn.py` [Nv2] | Comparación de la tasa de cierre con las cifras del INEGI (§12.6) | `anualizar()`, `tabla()`, `dentro_del_rango()` |
 | `robustez.py` | La cohorte completa, con las cafeterías que ya existían (§12.5) | `datos_cohorte_completa()`, `resumen_por_grupo()` |
@@ -537,7 +539,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_robustez.py` | No se arma si el test no está abierto; la antigüedad entra con su tipo; el resumen por grupo |
 | `test_zonas.py` [Nv2] | La K se elige dentro del rango fijado; K-Means se ajusta, se nombra y se asigna a la malla; los nombres repetidos se numeran; el cierre por zona |
 | `test_causal.py` [Nv3] | Con datos simulados, el Double ML recupera el efecto verdadero y la comparación ingenua no; sin efecto, da cero; el redondeo de θ₀ no llega al segundo paso; los controles no incluyen cadenas ni variables del establecimiento |
-| `test_diapositivas.py` | Las cifras se llenan, las diapositivas se numeran y lo que falta se avisa; `--final` falla si falta algo |
+| `test_diapositivas.py` | Las cifras se llenan, las diapositivas se numeran y lo que falta se avisa; `--final` falla si falta algo; las barras miden lo que dicen; la página va en un solo archivo; el guion tiene una entrada por diapositiva, los mismos clics y cabe en 9:30 |
 | `test_ensayo.py` | Cada reemplazo del ensayo aparece una sola vez en el código; la cohorte completa no usa la etiqueta real en el ensayo |
 
 ### 5.5 Entorno
@@ -587,8 +589,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just nb 08_despliegue` | Regenera `docs/index.html` |
 | `just mapa` | Abre el mapa en <http://localhost:8000> |
 | `just ficha LAT LON` | La ficha de una ubicación, con `--inversion`, `--utilidad`, `--web`, `--estrato`, … |
-| `just diapositivas` | Genera `reports/diapositivas.pdf` |
-| `just pdf` | Genera `reports/reporte.pdf`: llena los marcadores con las tablas y resuelve las citas con pandoc. Falla ante cualquier cita sin entrada |
+| `just diapositivas` | Genera `docs/presentacion.html` (interactiva) y `reports/diapositivas.pdf` |
+| `just pdf` | Genera `reports/reporte.pdf`, `guion.pdf` y `explicacion.pdf` (`--solo` para uno): llena los marcadores con las tablas y resuelve las citas con pandoc. Falla ante cualquier cita sin entrada |
 
 ---
 
@@ -1683,7 +1685,7 @@ Se reporta en `robustez.csv`:
 ### 15.1 Reporte (`reports/reporte.md` → `reporte.pdf`)
 
 - [x] Estructura, con un objetivo de 25 páginas o menos más anexos. *(2026-12-10: 26 páginas, con las dos de anexos y referencias.)*
-    1. Resumen ejecutivo de una página.
+    1. Portada, índice, resumen ejecutivo de una página e introducción. *(Portada, índice e introducción: 2026-12-11)*
     2. F1 a F6.
     3. Limitaciones.
     4. Conclusiones y recomendaciones.
@@ -1716,7 +1718,7 @@ Se reporta en `robustez.csv`:
 
 ### 15.3 Exposición de 10 minutos
 
-- [x] **Diapositivas:** unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. 2026-12-10: terminadas, con el backtest en la 7.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
+- [x] **Diapositivas:** *(2026-12-11: rehechas; 13 con la portada, interactivas, con el mapa en vivo dentro y el guion palabra por palabra en `reports/guion.pdf`.)* Unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. 2026-12-10: terminadas, con el backtest en la 7.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
 - [ ] Demo del mapa y la ficha, con el video de respaldo.
 - [ ] **Tres ensayos cronometrados**, anotando el tiempo de cada uno. Si alguno pasa de 9:45, se recorta.
 - [x] Preparar 20 preguntas probables con su respuesta *(2026-12-10: 26, en `reports/exposicion.md`)*. Por ejemplo:
@@ -1748,26 +1750,26 @@ Se reporta en `robustez.csv`:
 
 | Requisito | Evidencia | ✔ |
 |---|---|---|
-| F1: definición del problema (contexto y necesidad) | `01_negocio`, reporte §F1 | ✅ Reporte §1.1 |
-| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | ✅ Reporte §1.2 |
-| F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | ✅ Reporte §1.3; congelados con el tag `preregistro` |
+| F1: definición del problema (contexto y necesidad) | `01_negocio`, reporte §F1 | ✅ Reporte, Introducción y §1.1 |
+| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | ✅ Reporte §1.2 y §1.3 |
+| F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | ✅ Reporte §1.4; congelados con el tag `preregistro` |
 | F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ✅ Reporte §2.1 |
 | F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ✅ `03_eda_calidad` §7; reporte §2.6, con medianas por clase y tipos de zona |
 | F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | ✅ Reporte §2.4 y §2.5 |
-| F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ✅ Reporte de atípicos y `Pipeline` con imputación y recorte dentro de cada fold (`04_variables` §11 y §12); reporte §3.5 |
-| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ✅ Las 53 variables del núcleo; log(1 + x), estandarización y one-hot en el `Pipeline`; reporte §3.2 y §3.5 |
-| F3: selección justificada de variables | §10.4 | ✅ 37 de 54 (`04_variables` §14); reporte §3.4 |
-| F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ✅ `05_modelado`; reporte §4.1 y §4.2 |
-| F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6); reporte §3.3 |
-| F4: ajuste de hiperparámetros | Optuna con CV espacial | ✅ 100 pruebas por modelo de boosting (`05_modelado` §3.3); reporte §4.1 |
-| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ✅ `06_evaluacion` §2; reporte §5.2 (matriz de confusión en pesos) y §5.4 (precision, recall, F1, PR-AUC y lift) |
+| F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ✅ Reporte de atípicos y `Pipeline` con imputación y recorte dentro de cada fold (`04_variables` §11 y §12); reporte §3.4 |
+| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ✅ Las 53 variables del núcleo; log(1 + x), estandarización y one-hot en el `Pipeline`; reporte §3.2 y §3.4 |
+| F3: selección justificada de variables | §10.4 | ✅ 37 de 54 (`04_variables` §14); reporte §3.5 |
+| F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ✅ `05_modelado`; reporte §4.1 y §4.4 |
+| F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6); reporte §3.1 y §4.2 |
+| F4: ajuste de hiperparámetros | Optuna con CV espacial | ✅ 100 pruebas por modelo de boosting (`05_modelado` §3.3); reporte §4.3 |
+| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ✅ `06_evaluacion` §2; reporte §5.2 (matriz de confusión en pesos) y §5.3 (precision, recall, F1, PR-AUC y lift) |
 | F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ✅ Reporte §5.10 |
 | F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ✅ Mapa público, ficha y ficha técnica; reporte §6.1 a §6.3 (cómo se integra, paso por paso) |
-| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.4 y §5.5 |
-| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ✅ 26 páginas, cada figura con su lectura. Falta que el equipo lo lea |
+| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.4 y §5.6 |
+| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ✅ 35 páginas, con portada, índice e introducción; cada figura con su lectura. Falta que el equipo lo lea |
 | Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio de la misma máquina, con los 13 notebooks desde cero (2026-12-11); falta otra computadora |
 | Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | ✅ Todos los notebooks con introducción y conclusiones |
-| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 12 diapositivas, reparto y 26 respuestas; faltan los ensayos |
+| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 13 diapositivas, guion de 9:30, reparto y 26 respuestas; faltan los ensayos |
 | Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ✅ Todas; el test se abrió una sola vez |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ✅ Referencias en APA 7 en el reporte; registro en `FUENTES.md` |
 
@@ -1885,6 +1887,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-11 | v1.49: **Entregables en su formato final, a petición de Alfredo.** No cambia ningún análisis ni resultado. **Reporte:** portada con el logo del ITAM, índice con páginas, introducción con el contexto, texto justificado y continuo, figuras y tablas numeradas y mencionadas en el texto, cierre de cada fase para el negocio, glosario y anexos (35 páginas). Las claves internas (D21, Nv2) salen del texto y los criterios se nombran con palabras. **Presentación:** 13 diapositivas con la misma identidad, en una página interactiva (`docs/presentacion.html`) con gráficas propias y el mapa en vivo, y en PDF. **Nuevos:** guion palabra por palabra (`guion.pdf`, 9:30) y el proyecto en palabras simples (`explicacion.pdf`, 9 páginas). **Reparto:** Valentina 1–5, Alfredo 6–9 y Jorge 10–13. **Corrección:** «casi siempre en mercados y plazas» pasa a «dos de cada tres» (68.5%) |
 | 2026-12-10 | v1.48: **Auditoría final antes de la entrega.** No cambia la etiqueta, las variables, el modelo, los criterios ni los resultados del test. **Reproducibilidad:** `just datos` baja las 18 fuentes por omisión (antes 13, y `just verificar` fallaba en un clon limpio); una descarga que no da el SHA-256 del manifest es error; `just modelos` baja los modelos congelados; `just notebooks` incluye `05b`; el `04` se puede volver a correr (`archivos.escribir_o_verificar` acepta diferencias de redondeo en las importancias, de 6 × 10⁻¹⁷, y exige idéntico lo que entra); la clave de los estudios de Optuna depende solo del código que decide el modelo (`modelado.codigo_decisivo`), que es idéntico al del tag `modelo-congelado`; `just comparar` dice si una corrida nueva da los mismos resultados. Del `04` al `10` se volvieron a correr el 2026-12-11: ningún resultado cambió (la mayor diferencia relativa es de 10⁻¹²). Después se rehízo todo desde un clon limpio: salió igual salvo una fila de la sensibilidad del Double ML, que no era determinista y se corrigió (θ con RF: de −0.0921 a −0.0923, §14). **Reporte:** matriz de confusión en pesos, precision, recall, F1, PR-AUC y lift; limpieza y transformación; hiperparámetros; medianas por clase; tipos de zona; el contexto y la necesidad (§1.1); cómo se integra en producción y cómo se vigila la degradación (§6.3 y §6.4). **Notebooks:** lecturas y conclusiones del `02`, lectura de la selección en el `04` y textos viejos. **Ficha técnica:** intervalos t, como el reporte. **Mapa y ficha:** el cuadro cabe en la pantalla; `just ficha` tarda 10 segundos desde la segunda vez y no guarda razón social. **Documentos:** README con los pasos para cualquier computadora, casillas de este plan, `data/README.md`, `FUENTES.md` y `PENDIENTES.md`. Nota fechada en el preregistro |
 | 2026-12-10 | v1.47: **Mapa y ficha legibles:** las razones salen en lenguaje claro ("a favor" o "en contra") y, en el mapa, solo las del lugar: el subtipo y el tamaño son iguales en todos los hexágonos y no ayudan a comparar. Las probabilidades, las decisiones y los valores esperados son los mismos. Fecha de entrega: 2026-12-11, 16:00 |
 | 2026-12-10 | v1.46: **Fase 3 cerrada:** Jorge D. Lafarga revisó la tabla de fugas, sin dudas, después de abrir el test; se declara en el reporte §3.1, como pedía D26. Integrantes en la portada, el README y las diapositivas (P2); no se asignaron los roles R1–R4. Exposición repartida |

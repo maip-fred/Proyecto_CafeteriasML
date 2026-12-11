@@ -33,7 +33,7 @@ Medidos con 690 cafeterías de zonas que el modelo nunca vio. El test se abrió 
 - **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa. Sirve para descartar lugares y hacer una lista corta.
 - **La señal aguantó el COVID.** Otro modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de 0.570.
 - **Ninguna regla simple es confiable.** El método del artículo de referencia ordena como el azar. "Donde hay más gente de día" empata con el modelo en el test, pero quedó peor que el azar en la validación.
-- **Compartir el punto con otra cafetería va con más supervivencia:** 55% contra 41%, casi siempre en mercados y plazas.
+- **Compartir el punto con otra cafetería va con más supervivencia:** 55% contra 41%. Dos de cada tres de esas están en un mercado, una plaza o un centro comercial.
 - **Una cadena cerca parece perjudicar:** unos 10 puntos menos de supervivencia en zonas comerciales, con un margen de error que casi llega a cero.
 
 Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y que las probabilidades fueran exactas.
@@ -66,7 +66,9 @@ Las decisiones del proyecto se tomaron en equipo, con participación equitativa,
 |---|---|
 | El reporte de las seis fases | [`reports/reporte.pdf`](reports/reporte.pdf) |
 | El código, en 13 notebooks ya ejecutados | [`notebooks/`](notebooks/) |
-| Las diapositivas, el guion y las preguntas probables | [`reports/diapositivas.pdf`](reports/diapositivas.pdf) y [`reports/exposicion.md`](reports/exposicion.md) |
+| La presentación, con el mapa en vivo | [maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html](https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html); respaldo en [`reports/diapositivas.pdf`](reports/diapositivas.pdf) |
+| El proyecto explicado en palabras simples, en 9 páginas | [`reports/explicacion.pdf`](reports/explicacion.pdf) |
+| El guion de la exposición y las preguntas probables | [`reports/guion.pdf`](reports/guion.pdf) |
 | El mapa | [maip-fred.github.io/Proyecto_CafeteriasML](https://maip-fred.github.io/Proyecto_CafeteriasML/) |
 
 **Lo que lo respalda:**
@@ -209,7 +211,8 @@ Es normal que `git status` marque tablas, notebooks y figuras como modificados. 
 | Evaluar un local | `just ficha 19.35 -99.1622` (latitud y longitud) | Paso 6 |
 | Evaluarlo con tus números | `just ficha 19.35 -99.1622 --inversion 800000 --utilidad 300000` | Paso 6 |
 | Abrir los notebooks | `uv run jupyter lab` | Paso 3 |
-| Rehacer el reporte y las diapositivas | `just pdf --final` y `just diapositivas --final` | Paso 3 |
+| Rehacer el reporte, el guion y la explicación | `just pdf --final` | Paso 3 |
+| Rehacer la presentación (página y PDF) | `just diapositivas --final` | Paso 3 |
 
 La primera ficha tarda cerca de un minuto, porque arma los datos de toda la ciudad; las siguientes, unos 10 segundos. Para saber la latitud y la longitud de un lugar, haz clic derecho sobre él en Google Maps.
 

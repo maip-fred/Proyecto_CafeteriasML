@@ -702,3 +702,11 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué no cambió:** la etiqueta, las variables, el modelo, los criterios y los resultados del test.
 - **Cómo lo verificamos:** con todas las pruebas y al volver a correr los notebooks del `04` al `10` (del 2026-12-10 a las 23:28 al 2026-12-11 a la 1:18). Ningún resultado cambió: la mayor diferencia relativa con las tablas publicadas es de 10⁻¹². Después rehízo todo desde un clon limpio de GitHub (4 h 20 min): 104 de 105 tablas salieron iguales.
 - **Lo que encontró el clon limpio:** la sensibilidad del Double ML con random forest no daba siempre lo mismo. Al repetirla 12 veces, θ se movía hasta 0.0001, porque un redondeo en el decimal 17 cambiaba un empate entre cortes de un árbol. Se corrigió (θ pasó de −0.0921 a −0.0923) y ahora sale igual en 10 de 10 corridas. El resultado principal (−9.8 puntos) no cambió.
+
+## 2026-12-11: formato final del reporte, la presentación, el guion y la explicación
+
+- **Qué pedimos:** Alfredo leyó el reporte y pidió portada con el equipo, el profesor y el logo del ITAM, índice, introducción, contexto, texto justificado y que se pudiera leer de corrido. También pidió rehacer la presentación con el mismo formato y más dinámica, un guion con lo que hay que decir y un documento de 10 páginas o menos que explique el proyecto en palabras simples.
+- **Qué hizo la IA:** reescribió el reporte en prosa con las mismas cifras, diseñó la presentación interactiva con sus gráficas y el mapa en vivo, y escribió el guion (9:30) y la explicación (9 páginas). Revisó cada página y cada diapositiva como se ven.
+- **Errores que encontró al reescribir:** varios textos decían que compartir el punto es «casi siempre» estar en un mercado o plaza. El dato es 68.5%: ahora dice «dos de cada tres». En el primer borrador había dejado fuera el intervalo de dos lados del AUC, que sí incluye el azar, y lo regresó.
+- **Qué no cambió:** ningún análisis, modelo ni resultado.
+- **Qué le toca al equipo:** leer los cuatro documentos, corregir lo que no suene a su voz y ensayar. El guion es una base, no un texto para leer en voz alta.

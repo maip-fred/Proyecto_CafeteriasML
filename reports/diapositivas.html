@@ -1,157 +1,178 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="utf-8"><title>¿Dónde sobrevive una cafetería nueva en la CDMX?</title></head>
+<head><meta charset="utf-8"><title>¿Dónde sobrevive una cafetería nueva en la Ciudad de México?</title></head>
 <body>
 
 <section class="portada">
-<h1>¿Dónde sobrevive una cafetería nueva en la CDMX?</h1>
-<p class="enorme">{{ etiqueta.cierre_y_id }}</p>
-<p>de las cafeterías independientes que abrieron entre 2016 y 2019<br>ya no estaba en el directorio cinco años después.</p>
-<p>Abrir una cuesta unos {{ negocio.inversion }}.</p>
-<p class="fuente">Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias. Minería de Datos, ITAM 2026.<br>Elaboración propia con datos de INEGI (DENUE 11/2020 y 05/2025; Censos Económicos 2019, pesos de 2024).</p>
-</section>
-
-<section>
-<h1>El cliente quiere abrir una cafetería y solo puede elegir un lugar</h1>
+<img src="recursos/logo_itam.svg" class="logo" alt="ITAM">
+<p class="materia">Minería de Datos · Presentación final</p>
+<h1>¿Dónde sobrevive una cafetería nueva en la Ciudad de México?</h1>
 <table>
-<tr><th style="width:27%">Quién es</th><td>Un inversionista independiente, con un local de hasta 10 personas</td></tr>
-<tr><th>Qué decide</th><td>Si abre o no en un punto concreto de la ciudad</td></tr>
-<tr><th>Qué necesita saber</th><td>Qué probabilidad tiene de seguir abierto en cinco años, y cuánto dinero vale esa probabilidad</td></tr>
-<tr><th>Qué recibe</th><td>Un mapa de la ciudad y una ficha por ubicación, en pesos y con sus razones</td></tr>
+<tr><td>Equipo</td><td>Alfredo S. Ibáñez Vargas<br>Jorge D. Lafarga Axotla<br>Valentina Covarrubias</td></tr>
+<tr><td>Profesor</td><td>Saúl Caballero Ramírez</td></tr>
 </table>
+<p class="fecha">11 de diciembre de 2026</p>
 </section>
 
-<section>
-<h1>Solo conviene abrir donde la probabilidad de sobrevivir pasa de {{ negocio.t_estrella }}</h1>
+<section data-parte="1">
+<h1>Más de la mitad de las cafeterías no dura cinco años</h1>
 <div class="fila">
-<div class="fig recorte" style="height:99mm"><img style="width:236mm" src="figuras/negocio_ve_umbral.png" alt="Valor esperado de abrir según la probabilidad de seguir abierta"></div>
-<div class="txt">
-<p class="grande">{{ etiqueta.cierre_y_id }}</p>
-<p>cierra: en un lugar al azar se pierde dinero en promedio.</p>
-<p class="grande">{{ negocio.dve_meta }}</p>
-<p>gana cada inversionista si el modelo sube 10 puntos su probabilidad.</p>
+<div>[[grafica:puntos]]</div>
+<div class="ancho">
+<p class="n">{{ etiqueta.cierre_y_id }}</p>
+<p class="texto">de las {{ cohorte.n }} cafeterías independientes que abrieron en la ciudad entre 2016 y 2019 ya no estaba en el directorio del INEGI cinco años después.</p>
+<div class="aparte" data-paso="1">
+<p class="n media">{{ negocio.inversion }}</p>
+<p class="texto">cuesta abrir una. Y el local es lo más difícil de corregir después.</p>
 </div>
 </div>
-<p class="fuente">Elaboración propia con datos de INEGI (Censos Económicos 2019, DENUE). Pesos de 2024, tasa real de {{ negocio.r }}, horizonte de 5 años.</p>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI (DENUE 11/2020 y 05/2025; Censos Económicos 2019, en pesos de 2024).</p>
 </section>
 
-<section>
-<h1>El método publicado aprende dónde se ponen las cadenas, no quién sobrevive</h1>
-<table>
-<tr><th style="width:24%"></th><th style="width:38%">Nguyen et al. (2025)</th><th>Nosotros</th></tr>
-<tr><td>Qué es “éxito”</td><td>Parecerse a donde hay cadenas</td><td>Seguir abierta cinco años después</td></tr>
-<tr><td>Cómo se evalúa</td><td>Con su propio score, sin separar zonas</td><td>En zonas que el modelo nunca vio</td></tr>
-<tr><td>Qué reporta</td><td>R² de 0.99</td><td>Pesos que gana o pierde el inversionista</td></tr>
-<tr><td>AUC al predecir supervivencia</td><td>{{ seleccion.b2a.auc }} (0.5 es el azar)</td><td>{{ cv.auc }}</td></tr>
-</table>
-<p class="fuente">Nguyen, H.-K., Nguyen, T. T. D., Pham, P. y Nguyen, L. T. T. (2025). Su score, replicado con datos de la CDMX, en la validación cruzada del entrenamiento; el nuestro, en la CV anidada.</p>
+<section data-parte="1">
+<h1>Elegir el lugar al azar pierde dinero,<br>pero unos puntos cambian la decisión</h1>
+[[grafica:umbral]]
+<div class="fila arriba" data-paso="1" style="margin-top:34px">
+<div><p class="n media">{{ negocio.g }}</p><p class="texto">vale hoy la utilidad de cinco años, si la cafetería dura.</p></div>
+<div><p class="n media">{{ negocio.inversion }}</p><p class="texto">se pierde, si cierra.</p></div>
+<div><p class="n media">{{ negocio.dve_meta }}</p><p class="texto">más en promedio por cada 10 puntos que suba la probabilidad de durar.</p></div>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI (Censos Económicos 2019, cafeterías de hasta 10 personas). Pesos de 2024, tasa real de {{ negocio.r }}, horizonte de 5 años. La barra es la probabilidad de seguir abierta, de 0 a 100%.</p>
 </section>
 
-<section>
-<h1>Seguimos {{ cohorte.n }} cafeterías reales y comprobamos el dato a mano</h1>
-<div class="fila">
-<div class="fig"><table class="centro">
-<tr><td style="width:34%"><span class="medio">{{ cohorte.clase }}</span></td><td>cafeterías en el directorio del INEGI</td></tr>
-<tr><td><span class="medio">{{ cohorte.sin_cadenas }}</span></td><td>fijas, dentro de la ciudad y que no son de cadena</td></tr>
-<tr><td><span class="medio">{{ cohorte.n }}</span></td><td><strong>que abrieron entre 2016 y 2019</strong>: las que seguimos hasta 2025</td></tr>
-</table></div>
-<div class="txt">
-<p class="grande">200</p>
-<p>revisadas en Street View sin ver qué decía el algoritmo.</p>
-<p class="grande">{{ auditoria.precision_cerro }}</p>
-<p>de precision cuando dice “cerró”; {{ auditoria.precision_sobrevivio }} cuando dice “sobrevivió”.</p>
+<section data-parte="1">
+<h1>Hoy el lugar se elige con reglas<br>que nadie comprobó contra cierres reales</h1>
+<div class="pasos">
+<div><p class="t">“Donde hay más gente”</p><p>La intuición de quien busca local: oficinas, paso peatonal, movimiento.</p></div>
+<div><p class="t">“Donde ya hay cadenas”</p><p>Si una cadena grande se instaló ahí, el lugar debe ser bueno.</p></div>
+<div><p class="t">El método publicado</p><p>Un artículo de 2025 recomienda lugares parecidos a donde hay cadenas. Reporta un ajuste de 0.99, medido con su propio puntaje.</p></div>
 </div>
-</div>
-<p class="fuente">Elaboración propia con datos de INEGI (DENUE 2015, 11/2020 y 05/2025) y auditoría manual del equipo.</p>
+<p class="clave" data-paso="1"><strong>Nuestra pregunta:</strong> si abro en este punto, ¿qué probabilidad tengo de seguir abierto en cinco años, cuánto vale eso en pesos y por qué?</p>
+<p class="fuente">Nguyen, H.-K., Nguyen, T. T. D., Pham, P. y Nguyen, L. T. T. (2025). Location recommendation system for opening a new coffee shop. “Nadie comprobó”: hasta donde pudimos encontrar.</p>
 </section>
 
-<section>
-<h1>Ninguna de nuestras hipótesis separa por sí sola a las que cierran</h1>
-<div class="fila">
-<div class="fig recorte" style="height:108mm"><img style="width:182mm" src="figuras/eda_h1.png" alt="Tasa de cierre por distancia a la cadena más cercana: forma de U"></div>
-<div class="txt">
-<p>Junto a una cadena cierra {{ eda.h1_250 }}, pero lejos de todas también: {{ eda.h1_lejos }}.</p>
-<p>Probamos además oficinas, teléfono o página web, historia de la zona y competencia. <strong>Ninguna diferencia supera su margen de error.</strong></p>
+<section data-parte="2">
+<h1>Seguimos {{ cohorte.n }} cafeterías y comprobamos el dato a mano</h1>
+<div class="fila" style="height:450px">
+<div class="ancho alta">[[grafica:embudo]]
+<p class="texto" style="margin-top:24px">A cada una la buscamos en el directorio de 2025: si sigue ahí, sobrevivió.</p></div>
+<div data-paso="1">
+<p class="n">200</p>
+<p class="texto">revisadas una por una en Street View, sin saber qué decía el directorio.</p>
+<div class="aparte">
+<p class="n media">19 de cada 20</p>
+<p class="texto">veces el directorio acierta.</p>
 </div>
 </div>
-<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. Entrenamiento: {{ particion.train }} cafeterías. La línea punteada es la tasa general de cierre. Margen de error por bootstrap de bloques.</p>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI (DENUE 2015, 11/2020 y 05/2025) y revisión manual del equipo. Precision de “cerró”: {{ auditoria.precision_cerro }}; de “sobrevivió”: {{ auditoria.precision_sobrevivio }}.</p>
 </section>
 
-<section>
-<h1>El modelo ordena mejor que el azar, con poca ventaja</h1>
-<table>
-<tr><th style="width:44%">Prueba</th><th style="width:20%">AUC</th><th>Límite que decide (debe pasar de 0.5)</th></tr>
-<tr><td><strong>Test:</strong> {{ particion.test }} cafeterías de zonas nunca vistas</td><td><span class="medio">{{ test.auc }}</span></td><td>{{ test.auc_limite_t4 }}: en el filo. Con otras semillas pasa en {{ estabilidad.t0_pasa }} de los casos</td></tr>
-<tr><td><strong>Otra época:</strong> aprende de 2010–2014 y se prueba en {{ cohorte.n }} de 2016–2019</td><td><span class="medio">{{ backtest.auc }}</span></td><td>{{ backtest.auc_limite_t }}: pasa con claridad</td></tr>
-</table>
-<p style="margin-top:8mm">Con las reglas escritas antes de abrir el test, el resultado es concluyente, <strong>pero nuestra confianza viene de que las dos pruebas apuntan a lo mismo</strong>. Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y la calibración.</p>
-<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. 0.5 es el azar y 1 es acertar siempre. Límite t unilateral al 95%, por bootstrap de bloques. La segunda prueba incluye a las cafeterías de la primera.</p>
-</section>
-
-<section>
-<h1>Elegir entre los mejores lugares vale {{ test.dve10 }} más que elegir al azar</h1>
-<div class="fila">
-<div class="fig recorte" style="height:90mm"><img style="width:182mm" src="figuras/finanzas_curva_beneficio.png" alt="Beneficio total según la fracción de ubicaciones donde se abre"></div>
-<div class="txt">
-<p class="grande">{{ test.p_top10 }}</p>
-<p>sobrevive en el 10% mejor calificado, contra {{ test.supervivencia }} en general.</p>
-<p>Margen de error de la ventaja: de {{ test.dve10_t_inf }} a {{ test.dve10_t_sup }}.</p>
-<p><strong>Mejora la apuesta, no la garantiza:</strong> aun ahí se puede perder.</p>
+<section data-parte="2">
+<h1>Ninguna idea simple distingue a las cafeterías que cierran</h1>
+<div class="fila" style="height:450px">
+<div class="ancho alta">
+<p style="font-size:20px;color:#44544d;margin-bottom:16px">Cafeterías que cerraron, según la distancia a la cadena más cercana</p>
+[[grafica:distancia]]</div>
+<div>
+<p class="texto">Junto a una cadena se cierra más. <strong>Lejos de todas, también.</strong></p>
+<div class="aparte" data-paso="1">
+<p class="texto">Tampoco bastan las oficinas, el teléfono o la página web, la historia de la zona ni la competencia.</p>
+<p class="texto"><strong>Si hay una señal, está en la combinación.</strong></p>
 </div>
 </div>
-<p class="fuente">Elaboración propia con datos de INEGI. Por cafetería, en pesos de 2024. El 10% mejor son {{ test.n_top10 }} cafeterías del test. La curva suma la ganancia de abrir en las mejor calificadas, una por una.</p>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. {{ particion.train }} cafeterías de entrenamiento. Ninguna de las hipótesis probadas supera su margen de error (intervalo de 95% por bloques).</p>
 </section>
 
-<section>
-<h1>Ni la intuición ni el paper encuentran los mejores lugares</h1>
-<table>
-<tr><th style="width:46%">Si abro en el 10% mejor según…</th><th style="width:28%">Ganancia esperada</th><th>AUC</th></tr>
-<tr><td><strong>Nuestro modelo</strong></td><td><strong>{{ test.ve_top10 }}</strong></td><td>{{ test.auc }}</td></tr>
-<tr><td>“Donde hay más gente de día”</td><td>{{ test.ve_top10_b1 }}</td><td>{{ test.auc_b1 }}</td></tr>
-<tr><td>El score del paper</td><td>{{ test.ve_top10_b2a }}</td><td>{{ test.auc_b2a }}</td></tr>
-<tr><td>“Donde ya hay cadenas”</td><td>{{ test.ve_top10_b2b }}</td><td>{{ test.auc_b2b }}</td></tr>
-</table>
-<p style="margin-top:7mm">En AUC, la regla de la gente de día empata con el modelo en el test. En la validación cruzada quedó peor que el azar ({{ seleccion.b1.auc }}): no es una regla confiable.</p>
-<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. Test de {{ particion.test }} cafeterías. Ganancia por cafetería en pesos de 2024; las diferencias entre métodos tienen márgenes de error amplios.</p>
+<section data-parte="3">
+<h1>Probamos el modelo en zonas que nunca vio,<br>con las reglas escritas antes</h1>
+<div class="pasos">
+<div><p class="t">1. Describir</p><p>{{ modelo.n_variables }} características del entorno, como se veían al cierre de 2019: competencia, demanda, residentes y transporte.</p></div>
+<div data-paso="1"><p class="t">2. Competir</p><p>Cinco modelos, del más simple al más complejo. Gana el random forest: empata con el mejor y es más sencillo.</p></div>
+<div data-paso="2"><p class="t">3. Congelar</p><p>El modelo y los criterios de éxito quedan registrados. Ya no se puede cambiar nada.</p></div>
+<div data-paso="3"><p class="t">4. Probar una vez</p><p>{{ particion.test }} cafeterías de 12 zonas apartadas desde el principio.</p></div>
+</div>
+<p class="clave" data-paso="3"><strong>¿Por qué zonas completas?</strong> Dos cafeterías de la misma cuadra se parecen. Si una entrena y la otra evalúa, el modelo copia al vecino y parece mejor de lo que es.</p>
 </section>
 
-<section>
-<h1>El mapa y la ficha responden “¿y si abro aquí?”</h1>
-<div class="fila">
-<div class="fig" style="flex-basis:120mm; height:99mm; overflow:hidden"><img style="width:120mm; max-height:none" src="figuras/mapa_p.png" alt="Mapa de la probabilidad de sobrevivir en la CDMX"></div>
-<div class="txt">
-<p><strong>Demo en vivo:</strong><br>maip-fred.github.io/Proyecto_CafeteriasML</p>
-<ul>
-<li>Probabilidad de sobrevivir y valor esperado en pesos</li>
-<li>Las tres razones que más pesan en cada lugar</li>
-<li>En gris, donde el modelo no sabe y no da calificación</li>
-</ul>
+<section data-parte="3">
+<h1>El modelo ordena mejor que el azar, con ventaja modesta</h1>
+[[grafica:rangos]]
+<div class="fila" style="margin-top:20px;align-items:flex-start" data-paso="1">
+<div><p class="texto"><strong>La prueba final pasa en el filo:</strong> el límite es {{ test.auc_limite_t4 }} y debía superar 0.5. Nos da confianza que las tres apunten al mismo lado.</p></div>
+<div><p class="texto"><strong>Dos criterios no se cumplieron:</strong> ordenar mejor que la regla de la gente y dar probabilidades exactas. Sirve para comparar lugares.</p></div>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. AUC: de cada 100 parejas formadas por una que sobrevivió y una que cerró, en cuántas acierta cuál es cuál. Líneas: intervalo de 95%. El criterio usa el límite de un solo lado. “Otra época” incluye a las cafeterías de la prueba final.</p>
+</section>
+
+<section data-parte="4">
+<h1>Elegir con el modelo vale {{ test.dve10 }} más que elegir al azar</h1>
+<div class="fila" style="height:450px">
+<div class="ancho">
+<p style="font-size:20px;color:#44544d;margin-bottom:8px">Valor esperado por cafetería, al abrir en el 10% mejor según cada regla</p>
+[[grafica:saldo]]</div>
+<div data-paso="1">
+<p class="n">{{ test.p_top10 }}</p>
+<p class="texto">sobrevive en el 10% de lugares mejor calificados, contra {{ test.supervivencia }} en general.</p>
+<div class="aparte"><p class="texto"><strong>Mejora la apuesta, no la garantiza:</strong> la ventaja va de {{ test.dve10_t_inf }} a {{ test.dve10_t_sup }}, y aun ahí se puede perder.</p></div>
 </div>
 </div>
-<p class="fuente">Elaboración propia con datos de INEGI (DENUE 05/2025, Censo 2020) y SEMOVI.</p>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. Prueba final, {{ particion.test }} cafeterías; el 10% mejor son {{ test.n_top10 }}. Pesos de 2024. Las diferencias entre reglas tienen márgenes de error amplios.</p>
 </section>
 
-<section>
-<h1>El modelo se vigila cada semestre y se reentrena cada cinco años</h1>
-<table>
-<tr><th style="width:26%">Cuándo</th><th style="width:37%">Qué se hace</th><th>Por qué</th></tr>
-<tr><td>Cada edición del DENUE</td><td>Recalcular las variables y el mapa, y medir cuánto cambiaron (PSI)</td><td>La ciudad cambia aunque el modelo no</td></tr>
-<tr><td>Cada Censo Económico; el próximo, en 2029</td><td>Armar cafeterías nuevas, ver cuáles sobrevivieron y reentrenar</td><td>Solo entonces el directorio da de baja bien a los negocios chicos</td></tr>
-<tr><td>Siempre</td><td>No calificar lugares distintos a los que el modelo vio</td><td>Ahí solo estaría adivinando</td></tr>
-</table>
-<p style="margin-top:4mm"><strong>Ya está en línea:</strong> se recalcula toda la ciudad de una vez y se publica el mapa, sin servidor ni costo. <strong>Lo que sigue:</strong> la ficha en un formulario web.</p>
+<section data-parte="4">
+<h1>En mercados y plazas duran más;<br>una cadena al lado parece restar</h1>
+<div class="fila arriba" style="margin-top:44px">
+<div class="alta">
+<p class="t" style="font-size:20px;color:#44544d;margin-bottom:16px">Cafeterías que sobreviven</p>
+[[grafica:mercados]]
+<p class="texto" style="margin-top:24px">Dos de cada tres que comparten el punto están en un <strong>mercado, plaza o centro comercial</strong>. Es lo que más pesa en el modelo.</p>
+</div>
+<div data-paso="1">
+<p class="n">{{ dml.principal }}</p>
+<p class="texto">de supervivencia con una cadena a 250 m o menos, ya descontadas las demás diferencias del lugar.</p>
+<p class="texto">Es una señal, no una demostración: el intervalo va de {{ dml.principal_inf }} a {{ dml.principal_sup }}, y nos falta la renta.</p>
+</div>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. Izquierda: entrenamiento; asociación, no causa. Derecha: Double Machine Learning, válido para zonas comerciales.</p>
 </section>
 
-<section>
-<h1>Usen el mapa para descartar, y la ficha para decidir con sus números</h1>
-<ul>
-<li><strong>Descartar zonas con el mapa</strong> y quedarse con una lista corta.</li>
-<li><strong>Evaluar cada local con la ficha,</strong> con su coordenada exacta y su propia inversión y utilidad.</li>
-<li><strong>Considerar mercados y plazas:</strong> quienes comparten el punto con otra cafetería sobreviven {{ punto.comparte_superv }}, contra {{ punto.resto_superv }}. Es asociación, no causa.</li>
-<li><strong>Tener cautela junto a una cadena</strong> en zonas comerciales.</li>
-<li><strong>Revisar lo que el modelo no ve:</strong> la renta, el producto y el local mismo.</li>
-</ul>
-<p style="margin-top:8mm; font-size:22pt; color:#1f4e5f"><strong>No encontramos una fórmula. Encontramos un filtro, y sabemos cuánto se puede confiar en él.</strong></p>
+<section data-parte="5">
+<h1>El mapa y la ficha contestan “¿y si abro aquí?”</h1>
+<div class="fila arriba" style="gap:34px">
+<div class="demo" data-mapa="index.html"><img src="figuras/mapa_p.png" alt="Mapa de la probabilidad de sobrevivir en la Ciudad de México"></div>
+<div style="font-size:20px">
+<p><strong>Cada hexágono:</strong> probabilidad de durar, valor en pesos y tres razones.</p>
+<p><strong>En gris, no sabemos:</strong> lugares distintos a los que el modelo conoció.</p>
+<p><strong>La ficha</strong> evalúa un local exacto con los números del inversionista.</p>
+<img src="recursos/qr_mapa.svg" class="qr" alt="Código QR del mapa">
+<p style="font-size:14px;line-height:1.3;margin-top:8px;color:#5f6f68">maip-fred.github.io/<br>Proyecto_CafeteriasML</p>
+</div>
+</div>
+</section>
+
+<section data-parte="5">
+<h1>Ya está en línea, y sabemos cuándo volver a revisarlo</h1>
+<div class="tiempo" style="margin-top:20px">
+<div class="via"></div>
+<div class="etapa"><div class="bola"></div><p class="t">Hoy</p><p>El mapa está publicado, sin servidor ni costo. Conviene abrir en {{ mapa.conviene }} de las zonas que califica.</p></div>
+<div class="etapa" data-paso="1"><div class="bola"></div><p class="t">Cada semestre</p><p>Sale una edición nueva del directorio. Se recalcula el mapa y se mide si la ciudad cambió. En la primera revisión, las diez variables que más pesan siguen estables.</p></div>
+<div class="etapa" data-paso="2"><div class="bola"></div><p class="t">2029</p><p>Con el próximo Censo Económico se sabrá quién sobrevivió. Se miden los aciertos y se reentrena.</p></div>
+</div>
+<p class="clave" data-paso="3" style="margin-top:40px"><strong>Lo que sigue:</strong> poner la ficha en un formulario web, agregar “está en un mercado o plaza” como variable y conseguir datos de rentas.</p>
+</section>
+
+<section data-parte="5">
+<h1>Para decidir: calcular, descartar, evaluar y visitar</h1>
+<ol class="accion">
+<li><span class="i">1</span><strong>Calcule sus números.</strong> Su inversión y su utilidad definen el umbral que necesita.</li>
+<li><span class="i">2</span><strong>Descarte zonas con el mapa</strong> y quédese con una lista corta.</li>
+<li><span class="i">3</span><strong>Evalúe cada local con la ficha.</strong> Considere mercados y plazas; cuidado junto a una cadena.</li>
+<li><span class="i">4</span><strong>Visite el lugar</strong> y revise lo que el modelo no ve: la renta, el producto y el local.</li>
+</ol>
+<p class="clave" data-paso="1" style="font-size:31px;line-height:1.3;padding:22px 28px;margin-top:34px"><strong>No encontramos una fórmula. Encontramos un filtro, y sabemos cuánto se le puede creer.</strong></p>
 </section>
 
 </body>

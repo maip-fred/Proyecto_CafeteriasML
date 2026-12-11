@@ -120,7 +120,7 @@ reproducir:
     just test
     just notebooks
 
-# Genera reports/reporte.pdf: llena los marcadores con las tablas (--final: falla si falta alguna cifra)
+# Genera el reporte, el guion y la explicación en PDF, con las cifras de las tablas (--final: falla si falta alguna; --solo reporte: uno solo)
 pdf *args:
     uv run python -m cafes.reporte {{args}}
 
@@ -128,7 +128,7 @@ pdf *args:
 mapa:
     uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
-# Genera reports/diapositivas.pdf desde reports/diapositivas.html, con las cifras de las tablas (--final: falla si falta algo)
+# Genera la presentación, docs/presentacion.html (interactiva) y reports/diapositivas.pdf, con las cifras de las tablas (--final: falla si falta algo)
 diapositivas *args:
     uv run python -m cafes.diapositivas {{args}}
 
