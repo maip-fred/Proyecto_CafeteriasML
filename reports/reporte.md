@@ -305,12 +305,74 @@ Lo que mueve a `dist_indep` es **compartir el punto** (`06_evaluacion` §6.1, so
 
 ## 5. Fase 5: Evaluación
 
-> **Pendiente (al abrir el test):**
->
-> - **Métricas técnicas:** AUC {{ test.auc }} (IC percentil {{ test.auc_inf }} a {{ test.auc_sup }}; límite t {{ test.auc_limite_t }}), log-loss {{ test.log_loss }}, ECE {{ test.ece }}, confusión, deciles y lift.
-> - **Evaluación financiera:** supervivencia del test {{ test.supervivencia }} contra {{ test.p_top10 }} en el top 10%; ΔVE_10 {{ test.dve10 }}; estado de resultados, curva de beneficio y tornado.
-> - **Criterios:** T0 {{ criterio.t0 }}, N1 {{ criterio.n1 }}, N2 {{ criterio.n2 }}, N3 {{ criterio.n3 }}, T1 {{ criterio.t1 }}, T2 {{ criterio.t2 }}, H5 {{ criterio.h5 }}, T3 {{ criterio.t3 }}, T4 {{ criterio.t4 }}.
-> - **El paper contra la realidad**, la interpretación (SHAP [@lundberg2017shap], permutación, dependencia parcial), la ética y la validación de negocio: ¿responde la pregunta de la Fase 1?
+### 5.1 El resultado principal
+
+El test se abrió **una sola vez**, el 2026-12-10 a las 18:13, con el modelo ya congelado (`registro_test.csv`). Son {{ particion.test }} cafeterías de bloques que nunca se usaron para entrenar ni para elegir.
+
+| Criterio principal | Valor en el test | Límite inferior que decide | ¿Se cumple? |
+|---|---|---|---|
+| **T0:** ordena mejor que el azar | AUC {{ test.auc }} | {{ test.auc_limite_t4 }}, contra 0.5 | {{ criterio.t0 }} |
+| **N1:** el 10% mejor calificado gana más que el azar | ΔVE₁₀ de {{ test.dve10 }} | {{ test.dve10_limite_t }}, contra $0 | {{ criterio.n1 }} |
+
+*Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §2 y §8). Límite t unilateral al 95%, por bootstrap de bloques.*
+
+Con la tabla fijada en el preregistro, esa combinación se lee como **concluyente**. Hay que leerla con cuidado, porque **T0 se cumple por muy poco**:
+
+- Con un intervalo de dos lados, el AUC va de {{ test.auc_t_inf }} a {{ test.auc_t_sup }} y sí incluye el azar.
+- Con 100 semillas distintas del bootstrap, T0 se cumple en {{ estabilidad.t0_pasa }} de ellas (límite de {{ estabilidad.t0_min }} a {{ estabilidad.t0_max }}) y N1 en {{ estabilidad.n1_pasa }}. Esta revisión se agregó después de ver el resultado; es exploratoria y no cambia la lectura (`06` §8.1).
+- El AUC bajó de {{ cv.auc }} en la CV anidada a {{ test.auc }} en el test.
+
+El modelo no ordena bien toda la ciudad. Donde se distingue es en el extremo: en el 10% mejor calificado sobrevive {{ test.p_top10 }}, contra {{ test.supervivencia }} en general. En los deciles de en medio el orden casi se pierde, y el noveno sobrevive {{ test.decil9 }}, más que varios mejor calificados.
+
+### 5.2 Cuánto vale en pesos
+
+- **Abrir al azar** tiene un VE de {{ test.ve_azar }} por cafetería.
+- **Abrir en el 10% mejor calificado** tiene un VE de {{ test.ve_top10 }}. Son {{ test.dve10 }} más (IC t de {{ test.dve10_t_inf }} a {{ test.dve10_t_sup }}).
+- **En el 20% mejor,** la ganancia contra el azar baja a {{ test.dve20 }}.
+
+Ese 10% son solo {{ test.n_top10 }} cafeterías. La ventaja sobre el azar se distingue de cero, pero la ganancia en sí no: el intervalo del VE del top 10% va de {{ test.ve_top10_t_inf }} a {{ test.ve_top10_t_sup }}. **El modelo mejora la apuesta; no garantiza que abrir sea rentable.**
+
+![Beneficio total según en qué fracción de las ubicaciones se abre, de mayor a menor probabilidad. Fuente: elaboración propia con datos de INEGI.](figuras/finanzas_curva_beneficio.png)
+
+La curva suma lo que se gana o se pierde si se abre en las mejor calificadas, una por una. Sube al principio, oscila sin ganar más hasta cerca del 25% y después cae: abrir en más lugares destruye valor.
+
+**Sensibilidad.** El supuesto que más mueve el VE del top 10% es la utilidad anual, de {{ tornado.pi_bajo }} con la mitad a {{ tornado.pi_alto }} con el doble. Le sigue la inversión: de {{ tornado.i_bajo }} si cuesta la mitad a {{ tornado.i_alto }} si cuesta el doble. La tasa de descuento pesa menos y no cambia el signo. Por eso la ficha pide los números de cada inversionista.
+
+### 5.3 Contra la intuición y el paper
+
+| Método | AUC en el test | VE del top 10% |
+|---|---|---|
+| **Modelo** | **{{ test.auc }}** | **{{ test.ve_top10 }}** |
+| B1, la población diurna | {{ test.auc_b1 }} | {{ test.ve_top10_b1 }} |
+| B2a, el score del paper | {{ test.auc_b2a }} | {{ test.ve_top10_b2a }} |
+| B2b, "aquí hay una cadena" | {{ test.auc_b2b }} | {{ test.ve_top10_b2b }} |
+
+*Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §4).*
+
+- **En AUC, el modelo no le gana a la regla simple** (T2 {{ criterio.t2 }}). La población diurna saca casi lo mismo en el test, aunque en la CV había quedado por debajo del azar ({{ seleccion.b1.auc }}): no es una regla estable.
+- **En pesos sí les gana a los tres** (N3 {{ criterio.n3 }}), porque acierta más en el extremo. La diferencia con la regla simple todavía incluye el cero, así que no alcanza la meta.
+- **El score del paper ordena como el azar.** H5 se sostiene con la regla del preregistro: su AUC menos el de la población diurna es {{ test.h5 }} (IC t de {{ test.h5_t_inf }} a {{ test.h5_t_sup }}). El intervalo es ancho: no prueba que el paper sea peor, solo que no hay evidencia de que sea mejor.
+
+### 5.4 Los demás criterios y la robustez
+
+| Criterio | Mínimo | Meta |
+|---|---|---|
+| N2, el top 10% gana aun con la tasa desfavorable | {{ criterio.n2 }} | {{ meta.n2 }} |
+| N3, más VE que los baselines | {{ criterio.n3 }} | {{ meta.n3 }} |
+| T1, menos log-loss que la tasa base ({{ test.log_loss }} contra {{ test.log_loss_b0 }}) | {{ criterio.t1 }} | {{ meta.t1 }} |
+| T2, más AUC que todos los baselines | {{ criterio.t2 }} | — |
+| T3, calibración: ECE de {{ test.ece }}, con un máximo de 0.05 | {{ criterio.t3 }} | {{ meta.t3 }} |
+| T4, calidad de la etiqueta | {{ criterio.t4 }} | {{ meta.t4 }} |
+
+**La calibración no pasa.** Las probabilidades sirven para ordenar los extremos, pero no deben leerse como exactas. Por eso la ficha da cada probabilidad con un rango, y no como un número exacto.
+
+**Robustez (exploratoria).** El mismo modelo, reentrenado con cada variante:
+
+- Sin la alcaldía, el AUC es {{ robustez.sin_alcaldia }}; con 500 personas en los negocios de "251 y más", {{ robustez.p500 }}; con las otras dos formas de enlazar la etiqueta, {{ robustez.rs }} y {{ robustez.rc }}.
+- **En las {{ robustez.cafe_n }} que se identifican como café por palabras clave, el AUC es {{ robustez.cafe }}.** Es el resultado más débil, y es el negocio que más le importa al cliente.
+- Las cafeterías nuevas cierran {{ robustez.cierre_nuevas }} y las que ya existían, {{ robustez.cierre_viejas }}. Mezclarlas habría dado un AUC más alto solo por distinguir viejas de nuevas, que no es la pregunta.
+
+> **Pendiente (al terminar el `06`):** la interpretación (SHAP [@lundberg2017shap], permutación, dependencia parcial), la ética, el backtest [Nv2], la comparación con el EDN [Nv2] y la validación de negocio.
 
 ## 6. Fase 6: Despliegue
 

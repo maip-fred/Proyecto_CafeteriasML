@@ -185,6 +185,45 @@ CIFRAS: dict[str, Cifra] = {
     "test.dve10_limite_t": _t("test_metricas.csv", "limite_t", "pesos", cifra="delta_ve10_modelo"),
     "test.ece": _t("test_metricas.csv", "valor", "dec3", cifra="ece_modelo"),
     "test.log_loss": _t("test_metricas.csv", "valor", "dec4", cifra="log_loss_modelo"),
+    "test.log_loss_b0": _t("test_metricas.csv", "valor", "dec4", cifra="log_loss_B0"),
+    "test.auc_t_inf": _t("test_metricas.csv", "ic_t_inf", "dec3", cifra="auc_modelo"),
+    "test.auc_t_sup": _t("test_metricas.csv", "ic_t_sup", "dec3", cifra="auc_modelo"),
+    "test.auc_limite_t4": _t("test_metricas.csv", "limite_t", "dec4", cifra="auc_modelo"),
+    "test.dve10_t_inf": _t("test_metricas.csv", "ic_t_inf", "pesos", cifra="delta_ve10_modelo"),
+    "test.dve10_t_sup": _t("test_metricas.csv", "ic_t_sup", "pesos", cifra="delta_ve10_modelo"),
+    "test.ve_azar": _t("test_metricas.csv", "valor", "pesos", cifra="ve_azar"),
+    **{
+        f"test.{k}{suf}": _t("test_metricas.csv", col, fmt, cifra=f"{c}_modelo")
+        for k, c, fmt in (("ve_top10", "ve_top10", "pesos"), ("dve20", "delta_ve20", "pesos"), ("p_top20", "p_top20", "pct1"))
+        for suf, col in (("", "valor"), ("_t_inf", "ic_t_inf"), ("_t_sup", "ic_t_sup"))
+    },
+    **{f"test.auc_{b.lower()}": _t("test_metricas.csv", "valor", "dec3", cifra=f"auc_{b}") for b in ("B1", "B1b", "B2a", "B2b")},
+    **{f"test.ve_top10_{b.lower()}": _t("test_metricas.csv", "valor", "pesos", cifra=f"ve_top10_{b}") for b in ("B1", "B2a", "B2b")},
+    "test.h5": _t("test_metricas.csv", "valor", "dec3", cifra="h5_dif_auc_B2a"),
+    "test.h5_t_inf": _t("test_metricas.csv", "ic_t_inf", "dec3", cifra="h5_dif_auc_B2a"),
+    "test.h5_t_sup": _t("test_metricas.csv", "ic_t_sup", "dec3", cifra="h5_dif_auc_B2a"),
+    "test.n_top10": _t("test_confusion.csv", "abiertas", "entero", punto="top 10%"),
+    "test.decil9": _t("test_deciles.csv", "supervivencia", "pct1", decil="9"),
+    "test.decil10": _t("test_deciles.csv", "supervivencia", "pct1", decil="10"),
+    **{
+        f"tornado.{k}_{lado}": _t("finanzas_tornado.csv", f"ve_extremo_{lado}", "pesos", supuesto=nombre)
+        for k, nombre in (("i", "I, inversión inicial"), ("pi", "π, utilidad anual"), ("r", "r, tasa real"))
+        for lado in ("bajo", "alto")
+    },
+    "robustez.sin_alcaldia": _t("robustez.csv", "auc", "dec3", variante="sin la alcaldía"),
+    "robustez.cafe": _t("robustez.csv", "auc", "dec3", variante="solo cafeterías por palabras clave (subtipo café)"),
+    "robustez.cafe_n": _t("robustez.csv", "n", "entero", variante="solo cafeterías por palabras clave (subtipo café)"),
+    "robustez.p500": _t("robustez.csv", "auc", "dec3", variante="«251 y más» con 500 personas"),
+    "robustez.rs": _t("robustez.csv", "auc", "dec3", variante="etiqueta y_enlace_rs"),
+    "robustez.rc": _t("robustez.csv", "auc", "dec3", variante="etiqueta y_enlace_rc"),
+    "robustez.cierre_nuevas": _t("robustez_cohorte_completa.csv", "cierre", "pct1", grupo="solo las nuevas (la cohorte A)"),
+    "robustez.cierre_viejas": _t("robustez_cohorte_completa.csv", "cierre", "pct1", grupo="solo las que ya existían"),
+    "estabilidad.t0_pasa": _t("test_estabilidad_semillas.csv", "pasa", "pct0", criterio="T0"),
+    "estabilidad.t0_min": _t("test_estabilidad_semillas.csv", "minimo", "dec4", criterio="T0"),
+    "estabilidad.t0_max": _t("test_estabilidad_semillas.csv", "maximo", "dec4", criterio="T0"),
+    "estabilidad.n1_pasa": _t("test_estabilidad_semillas.csv", "pasa", "pct0", criterio="N1"),
+    "estabilidad.n1_min": _t("test_estabilidad_semillas.csv", "minimo", "pesos", criterio="N1"),
+    **{f"meta.{c.lower()}": _t("test_criterios.csv", "meta", "texto", criterio=c) for c in ("N1", "N2", "N3", "T1", "T3", "T4")},
     **{
         f"criterio.{c.lower()}": _t("test_criterios.csv", "minimo", "texto", criterio=c)
         for c in ("T0", "N1", "N2", "N3", "T1", "T2", "H5", "T3", "T4")

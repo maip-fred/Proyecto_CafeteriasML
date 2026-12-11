@@ -1,0 +1,8 @@
+tipo,referencia,periodo,meses,n,cierre,cierre_anual,veces_edn2023,cita
+cohorte,Cohorte A completa (2019 → 2025),2020-11 a 2025-05,54,3345.0,0.5485799701046338,0.16200740034590388,1.7852414511197836,
+cohorte,Cohorte B (2014 → 2019),2015-02 a 2019-11,57,2616.0,0.5324923547400612,0.14791712850629668,1.6299736220458967,
+INEGI,"EDN 2023: servicios privados no financieros, nacional",2019-05 a 2023-05,49,,0.3219,0.09074817316407569,1.0,inegi_edn2023
+INEGI,"EDN 2021: CDMX, establecimientos formales",2019-05 a 2021-07,27,,0.239,0.11430933020815814,1.2596323013740796,inegi_edn2021
+INEGI,"EDN 2021: CDMX, establecimientos informales",2019-05 a 2021-07,27,,0.323,0.1591741113231906,1.7540200069416114,inegi_edn2021
+INEGI,"Esperanza de vida al nacer: 8.0 años, servicios (riesgo constante)",2015,12,,0.11750309741540454,0.11750309741540454,1.2948260369159728,inegi_evn2015
+INEGI,"Primer año de vida: 64% sobrevive, servicios",2015,12,,0.36,0.36,3.9670220065929938,inegi_evn2015
