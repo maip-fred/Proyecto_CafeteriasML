@@ -38,6 +38,7 @@ AVISOS = (
     "Asociación, no causa: el modelo describe dónde han sobrevivido las cafeterías, no por qué.",
     "Datos del DENUE 05/2025 (INEGI), Censo 2020 y estaciones abiertas al 2025-05-31.",
     "Supone una cafetería pequeña típica (0 a 5 personas, sin teléfono, correo ni web registrados).",
+    "Mide el centro de cada hexágono: un local dentro de un mercado o plaza se evalúa con la ficha y su coordenada exacta.",
 )
 
 

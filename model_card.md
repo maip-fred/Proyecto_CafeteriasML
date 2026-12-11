@@ -1,29 +1,38 @@
-# Ficha técnica del modelo (*model card*)
+# Ficha técnica del modelo
 
-Se llena en la Fase 6 (PLAN.md §13.4), siguiendo a Mitchell et al. (2019). También se publica en HTML en `docs/`.
+## 1. Uso previsto
 
-## 1. Uso previsto y usos no previstos
+Apoyar a quien piensa abrir una cafetería independiente pequeña en la CDMX: ordena ubicaciones por la probabilidad de que una cafetería nueva siga abierta 5 años después. **No previsto:** decidir sin un estudio de mercado, calificar negocios que no son cafeterías, cadenas, o zonas fuera de soporte; leerlo como causa.
 
-## 2. Datos, cohortes y etiqueta
+## 2. Datos
 
-## 3. Métricas con intervalo y calibración
+Cohorte A: cafeterías independientes fijas (SCIAN 722515) que entraron al DENUE entre 2016 y 2019, con su desenlace a 5 años (etiqueta `y_id`, auditada en el Gate 0). Variables del entorno en t0 (DENUE, Censo 2020, Metro y Metrobús). El mapa usa la información al 2025-05-31.
+
+## 3. Métricas en el test (bootstrap por bloques)
+
+- AUC: 0.544 (IC 95%: 0.504 a 0.595)
+- Log-loss: 0.692 (IC 95%: 0.676 a 0.706)
+- ECE: 0.063 (IC 95%: 0.051 a 0.121)
+- Supervivencia del top 10%: 0.652 (IC 95%: 0.462 a 0.829)
+
+Criterios del preregistro: T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 ✔; T3 ✘; T4 ✔.
 
 ## 4. Desempeño por subgrupo
 
-_(PLAN.md §12.9.)_
+Ver `reports/tablas/etica_escolaridad.csv` y `etica_alcaldia.csv` (notebook `06` §7).
 
 ## 5. Limitaciones
 
-- Truncamiento: no vemos los cierres de los primeros meses.
-- COVID.
-- La clase 722515 es mixta: cafeterías, fuentes de sodas, neverías y refresquerías.
-- Supuestos financieros.
-- SHAP se calcula sobre el puntaje sin calibrar.
+Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. El archivo de estaciones de SEMOVI llega hasta 2023.
 
 ## 6. Dominio de aplicabilidad
 
-## 7. Modelo evaluado frente a modelo de despliegue
+Una celda sin cafeterías de la cohorte a 1 km, o con alguna de las 10 variables principales fuera del rango p1–p99 de la cohorte, queda fuera de soporte y sin score.
 
-_(D14.)_
+## 7. Modelo evaluado y modelo de despliegue (D14)
 
-## 8. Versión, hashes, fecha y contacto
+Evaluado: M3 con calibrador sin calibrar, entrenado sin el test (SHA-256 `895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e`). Despliegue: los mismos hiperparámetros, reentrenado con toda la cohorte A (3,345 cafeterías; SHA-256 `b246b5a1da05ab878f3070f011c8a737630aeeed07988a4808e155de4ff2743d`).
+
+## 8. Versión, fecha y contacto
+
+Test abierto el 2026-12-10 18:13 (`reports/tablas/registro_test.csv`). Ver los tags `preregistro`, `modelo-congelado` y `test-abierto` del repositorio, y `preregistro.md`. Contacto: los *issues* de https://github.com/maip-fred/Proyecto_CafeteriasML.

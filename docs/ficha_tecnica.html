@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Ficha técnica del modelo</title><style>
+@page {
+  size: Letter;
+  margin: 2.0cm 2.0cm 2.2cm 2.0cm;
+  @bottom-left { content: "Ficha técnica del modelo"; font: 7.5pt "Ubuntu Sans", "DejaVu Sans", sans-serif; color: #7a8a94; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 7.5pt "Ubuntu Sans", "DejaVu Sans", sans-serif; color: #7a8a94; }
+}
+html { font-family: "Ubuntu Sans", "DejaVu Sans", sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1d2a33; }
+body { margin: 0; }
+h1 { font-size: 23pt; color: #1f4e5f; margin: 0 0 2pt 0; line-height: 1.15; }
+h1 + h2 { font-size: 15pt; color: #3a5f70; font-weight: 500; border: none; margin: 0 0 4pt 0; padding: 0; }
+h1 + h2 + p { font-size: 8.4pt; color: #6b7b85; margin: 0 0 12pt 0; }
+h2 { font-size: 14pt; color: #1f4e5f; margin: 18pt 0 6pt 0; padding-bottom: 3pt; border-bottom: 1px solid #cfe0e6; break-after: avoid; }
+h3 { font-size: 11pt; color: #2b5d6e; margin: 12pt 0 4pt 0; break-after: avoid; }
+p { margin: 0 0 6pt 0; }
+ul, ol { margin: 0 0 6pt 0; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+li > p { margin: 0; }
+blockquote { margin: 8pt 0; padding: 7pt 11pt; background: #eaf3f6; border-left: 4px solid #1f4e5f; color: #1d2a33; break-inside: avoid; }
+blockquote p:last-child, blockquote ol:last-child, blockquote ul:last-child { margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt 0; font-size: 8.3pt; line-height: 1.32; }
+th { background: #e3eef2; color: #1f4e5f; text-align: left; font-weight: 700; }
+th, td { border: 1px solid #c9dbe2; padding: 3.5pt 5pt; vertical-align: top; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; background: #f1f4f6; padding: 0 2pt; border-radius: 2pt; }
+pre { background: #f4f7f9; border: 1px solid #dde6ea; padding: 7pt 9pt; font-size: 7.6pt; line-height: 1.35; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; }
+a { color: #1f4e5f; text-decoration: none; overflow-wrap: anywhere; }
+strong { color: #13323d; }
+nav.toc { margin: 6pt 0 4pt 0; padding: 7pt 11pt; border: 1px solid #cfe0e6; break-inside: avoid; }
+nav.toc p { font-weight: 700; color: #1f4e5f; margin-bottom: 3pt; }
+nav.toc ol { columns: 2; column-gap: 18pt; list-style: none; padding-left: 0; margin: 0; font-size: 8.6pt; }
+nav.toc li { margin-bottom: 1.5pt; }
+#refs { font-size: 8pt; line-height: 1.3; }
+#refs .csl-entry { padding-left: 1.6em; text-indent: -1.6em; margin-bottom: 3pt; overflow-wrap: anywhere; }
+</style></head><body><h1 id="ficha-técnica-del-modelo">Ficha técnica del modelo</h1>
+<h2 id="uso-previsto">1. Uso previsto</h2>
+<p>Apoyar a quien piensa abrir una cafetería independiente pequeña en la CDMX: ordena ubicaciones por la probabilidad de que una cafetería nueva siga abierta 5 años después. <strong>No previsto:</strong> decidir sin un estudio de mercado, calificar negocios que no son cafeterías, cadenas, o zonas fuera de soporte; leerlo como causa.</p>
+<h2 id="datos">2. Datos</h2>
+<p>Cohorte A: cafeterías independientes fijas (SCIAN 722515) que entraron al DENUE entre 2016 y 2019, con su desenlace a 5 años (etiqueta <code>y_id</code>, auditada en el Gate 0). Variables del entorno en t0 (DENUE, Censo 2020, Metro y Metrobús). El mapa usa la información al 2025-05-31.</p>
+<h2 id="métricas-en-el-test-bootstrap-por-bloques">3. Métricas en el test (bootstrap por bloques)</h2>
+<ul>
+<li>AUC: 0.544 (IC 95%: 0.504 a 0.595)</li>
+<li>Log-loss: 0.692 (IC 95%: 0.676 a 0.706)</li>
+<li>ECE: 0.063 (IC 95%: 0.051 a 0.121)</li>
+<li>Supervivencia del top 10%: 0.652 (IC 95%: 0.462 a 0.829)</li>
+</ul>
+<p>Criterios del preregistro: T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 ✔; T3 ✘; T4 ✔.</p>
+<h2 id="desempeño-por-subgrupo">4. Desempeño por subgrupo</h2>
+<p>Ver <code>reports/tablas/etica_escolaridad.csv</code> y <code>etica_alcaldia.csv</code> (notebook <code>06</code> §7).</p>
+<h2 id="limitaciones">5. Limitaciones</h2>
+<p>Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. El archivo de estaciones de SEMOVI llega hasta 2023.</p>
+<h2 id="dominio-de-aplicabilidad">6. Dominio de aplicabilidad</h2>
+<p>Una celda sin cafeterías de la cohorte a 1 km, o con alguna de las 10 variables principales fuera del rango p1–p99 de la cohorte, queda fuera de soporte y sin score.</p>
+<h2 id="modelo-evaluado-y-modelo-de-despliegue-d14">7. Modelo evaluado y modelo de despliegue (D14)</h2>
+<p>Evaluado: M3 con calibrador sin calibrar, entrenado sin el test (SHA-256 <code>895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e</code>). Despliegue: los mismos hiperparámetros, reentrenado con toda la cohorte A (3,345 cafeterías; SHA-256 <code>b246b5a1da05ab878f3070f011c8a737630aeeed07988a4808e155de4ff2743d</code>).</p>
+<h2 id="versión-fecha-y-contacto">8. Versión, fecha y contacto</h2>
+<p>Test abierto el 2026-12-10 18:13 (<code>reports/tablas/registro_test.csv</code>). Ver los tags <code>preregistro</code>, <code>modelo-congelado</code> y <code>test-abierto</code> del repositorio, y <code>preregistro.md</code>. Contacto: los <em>issues</em> de https://github.com/maip-fred/Proyecto_CafeteriasML.</p>
+</body></html>
