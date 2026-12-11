@@ -8,12 +8,19 @@ Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: _(pendiente, 
 
 ## Resumen ejecutivo
 
-> **Pendiente:** se escribe al final, en una página, cuando estén los resultados del test. Debe responder, para un inversionista:
->
-> 1. **¿Sirve el modelo?** La lectura preregistrada (T0, N1 y la CV anidada): {{ criterio.t0 }} en T0 y {{ criterio.n1 }} en N1, con un AUC de {{ test.auc }}.
-> 2. **¿Cuánto vale?** El ΔVE del top 10% contra elegir sin modelo: {{ test.dve10 }} por inversionista, con un límite inferior de {{ test.dve10_limite_t }}.
-> 3. **¿Le gana a la intuición y al paper?** N3, T2 y H5: {{ criterio.n3 }}, {{ criterio.t2 }} y {{ criterio.h5 }}.
-> 4. **¿Qué recomendamos?** Cómo usar el mapa y la ficha, y con qué límites.
+**El problema.** De las {{ cohorte.n }} cafeterías independientes que abrieron en la CDMX entre 2016 y 2019, {{ etiqueta.cierre_y_id }} ya no estaba en el directorio del INEGI cinco años después. Abrir una pequeña cuesta unos {{ negocio.inversion }} y solo conviene si la probabilidad de sobrevivir pasa de {{ negocio.t_estrella }}. En un lugar al azar se pierde dinero en promedio.
+
+**Qué hicimos.** Un modelo que estima esa probabilidad según la ubicación y la traduce a pesos. Aprendió de cierres reales, comprobados a mano en 200 casos, y se evaluó una sola vez con {{ particion.test }} cafeterías de zonas que nunca vio. Las reglas para juzgarlo se escribieron antes.
+
+**¿Sirve?** Sí, como filtro. Con la regla fijada de antemano, el resultado es **concluyente, por un margen mínimo**: el AUC es {{ test.auc }} (0.5 es el azar) y el límite que decide, {{ test.auc_limite_t4 }}. Un segundo modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de {{ backtest.auc }}, más claramente arriba del azar.
+
+**¿Cuánto vale?** En el 10% de lugares mejor calificados sobrevive {{ test.p_top10 }}, contra {{ test.supervivencia }} en general. Son {{ test.dve10 }} más por cafetería que elegir al azar (IC de {{ test.dve10_t_inf }} a {{ test.dve10_t_sup }}). Aun así, la ganancia de abrir ahí puede ser negativa: mejora la apuesta, no la garantiza.
+
+**¿Le gana a la intuición y al paper?** En pesos sí les gana en el 10% mejor calificado, aunque con un margen de error amplio. En capacidad de ordenar toda la ciudad, no le gana a la regla de "donde hay más gente de día". El método publicado que tomamos de referencia ordena como el azar ({{ test.auc_b2a }}).
+
+**Qué recomendamos.** Usar el [mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/) para descartar zonas, evaluar cada local de la lista corta con la ficha y los números propios, y completar con lo que el modelo no ve, como la renta y el producto.
+
+**Sus límites principales.** Es asociación, no causa. El periodo incluye la pandemia. Las probabilidades no están bien calibradas: sirven para comparar lugares, no como valores exactos.
 
 ## 1. Fase 1: Entendimiento del negocio
 
@@ -301,7 +308,7 @@ Revisamos que no fuera una fuga:
 - La cafetería no se cuenta a sí misma, porque se excluye por `id`.
 - Si se devuelven al universo los negocios que salieron del directorio en 2020, `dist_indep` casi no cambia: su correlación de rangos con la original es {{ fugas.dist_indep.spearman }} y su AUC se mueve {{ fugas.dist_indep.dauc }} como mucho (`auditoria_fugas.csv`).
 
-Lo que mueve a `dist_indep` es **compartir el punto** (`06_evaluacion` §6.1, solo el entrenamiento). El {{ punto.comparte }} de las cafeterías tiene otra independiente a 5 m o menos, y {{ punto.comparte_plaza }} de ellas está en un centro comercial, mercado o plaza registrado en el DENUE [@inegi_denue_2020_11], contra {{ punto.resto_plaza }} del resto. Las que comparten el punto sobreviven {{ punto.comparte_superv }}, contra {{ punto.resto_superv }}: {{ punto.dif }} más (IC por bloques de {{ punto.dif_inf }} a {{ punto.dif_sup }}). Compartir el punto pesa aun sin plaza registrada ({{ punto.sin_plaza_superv }}). `dist_indep` mide sobre todo "estar en un mercado o plaza" y no competencia. Es asociación, no causa: la Fase 7 busca la causa de H1, la de las cadenas.
+Lo que mueve a `dist_indep` es **compartir el punto** (`06_evaluacion` §6.1, solo el entrenamiento). El {{ punto.comparte }} de las cafeterías tiene otra independiente a 5 m o menos, y {{ punto.comparte_plaza }} de ellas está en un centro comercial, mercado o plaza registrado en el DENUE [@inegi_denue_2020_11], contra {{ punto.resto_plaza }} del resto. Las que comparten el punto sobreviven {{ punto.comparte_superv }}, contra {{ punto.resto_superv }}: {{ punto.dif }} más (IC por bloques de {{ punto.dif_inf }} a {{ punto.dif_sup }}). Compartir el punto pesa aun sin plaza registrada ({{ punto.sin_plaza_superv }}). `dist_indep` mide sobre todo "estar en un mercado o plaza" y no competencia. Es asociación, no causa.
 
 ## 5. Fase 5: Evaluación
 
@@ -410,7 +417,18 @@ Son grupos chicos y sin intervalo, así que indican dónde vigilar, no una concl
 
 Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cierre }}. El INEGI reporta {{ edn.inegi_2023 }} al año para los servicios de todas las edades [@inegi_edn2023] y {{ edn.primer_anio }} en el primer año de vida [@inegi_evn2015]. Las dos cohortes quedan en medio, como se espera de negocios jóvenes que ya pasaron sus primeros meses. Los periodos y los giros no son idénticos: es una prueba de que el orden de magnitud es razonable.
 
-### 5.9 La respuesta al cliente
+### 5.9 ¿Una cadena cerca perjudica? Double ML [Nv3]
+
+El modelo predice, pero no dice por qué. Para H1 se estimó el **efecto** de tener una cadena a 250 m o menos con Double Machine Learning [@chernozhukov2018dml]: se quita, de la supervivencia y de la presencia de la cadena, todo lo que explican las demás variables del lugar, y se comparan los sobrantes.
+
+- **Resultado:** {{ dml.principal }} de supervivencia (IC de {{ dml.principal_inf }} a {{ dml.principal_sup }}). Excluye el cero por muy poco. La comparación simple daba {{ dml.ingenua }}.
+- **El signo se mantiene en todas las variantes,** aunque con radios de 200 y 300 m el intervalo incluye el cero ({{ dml.r200 }} y {{ dml.r300 }}).
+- **El placebo sale en cero:** una cadena a entre 1 y 2 km, donde no debería haber efecto, da {{ dml.placebo }} (IC de {{ dml.placebo_inf }} a {{ dml.placebo_sup }}). El intervalo es ancho, así que no descarta toda confusión.
+- **Vale para las zonas comerciales.** El {{ dml.recortadas }} de las cafeterías se excluye porque está donde casi nunca hay una cadena con qué comparar.
+
+H1 se inclina hacia la **canibalización**, sin quedar demostrada. Para leerlo como causa hay que suponer que medimos todo lo que atrae a una cadena y además afecta la supervivencia. La renta del local, por ejemplo, no la tenemos.
+
+### 5.10 La respuesta al cliente
 
 **¿Dónde conviene abrir?** El modelo no señala un lugar ganador, pero sí una lista corta mejor que el azar. La ubicación explica una parte pequeña de la supervivencia; el resto probablemente depende de cosas que no medimos, como la renta, el producto o el servicio.
 
@@ -418,7 +436,32 @@ Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cie
 
 ## 6. Fase 6: Despliegue
 
-> **Pendiente (al abrir el test):** el mapa de la CDMX en hexágonos con la probabilidad y el VE, la ficha de una ubicación, el dominio de aplicabilidad [@meyer2021aoa], el monitoreo con PSI [@yurdakul2018psi] y el plan de reentrenamiento con cada edición del DENUE. La ficha técnica del modelo está en `model_card.md` [@mitchell2019modelcards].
+### 6.1 El mapa
+
+El mapa está publicado en <https://maip-fred.github.io/Proyecto_CafeteriasML/>. Divide la ciudad en {{ mapa.celdas }} hexágonos y da para cada uno la probabilidad de sobrevivir, el valor esperado en pesos y las tres razones que más pesan. Usa un modelo con los mismos hiperparámetros, reentrenado con las {{ cohorte.n }} cafeterías y con los datos de 2025.
+
+![Probabilidad de sobrevivir cinco años. En gris, donde el modelo no da calificación. Fuente: elaboración propia con datos de INEGI (DENUE 05/2025, Censo 2020) y SEMOVI.](figuras/mapa_p.png)
+
+- **El {{ mapa.fuera }} del mapa está en gris, a propósito.** Son lugares sin cafeterías parecidas entre las que el modelo vio, sobre todo en el sur de la ciudad [@meyer2021aoa]. Ahí solo estaría adivinando.
+- **Donde sí califica, conviene abrir en {{ mapa.conviene }} de los hexágonos** ({{ mapa.conviene_n }} de {{ mapa.con_soporte }}). La proporción más alta está en Cuauhtémoc ({{ mapa.cuauhtemoc }}).
+- **Se queda corto en los mercados y plazas.** Compartir el punto con otra cafetería es la señal más fuerte del modelo y le ocurre a {{ mapa.punto_cohorte }} de la cohorte, pero solo a {{ mapa.punto_celdas }} hexágonos, porque el mapa mide su centro. Un local en un mercado se evalúa con la ficha y su coordenada exacta.
+- **Casi no depende de la edición del directorio.** Con el DENUE 11/2026, el orden de los hexágonos se parece {{ mapa.sens_spearman }} (correlación de rangos) y la decisión cambia en {{ mapa.sens_cambia }}.
+
+### 6.2 La ficha de una ubicación
+
+Para una coordenada y un perfil de negocio, la ficha da la probabilidad con un rango, el valor esperado, la decisión, las tres razones y si el punto queda fuera de lo que el modelo vio. Acepta la inversión y la utilidad de cada inversionista, porque son los supuestos que más cambian la respuesta (§5.2). Se usa desde la línea de comando: `just ficha 19.35 -99.1622`.
+
+### 6.3 Monitoreo y mantenimiento
+
+Se comparó a las cafeterías que entraron al directorio entre 2020 y 2025 con las de la cohorte, con el PSI [@yurdakul2018psi]. De las 48 variables, {{ psi.estables }} están estables, {{ psi.alerta }} en alerta y {{ psi.accion }} piden acción. **Las diez que más pesan en el modelo están estables,** así que se puede usar hoy. Una de las dos que piden acción, la afluencia del Metro, no entra al modelo; la otra, el crecimiento de la zona, casi no pesa.
+
+| Cuándo | Qué se hace |
+|---|---|
+| Cada edición del DENUE | Recalcular las variables y el mapa, y medir el PSI |
+| Cada Censo Económico (el próximo, en 2029) | Armar la cohorte nueva con su desenlace, evaluar y reentrenar |
+| Cuando cambie el umbral t\* más de 0.05 | Actualizar los supuestos financieros y el mapa |
+
+El mapa es un sitio estático y no cuesta mantenerlo. La ficha técnica está en `model_card.md` [@mitchell2019modelcards].
 
 ## 7. Limitaciones
 
@@ -430,12 +473,25 @@ Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cie
 - **La clase 722515 es mixta.** Junta cafeterías con fuentes de sodas, neverías y refresquerías. En 11/2019 además incluía cientos de clubes de nutrición, que el INEGI reclasificó en 2020. Por eso la competencia y las cadenas se miden con la clasificación de 11/2020.
 - **Puntos compartidos.** En mercados y plazas, muchos negocios tienen la misma coordenada: {{ calidad.cafes_compartido }} de las cafeterías del entrenamiento comparte el punto con 3 o más negocios (§2.5). Los conteos por anillo no se ven afectados, pero la distancia mínima encuentra "vecinas" a 0 m. Por eso `dist_indep` mide sobre todo estar en un mercado o plaza (§4.4). Teníamos anotado evaluar "está en un mercado o plaza" como variable candidata y no lo hicimos antes de congelar la lista. Agregarla después de ver la CV habría roto el preregistro, así que queda como la primera mejora a futuro.
 - **t0 con la edición 11/2020.** Las variables se miden con el DENUE 11/2020 sin las altas posteriores a 2019, porque es la edición que trae los resultados definitivos de los Censos Económicos 2019. A esa edición le faltan los negocios que cerraron en 2020 antes del levantamiento. Devolverlos al universo cambia muy poco cada variable (`auditoria_fugas.csv`; para `dist_indep`, §4.4).
-- **Asociación, no causa.** El modelo dice dónde han sobrevivido más las cafeterías, no qué haría sobrevivir a una nueva. La pregunta causal de H1, si una cadena cerca ayuda o perjudica, la aborda la Fase 7 con supuestos propios.
+- **Asociación, no causa.** El modelo dice dónde han sobrevivido más las cafeterías, no qué haría sobrevivir a una nueva. La pregunta causal de H1, si una cadena cerca ayuda o perjudica, se aborda en la §5.9, con sus propios supuestos.
 - **Dominio de aplicabilidad.** Las zonas de la ciudad que no se parecen a ninguna del entrenamiento quedan fuera de soporte, y el mapa las marca (§6).
 
 ## 8. Conclusiones y recomendaciones
 
-> **Pendiente:** orientadas al negocio, con la respuesta a la pregunta de la Fase 1.
+1. **La ubicación dice algo sobre quién sobrevive, pero poco.** El modelo ordena mejor que el azar en la CV anidada, en el test y en el backtest, siempre con un AUC entre 0.54 y 0.58. No encontramos una fórmula.
+2. **El modelo sirve como filtro.** En el 10% mejor calificado sobrevive {{ test.p_top10 }}, contra {{ test.supervivencia }}, y eso vale {{ test.dve10 }} por cafetería frente a elegir al azar. No garantiza ganar.
+3. **Abrir en cualquier lugar pierde dinero en promedio,** y ninguna regla simple lo arregla de forma confiable.
+4. **Parecerse a donde hay cadenas no es sobrevivir.** El score publicado ordena como el azar cuando se mide contra cierres reales.
+5. **Los mercados y plazas merecen atención.** Compartir el punto con otra independiente va con {{ punto.dif }} más de supervivencia. Es asociación, no causa.
+
+**Recomendaciones para quien va a abrir:**
+
+1. Usar el mapa para **descartar** zonas y hacer una lista corta, no para escoger el local.
+2. Evaluar cada local de esa lista con la **ficha**, su coordenada exacta y **sus propios números** de inversión y utilidad.
+3. Incluir locales en mercados y plazas en la lista, y tener cautela junto a una cadena en zonas comerciales.
+4. Completar con lo que el modelo no ve: la renta, el producto y una visita al lugar.
+
+**Qué sigue para el proyecto:** agregar "está en un mercado o plaza" como variable, conseguir rentas comerciales, auditar la etiqueta de la cohorte 2010–2014 y reentrenar con el Censo Económico de 2029.
 
 ## Anexos
 

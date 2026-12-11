@@ -236,6 +236,29 @@ CIFRAS: dict[str, Cifra] = {
     "edn.b_cierre": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="Cohorte B (2014 → 2019)"),
     "edn.inegi_2023": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="EDN 2023: servicios privados no financieros, nacional"),
     "edn.primer_anio": _t("edn_validacion.csv", "cierre_anual", "pct1", referencia="Primer año de vida: 64% sobrevive, servicios"),
+    **{
+        f"dml.{k}{suf}": _t(archivo, col, "puntos", analisis=nombre)
+        for k, archivo, nombre in (
+            ("principal", "dml_principal.csv", "principal (LightGBM, 250 m)"),
+            ("placebo", "dml_placebo.csv", "placebo (cadena a 1–2 km, ninguna a 1 km)"),
+            ("r200", "dml_sensibilidad.csv", "radio 200 m"),
+            ("r300", "dml_sensibilidad.csv", "radio 300 m"),
+            ("competencia", "dml_sensibilidad.csv", "con la competencia independiente"),
+        )
+        for suf, col in (("", "theta"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))
+    },
+    "dml.ingenua": _t("dml_principal.csv", "ingenua", "puntos", analisis="principal (LightGBM, 250 m)"),
+    "dml.recortadas": _t("dml_principal.csv", "recortadas", "pct0", analisis="principal (LightGBM, 250 m)"),
+    **{
+        f"mapa.{k}": _t("mapa_resumen.csv", "valor", f, cifra=c)
+        for k, c, f in (("celdas", "celdas", "entero"), ("con_soporte", "con_soporte", "entero"), ("fuera", "fuera_de_soporte", "pct0"), ("conviene", "conviene", "pct1"), ("conviene_n", "conviene_n", "entero"), ("punto_celdas", "comparten_punto_celdas", "entero"), ("punto_cohorte", "comparten_punto_cohorte", "pct0"))
+    },
+    "mapa.cuauhtemoc": _t("mapa_alcaldias_con_soporte.csv", "conviene", "pct0", alcaldia_nombre="Cuauhtémoc"),
+    "mapa.sens_spearman": _t("malla_sensibilidad_2026.csv", "spearman", "dec2", celdas="con soporte"),
+    "mapa.sens_cambia": _t("malla_sensibilidad_2026.csv", "cambia_decision", "pct1", celdas="con soporte"),
+    "psi.estables": _t("psi_cohorte_a.csv", N_FILAS, "entero", nivel_entrantes="estable"),
+    "psi.alerta": _t("psi_cohorte_a.csv", N_FILAS, "entero", nivel_entrantes="alerta"),
+    "psi.accion": _t("psi_cohorte_a.csv", N_FILAS, "entero", nivel_entrantes="acción"),
     "estabilidad.t0_pasa": _t("test_estabilidad_semillas.csv", "pasa", "pct0", criterio="T0"),
     "estabilidad.t0_min": _t("test_estabilidad_semillas.csv", "minimo", "dec4", criterio="T0"),
     "estabilidad.t0_max": _t("test_estabilidad_semillas.csv", "maximo", "dec4", criterio="T0"),

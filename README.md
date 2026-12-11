@@ -4,7 +4,7 @@ Proyecto final de **Minería de Datos** (ITAM, otoño de 2026; Prof. Saúl Cabal
 
 Construimos un modelo que estima la probabilidad de que una cafetería independiente nueva siga abierta cinco años después, según dónde se abre. Lo entrenamos con lo que de verdad les pasó a las cafeterías de la Ciudad de México entre dos Censos Económicos. Después lo traducimos a pesos: ¿conviene abrir aquí?
 
-> **Estado:** el modelo está congelado y falta evaluarlo con las cafeterías de prueba. Los resultados de esa evaluación y el mapa se agregan aquí al terminar.
+**[Ver el mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/)** · [Reporte](reports/reporte.pdf) · [Diapositivas](reports/diapositivas.pdf)
 
 ## La pregunta
 
@@ -24,12 +24,19 @@ Abrir cuesta unos $493 mil y una cafetería así gana unos $246 mil al año (pes
 
 El detalle de cada fase, sin jerga, está en [`bitacora/readme.md`](bitacora/readme.md).
 
-## Resultados hasta ahora (validación cruzada, sin el test)
+## Resultados
 
-- **Ninguna regla simple funciona.** "Donde hay más gente de día" no ordena mejor que el azar, y tampoco el método del artículo que tomamos como referencia.
-- **El modelo ordena mejor que el azar, con poca ventaja.** De cada 100 parejas de una cafetería que sobrevivió y una que cerró, acierta cuál es cuál en unas 58 (AUC 0.577).
-- **Elegir bien vale dinero.** En el 10% de lugares mejor calificados sobrevive 54%, contra 44% en general. Eso mejora lo que se espera ganar en unos $91 mil por cafetería frente a elegir al azar.
-- **No garantiza ganar.** Aun en ese 10%, la ganancia esperada queda cerca de cero: el modelo sirve sobre todo para evitar malos lugares.
+Medidos con 690 cafeterías de zonas que el modelo nunca vio. El test se abrió una sola vez.
+
+- **El modelo ordena mejor que el azar, con poca ventaja.** El AUC es 0.544 (0.5 es el azar). Pasó el criterio que fijamos de antemano por un margen mínimo.
+- **Elegir bien vale dinero.** En el 10% de lugares mejor calificados sobrevive 65%, contra 48% en general. Son unos $163 mil más por cafetería que elegir al azar.
+- **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa. Sirve para descartar lugares y hacer una lista corta.
+- **La señal aguantó el COVID.** Otro modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de 0.570.
+- **Ninguna regla simple es confiable.** El método del artículo de referencia ordena como el azar. "Donde hay más gente de día" empata con el modelo en el test, pero quedó peor que el azar en la validación.
+- **Compartir el punto con otra cafetería va con más supervivencia:** 55% contra 41%, casi siempre en mercados y plazas.
+- **Una cadena cerca parece perjudicar:** unos 10 puntos menos de supervivencia en zonas comerciales, con un margen de error que casi llega a cero.
+
+Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y que las probabilidades fueran exactas.
 
 ## Limitaciones
 
@@ -52,7 +59,7 @@ Usamos Claude (Anthropic) para programar, revisar y redactar. El equipo revisó 
 | [`PLAN.md`](PLAN.md) | El plan fase por fase (CRISP-DM). Su [tablero de estado](PLAN.md#tablero-de-estado) dice qué fases ya terminaron |
 | [`bitacora/readme.md`](bitacora/readme.md) | Qué hicimos en cada fase y por qué, en lenguaje sencillo |
 | [`preregistro.md`](preregistro.md) | Las reglas escritas antes de ver los resultados: etiqueta, criterios de éxito, variables y modelo |
-| [`reports/reporte.pdf`](reports/reporte.pdf) | El reporte (en curso) |
+| [`reports/reporte.pdf`](reports/reporte.pdf) | El reporte completo |
 | [`propuesta/`](propuesta/) | La propuesta v2 (Markdown y PDF) y el borrador v1 |
 | [`PENDIENTES.md`](PENDIENTES.md) | Lo que falta hacer, quién lo tiene y qué bloquea |
 | [`FUENTES.md`](FUENTES.md) | Reglas de citas, registro de cada cifra externa y la lista completa de referencias (APA 7) |
