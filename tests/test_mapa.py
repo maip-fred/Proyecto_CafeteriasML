@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from test_modelos import RAPIDO, datos_de_juguete
 
-from cafes import ficha, finanzas, mapa, modelado, modelos, monitoreo, preregistro
+from cafes import config, ficha, finanzas, mapa, matriz, modelado, modelos, monitoreo, preregistro
 
 S = finanzas.PRELIMINARES_CE2019
 
@@ -63,7 +63,7 @@ def test_mapa_html_deterministico_y_con_avisos(final, tmp_path):
             "p": np.linspace(0.3, 0.7, n),
             "ve": finanzas.ve(np.linspace(0.3, 0.7, n), S),
             "abrir": np.linspace(0.3, 0.7, n) >= finanzas.umbral(S),
-            "razones": "dist_metro (sube)",
+            "razones": "dist_metro (sube); pob_500 (baja)",
             "alcaldia_nombre": "Cuauhtémoc",
             "fuera_soporte": [i % 7 == 0 for i in range(n)],
         }
@@ -78,7 +78,11 @@ def test_mapa_html_deterministico_y_con_avisos(final, tmp_path):
     texto = a.read_text(encoding="utf-8")
     for aviso in mapa.AVISOS:
         assert aviso in texto
-    assert "OpenStreetMap" in texto and "Fuera de soporte" in texto
+    assert "OpenStreetMap" in texto and "Sin calificación: el modelo no vio zonas así" in texto
+    # las razones van una por renglón y en un cuadro que no se sale de la pantalla
+    assert r"dist_metro (sube)\u003cbr\u003epob_500 (baja)" in texto  # así escribe folium el <br>
+    assert "white-space: normal" in texto
+    assert "ficha_tecnica.html" in texto and config.REPOSITORIO in texto
     assert "Tipo de zona" not in texto
     assert "linear-gradient" in texto and "Sin calificación" in texto  # la leyenda
     assert "archivo-local" in texto  # sin los avisos de bloqueo de OpenStreetMap
@@ -183,3 +187,33 @@ def test_las_razones_se_entienden_sin_conocer_el_proyecto():
         "Escuelas a entre 250 y 500 m (a favor); "
         "Qué tan lejos está la estación de Metrobús más cercana (en contra)"
     )
+
+
+def test_la_ficha_cabe_en_la_terminal_y_dice_una_razon_por_renglon():
+    f = {
+        "p": 0.54,
+        "p_rango_90": (0.47, 0.62),
+        "ve": -10431.0,
+        "t_estrella": 0.528,
+        "decision": "no conviene abrir",
+        "razones": "Qué tan lejos está la cafetería independiente más cercana (en contra); Hoteles (a favor)",
+        "zona": "Corredor de oficinas",
+        "fuera_soporte": False,
+        "motivo_fuera": "",
+    }
+    texto = ficha.como_texto(f)
+    assert max(map(len, texto.splitlines())) <= 88
+    assert "−$10,431" in texto and "\n" + " " * 10 in texto
+    assert any(r.strip().startswith("Hoteles") for r in texto.splitlines())
+
+
+def test_el_contexto_guardado_no_lleva_nombres_ni_razon_social(tmp_path, monkeypatch):
+    import joblib
+
+    u = pd.DataFrame({"id": ["1"], "nom_estab": ["x"], "raz_social": ["y"], "rs_norm": ["y"]})
+    ctx = matriz.Contexto(u, u.copy(), 4.5, pd.Series([1]), 100.0, None, pd.DataFrame())
+    monkeypatch.setattr(matriz, "contexto_despliegue", lambda: ctx)
+    ficha.contexto_guardado(tmp_path)
+    (ruta,) = tmp_path.glob("*.joblib")
+    guardado = joblib.load(ruta)
+    assert list(guardado.t0.columns) == ["id"] and list(guardado.anterior.columns) == ["id"]

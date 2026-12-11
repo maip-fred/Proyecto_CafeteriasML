@@ -2,7 +2,9 @@
 
 ## Reporte final del proyecto, con la metodología CRISP-DM
 
-Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Todos los números de este documento se llenan desde `reports/tablas/` (`just pdf`); los resaltados como ⟦así⟧ todavía no existen porque dependen de la etiqueta congelada o del test, que sigue sellado.
+Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Cada número sale de una tabla de `reports/tablas/` (`just pdf`); ninguno se copió a mano.
+
+*Cómo leer las claves:* D1, D21 y similares son decisiones del equipo, explicadas en `PLAN.md` §3. [Nv2] y [Nv3] marcan los análisis que van más allá del núcleo del proyecto. `01_negocio`, `06_evaluacion` y similares son los notebooks.
 
 <!-- TOC -->
 
@@ -35,7 +37,7 @@ Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ib
 Con los Censos Económicos 2019 [@inegi_ce2019], pasados a pesos de 2024 con el INPC [@inegi_inpc], una cafetería de hasta 10 personas gana unos {{ negocio.pi }} al año y abrirla cuesta unos {{ negocio.inversion }} (elaboración propia; `01_negocio`, `supuestos_financieros.csv`). Con una tasa real de {{ negocio.r }} y cinco años, el valor presente de su utilidad es de {{ negocio.g }}.
 
 - **El umbral para abrir** es t\* = (I − R)/(G + V5 − R) = **{{ negocio.t_estrella }}**: solo conviene abrir donde la probabilidad de seguir abierta cinco años supera ese valor.
-- **Con la etiqueta provisional, la supervivencia promedio queda por debajo de t\*.** Abrir en un punto al azar no conviene en promedio; el valor está en encontrar los puntos que sí. Se confirma con la etiqueta congelada.
+- **La supervivencia promedio queda por debajo de t\*:** de las {{ cohorte.n }} cafeterías cerró {{ etiqueta.cierre_y_id }}. Abrir en un punto al azar no conviene en promedio; el valor está en encontrar los puntos que sí.
 - **El valor del modelo** es lo que mejora la elección: ΔVE = (p̄ del top 10% − p̄ sin modelo) × (G + V5 − R). Si el modelo sube 10 puntos la supervivencia del top 10%, cada inversionista gana en promedio {{ negocio.dve_meta }}; con unas {{ negocio.aperturas }} aperturas al año, el impacto en la ciudad tiene como cota superior {{ negocio.impacto_meta }} al año.
 
 ![El umbral de decisión t\* y su sensibilidad a los supuestos. Fuente: elaboración propia con datos de INEGI, Censos Económicos 2019.](figuras/negocio_tornado.png)
@@ -76,10 +78,14 @@ Los criterios están en `preregistro.md`, en un commit fechado antes de abrir el
 
 | Fuente | Para qué | Cita |
 |---|---|---|
-| DENUE del INEGI, ediciones 2015, 11/2020, 11/2024, 05/2025 y 11/2026 | La cohorte, la etiqueta, la competencia y la demanda | [@inegi_denue_2015; @inegi_denue_2020_11; @inegi_denue_2024_11; @inegi_denue_2025_05; @inegi_denue_2026_11] |
+| DENUE del INEGI, ediciones 2015, 11/2020, 11/2024, 05/2025 y 11/2026 | La cohorte, la etiqueta, la competencia, la demanda y el mapa | [@inegi_denue_2015; @inegi_denue_2020_11; @inegi_denue_2024_11; @inegi_denue_2025_05; @inegi_denue_2026_11] |
+| DENUE 2010, 11/2019, 04/2020 y 05/2026 | La cohorte del backtest [Nv2], las fugas y el monitoreo | [@inegi_denue_2010; @inegi_denue_2019_11; @inegi_denue_2020_04; @inegi_denue_2026_05] |
 | Censo de Población y Vivienda 2020 por AGEB | Población residente, escolaridad y vivienda | [@inegi_cpv2020_ageb] |
+| Censo de Población y Vivienda 2010 por AGEB | Lo mismo, para la cohorte del backtest [Nv2] | [@inegi_cpv2010_ageb] |
+| Marco Geoestadístico 2020 | Polígonos de las AGEB y las alcaldías | [@inegi_marco_geo_2020] |
 | Censos Económicos 2019 | Utilidad, inversión y valor residual | [@inegi_ce2019] |
 | Estaciones del Metro y del Metrobús | Movilidad | [@semovi_metro; @semovi_metrobus] |
+| Afluencia del Metro por estación, 2014, 2019 y 2024 | Movilidad [Nv2] | [@stc_afluencia_2014; @stc_afluencia_2019; @semovi_afluencia_metro] |
 | INPC | Pasar todo a pesos de 2024 | [@inegi_inpc] |
 
 Todas son públicas y se descargan con `just datos`; los términos de uso están en `FUENTES.md` [@inegi_terminos].
@@ -147,8 +153,8 @@ Los resultados de la etiqueta `y_id`, ponderados por el tamaño de cada estrato 
 
 Fuente: elaboración propia con datos de INEGI, DENUE 11/2020 y 05/2025, y la auditoría en Street View (`gate0_condicion1.csv`).
 
-- **La etiqueta que se congela** es `y_id`: la regla escrita antes de la auditoría (`PLAN.md` §7.4) elige la más simple que cumpla la condición 1, y `y_id` la cumple: sus cuatro cifras superan el mínimo de 0.90. Su tasa de cierre es {{ gate0.cierre }} en {{ gate0.n }} cafeterías, y quedó en el preregistro (§3) antes de entrenar cualquier modelo.
-- **Los posibles reemplazos** se decidieron con una mitad de los casos ({{ auditoria.regla_n }}) y se midieron con la otra. La regla resultante es contarlos como "{{ auditoria.regla }}". No cambia la etiqueta elegida, porque `y_id` no los rescata.
+- **La etiqueta que se congela** es `y_id`: la regla escrita antes de la auditoría (`PLAN.md` §7.4) elige la de mayor F1 en "cerró" y, si la diferencia es menor que 0.02, la más simple. `y_id` es la más simple y ninguna otra le gana por más de ese margen. Sus cuatro cifras superan el mínimo de 0.90. Su tasa de cierre es {{ gate0.cierre }} en {{ gate0.n }} cafeterías, y quedó en el preregistro (§3) antes de entrenar cualquier modelo.
+- **Los posibles reemplazos** se decidieron con una mitad de los casos ({{ auditoria.regla_n }}) y se midieron con la otra. La regla resultante es contarlos como "{{ auditoria.regla }}". No cambia la etiqueta elegida: `y_id` solo mira la clave y los cuenta como supervivencia.
 - **Las dos revisiones** de los 40 casos dobles coincidieron en todos, así que el kappa es 1. Por eso no se reporta como evidencia de independencia: las fechas de la segunda no cuadran con la primera, y lo dejamos escrito (`PLAN.md` §7.4). El resultado usa la primera revisión y no depende de la segunda.
 
 **Qué significa.** Cuando el directorio dice que una cafetería cerró, acierta con una precision de {{ auditoria.precision_cerro }}; cuando dice que sobrevivió, de {{ auditoria.precision_sobrevivio }}. Es la diferencia más importante con el paper de referencia, que no valida su variable de respuesta.
@@ -189,7 +195,34 @@ Fuente: elaboración propia con datos de INEGI (DENUE 11/2020 y 05/2025, Censo 2
 
 **Cómo se lee H1.** Con una cadena a 250 m o menos cierra {{ eda.h1_250 }}, pero también cierra {{ eda.h1_lejos }} a más de 2 km de cualquier cadena: las cafeterías del medio sobreviven más. Una explicación posible es que, muy cerca, la cadena compite por los mismos clientes, y muy lejos falta la demanda que atrae a las cadenas. El EDA no puede separar las dos; el efecto causal se estima en la Fase 7.
 
+**Cómo son las que sobreviven y las que cierran.** Estas son las medianas en el entrenamiento:
+
+| Variable | Sobrevivió | Cerró |
+|---|---|---|
+| Distancia a la independiente más cercana | {{ desc.dist_indep_sobrevivio }} | {{ desc.dist_indep_cerro }} |
+| Distancia a la cadena más cercana | {{ desc.dist_cadena_sobrevivio }} | {{ desc.dist_cadena_cerro }} |
+| Distancia al Metrobús | {{ desc.dist_mb_sobrevivio }} | {{ desc.dist_mb_cerro }} |
+| Independientes a 250 m o menos | {{ desc.comp_indep_a1_sobrevivio }} | {{ desc.comp_indep_a1_cerro }} |
+| Personas que trabajan a 500 m o menos | {{ desc.pob_diurna_500_sobrevivio }} | {{ desc.pob_diurna_500_cerro }} |
+| Personas que viven a 500 m o menos | {{ desc.pob_500_sobrevivio }} | {{ desc.pob_500_cerro }} |
+| Años de escolaridad en la zona | {{ desc.escolaridad_500_sobrevivio }} | {{ desc.escolaridad_500_cerro }} |
+
+Fuente: elaboración propia con datos de INEGI y SEMOVI (`eda_por_clase.csv`, con todas las variables).
+
+Los dos grupos se parecen mucho. La mayor diferencia entre sus medias no llega a un quinto de desviación estándar.
+
 **Supervivencia por cohorte.** Sobrevivió el {{ eda.sup_b }} de la cohorte B (2014 → 2019) y el {{ eda.sup_a }} del entrenamiento de A (2019 → 2025): el periodo del COVID fue más duro.
+
+**Tipos de zona con K-Means [Nv2].** Agrupamos las ubicaciones por demanda, residentes, competencia y movilidad, con las variables estandarizadas. K = {{ zonas.k }} es el de mayor silueta entre 4 y 8, y se revisó también con el codo y Davies-Bouldin (`07_zonas`).
+
+| Tipo de zona | Cafeterías | Cierre (IC 95%) |
+|---|---|---|
+| Residencial de escolaridad alta | {{ zonas.escolaridad_n }} | {{ zonas.escolaridad_cierre }} ({{ zonas.escolaridad_inf }} a {{ zonas.escolaridad_sup }}) |
+| Residencial de alta densidad | {{ zonas.densidad_n }} | {{ zonas.densidad_cierre }} ({{ zonas.densidad_inf }} a {{ zonas.densidad_sup }}) |
+| Corredor de oficinas | {{ zonas.oficinas_n }} | {{ zonas.oficinas_cierre }} ({{ zonas.oficinas_inf }} a {{ zonas.oficinas_sup }}) |
+| Periferia poco poblada, lejos del Metro | {{ zonas.periferia_n }} | {{ zonas.periferia_cierre }} ({{ zonas.periferia_inf }} a {{ zonas.periferia_sup }}) |
+
+La silueta es baja ({{ zonas.silueta }}): son tipos útiles para describir, no grupos bien separados, y los intervalos se traslapan. Sirven para que el mapa y la ficha digan en qué clase de zona está cada punto. No entran al modelo.
 
 **Qué nos dice el EDA.** Ninguna idea simple separa por sí sola a las cafeterías que cierran de las que sobreviven. Si hay señal, está en la combinación de variables, que es lo que busca el modelo. También nos da una vara: un modelo con resultados espectaculares sería sospechoso de fuga. Para el cliente, la advertencia es honesta: no hay una regla de dedo ("ponla cerca de oficinas") que garantice sobrevivir.
 
@@ -240,9 +273,20 @@ La afluencia del Metro [Nv2] no entra: la L1 la deja en cero y barajarla no empe
 
 ![Ruta L1: coeficientes contra la penalización. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/seleccion_ruta_l1.png)
 
-### 3.5 Pipeline reproducible
+**Cómo se lee.** Cada línea es una variable. Hacia un lado la penalización es fuerte y casi todas valen cero; al aflojarla, van entrando. La raya marca la penalización que eligió la CV espacial: las que ahí siguen en cero son las que la L1 descarta.
 
-La imputación, la winsorización y la estandarización aprenden solo del entrenamiento, dentro de un `Pipeline` de scikit-learn [@pedregosa2011sklearn], y en la CV cada fold aprende las suyas.
+### 3.5 Limpieza y transformación: el `Pipeline`
+
+| Qué | Qué se hizo | Por qué |
+|---|---|---|
+| **Nulos** | Son pocos: {{ vacios.cierre_hist }} de {{ particion.train }} en `cierre_hist_500`, donde no había cafeterías en 2015 a 500 m, y {{ vacios.censo }} en las variables del Censo. Se imputan con la mediana (la moda en las de sí o no), con una columna que avisa que faltaba | No se pierde ninguna cafetería, y el modelo puede saber que el dato faltaba |
+| **Valores atípicos** | No se borra ninguno. En la logística se recortan a los percentiles 1 y 99; los árboles los usan tal cual | Cerca de 1% de los casos por variable pasa del percentil 99, y no se puede distinguir un valor real de un error. A los árboles solo les importa el orden |
+| **Duplicados** | Ninguna clave se repite en el DENUE 11/2020. Los que comparten nombre y punto se quedan | Son locales distintos de un mismo mercado (§2.5) |
+| **Transformación** | log(1 + x) en los conteos, solo en la logística | Están muy sesgados: muchas zonas con poco y unas cuantas con muchísimo |
+| **Normalización** | Estandarización, solo en la logística | La penalización compara coeficientes, y sin la misma escala sería injusta. Los árboles no la necesitan |
+| **Encoding** | One-hot en la alcaldía y el subtipo | Son categorías sin orden |
+
+Todo aprende solo del entrenamiento, dentro de un `Pipeline` de scikit-learn [@pedregosa2011sklearn], y en la CV cada fold aprende lo suyo. Si la mediana se calculara con todos los datos, la validación ya habría visto algo que no debía. El detalle por variable está en `04_variables` §11 y §12 y en `atipicos.csv`.
 
 ## 4. Fase 4: Modelado
 
@@ -257,10 +301,20 @@ Todos los modelos y los baselines se midieron con los mismos 5 folds espaciales 
     - B2a: el score AHP del paper [@nguyen2025].
     - B2b: un modelo de "aquí hay una cadena".
 - **Modelos:**
-    - M1: una logística con penalización.
-    - M2: un árbol podado.
-    - M3: un random forest [@breiman2001].
-    - M4a y M4b: LightGBM [@ke2017lightgbm] y XGBoost [@chen2016xgboost], con 100 pruebas de Optuna [@akiba2019optuna] cada uno.
+    - M1: una logística con penalización, la referencia más simple. Se lee con razones de momios.
+    - M2: un árbol podado, que da reglas legibles.
+    - M3: un random forest [@breiman2001], que capta combinaciones sin mucho ajuste.
+    - M4a y M4b: LightGBM [@ke2017lightgbm] y XGBoost [@chen2016xgboost], lo que suele funcionar mejor en datos tabulares. Son dos para que el resultado no dependa de una implementación.
+    - Sin redes neuronales: con {{ particion.train }} filas en una tabla, el curso recomienda árboles y boosting [@caballero2026].
+- **Hiperparámetros,** siempre por CV espacial y nunca con el test:
+
+| Modelo | Qué se ajustó | Cómo |
+|---|---|---|
+| M1 | La fuerza de la penalización (20 valores) y si es L1 o L2 | CV interna |
+| M2 | Profundidad hasta 5 y la poda, entre 20 valores de `ccp_alpha` | CV interna |
+| M3 | `max_features` en {√p, 0.3, 0.5} y `min_samples_leaf` en {5, 10, 20, 50}, con 500 árboles | 12 combinaciones |
+| M4a y M4b | Tasa de aprendizaje, tamaño de los árboles, submuestreo y regularización, con *early stopping* | 100 pruebas de Optuna [@akiba2019optuna] cada uno |
+
 - **Calibración:** a cada modelo se le prueban Platt y la isotónica [@niculescu2005], ajustadas en 4 folds y medidas en el quinto.
 
 ### 4.2 Resultado: gana el random forest
@@ -288,6 +342,8 @@ Todos los modelos y los baselines se midieron con los mismos 5 folds espaciales 
 
 ![Curva de confiabilidad del modelo elegido en la CV. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/modelos_calibracion.png)
 
+**Cómo se lee.** Sobre la diagonal, lo que el modelo predice es lo que pasa. En la CV queda cerca en el centro, donde está la mayoría, y se separa en los extremos, con pocos casos. En el test la separación fue mayor y la calibración no pasó (§5.4).
+
 ### 4.3 La estimación honesta: CV anidada
 
 Elegir el modelo con los mismos folds con que se mide es algo optimista. Por eso, en cada uno de 5 folds externos se repitió **toda** la elección solo con los otros 4: la selección de variables, Optuna, la calibración y la regla de un error estándar (D21). La CV anidada eligió M3 en 3 de los 5 folds (M1 y M4b en los otros dos; `05_modelado` §4).
@@ -295,9 +351,7 @@ Elegir el modelo con los mismos folds con que se mide es algo optimista. Por eso
 - **AUC {{ cv.auc }}** (IC t {{ cv.auc_t_inf }} a {{ cv.auc_t_sup }}) y log-loss {{ cv.log_loss }}.
 - **En pesos:** abrir al azar tiene un VE de {{ cv.ve_azar }}. Abrir en el 10% de lugares que el modelo ve más seguros lo sube en **{{ cv.dve10 }}** (IC t {{ cv.dve10_t_inf }} a {{ cv.dve10_t_sup }}). En ese 10% sobrevive {{ cv.p_top10 }}, contra {{ cv.supervivencia }} en general.
 - **Aun así, el VE del top 10% es de {{ cv.ve_top10 }}**, con un intervalo de {{ cv.ve_top10_t_inf }} a {{ cv.ve_top10_t_sup }}: elegir bien evita pérdidas, pero no vuelve rentable cualquier apertura.
-- **Lectura del preregistro:**
-    - Con el límite t, T0 (límite {{ cv.auc_limite_t }} > 0.5) y N1 (límite {{ cv.dve10_limite_t }} > 0) se cumplen en la CV anidada.
-    - Si en el test el AUC excluye 0.5 pero ΔVE₁₀ no excluye 0, la lectura será "el modelo ordena; la ganancia del top 10% es sugerente".
+- **Lectura del preregistro:** con el límite t, T0 (límite {{ cv.auc_limite_t }} > 0.5) y N1 (límite {{ cv.dve10_limite_t }} > 0) se cumplen en la CV anidada. Era la segunda fuente de evidencia, por si el test salía dudoso.
 
 ### 4.4 Qué pesa
 
@@ -343,7 +397,18 @@ Ese 10% son solo {{ test.n_top10 }} cafeterías. La ventaja sobre el azar se dis
 
 ![Beneficio total según en qué fracción de las ubicaciones se abre, de mayor a menor probabilidad. Fuente: elaboración propia con datos de INEGI.](figuras/finanzas_curva_beneficio.png)
 
-La curva suma lo que se gana o se pierde si se abre en las mejor calificadas, una por una. Sube al principio, oscila sin ganar más hasta cerca del 25% y después cae: abrir en más lugares destruye valor.
+**Cómo se lee.** La curva suma lo que se gana o se pierde si se abre en las mejor calificadas, una por una. Sube al principio, oscila sin ganar más hasta cerca del 25% y después cae: abrir en más lugares destruye valor.
+
+**La matriz de confusión como estado de resultados.** Con la regla "abrir si la probabilidad pasa de t\*", el modelo aprueba {{ confusion.abiertas }} de las {{ particion.test }} ubicaciones:
+
+| | Sobrevivió | Cerró |
+|---|---|---|
+| **El modelo dice abrir** | {{ confusion.tp }} aciertos: {{ confusion.gana }} | {{ confusion.fp }} errores: {{ confusion.pierde }} |
+| **El modelo dice no abrir** | {{ confusion.fn }} oportunidades perdidas: $0 | {{ confusion.tn }} pérdidas evitadas: $0 |
+
+*Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §2.1 y §3, `test_confusion.csv` y `finanzas_estado_resultados.csv`). Pesos de 2024.*
+
+**El saldo es de {{ confusion.neto }} a favor.** Abrir en cualquiera de las {{ particion.test }}, en cambio, pierde dinero en promedio ({{ test.ve_azar }} por cafetería). No abrir vale cero: no se gana, pero tampoco se arriesga la inversión.
 
 **Sensibilidad.** El supuesto que más mueve el VE del top 10% es la utilidad anual, de {{ tornado.pi_bajo }} con la mitad a {{ tornado.pi_alto }} con el doble. Le sigue la inversión: de {{ tornado.i_bajo }} si cuesta la mitad a {{ tornado.i_alto }} si cuesta el doble. La tasa de descuento pesa menos y no cambia el signo. Por eso la ficha pide los números de cada inversionista.
 
@@ -362,7 +427,25 @@ La curva suma lo que se gana o se pierde si se abre en las mejor calificadas, un
 - **En pesos sí les gana a los tres** (N3 {{ criterio.n3 }}), porque acierta más en el extremo. La diferencia con la regla simple todavía incluye el cero, así que no alcanza la meta.
 - **El score del paper ordena como el azar.** H5 se sostiene con la regla del preregistro: su AUC menos el de la población diurna es {{ test.h5 }} (IC t de {{ test.h5_t_inf }} a {{ test.h5_t_sup }}). El intervalo es ancho: no prueba que el paper sea peor, solo que no hay evidencia de que sea mejor.
 
-### 5.4 Los demás criterios y la robustez
+### 5.4 Métricas de clasificación, los demás criterios y la robustez
+
+**Qué tan bien clasifica,** con la misma regla (abrir si p ≥ t\*):
+
+| Clase | Precision | Recall | F1 |
+|---|---|---|---|
+| Cierra | {{ clasificacion.cierra_precision }} | {{ clasificacion.cierra_recall }} | {{ clasificacion.cierra_f1 }} |
+| Sobrevive | {{ clasificacion.sobrevive_precision }} | {{ clasificacion.sobrevive_recall }} | {{ clasificacion.sobrevive_f1 }} |
+| Promedio macro | {{ clasificacion.macro_precision }} | {{ clasificacion.macro_recall }} | {{ clasificacion.macro_f1 }} |
+| Promedio ponderado | {{ clasificacion.ponderado_precision }} | {{ clasificacion.ponderado_recall }} | {{ clasificacion.ponderado_f1 }} |
+
+*Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §2, `test_clasificacion.csv`). Test de {{ particion.test }} cafeterías.*
+
+- **El modelo es cauto.** Descarta a la mayoría de las que cierran (recall de {{ clasificacion.cierra_recall }}), a cambio de dejar pasar a muchas que habrían sobrevivido (recall de {{ clasificacion.sobrevive_recall }}). Es lo que conviene aquí: abrir mal cuesta toda la inversión, y no abrir no cuesta dinero.
+- **El accuracy ({{ clasificacion.accuracy }}) dice poco.** Apenas supera a decir siempre "cierra", y no distingue un error caro de uno barato. Por eso decidimos en pesos.
+- **Otras métricas:** PR-AUC de "cierra" de {{ test.pr_auc_modelo }}, contra {{ test.pr_auc_b0 }} de la tasa base, y Brier de {{ test.brier }}.
+- **Lift:** el mejor 10% sobrevive {{ test.lift1 }} veces lo que el promedio, y el peor, {{ test.lift10 }} veces (`test_deciles.csv`).
+
+**Los demás criterios del preregistro:**
 
 | Criterio | Mínimo | Meta |
 |---|---|---|
@@ -471,9 +554,9 @@ El mapa es un sitio estático y no cuesta mantenerlo. La ficha técnica está en
 
 - **La etiqueta mide el directorio, no el local.** `y_id` dice si el registro del INEGI sigue en el DENUE 05/2025. La auditoría manual en Street View acota el error: las cuatro cifras de precision y recall van de {{ auditoria.recall_sobrevivio }} a {{ auditoria.recall_cerro }} (§2.4). Cerca de 1 de cada 20 etiquetas está mal, y eso pone un techo a cualquier modelo.
 - **Truncamiento.** Solo vemos las cafeterías que llegaron vivas a un levantamiento del DENUE. Las que abrieron y cerraron entre dos levantamientos nunca aparecen. Por eso la probabilidad del modelo no incluye la mortalidad de los primeros meses, y el VE es una **cota superior** (§1.2).
-- **El COVID.** La cohorte A abrió entre 2016 y 2019, y su horizonte de cinco años incluye la pandemia. El modelo aprende de un periodo atípico. El backtest B → A [Nv2] mide cuánto se sostiene un modelo entrenado antes del COVID (§5).
-- **Poder del test.** El test tiene {{ particion.test }} cafeterías en 12 bloques. El efecto mínimo que N1 detecta con 80% de poder es de {{ negocio.mde_n1 }}, y la meta de 10 puntos tiene un poder de {{ negocio.poder_meta }}. Un N1 no concluyente no prueba que no haya ganancia; por eso también se reporta la CV anidada (§4.3). Con tan pocos bloques, el bootstrap percentil resultó optimista, y T0 y N1 se deciden con el límite t, calibrado por simulación (§1.3).
-- **Supuestos financieros.** La inversión y la utilidad son promedios de la clase en los Censos Económicos 2019 [@inegi_ce2019], no las de un local concreto. El tornado (§5) muestra cuánto cambia la decisión con cada supuesto, y la ficha acepta los números propios del inversionista (§6).
+- **El COVID.** La cohorte A abrió entre 2016 y 2019, y su horizonte de cinco años incluye la pandemia. El modelo aprende de un periodo atípico. El backtest mide cuánto se sostiene un modelo entrenado antes del COVID, y se sostuvo (§5.5).
+- **Poder del test.** El test tiene {{ particion.test }} cafeterías en 12 bloques. El efecto mínimo que N1 detecta con 80% de poder es de {{ negocio.mde_n1 }}, y la meta de 10 puntos tiene un poder de {{ negocio.poder_meta }}. N1 se cumplió, pero con un intervalo muy ancho; por eso también se reporta la CV anidada (§4.3). Con tan pocos bloques, el bootstrap percentil resultó optimista, y T0 y N1 se deciden con el límite t, calibrado por simulación (§1.3).
+- **Supuestos financieros.** La inversión y la utilidad son promedios de la clase en los Censos Económicos 2019 [@inegi_ce2019], no las de un local concreto. La sensibilidad (§5.2) muestra cuánto cambia la decisión con cada supuesto, y la ficha acepta los números propios del inversionista (§6).
 - **La clase 722515 es mixta.** Junta cafeterías con fuentes de sodas, neverías y refresquerías. En 11/2019 además incluía cientos de clubes de nutrición, que el INEGI reclasificó en 2020. Por eso la competencia y las cadenas se miden con la clasificación de 11/2020.
 - **Puntos compartidos.** En mercados y plazas, muchos negocios tienen la misma coordenada: {{ calidad.cafes_compartido }} de las cafeterías del entrenamiento comparte el punto con 3 o más negocios (§2.5). Los conteos por anillo no se ven afectados, pero la distancia mínima encuentra "vecinas" a 0 m. Por eso `dist_indep` mide sobre todo estar en un mercado o plaza (§4.4). Teníamos anotado evaluar "está en un mercado o plaza" como variable candidata y no lo hicimos antes de congelar la lista. Agregarla después de ver la CV habría roto el preregistro, así que queda como la primera mejora a futuro.
 - **t0 con la edición 11/2020.** Las variables se miden con el DENUE 11/2020 sin las altas posteriores a 2019, porque es la edición que trae los resultados definitivos de los Censos Económicos 2019. A esa edición le faltan los negocios que cerraron en 2020 antes del levantamiento. Devolverlos al universo cambia muy poco cada variable (`auditoria_fugas.csv`; para `dist_indep`, §4.4).

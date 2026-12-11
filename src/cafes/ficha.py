@@ -24,7 +24,9 @@ notebooks `05` y `06`.
 
 import argparse
 import dataclasses
+import hashlib
 import re
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -38,6 +40,9 @@ from cafes import config, finanzas, malla, mapa, matriz, modelos, particion, var
 N_REMUESTREOS = 50
 RUTA_DESPLIEGUE = config.MODELS / "modelo_despliegue.joblib"
 RUTA_ZONAS = config.MODELS / "zonas.joblib"
+COLUMNAS_PRIVADAS = ("nom_estab", "raz_social", "rs_norm")
+"""Lo que nunca se guarda en disco del universo de establecimientos."""
+
 SUBTIPOS = ["cafe", "neveria_paleteria", "jugos_licuados", "fuente_sodas", "otro"]
 """Los subtipos de `nombres.subtipo()`."""
 
@@ -127,11 +132,19 @@ def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None =
         "motivo_fuera": (
             "no hay cafeterías de la cohorte a 1 km o menos"
             if dom["sin_cafes_cerca"]
-            else dom["variables_fuera"]
+            else "el modelo no vio lugares con este valor de: "
+            + "; ".join(
+                _en_minuscula(r.nombres.get(v, v)) for v in dom["variables_fuera"].split(", ")
+            )
         )
         if dom["fuera_soporte"]
         else "",
     }
+
+
+def _en_minuscula(texto: str) -> str:
+    """Solo la primera letra, para no tocar nombres como Metrobús."""
+    return texto[:1].lower() + texto[1:]
 
 
 def como_tabla(f: dict) -> pd.DataFrame:
@@ -151,6 +164,21 @@ def como_tabla(f: dict) -> pd.DataFrame:
         ("Fuera de soporte", "sí: " + f["motivo_fuera"] if f["fuera_soporte"] else "no"),
     ]
     return pd.DataFrame(filas, columns=["", "valor"]).set_index("")
+
+
+def como_texto(f: dict, ancho: int = 88) -> str:
+    """La ficha para la terminal: una línea por dato y una por razón, sin pasar de `ancho`."""
+    t = como_tabla(f)["valor"]
+    sangria = max(map(len, t.index)) + 2
+    renglones = []
+    for nombre, texto in t.items():
+        partes = texto.split("; ") if nombre == "Razones principales" else [texto]
+        for i, parte in enumerate(partes):
+            inicio = (nombre if i == 0 else "").ljust(sangria)
+            renglones.append(
+                textwrap.fill(parte, ancho, initial_indent=inicio, subsequent_indent=" " * sangria)
+            )
+    return "\n".join(renglones)
 
 
 def zona_de(zonas: dict, X: pd.DataFrame) -> np.ndarray:  # noqa: N803
@@ -222,8 +250,44 @@ def variables_dominio(ruta_importancia: Path = config.TABLAS / "importancia_cv.c
     return imp.loc[imp["importancia"] > 0, "variable"].head(mapa.N_VARIABLES_DOMINIO).tolist()
 
 
-def cargar_recursos(supuestos: finanzas.Supuestos | None = None) -> Recursos:
+def contexto_guardado(carpeta: Path = config.INTERIM / "cache") -> matriz.Contexto:
+    """`matriz.contexto_despliegue()`, guardado la primera vez: armarlo tarda medio minuto.
+
+    La clave cambia si cambian los datos (`manifest.csv` y `data/manual/`) o el código que lo arma,
+    así que nunca se usa uno viejo. Antes de guardarlo se quitan los nombres y la razón social, que
+    solo se usan en memoria (PLAN.md §1.4.4) y que la ficha ya no necesita: con ellos se marcaron
+    las cadenas, y esa marca sí se guarda.
+    """
+    import joblib
+
+    from cafes import censo, denue, modelado, movilidad, nombres
+
+    datos = [config.MANIFEST, *sorted(config.MANUAL.glob("*.csv"))]
+    clave = modelado.clave_cache(
+        datos=[hashlib.sha256(r.read_bytes()).hexdigest() for r in datos],
+        codigo=modelado.huella_codigo(
+            matriz, variables, censo, denue, movilidad, nombres, finanzas, config
+        ),
+    )
+    ruta = carpeta / f"contexto_despliegue_{clave}.joblib"
+    if ruta.exists():
+        return joblib.load(ruta)
+    ctx = matriz.contexto_despliegue()
+    ctx.t0 = ctx.t0.drop(columns=[*COLUMNAS_PRIVADAS], errors="ignore")
+    ctx.anterior = ctx.anterior.drop(columns=[*COLUMNAS_PRIVADAS], errors="ignore")
+    carpeta.mkdir(parents=True, exist_ok=True)
+    joblib.dump(ctx, ruta)
+    return ctx
+
+
+def cargar_recursos(
+    supuestos: finanzas.Supuestos | None = None, con_cache: bool = False
+) -> Recursos:
     """Arma la ficha con las salidas de los notebooks `05` y `06` (y el `07`, si existe).
+
+    Args:
+        supuestos: los supuestos financieros; si falta, los de la base en pesos de 2024.
+        con_cache: usa `contexto_guardado()` en lugar de rehacer el contexto (línea de comando).
 
     Raises:
         FileNotFoundError: si falta alguna salida necesaria.
@@ -248,7 +312,7 @@ def cargar_recursos(supuestos: finanzas.Supuestos | None = None) -> Recursos:
         )
     a = pd.read_parquet(config.PROCESSED / "a_despliegue.parquet")
     return Recursos(
-        ctx=matriz.contexto_despliegue(),
+        ctx=contexto_guardado() if con_cache else matriz.contexto_despliegue(),
         modelo=modelado.cargar_modelo(RUTA_DESPLIEGUE),
         perfil=malla.perfil_tipico(pd.read_parquet(particion.RUTA_X_TRAIN)),
         ref_puntos=a[["lat", "lon"]],
@@ -305,12 +369,13 @@ def main(args: list[str] | None = None) -> None:
     if not geo.dentro_cdmx([a.lat], [a.lon])[0]:
         raise SystemExit("El punto queda fuera de la CDMX.")
     try:
-        recursos = cargar_recursos()
+        recursos = cargar_recursos(con_cache=True)
     except FileNotFoundError as e:
         raise SystemExit(f"{e}. Corre primero los notebooks 05 y 06.") from None
     recursos.supuestos = supuestos_de_argumentos(a, recursos.supuestos)
     f = evaluar_ubicacion(a.lat, a.lon, recursos, perfil_de_argumentos(a) or None)
-    print(como_tabla(f).to_string())
+    print(f"\nFicha de {a.lat}, {a.lon} ({malla.nombres_alcaldias().get(f['alcaldia'], 'CDMX')})\n")
+    print(como_texto(f))
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ CIFRAS = {
     "falta": Cifra("no_existe.csv", "valor", (), "dec3"),
     "sin_fila": Cifra("metricas.csv", "valor", (("cifra", "ece"),), "dec3"),
     "n_dve": Cifra("metricas.csv", reporte.N_FILAS, (("cifra", "dve"),), "entero"),
+    "suma_dve": Cifra("metricas.csv", reporte.SUMA + "valor", (("cifra", "dve"),), "pesos"),
     "n_todas": Cifra("metricas.csv", reporte.N_FILAS, (), "entero"),
 }
 
@@ -39,6 +40,7 @@ def test_valor_lee_csv_y_json_con_formato(tablas):
     assert reporte.valor("cierre", CIFRAS, tablas) == "50.0%"
     assert reporte.valor("n_dve", CIFRAS, tablas) == "2"  # cuenta filas, sin exigir una sola
     assert reporte.valor("n_todas", CIFRAS, tablas) == "3"
+    assert reporte.valor("suma_dve", CIFRAS, tablas) == "−$1,229"
 
 
 def test_lo_que_no_existe_es_pendiente_y_lo_ambiguo_es_error(tablas):
@@ -58,6 +60,9 @@ def test_formatos_sin_menos_cero():
     assert reporte.FORMATOS["miles"](492607.7) == "$493 mil"
     assert reporte.FORMATOS["puntos"](0.1442) == "14.4 puntos"
     assert reporte.FORMATOS["metros"](1000) == "1,000 m"
+    assert reporte.FORMATOS["puntos"](-0.0001) == "0.0 puntos"
+    assert reporte.FORMATOS["puntos"](-0.098) == "−9.8 puntos"
+    assert reporte.FORMATOS["millones"](-26.1e6) == "−$26.1 millones"
 
 
 def test_llenar_marca_las_pendientes_y_la_final_falla(tablas):

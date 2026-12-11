@@ -292,9 +292,9 @@ FUENTES: list[Fuente] = [
 """Todo lo que baja `just datos`. El INPC ya está en data/manual/ (`just inpc`); el CE 2024 no tiene
 un archivo descargable (data/README.md)."""
 
-URL_MODELOS = (
-    "https://github.com/maip-fred/Proyecto_CafeteriasML/releases/download/modelo-congelado/"
-)
+REPOSITORIO = "https://github.com/maip-fred/Proyecto_CafeteriasML"
+
+URL_MODELOS = f"{REPOSITORIO}/releases/download/modelo-congelado/"
 """La *release* con los modelos congelados antes de abrir el test (`just modelos`)."""
 
 # --- Fechas de decisión (t0) -------------------------------------------------------------------

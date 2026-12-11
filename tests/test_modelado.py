@@ -73,6 +73,15 @@ def test_la_clave_de_la_cv_anidada_cambia_con_la_etiqueta_y_los_ajustes():
     assert k != modelado.clave_experimento(d2, "y_enlace_rs", RAPIDO)
 
 
+def test_el_codigo_que_decide_el_modelo_sigue_como_al_congelarlo(monkeypatch):
+    """Si falla, los estudios de `reports/optuna/` ya no corresponden al código que los generó."""
+    assert modelado.codigo_decisivo() == modelado.CODIGO_DECISIVO
+    d = datos_de_juguete(200)
+    k = modelado.clave_experimento(d, "y_id", RAPIDO)
+    monkeypatch.setattr(modelado, "codigo_decisivo", lambda: "otro código")
+    assert modelado.clave_experimento(d, "y_id", RAPIDO) != k
+
+
 def test_guardar_modelo_en_un_clon_limpio_exige_el_mismo_sha(seleccion_juguete, tmp_path):
     _, s = seleccion_juguete
     prereg = tmp_path / "preregistro.md"

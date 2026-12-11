@@ -14,8 +14,11 @@ from cafes import config
 BIB = config.RAIZ / "referencias.bib"
 CSL = config.RAIZ / "estilos" / "apa.csl"
 
-# Extensiones de pandoc que se apagan porque el texto usa $ para pesos y no hay fórmulas TeX.
-FORMATO = "markdown-tex_math_dollars-raw_tex-superscript-subscript"
+# Extensiones de pandoc que se apagan porque el texto usa $ para pesos y no hay fórmulas TeX. La que
+# se enciende deja empezar una lista sin renglón en blanco antes, como en GitHub.
+FORMATO = (
+    "markdown-tex_math_dollars-raw_tex-superscript-subscript+lists_without_preceding_blankline"
+)
 
 _CSS = """
 @page {{
