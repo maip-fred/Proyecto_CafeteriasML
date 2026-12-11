@@ -126,6 +126,13 @@ table.modelos th:first-child, table.modelos td:first-child { text-align: left; }
 table.modelos tr.elegido td { background: #e6f0ec; color: #016853; font-weight: 700; }
 
 .pasos { display: flex; gap: 22px; }
+.pasos.bajos > div { min-height: 0; }
+.particion { display: flex; gap: 4px; height: 86px; margin-top: 28px; }
+.particion > div { display: flex; flex-direction: column; justify-content: center; padding: 0 18px; background: #016853; color: #ffffff; font-size: 19px; line-height: 1.15; white-space: nowrap; overflow: hidden; }
+.particion strong { color: #ffffff; font-size: 29px; }
+.particion .banda { background: #cddbd5; color: #1f2925; padding: 0 12px; }
+.particion .banda strong { color: #1f2925; }
+.particion .prueba { background: #12352b; }
 .pasos > div { flex: 1 1 0; border-top: 5px solid #016853; background: #f4f8f6; padding: 20px 20px 20px 22px; font-size: 22px; line-height: 1.37; min-height: 256px; }
 .pasos .t { font-size: 25px; font-weight: 700; color: #016853; margin: 0 0 10px 0; line-height: 1.2; }
 .pasos p { margin: 0 0 8px 0; }
@@ -247,7 +254,7 @@ _JS = """
     if (inicio === null) return;
     const s = Math.floor((Date.now() - inicio) / 1000);
     reloj.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    reloj.classList.toggle("tarde", s >= 595);
+    reloj.classList.toggle("tarde", s >= 600);
   }, 500);
   addEventListener("resize", escala);
   addEventListener("hashchange", () => ir((parseInt(location.hash.slice(1)) || 1) - 1));
@@ -407,6 +414,24 @@ def _saldo(v: _Lector) -> str:
     return f'<div class="saldo">{"".join(filas)}</div>'
 
 
+def _particion(v: _Lector) -> str:
+    """Cómo se partieron las cafeterías: entrenamiento, franja y prueba final, a escala."""
+    partes = (
+        ("con estas aprende", "particion.train", "ent"),
+        ("franja", "particion.banda", "banda"),
+        ("prueba final, una vez", "particion.test", "prueba"),
+    )
+    total = sum(v.x(c) for _, c, _ in partes)
+    return (
+        '<div class="particion">'
+        + "".join(
+            f'<div class="{k}" style="width:{100 * v.x(c) / total:.2f}%"><strong>{v.t(c)}</strong>{e}</div>'
+            for e, c, k in partes
+        )
+        + "</div>"
+    )
+
+
 def _mercados(v: _Lector) -> str:
     """La supervivencia de las que comparten el punto con otra independiente y del resto."""
     grupos = (
@@ -424,6 +449,7 @@ GRAFICAS = {
     "rangos": _rangos,
     "saldo": _saldo,
     "mercados": _mercados,
+    "particion": _particion,
 }
 """Las gráficas de la presentación, por el nombre con que se piden en el HTML."""
 

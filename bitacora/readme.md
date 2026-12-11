@@ -453,3 +453,5 @@ Todo quedó corregido. Ningún resultado cambió.
 **Dónde está:** la carpeta `reports/` y la [presentación en línea](https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html).
 
 *Nota (2026-12-11, 16:45): agregamos una diapositiva con la tabla de los cinco modelos y por qué elegimos el random forest. Ahora son 14 y la exposición dura unos 9:55, con solo 5 segundos de margen.*
+
+*Nota (2026-12-11, 17:00): agregamos otra, la 7, que explica de qué bases salen los datos y cómo armamos y partimos la tabla para entrenar. Son 15 y el guion dura unos 10:25. Decidimos no recortar ninguna diapositiva, aunque así pasamos del límite de 10 minutos por unos 25 segundos.*
