@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from test_modelos import RAPIDO, datos_de_juguete
 
-from cafes import ficha, finanzas, mapa, modelado, modelos, monitoreo
+from cafes import ficha, finanzas, mapa, modelado, modelos, monitoreo, preregistro
 
 S = finanzas.PRELIMINARES_CE2019
 
@@ -170,3 +170,16 @@ def test_sensibilidad_igual_e_invertida():
     assert inv.loc["todas", "top10_en_comun"] == 0 and inv.loc["todas", "cambia_decision"] == 1
     with pytest.raises(ValueError):
         mapa.sensibilidad(base, otra.iloc[:5], soporte)
+
+
+def test_las_razones_se_entienden_sin_conocer_el_proyecto():
+    nombres = ficha.nombres_razones()
+    for v in preregistro.variables_congeladas():  # todas las del modelo tienen nombre claro
+        assert v in ficha.NOMBRES_CLAROS, v
+        assert not any(j in nombres[v] for j in ("anillo", "familia", "log(", "t0", "722515")), v
+    c = pd.DataFrame({"educ_a2": [0.2], "dist_mb": [-0.1]})
+    r = mapa.razones(c, nombres, direccion=ficha.DIRECCION).iloc[0]
+    assert r == (
+        "Escuelas a entre 250 y 500 m (a favor); "
+        "Qué tan lejos está la estación de Metrobús más cercana (en contra)"
+    )

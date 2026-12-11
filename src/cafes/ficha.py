@@ -120,7 +120,7 @@ def evaluar_ubicacion(lat: float, lon: float, r: Recursos, perfil: dict | None =
         "ve": float(cal["ve"]),
         "t_estrella": finanzas.umbral(r.supuestos),
         "decision": "conviene abrir" if cal["abrir"] else "no conviene abrir",
-        "razones": mapa.razones(contrib, r.nombres).iloc[0],
+        "razones": mapa.razones(contrib, r.nombres, direccion=DIRECCION).iloc[0],
         "escala_razones": escala,
         "zona": None if r.zonas is None else r.zonas["nombres"][int(zona_de(r.zonas, X)[0])],
         "fuera_soporte": bool(dom["fuera_soporte"]),
@@ -143,7 +143,7 @@ def como_tabla(f: dict) -> pd.DataFrame:
     )
     filas = [
         ("Probabilidad de sobrevivir 5 años", f"{f['p']:.0%}{rango}"),
-        ("Valor esperado", f"${f['ve']:,.0f}"),
+        ("Valor esperado", f"${f['ve']:,.0f}".replace("$-", "−$")),
         ("Umbral t*", f"{f['t_estrella']:.1%}"),
         ("Decisión", f["decision"]),
         ("Razones principales", f["razones"]),
@@ -160,11 +160,59 @@ def zona_de(zonas: dict, X: pd.DataFrame) -> np.ndarray:  # noqa: N803
     return zonas_mod.asignar(zonas["modelo"], X)
 
 
+_CERCA, _MEDIO, _LEJOS = "a menos de 250 m", "a entre 250 y 500 m", "a entre 500 m y 1 km"
+
+NOMBRES_CLAROS = {
+    "comp_indep_a1": f"Otras cafeterías independientes {_CERCA}",
+    "comp_indep_a3": f"Otras cafeterías independientes {_LEJOS}",
+    "dist_indep": "Qué tan lejos está la cafetería independiente más cercana",
+    "cadenas_a2": f"Cafeterías de cadena {_MEDIO}",
+    "cadenas_a3": f"Cafeterías de cadena {_LEJOS}",
+    "dist_cadena": "Qué tan lejos está la cafetería de cadena más cercana",
+    "cadena_250": f"Si hay una cafetería de cadena {_CERCA}",
+    "oficinas_a1": f"Oficinas {_CERCA}",
+    "educ_a1": f"Escuelas {_CERCA}",
+    "educ_a2": f"Escuelas {_MEDIO}",
+    "educ_a3": f"Escuelas {_LEJOS}",
+    "univ_a1": f"Universidades {_CERCA}",
+    "univ_a2": f"Universidades {_MEDIO}",
+    "salud_a1": f"Consultorios y hospitales {_CERCA}",
+    "salud_a2": f"Consultorios y hospitales {_MEDIO}",
+    "gimnasios_a2": f"Gimnasios {_MEDIO}",
+    "comercio_a1": f"Tiendas {_CERCA}",
+    "comercio_a3": f"Tiendas {_LEJOS}",
+    "restaurantes_a3": f"Restaurantes {_LEJOS}",
+    "hoteles_a1": f"Hoteles {_CERCA}",
+    "hoteles_a2": f"Hoteles {_MEDIO}",
+    "hoteles_a3": f"Hoteles {_LEJOS}",
+    "oficinas_pd_500": "Personas que trabajan en oficinas a menos de 500 m",
+    "pob_diurna_500": "Personas que trabajan en la zona, a menos de 500 m",
+    "delta_estab_500": "Si la zona gana o pierde negocios",
+    "cierre_hist_500": "Cuántas cafeterías de la zona cerraron antes",
+    "estrato": "Tamaño del negocio",
+    "tiene_tel": "Si el negocio registra teléfono",
+    "tiene_correo": "Si el negocio registra correo",
+    "tiene_web": "Si el negocio registra página web",
+    "subtipo": "Tipo de negocio (café, nevería, jugos u otro)",
+    "multi_unidad": "Si el dueño tiene más de un local",
+    "alcaldia": "La alcaldía",
+    "pob_500": "Personas que viven a menos de 500 m",
+    "escolaridad_500": "Escolaridad de quienes viven en la zona",
+    "dist_mb": "Qué tan lejos está la estación de Metrobús más cercana",
+    "n_est_800": "Estaciones de Metro y Metrobús a menos de 800 m",
+}
+"""Las variables del modelo, dichas para quien no conoce el proyecto (el mapa y la ficha)."""
+
+DIRECCION = ("a favor", "en contra")
+"""Cómo dicen el mapa y la ficha si una razón sube o baja la probabilidad."""
+
+
 def nombres_razones() -> dict[str, str]:
-    """Nombres cortos para las razones: la descripción del diccionario sin lo que va entre paréntesis."""
+    """Nombres para las razones: los de `NOMBRES_CLAROS` y, si falta alguno, la descripción del diccionario."""
+    descripcion = variables.diccionario().set_index("variable")["descripcion"]
     return {
-        v: re.sub(r"\s*\([^)]*\)", "", d).strip()
-        for v, d in variables.diccionario().set_index("variable")["descripcion"].items()
+        v: NOMBRES_CLAROS.get(v, re.sub(r"\s*\([^)]*\)", "", d).strip())
+        for v, d in descripcion.items()
     }
 
 

@@ -169,9 +169,14 @@ def contribuciones(
 
 
 def razones(
-    contrib: pd.DataFrame, nombres: dict[str, str] | None = None, k: int = N_RAZONES
+    contrib: pd.DataFrame,
+    nombres: dict[str, str] | None = None,
+    k: int = N_RAZONES,
+    direccion: tuple[str, str] = ("sube", "baja"),
 ) -> pd.Series:
-    """Las `k` variables que más mueven el puntaje de cada fila, con su dirección (sube o baja la p).
+    """Las `k` variables que más mueven el puntaje de cada fila, con su dirección.
+
+    `direccion` son las palabras para lo que sube y lo que baja la p.
 
     Solo cuentan las contribuciones distintas de cero: si el modelo da la misma p en todas partes
     (por ejemplo, una logística con todos los coeficientes en cero), lo dice en lugar de inventar
@@ -184,7 +189,7 @@ def razones(
     textos = []
     for fila, idx in zip(a, orden, strict=True):
         partes = [
-            f"{nombres.get(cols[j], cols[j])} ({'sube' if fila[j] > 0 else 'baja'})"
+            f"{nombres.get(cols[j], cols[j])} ({direccion[0] if fila[j] > 0 else direccion[1]})"
             for j in idx
             if abs(fila[j]) > 1e-12
         ]
@@ -283,7 +288,7 @@ def _geojson(celdas: pd.DataFrame, color: str) -> dict:
                 "properties": {
                     "color": c[color],
                     "p": f"{c['p']:.0%}",
-                    "ve": f"${c['ve']:,.0f}",
+                    "ve": f"${c['ve']:,.0f}".replace("$-", "−$"),
                     "decision": "conviene abrir" if c["abrir"] else "no conviene",
                     "razones": c["razones"],
                     "alcaldia": c["alcaldia_nombre"],
