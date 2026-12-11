@@ -690,6 +690,7 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - **En otra computadora, el proyecto no se reproducía.** `just datos` bajaba 13 de las 18 fuentes y `just verificar` fallaba. En esta máquina no se notaba, porque los archivos ya estaban.
     - **La promesa del README sobre el SHA-256 era falsa** en una descarga nueva: si el INEGI cambiaba un archivo, el código aceptaba el nuevo sin avisar.
     - **El `04` no se podía volver a correr.** Exigía que la tabla de la selección saliera idéntica hasta el último decimal, y un random forest suma en paralelo: la diferencia era de 6 × 10⁻¹⁷. Ahora lo que entra tiene que ser idéntico y las importancias, iguales hasta el sexto decimal. Entran las mismas 37 variables.
+    - **El README decía que `git status` no debía marcar cambios** después de rehacer todo. Sí los marca, porque se mueve el último decimal, y quien lo reprodujera habría creído que falló. Ahora `just comparar` compara los números y responde «BIEN» o «REVISAR».
     - `just notebooks` no corría el `05b`, y sin él el `06` se saltaba el backtest en silencio.
     - **El reporte no mostraba la matriz de confusión ni el F1,** que el profesor pide por nombre. Estaban en el notebook `06`. La lista de requisitos decía que sí.
     - La ficha técnica daba el intervalo percentil del AUC (0.504 a 0.595), que parece dejar fuera al azar. El oficial es el t (0.492 a 0.596), que sí lo incluye.
@@ -699,4 +700,4 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - El reporte decía en la portada que el test seguía sellado.
 - **Un error que cometió durante la auditoría:** al corregir la lista de descargas cambió, sin querer, la clave que identifica los estudios de Optuna. Lo detectó antes de correr nada. La clave ahora depende solo del código que decide el modelo, y una prueba comprueba que ese código es idéntico al del tag `modelo-congelado`.
 - **Qué no cambió:** la etiqueta, las variables, el modelo, los criterios y los resultados del test.
-- **Cómo lo verificamos:** con todas las pruebas, al volver a correr los notebooks y comparar cada tabla con la publicada, y desde un clon limpio de GitHub.
+- **Cómo lo verificamos:** con todas las pruebas y al volver a correr los notebooks del `04` al `10` (del 2026-12-10 a las 23:28 al 2026-12-11 a la 1:18). Ningún resultado cambió: la mayor diferencia relativa con las tablas publicadas es de 10⁻¹².

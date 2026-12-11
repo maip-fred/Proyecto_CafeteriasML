@@ -195,9 +195,11 @@ Tarda unos 3 minutos.
 just notebooks
 ```
 
-Vuelve a ejecutar los 13 notebooks, en orden. Deja la computadora encendida y conectada. Lo más lento es el `05`, que entrena y compara los modelos. Para correr los pasos 3 a 6 de un jalón, usa `just reproducir`.
+Vuelve a ejecutar los 13 notebooks, en orden, y al final compara los resultados con los publicados. Deja la computadora encendida y conectada. Lo más lento es el `05`, que entrena y compara los modelos. Para correr los pasos 3 a 6 de un jalón, usa `just reproducir`.
 
-✅ **Salió bien si** al terminar corres `git status reports/tablas` y no aparecen cambios, o solo en el último decimal. Los números son los mismos del repositorio. En otro sistema operativo puede cambiar alguno en los últimos decimales, porque las librerías suman en distinto orden.
+✅ **Salió bien si** termina con `BIEN: las 105 tablas dan los mismos resultados que las publicadas.` Puedes repetir esa comparación cuando quieras con `just comparar`.
+
+Es normal que `git status` marque tablas, notebooks y figuras como modificados. Los modelos suman en paralelo, y el orden de la suma mueve el último decimal. `just comparar` compara los números y no cuenta ese redondeo. Para dejar el repositorio como lo descargaste, corre `git restore .`
 
 ### Después: usar lo que hicimos
 
@@ -242,18 +244,18 @@ Van en el orden en que dependen unos de otros, no en el de su número. `just not
 | 1 | `02_enlace_etiqueta` | 2 | Sigue a cada cafetería entre 2020 y 2025, calcula la etiqueta y decide si es confiable con la auditoría | 2 min |
 | 2 | `01_negocio` | 1 | El cliente, cuánto cuesta abrir, el umbral para abrir y los criterios de éxito | Menos de 1 min |
 | 3 | `00_datos` | 2 | De dónde sale cada dato y la comprobación de que es el mismo | Menos de 1 min |
-| 4 | `04_variables` | 3 | Las 54 variables, la revisión de fugas, la limpieza y la selección de las 37 que entran | 15 min |
-| 5 | `04b_cohorte_b` | 3 | Las cafeterías de 2010 a 2014, para el backtest | Unos minutos |
-| 6 | `03_eda_calidad` | 2 | La calidad de los datos y el análisis exploratorio de las hipótesis | Unos minutos |
-| 7 | `05_modelado` | 4 | Compara las reglas simples y los cinco modelos, y congela el ganador | Hasta 3.5 h |
-| 8 | `05b_modelo_b` | 4 | Entrena el modelo del backtest con las cafeterías de 2010 a 2014 | Unos minutos |
-| 9 | `06_evaluacion` | 5 | Abre el test: métricas, dinero, robustez, interpretación y ética | 17 min |
-| 10 | `07_zonas` | 5 | Agrupa la ciudad en cuatro tipos de zona con K-Means | Unos minutos |
-| 11 | `08_despliegue` | 6 | El mapa, la ficha de una ubicación y la ficha técnica | 8 min |
+| 4 | `04_variables` | 3 | Las 54 variables, la revisión de fugas, la limpieza y la selección de las 37 que entran | 20 min |
+| 5 | `04b_cohorte_b` | 3 | Las cafeterías de 2010 a 2014, para el backtest | 2 min |
+| 6 | `03_eda_calidad` | 2 | La calidad de los datos y el análisis exploratorio de las hipótesis | 3 min |
+| 7 | `05_modelado` | 4 | Compara las reglas simples y los cinco modelos, y congela el ganador | De 40 min a 3.5 h |
+| 8 | `05b_modelo_b` | 4 | Entrena el modelo del backtest con las cafeterías de 2010 a 2014 | 30 min |
+| 9 | `06_evaluacion` | 5 | Abre el test: métricas, dinero, robustez, interpretación y ética | 15 min |
+| 10 | `07_zonas` | 5 | Agrupa la ciudad en cuatro tipos de zona con K-Means | Menos de 1 min |
+| 11 | `08_despliegue` | 6 | El mapa, la ficha de una ubicación y la ficha técnica | 7 min |
 | 12 | `09_monitoreo` | 6 | Cuánto ha cambiado la ciudad desde que se entrenó el modelo y cómo vigilarlo | 1 min |
 | 13 | `10_dml_cadenas` | Extra | Si una cadena cerca perjudica, con Double ML | 1 min |
 
-Los tiempos son de una laptop con 16 núcleos. El `05` reutiliza los estudios de Optuna que ya están en `reports/optuna/`.
+Los tiempos son de una laptop con 16 núcleos; no dependen del internet. El `05` reutiliza los estudios de Optuna que ya están en `reports/optuna/`.
 
 **El test no se toca por accidente.** Entre los notebooks, `just sellar` aparta las 690 cafeterías del test, y `just sellar-variables` calcula sus variables sin mostrarlas. Solo el `06` las lee, y solo si el modelo es el congelado. La única apertura quedó anotada en `reports/tablas/registro_test.csv`. Volver a correr el `06` reproduce esos resultados; no es una evaluación nueva.
 

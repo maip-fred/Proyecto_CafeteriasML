@@ -2,7 +2,7 @@
 
 Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza en cada sesión de trabajo y en cada cierre de fase (`PLAN.md` §1.2, paso 7). El orden general lo da el tablero de `PLAN.md`; aquí está **lo accionable**, empezando por lo que falta.
 
-**Última actualización:** 2026-12-10.
+**Última actualización:** 2026-12-11.
 
 **Leyenda:**
 
@@ -20,7 +20,7 @@ Entrega y exposición: **viernes 2026-12-11, 16:00**. El análisis, el reporte, 
 | 45 | **Leer el reporte,** cada quien su parte y el resumen, y avisar de lo que no pueda explicar | Los tres | 10:30 | ⬜ |
 | 46 | Grabar el **video de respaldo** del mapa, de unos 2 minutos | Alfredo | 12:00 | ⬜ |
 | 47 | **Tres ensayos con cronómetro** (si pasa de 9:45, se recorta) y las preguntas de `reports/exposicion.md` | Los tres | 13:30 | ⬜ |
-| 48 | Aceptar la invitación de GitHub | Jorge y Valentina | 10:30 | ⬜ |
+| 48 | Aceptar la invitación de GitHub | Jorge y Valentina | 10:30 | ✅ (los dos, comprobado el 2026-12-11) |
 | 10 | Cerrar la Fase 0 con el resultado del #5: bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | 12:00 | ⬜ |
 | 49 | PR final, tag `v1.0-entrega` y entregar los enlaces | IA (PR) / Alfredo | 14:30 | ⬜ |
 

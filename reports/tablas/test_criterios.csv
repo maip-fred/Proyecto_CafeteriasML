@@ -2,7 +2,7 @@ criterio,valor,ic,minimo,meta,regla,nota
 T0,AUC = 0.544,límite t = 0.502,✔,—,límite t (unilateral al 95%) del AUC > 0.5,
 N1,"ΔVE_10 = $163,472","límite t = $39,065",✔,✔,límite t de ΔVE_10 > 0; meta: cierre del top 10% ≤ 0.8 × cierre,cierre del top 10%: 0.348; del test: 0.523
 N2,p̄_top 10 = 0.652,"[0.462, 0.829]",✔,✘,p̄_top 10 > 0.598 (r = 15%); meta > 0.697 (n = 3),
-N3,"vs B1: $189,141; vs B2a: $189,141; vs B2b: $121,591","vs B1: $-17,497 a $395,780",✔,✘,VE_top 10 del modelo > el de cada baseline; meta: IC vs B1 > 0,
+N3,"vs B1: $189,141; vs B2a: $189,141; vs B2b: $121,591","vs B1: −$17,497 a $395,780",✔,✘,VE_top 10 del modelo > el de cada baseline; meta: IC vs B1 > 0,
 T1,log-loss 0.6924 vs B0 0.6951,"diferencia -0.0027 [-0.0194, 0.0140]",✔,✘,log-loss del modelo < B0; meta: IC de la diferencia < 0,
 T2,vs B1: -0.003; vs B2a: +0.038; vs B2b: +0.058,"B1: [-0.085, 0.078]; B2a: [-0.043, 0.119]; B2b: [-0.026, 0.142]",✘,—,"AUC del modelo > cada baseline, cada IC pareado > 0",
 H5,AUC B2a − AUC B1: -0.041; AUC B2b − AUC B1: -0.061,"B2a: [-0.149, 0.067]; B2b: [-0.178, 0.056]",✔,—,el paper no supera a B1: el IC pareado de AUC(paper) − AUC(B1) no queda arriba de 0,

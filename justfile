@@ -79,6 +79,11 @@ notebooks:
     just nb 08_despliegue
     just nb 09_monitoreo
     just nb 10_dml_cadenas
+    just comparar
+
+# Compara las tablas recién generadas con las publicadas y dice si dan lo mismo (el último decimal no cuenta)
+comparar:
+    uv run python -m cafes.comparar
 
 # Sella el test (PLAN.md §9.1, D22): bloques, 12 de test y banda. Si data/manual/bloques.csv existe, usa esos bloques
 sellar:
