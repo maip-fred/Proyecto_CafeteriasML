@@ -1,0 +1,5 @@
+celda,que,casos,valor_por_caso,cuenta,total
+TP,abrir y sobrevive,73,439587.8388686329,suma,32089912.237410203
+FP,abrir y cierra,53,-492607.6854689616,suma,-26108207.329854965
+FN,no abrir y habría sobrevivido,256,439587.8388686329,costo de oportunidad (aparte),112534486.75037003
+TN,no abrir y habría cerrado,308,492607.6854689616,pérdida evitada (aparte),151723167.12444016

@@ -38,6 +38,7 @@ AVISOS = (
     "Asociación, no causa: el modelo describe dónde han sobrevivido las cafeterías, no por qué.",
     "Datos del DENUE 05/2025 (INEGI), Censo 2020 y estaciones abiertas al 2025-05-31.",
     "Supone una cafetería pequeña típica (0 a 5 personas, sin teléfono, correo ni web registrados).",
+    "Mide el centro de cada hexágono: un local dentro de un mercado o plaza se evalúa con la ficha y su coordenada exacta.",
 )
 
 
@@ -47,6 +48,43 @@ def calificar(modelo, X: pd.DataFrame, s: finanzas.Supuestos) -> pd.DataFrame:  
     return pd.DataFrame(
         {"p": p, "ve": finanzas.ve(p, s), "abrir": p >= finanzas.umbral(s)}, index=X.index
     )
+
+
+def sensibilidad(base: pd.DataFrame, otra: pd.DataFrame, con_soporte) -> pd.DataFrame:
+    """Cuánto cambia el mapa si se mide con otra edición del DENUE (§10.6).
+
+    Args:
+        base: `calificar()` de la malla del mapa.
+        otra: `calificar()` de las mismas celdas, en el mismo orden, con la otra edición.
+        con_soporte: qué celdas tienen score en el mapa (no están fuera de soporte).
+
+    Returns:
+        Una fila para todas las celdas y otra para las que tienen soporte: `n`, `spearman` (la
+        correlación de rangos de p), `top10_en_comun` (qué parte del 10% mejor del mapa base sigue
+        en el 10% mejor), `dif_abs_mediana` y `dif_abs_p95` (de p), y `cambia_decision` (la
+        fracción de celdas que cruza t*).
+    """
+    if len(base) != len(otra):
+        raise ValueError("Las dos calificaciones no tienen las mismas celdas")
+    filas = []
+    grupos = {"todas": np.ones(len(base), dtype=bool), "con soporte": np.asarray(con_soporte, bool)}
+    for nombre, m in grupos.items():
+        a, b = base[m].reset_index(drop=True), otra[m].reset_index(drop=True)
+        k = max(1, round(0.1 * len(a)))
+        top_a, top_b = set(a["p"].nlargest(k).index), set(b["p"].nlargest(k).index)
+        dif = (a["p"] - b["p"]).abs()
+        filas.append(
+            {
+                "celdas": nombre,
+                "n": len(a),
+                "spearman": float(a["p"].corr(b["p"], method="spearman")),
+                "top10_en_comun": len(top_a & top_b) / k,
+                "dif_abs_mediana": float(dif.median()),
+                "dif_abs_p95": float(dif.quantile(0.95)),
+                "cambia_decision": float((a["abrir"] != b["abrir"]).mean()),
+            }
+        )
+    return pd.DataFrame(filas)
 
 
 def dominio(
@@ -195,6 +233,45 @@ def _color_divergente(x: float, escala: float) -> str:
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
+_SIN_FONDO_LOCAL = """
+<style>html.archivo-local .leaflet-tile-pane { display: none; }</style>
+<script>if (location.protocol === "file:") document.documentElement.classList.add("archivo-local");</script>
+"""
+"""OpenStreetMap bloquea las páginas abiertas como archivo, porque no dicen de qué sitio vienen: en
+lugar de sus avisos de bloqueo, el mapa sale sin fondo. En un sitio web el fondo sale normal."""
+
+
+def _leyenda(lo: float, hi: float, escala_ve: float) -> str:
+    """La leyenda de colores de las dos capas: la p, de claro a oscuro, y el VE, de rojo a azul."""
+
+    def barra(colores: list[str], izquierda: str, centro: str, derecha: str) -> str:
+        """Una barra de color con el texto de sus extremos y del centro."""
+        return (
+            f'<div style="height: 9px; border-radius: 2px; background: linear-gradient(to right, {", ".join(colores)});"></div>'
+            f'<div style="display: flex; justify-content: space-between;"><span>{izquierda}</span><span>{centro}</span><span>{derecha}</span></div>'
+        )
+
+    medio = (lo + hi) / 2
+    p = barra(
+        [_color_secuencial(x, lo, hi) for x in (lo, medio, hi)],
+        f"{lo:.0%} o menos",
+        f"{medio:.0%}",
+        f"{hi:.0%} o más",
+    )
+    ve = barra(
+        [_color_divergente(x, escala_ve) for x in (-escala_ve, 0.0, escala_ve)],
+        f"pierde ${escala_ve / 1000:,.0f} mil",
+        "$0",
+        f"gana ${escala_ve / 1000:,.0f} mil",
+    )
+    return (
+        f'<div style="margin-top: 6px;"><b>Probabilidad de sobrevivir</b>{p}</div>'
+        f'<div style="margin-top: 4px;"><b>Valor esperado</b>{ve}</div>'
+        '<div style="margin-top: 4px;"><span style="display: inline-block; width: 22px; height: 9px; '
+        'border-radius: 2px; background: #cfcfcf;"></span> Sin calificación</div>'
+    )
+
+
 def _geojson(celdas: pd.DataFrame, color: str) -> dict:
     """Las celdas como FeatureCollection, con sus propiedades de texto y su color."""
     feats = []
@@ -284,7 +361,7 @@ def mapa_html(
     fuera = celdas[celdas["fuera_soporte"]]
     if len(fuera):
         forma = unary_union([Polygon(_hexagono(c)) for c in fuera["h3"]])
-        capa = folium.FeatureGroup(name="Fuera de soporte (sin score)", show=True)
+        capa = folium.FeatureGroup(name="Sin calificación (el modelo no vio zonas así)", show=True)
         folium.GeoJson(
             forma.__geo_interface__,
             style_function=lambda f: {
@@ -312,7 +389,7 @@ def mapa_html(
             }
             for _, c in r8.iterrows()
         ]
-        capa = folium.FeatureGroup(name="Resumen por zona (resolución 8)", show=False)
+        capa = folium.FeatureGroup(name="Resumen por zonas más grandes", show=False)
         folium.GeoJson(
             {"type": "FeatureCollection", "features": feats},
             style_function=lambda f: {
@@ -347,11 +424,12 @@ def mapa_html(
         "background: white; padding: 10px 12px; border-radius: 6px; font: 12px system-ui, sans-serif; "
         'color: #191919; box-shadow: 0 1px 4px rgba(0,0,0,.3);">'
         f"<b>{titulo}</b><br>Conviene abrir si la probabilidad de sobrevivir 5 años es al menos "
-        f"<b>{t_estrella:.1%}</b> (umbral de equilibrio). Gris: fuera de soporte."
+        f"<b>{t_estrella:.1%}</b> (umbral de equilibrio). Pasa el cursor sobre un hexágono para ver sus datos."
+        f"{_leyenda(lo, hi, escala_ve)}"
         f'<ul style="margin: 6px 0 0 16px; padding: 0;">{avisos}</ul></div>'
     )
     m.get_root().html.add_child(folium.Element(caja))
-    m.get_root().header.add_child(folium.Element(f"<title>{titulo}</title>"))
+    m.get_root().header.add_child(folium.Element(f"<title>{titulo}</title>{_SIN_FONDO_LOCAL}"))
     html = _ids_deterministas(m.get_root().render())
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(html, encoding="utf-8")

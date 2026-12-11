@@ -4,7 +4,53 @@ Proyecto final de **Minería de Datos** (ITAM, otoño de 2026; Prof. Saúl Cabal
 
 Construimos un modelo que estima la probabilidad de que una cafetería independiente nueva siga abierta cinco años después, según dónde se abre. Lo entrenamos con lo que de verdad les pasó a las cafeterías de la Ciudad de México entre dos Censos Económicos. Después lo traducimos a pesos: ¿conviene abrir aquí?
 
-> Esta es una portada provisional. El README final se escribe en la Fase 8 a partir de la bitácora.
+**[Ver el mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/)** · [Reporte](reports/reporte.pdf) · [Diapositivas](reports/diapositivas.pdf)
+
+## La pregunta
+
+Un inversionista quiere abrir una cafetería pequeña (de hasta 10 personas) y busca local. **¿Dónde conviene abrir para seguir abierto en cinco años, y cuánto dinero vale elegir bien?**
+
+Abrir cuesta unos $493 mil y una cafetería así gana unos $246 mil al año (pesos de 2024, Censos Económicos 2019). Con esos números solo conviene abrir si la probabilidad de sobrevivir cinco años es de al menos 53%. De las 3,345 cafeterías que seguimos, sobrevivió 45%. Abrir en un lugar al azar no conviene: lo que vale es elegir.
+
+## Cómo funciona
+
+1. **Seguimos cafeterías reales.** Tomamos las 3,345 independientes que entraron al directorio del INEGI entre 2016 y 2019 y buscamos cuáles seguían en 2025.
+2. **Comprobamos el dato a mano.** Revisamos 200 en Street View sin saber qué decía el directorio. Acierta en más de 93 de cada 100 casos.
+3. **Describimos cada lugar como era en 2019:** competencia, cadenas, oficinas, población, comercio, Metro y Metrobús. Quitamos los negocios que llegaron después de esa fecha.
+4. **Escribimos las reglas antes de ver los resultados.** Qué cuenta como éxito, qué variables entran y cómo se elige el modelo está en [`preregistro.md`](preregistro.md).
+5. **Probamos cinco modelos** y los comparamos con reglas simples. Siempre se entrena en unas zonas de la ciudad y se mide en otras.
+6. **Lo traducimos a pesos.** Cada probabilidad se convierte en cuánto se espera ganar o perder.
+7. **Lo evaluamos una sola vez** con 690 cafeterías que estuvieron selladas desde el principio.
+
+El detalle de cada fase, sin jerga, está en [`bitacora/readme.md`](bitacora/readme.md).
+
+## Resultados
+
+Medidos con 690 cafeterías de zonas que el modelo nunca vio. El test se abrió una sola vez.
+
+- **El modelo ordena mejor que el azar, con poca ventaja.** El AUC es 0.544 (0.5 es el azar). Pasó el criterio que fijamos de antemano, pero en el filo: al repetir el cálculo con otras semillas, pasa en 64 de cada 100.
+- **Elegir bien vale dinero.** En el 10% de lugares mejor calificados sobrevive 65%, contra 48% en general. Son unos $163 mil más por cafetería que elegir al azar.
+- **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa. Sirve para descartar lugares y hacer una lista corta.
+- **La señal aguantó el COVID.** Otro modelo, entrenado solo con cafeterías de 2010 a 2014, ordenó a las de 2016 a 2019 con un AUC de 0.570.
+- **Ninguna regla simple es confiable.** El método del artículo de referencia ordena como el azar. "Donde hay más gente de día" empata con el modelo en el test, pero quedó peor que el azar en la validación.
+- **Compartir el punto con otra cafetería va con más supervivencia:** 55% contra 41%, casi siempre en mercados y plazas.
+- **Una cadena cerca parece perjudicar:** unos 10 puntos menos de supervivencia en zonas comerciales, con un margen de error que casi llega a cero.
+
+Dos criterios no se cumplieron: ganarles en AUC a todas las reglas simples, y que las probabilidades fueran exactas.
+
+## Limitaciones
+
+- **Es asociación, no causa.** El modelo dice dónde han sobrevivido más las cafeterías, no qué hace que sobrevivan.
+- **El periodo incluye el COVID,** que no es un periodo típico.
+- **La etiqueta mide el directorio del INEGI.** Cerca de 1 de cada 20 casos puede estar mal.
+- **No vemos a las que abrieron y cerraron entre dos censos,** así que para un local recién abierto la probabilidad real de sobrevivir es algo menor.
+- **La inversión y la ganancia son promedios,** no las de un local concreto.
+
+No sustituye un estudio de mercado. La lista completa está en la sección 7 del reporte (`reports/reporte.pdf`).
+
+## Uso de IA
+
+Usamos Claude (Anthropic) para programar, revisar y redactar. El equipo revisó y aprobó las decisiones, e hizo la auditoría en Street View con una persona externa. Qué pedimos, qué propuso la IA, qué aceptamos y dónde se equivocó está en [`bitacora/uso_ia.md`](bitacora/uso_ia.md).
 
 ## Dónde está cada cosa
 
@@ -12,6 +58,8 @@ Construimos un modelo que estima la probabilidad de que una cafetería independi
 |---|---|
 | [`PLAN.md`](PLAN.md) | El plan fase por fase (CRISP-DM). Su [tablero de estado](PLAN.md#tablero-de-estado) dice qué fases ya terminaron |
 | [`bitacora/readme.md`](bitacora/readme.md) | Qué hicimos en cada fase y por qué, en lenguaje sencillo |
+| [`preregistro.md`](preregistro.md) | Las reglas escritas antes de ver los resultados: etiqueta, criterios de éxito, variables y modelo |
+| [`reports/reporte.pdf`](reports/reporte.pdf) | El reporte completo |
 | [`propuesta/`](propuesta/) | La propuesta v2 (Markdown y PDF) y el borrador v1 |
 | [`PENDIENTES.md`](PENDIENTES.md) | Lo que falta hacer, quién lo tiene y qué bloquea |
 | [`FUENTES.md`](FUENTES.md) | Reglas de citas, registro de cada cifra externa y la lista completa de referencias (APA 7) |
@@ -55,7 +103,7 @@ Desde un clon limpio, un solo comando rehace todos los resultados:
 just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
 ```
 
-Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio.
+Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio. La excepción son algunas tablas del `06`, que pueden cambiar en el decimal 16 porque las sumas se hacen en paralelo.
 
 **Por qué es reproducible:**
 

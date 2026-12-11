@@ -270,3 +270,83 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - `reports/tablas/modelos_*.csv`, `cv_anidada_resumen.csv` e `importancia_cv.csv`;
 - `reports/figuras/modelos_*.png`;
 - `preregistro.md` §13.
+
+## Fase 5: evaluación (2026-12-09 a 2026-12-10)
+
+**En una frase:** abrimos una sola vez las cafeterías que teníamos selladas, y el modelo sí ordena mejor que el azar, aunque por poco.
+
+**Qué hicimos:**
+
+- Ensayamos todo el proceso dos veces con respuestas al azar, para comprobar que no inventara resultados.
+- Abrimos el test el 10 de diciembre a las 18:13 y calificamos el modelo con las reglas escritas antes.
+- Tradujimos los aciertos y errores a pesos, y probamos qué pasa si cambian los supuestos.
+- Probamos otro modelo, entrenado solo con cafeterías de 2010 a 2014, en las que abrieron después y vivieron la pandemia.
+- Revisamos si el modelo trata distinto a zonas con menor nivel de escolaridad.
+
+**Por qué lo hicimos:** un modelo se puede ver bien con los datos con que se construyó. La única forma honesta de saber si sirve es probarlo con algo que nunca vio.
+
+**Qué encontramos:**
+
+- **El modelo ordena mejor que el azar, por un margen mínimo.** El criterio pedía pasar de 0.5 y quedó en 0.5018 (`reports/tablas/test_criterios.csv`). Está en el filo: al repetir el cálculo cambiando solo el sorteo al azar, pasa en 64 de cada 100 intentos. La ganancia en pesos pasa en todos.
+- **Donde más sirve es en los mejores lugares.** De cada 100 cafeterías en el 10% mejor calificado sobreviven 65, contra 48 en general. Eso vale unos 163 mil pesos más por cafetería que elegir al azar.
+- **No garantiza ganar.** Aun en ese 10%, la ganancia podría ser negativa.
+- **La prueba con otra época salió más clara** (0.570, con un límite de 0.547): la señal es pequeña, pero aguantó el COVID (`reports/tablas/backtest.csv`).
+- **El método del artículo de referencia ordena como el azar** cuando se mide contra cierres reales.
+
+**Qué le aporta al proyecto:** la respuesta a la pregunta inicial, con su nivel de confianza.
+
+**Cómo ayuda al cliente:** puede usar el modelo para descartar lugares y hacer una lista corta, sabiendo que no decide por él.
+
+**Decisiones que tomamos y por qué:**
+
+- Desplegar el modelo como filtro, no como decisión automática.
+- Agregar una prueba de qué tan frágil es el resultado principal. La hicimos después de verlo, así que la reportamos aparte y no cambia la lectura.
+
+**Qué salió mal o nos sorprendió:**
+
+- Dos criterios no se cumplieron. En capacidad de ordenar, el modelo no le gana a la regla de "donde hay más gente de día". Y sus probabilidades no son exactas: sirven para comparar, no como valores finales.
+- En la alcaldía Cuauhtémoc es demasiado pesimista: esperaba que sobreviviera 41% y sobrevivió 58%.
+- Teníamos anotado probar "está en un mercado o plaza" como variable y no lo hicimos a tiempo. Agregarla después habría sido trampa, así que queda para la siguiente versión.
+
+**Qué propuso la IA y qué hicimos con eso:** la IA corrió la evaluación y propuso la prueba de fragilidad. El equipo autorizó abrir el test.
+
+**Dónde está:** `notebooks/06_evaluacion.ipynb`, `reports/tablas/test_*.csv`, `finanzas_*.csv`, `robustez*.csv`, `backtest*.csv` y la sección 5 del reporte.
+
+## Fase 6: despliegue (2026-12-09 a 2026-12-10)
+
+**En una frase:** pusimos el modelo en un mapa de la ciudad que cualquiera puede abrir, y en una ficha para evaluar un local concreto.
+
+**Qué hicimos:**
+
+- Dividimos la ciudad en 8,828 hexágonos y calificamos cada uno con datos de 2025.
+- Pintamos de gris los lugares donde el modelo no tiene con qué comparar.
+- Armamos una ficha que, para una ubicación, da la probabilidad, el dinero esperado y las razones. Acepta la inversión y la ganancia de cada persona.
+- Comparamos a las cafeterías de hoy con las que vio el modelo, para saber si todavía se puede usar.
+
+**Por qué lo hicimos:** un modelo que nadie puede usar no le sirve al cliente.
+
+**Qué encontramos:**
+
+- **La mitad del mapa queda en gris, a propósito** (49%). Ahí el modelo solo estaría adivinando.
+- **Donde sí califica, conviene abrir en 1 de cada 10 hexágonos.** La mayor proporción está en Cuauhtémoc.
+- **Las variables que más pesan no han cambiado** entre 2019 y 2025, así que se puede usar hoy.
+
+**Cómo ayuda al cliente:** empieza por el mapa para descartar zonas y termina con la ficha de cada local.
+
+**Qué salió mal o nos sorprendió:** el mapa se queda corto en los mercados y plazas. Mide el centro de cada hexágono, y la ventaja de compartir el punto con otra cafetería casi nunca cae justo ahí. Un local en un mercado se tiene que evaluar con la ficha.
+
+**Dónde está:** el [mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/), `notebooks/08_despliegue.ipynb`, `notebooks/09_monitoreo.ipynb` y `model_card.md`.
+
+## Fase 7: ¿una cadena cerca perjudica? (2026-12-10)
+
+**En una frase:** todo apunta a que una cadena a menos de 250 metros le quita supervivencia a una cafetería independiente en zonas comerciales, pero no lo podemos asegurar.
+
+**Qué hicimos:** comparamos cafeterías con y sin una cadena cerca, en lugares parecidos en todo lo demás que pudimos medir. También repetimos la cuenta donde no debería haber efecto, para comprobar el método.
+
+**Qué encontramos:** con una cadena cerca sobreviven unas 10 de cada 100 menos. El margen va de casi 0 a 20. Donde no debía haber efecto, no lo hubo.
+
+**Cómo ayuda al cliente:** es una razón para tener cautela junto a una cadena, no para descartar el lugar.
+
+**Qué salió mal o nos sorprendió:** no tenemos la renta de los locales. Las cadenas van donde la renta es alta, y una renta alta también cierra cafeterías: parte del efecto podría ser eso.
+
+**Dónde está:** `notebooks/10_dml_cadenas.ipynb` y `reports/tablas/dml_*.csv`.

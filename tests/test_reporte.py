@@ -71,7 +71,7 @@ def test_llenar_marca_las_pendientes_y_la_final_falla(tablas):
         reporte.llenar("{{ desconocida }}", cifras=CIFRAS, tablas=tablas)
 
 
-@pytest.mark.parametrize("archivo", ["reporte.md", "exposicion.md"])
+@pytest.mark.parametrize("archivo", ["reporte.md", "exposicion.md", "diapositivas.html"])
 def test_cada_marcador_del_reporte_y_la_exposicion_esta_registrado(archivo):
     texto = (reporte.MD.parent / archivo).read_text(encoding="utf-8")
     marcadores = set(reporte.MARCADOR.findall(texto))
