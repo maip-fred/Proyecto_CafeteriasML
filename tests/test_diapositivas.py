@@ -76,7 +76,7 @@ def test_la_pagina_va_en_un_solo_archivo(carpeta):
 
 
 def test_el_guion_coincide_con_las_diapositivas_y_cabe_en_el_tiempo():
-    """Una entrada por diapositiva, sin huecos, hasta 9:30; tantos clics como avances."""
+    """Una entrada por diapositiva, sin huecos, hasta 9:55; tantos clics como avances."""
     guion = (diapositivas.HTML.parent / "exposicion.md").read_text(encoding="utf-8")
     secciones = diapositivas._SECCION.findall(diapositivas.HTML.read_text(encoding="utf-8"))
     partes = re.findall(
@@ -93,4 +93,4 @@ def test_el_guion_coincide_con_las_diapositivas_y_cabe_en_el_tiempo():
         ultimo = int(n) == len(secciones)
         assert texto.count("[clic]") == avances + (0 if ultimo else 1), n
         fin = siguiente
-    assert fin <= 570
+    assert fin <= 595

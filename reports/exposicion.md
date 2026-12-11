@@ -2,24 +2,24 @@
 
 # Guion de la presentación
 
-**¿Dónde sobrevive una cafetería nueva en la Ciudad de México?** 13 diapositivas, 9 minutos y medio. El límite es de 10 minutos y pasarse se penaliza, así que quedan 30 segundos de margen.
+**¿Dónde sobrevive una cafetería nueva en la Ciudad de México?** 14 diapositivas, unos 9 minutos 55 segundos. El límite es de 10 minutos y pasarse se penaliza, así que **quedan solo 5 segundos de margen**: nadie debe alargarse.
 
 ## Antes de empezar
 
 1. Abrir <https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html> en Chrome o Edge y presionar **F** para pantalla completa.
-2. Avanzar hasta la diapositiva 11, comprobar que el mapa cargó y regresar a la portada con la tecla **Inicio**.
-3. Para ensayar, la tecla **T** muestra un cronómetro que arranca con el primer avance y se pone rojo a los 9:30; **R** lo regresa a cero.
-4. Tener a la mano el respaldo: `reports/diapositivas.pdf`. Si falla el internet, la presentación sigue funcionando y en la diapositiva 11 queda una imagen fija del mapa.
+2. Avanzar hasta la diapositiva 12, comprobar que el mapa cargó y regresar a la portada con la tecla **Inicio**.
+3. Para ensayar, la tecla **T** muestra un cronómetro que arranca con el primer avance y se pone rojo a los 9:55; **R** lo regresa a cero.
+4. Tener a la mano el respaldo: `reports/diapositivas.pdf`. Si falla el internet, la presentación sigue funcionando y en la diapositiva 12 queda una imagen fija del mapa.
 
-Se avanza con la flecha derecha o la barra espaciadora. La marca [clic]{.clic} indica cuándo. Si una parte se alarga, se recorta la siguiente; nunca la 9 ni la 13.
+Se avanza con la flecha derecha o la barra espaciadora. La marca [clic]{.clic} indica cuándo. Si una parte se alarga, se recorta la siguiente; nunca la 10 ni la 14.
 
 ## Quién dice qué
 
 | Quién | Diapositivas | Tiempo | Tema | Preguntas que contesta |
 |---|---|---|---|---|
 | **Valentina** | 1 a 5 | 0:00 a 2:55 | El problema y los datos | 1, 2, 6, 11, 12, 13, 14, 17 |
-| **Alfredo** | 6 a 9 | 2:55 a 6:15 | El modelo y cuánto vale | 3, 4, 5, 8, 9, 10, 23, 24 |
-| **Jorge** | 10 a 13 | 6:15 a 9:30 | Los hallazgos, el mapa y la recomendación | 7, 15, 16, 19, 20, 21, 22, 25, 26 |
+| **Alfredo** | 6 a 10 | 2:55 a 6:40 | El modelo y cuánto vale | 3, 4, 5, 8, 9, 10, 23, 24, 27 |
+| **Jorge** | 11 a 14 | 6:40 a 9:55 | Los hallazgos, el mapa y la recomendación | 7, 15, 16, 19, 20, 21, 22, 25, 26 |
 
 La 18, sobre el uso de inteligencia artificial, la deben poder contestar los tres.
 
@@ -53,27 +53,31 @@ La 18, sobre el uso de inteligencia artificial, la deben poder contestar los tre
 
 > Lo hicimos en cuatro pasos. Describimos cada lugar con {{ modelo.n_variables }} características, como se veían a finales de 2019, para no usar información del futuro. [clic]{.clic} Pusimos a competir cinco modelos. Ganó un random forest, que empató con el mejor y es más sencillo. [clic]{.clic} Lo congelamos junto con los criterios de éxito, para no poder acomodarlos después. [clic]{.clic} Y lo probamos una sola vez, con {{ particion.test }} cafeterías de zonas que nunca vio. Usamos zonas completas porque dos cafeterías de la misma cuadra se parecen, y el modelo podría copiar al vecino. [clic]{.clic}
 
-### 8. ¿Funcionó? · Alfredo · 4:25 a 5:20
+### 8. Por qué el random forest · Alfredo · 4:25 a 4:50
+
+> Estos son los cinco modelos, medidos en zonas que no vieron. En el error, menos es mejor; en el AUC, más. [clic]{.clic} XGBoost tuvo el menor error, pero el random forest quedó dentro de su margen: empatan. Y nuestra regla, escrita antes, dice que en un empate gana el más sencillo. [clic]{.clic}
+
+### 9. ¿Funcionó? · Alfredo · 4:50 a 5:45
 
 > La línea negra es el azar, y los tres puntos son tres pruebas. Las tres quedan a la derecha. En la prueba final, si comparamos una cafetería que sobrevivió con una que cerró, el modelo acierta cuál es cuál 54 de cada cien veces. Es poco, y lo decimos. [clic]{.clic} Además, esa prueba pasó en el filo. Lo que nos da confianza es la de abajo: un modelo que solo conoció cafeterías de 2010 a 2014 también ordenó bien a las que vivieron la pandemia. Dos criterios no se cumplieron: no ordena mejor que la regla de la gente, y sus probabilidades no son exactas. Sirve para comparar lugares, no para adivinar el futuro. [clic]{.clic}
 
-### 9. Cuánto vale · Alfredo · 5:20 a 6:15
+### 10. Cuánto vale · Alfredo · 5:45 a 6:40
 
 > ¿Una ventaja tan pequeña vale algo? En pesos, sí. Cada barra es lo que se espera ganar o perder por cafetería, si se abre en los mejores lugares según cada regla. La intuición, el método publicado, el azar y las cadenas pierden. El modelo es el único que gana: unos 163 mil pesos más que elegir al azar. [clic]{.clic} En esos lugares sobrevive 65 por ciento, contra 48 en general. Con una advertencia: son pocas cafeterías y el margen de error es amplio. El modelo mejora la apuesta, no la garantiza. Jorge les cuenta qué tienen esos lugares y cómo se usa. [clic]{.clic}
 
-### 10. Qué tienen los lugares que duran · Jorge · 6:15 a 6:55
+### 11. Qué tienen los lugares que duran · Jorge · 6:40 a 7:20
 
 > ¿En qué se fija el modelo? Sobre todo, en si hay otra cafetería en el mismo punto. Suena a mala noticia, pero dos de cada tres de esas están en un mercado, una plaza o un centro comercial. Y sobreviven más: 55 por ciento, contra 41 del resto. [clic]{.clic} Con las cadenas parece pasar lo contrario. Tener una a menos de 250 metros va con unos diez puntos menos, ya descontadas las demás diferencias del lugar. Es una señal, no una demostración, porque nos falta el dato de la renta. [clic]{.clic}
 
-### 11. El mapa en vivo · Jorge · 6:55 a 8:10
+### 12. El mapa en vivo · Jorge · 7:20 a 8:35
 
 > Todo esto ya se puede usar. Este es el mapa, en vivo. Más oscuro es más probabilidad de durar. *(Poner el cursor en un hexágono oscuro del centro.)* Me dice la probabilidad, el valor esperado en pesos, si conviene y las tres razones que más pesan. *(Mover el cursor a uno claro.)* Aquí la respuesta es otra. *(Señalar una zona gris.)* Lo gris es a propósito: son lugares distintos a los que el modelo conoció, y preferimos decir "no sabemos". Con el mapa se descartan zonas. Para un local exacto está la ficha, que acepta la inversión y la utilidad de cada quien. Pueden abrirlo en su teléfono con este código. *(Sacar el cursor del mapa antes de avanzar.)* [clic]{.clic}
 
-### 12. Cómo se mantiene · Jorge · 8:10 a 8:50
+### 13. Cómo se mantiene · Jorge · 8:35 a 9:15
 
 > ¿Y después? El mapa ya está en línea, sin servidor y sin costo. [clic]{.clic} Cada semestre sale un directorio nuevo: se recalcula el mapa y se mide si la ciudad cambió. En la primera revisión, lo que más pesa sigue estable. [clic]{.clic} En 2029, con el próximo Censo Económico, sabremos quién sobrevivió y el modelo se entrena otra vez. [clic]{.clic} Lo que sigue es poner la ficha en una página web, agregar los mercados como variable y conseguir datos de rentas. [clic]{.clic}
 
-### 13. La recomendación · Jorge · 8:50 a 9:30
+### 14. La recomendación · Jorge · 9:15 a 9:55
 
 > Si alguien quiere abrir una cafetería, le diríamos cuatro cosas. Haga sus números. Use el mapa para descartar. Evalúe cada local con la ficha. Y vaya al lugar, porque el modelo no ve la renta ni prueba el café. [clic]{.clic} No encontramos una fórmula. Encontramos un filtro, y sabemos cuánto se le puede creer. Muchas gracias.
 
@@ -113,6 +117,7 @@ Cada respuesta está pensada para decirse en unos 20 segundos. Entre paréntesis
 24. **¿Y la matriz de confusión?** Con la regla de abrir si la probabilidad pasa del umbral, el modelo aprueba {{ confusion.abiertas }} de {{ particion.test }} lugares: {{ confusion.tp }} sobrevivieron y {{ confusion.fp }} cerraron. En pesos, {{ confusion.neto }} a favor. Descarta bien a las que cierran (recall de {{ clasificacion.cierra_recall }}), pero deja pasar a muchas buenas (recall de {{ clasificacion.sobrevive_recall }}). El F1 de "cierra" es {{ clasificacion.cierra_f1 }} y el de "sobrevive", {{ clasificacion.sobrevive_f1 }} (reporte §5.2 y §5.3).
 25. **¿Cómo lo pondrían en producción?** Ya funciona por lotes: sale una edición del DENUE, se recalculan las variables con el mismo código, se califica la ciudad y se publica el mapa. Es un sitio estático, sin servidor ni costo. No hace falta tiempo real, porque el directorio cambia dos veces al año. Lo que sigue es poner la ficha en un formulario web (reporte §6.3).
 26. **¿Cómo sabrían que el modelo ya no sirve?** Ver si acierta tarda cinco años, porque hay que esperar a ver quién cerró. Mientras tanto vigilamos si la ciudad cambió (PSI): hoy, las diez variables que más pesan están estables. Con el censo de 2029 se mide el AUC otra vez y se reentrena (reporte §6.4).
+27. **¿Por qué el random forest y no XGBoost, si tuvo mejor AUC?** La regla, escrita antes de ver resultados, elige por el error de las probabilidades, y en un empate gana el más sencillo. El random forest queda dentro del margen de error de XGBoost (± {{ seleccion.m4b.ee }}), y solo tiene dos perillas que ajustar. Además, al repetir todo el proceso cinco veces, el random forest salió elegido en tres (reporte §4.4 y §4.5).
 
 ## Referencias
 

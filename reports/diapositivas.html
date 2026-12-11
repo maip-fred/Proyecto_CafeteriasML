@@ -98,6 +98,26 @@
 </section>
 
 <section data-parte="3">
+<h1>Elegimos el random forest: empata con el mejor<br>y es más sencillo</h1>
+<div class="fila arriba">
+<table class="modelos">
+<thead><tr><th>Modelo</th><th>Error (log-loss)</th><th>AUC</th></tr></thead>
+<tbody>
+<tr><td>Regresión logística</td><td>{{ seleccion.m1.log_loss }}</td><td>{{ seleccion.m1.auc }}</td></tr>
+<tr><td>Árbol de decisión</td><td>{{ seleccion.m2.log_loss }}</td><td>{{ seleccion.m2.auc }}</td></tr>
+<tr class="elegido"><td>Random forest</td><td>{{ seleccion.m3.log_loss }}</td><td>{{ seleccion.m3.auc }}</td></tr>
+<tr><td>LightGBM</td><td>{{ seleccion.m4a.log_loss }}</td><td>{{ seleccion.m4a.auc }}</td></tr>
+<tr><td>XGBoost</td><td>{{ seleccion.m4b.log_loss }}</td><td>{{ seleccion.m4b.auc }}</td></tr>
+</tbody>
+</table>
+<div data-paso="1">
+<p class="texto"><strong>XGBoost tuvo el menor error,</strong> pero el random forest queda dentro de su margen de error (± {{ seleccion.m4b.ee }}): es un empate.</p>
+<p class="clave"><strong>La regla, escrita antes:</strong> en un empate gana el más sencillo. El random forest promedia 500 árboles independientes y solo tiene dos perillas que ajustar.</p>
+</div>
+</div>
+<p class="fuente">Elaboración propia con datos de INEGI y SEMOVI. Validación cruzada espacial con las {{ particion.train }} cafeterías de entrenamiento. Error: menos es mejor. AUC: más es mejor; 0.5 es el azar. Las reglas simples quedaron entre {{ seleccion.b1.auc }} y {{ seleccion.b1b.auc }}.</p>
+</section>
+<section data-parte="3">
 <h1>El modelo ordena mejor que el azar, con ventaja modesta</h1>
 [[grafica:rangos]]
 <div class="fila" style="margin-top:20px;align-items:flex-start" data-paso="1">
