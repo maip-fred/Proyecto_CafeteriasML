@@ -2,7 +2,7 @@
 
 ## Reporte final del proyecto, con la metodología CRISP-DM
 
-Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: _(pendiente, PENDIENTES #3)_ · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Todos los números de este documento se llenan desde `reports/tablas/` (`just pdf`); los resaltados como ⟦así⟧ todavía no existen porque dependen de la etiqueta congelada o del test, que sigue sellado.
+Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias · Repositorio: <https://github.com/maip-fred/Proyecto_CafeteriasML> · Todos los números de este documento se llenan desde `reports/tablas/` (`just pdf`); los resaltados como ⟦así⟧ todavía no existen porque dependen de la etiqueta congelada o del test, que sigue sellado.
 
 <!-- TOC -->
 

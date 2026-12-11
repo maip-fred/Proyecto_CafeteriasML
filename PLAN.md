@@ -253,7 +253,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 
 | # | Decisión | Opciones | Cuándo |
 |---|---|---|---|
-| P2 | Integrantes y reparto de los roles R1–R4 | — | Fase 0 |
+| P2 | Integrantes y reparto de los roles R1–R4 | **Integrantes (2026-12-10):** Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias. No se asignaron los roles R1–R4: las decisiones se tomaron en equipo | Fase 0 |
 | P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* *2026-12-10: **el equipo decide hacer todo el plan (Nv1, Nv2 y Nv3).** Por la §1.1, la afluencia del Metro y la cohorte B van antes de congelar las variables y el modelo; se detuvo la corrida de los pasos 2 y 3 de la selección (`04_variables` §14) antes de que terminara, sin escribir resultados, para repetirla con la afluencia.* |
 
 Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17). Resuelta el 2026-12-08: **P6** (poder de la evaluación, ver D21).
