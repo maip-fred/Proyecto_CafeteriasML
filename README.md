@@ -110,7 +110,7 @@ Hay tres maneras, según cuánto quieras comprobar:
 |---|---|---|
 | **Ver los resultados** | Nada que instalar: abre el [mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/), el [reporte](reports/reporte.pdf) o los [notebooks](notebooks/) en GitHub | — |
 | **Comprobar que funciona en mi computadora** | Pasos 1 a 5 | Unos 15 minutos |
-| **Rehacer todos los resultados desde cero** | Pasos 1 a 6 | De 2 a 5 horas, según la computadora |
+| **Rehacer todos los resultados desde cero** | Pasos 1 a 6 | Unas 4 horas y media |
 
 **Qué computadora se necesita:** 8 GB de memoria, 4 GB libres en disco e internet. Lo probamos en Linux (Ubuntu en WSL2, dentro de Windows 11). En macOS debería funcionar igual. En Windows usa WSL2: sin él no lo hemos probado.
 
@@ -199,7 +199,7 @@ Vuelve a ejecutar los 13 notebooks, en orden, y al final compara los resultados 
 
 ✅ **Salió bien si** termina con `BIEN: las 105 tablas dan los mismos resultados que las publicadas.` Puedes repetir esa comparación cuando quieras con `just comparar`.
 
-Es normal que `git status` marque tablas, notebooks y figuras como modificados. Los modelos suman en paralelo, y el orden de la suma mueve el último decimal. `just comparar` compara los números y no cuenta ese redondeo. Para dejar el repositorio como lo descargaste, corre `git restore .`
+Es normal que `git status` marque tablas, notebooks y figuras como modificados. Los modelos suman en paralelo, y el orden de la suma mueve el último decimal. `just comparar` compara los números y no cuenta ese redondeo. Si dice `REVISAR`, muestra cada número que cambió, para ver de qué tamaño es el cambio. Para dejar el repositorio como lo descargaste, corre `git restore .`
 
 ### Después: usar lo que hicimos
 
@@ -247,7 +247,7 @@ Van en el orden en que dependen unos de otros, no en el de su número. `just not
 | 4 | `04_variables` | 3 | Las 54 variables, la revisión de fugas, la limpieza y la selección de las 37 que entran | 20 min |
 | 5 | `04b_cohorte_b` | 3 | Las cafeterías de 2010 a 2014, para el backtest | 2 min |
 | 6 | `03_eda_calidad` | 2 | La calidad de los datos y el análisis exploratorio de las hipótesis | 3 min |
-| 7 | `05_modelado` | 4 | Compara las reglas simples y los cinco modelos, y congela el ganador | De 40 min a 3.5 h |
+| 7 | `05_modelado` | 4 | Compara las reglas simples y los cinco modelos, y congela el ganador | 3 h |
 | 8 | `05b_modelo_b` | 4 | Entrena el modelo del backtest con las cafeterías de 2010 a 2014 | 30 min |
 | 9 | `06_evaluacion` | 5 | Abre el test: métricas, dinero, robustez, interpretación y ética | 15 min |
 | 10 | `07_zonas` | 5 | Agrupa la ciudad en cuatro tipos de zona con K-Means | Menos de 1 min |

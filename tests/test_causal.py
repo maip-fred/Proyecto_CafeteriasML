@@ -44,6 +44,28 @@ def test_dml_sin_efecto():
     assert r["ic_inf"] < 0 < r["ic_sup"]
 
 
+def test_el_ultimo_decimal_de_theta_inicial_no_cambia_el_objetivo(monkeypatch):
+    """Un bosque suma en paralelo; el decimal 17 de θ₀ no debe llegar al modelo de g(X)."""
+    y, d, X, bloque = _simular(n=400)
+    iv, cv = causal.iv_agrupado, causal.cross_val_predict
+    objetivos = []
+
+    def cv_espia(modelo, X, objetivo, **kw):  # noqa: N803
+        objetivos.append(np.asarray(objetivo, dtype=float))
+        return cv(modelo, X, objetivo, **kw)
+
+    def iv_con_ruido(*args):
+        theta, se = iv(*args)
+        return np.nextafter(theta, 1), se
+
+    monkeypatch.setattr(causal, "cross_val_predict", cv_espia)
+    causal.dml_plr(y, d, X, bloque, n_jobs=2)
+    monkeypatch.setattr(causal, "iv_agrupado", iv_con_ruido)
+    causal.dml_plr(y, d, X, bloque, n_jobs=2)
+    assert len(objetivos) == 6
+    np.testing.assert_array_equal(objetivos[2], objetivos[5])
+
+
 def test_tratamiento_y_placebo():
     dist = np.array([100, 250, 251, 900, 1500, 2500])
     assert causal.tratamiento(dist).tolist() == [1, 1, 0, 0, 0, 0]
