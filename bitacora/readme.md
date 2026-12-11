@@ -451,3 +451,5 @@ Todo quedó corregido. Ningún resultado cambió.
 **Qué le aporta al proyecto:** los resultados del reporte y de las diapositivas se llenan desde las tablas del análisis, para que no queden números viejos copiados a mano.
 
 **Dónde está:** la carpeta `reports/` y la [presentación en línea](https://maip-fred.github.io/Proyecto_CafeteriasML/presentacion.html).
+
+*Nota (2026-12-11, 16:45): agregamos una diapositiva con la tabla de los cinco modelos y por qué elegimos el random forest. Ahora son 14 y la exposición dura unos 9:55, con solo 5 segundos de margen.*

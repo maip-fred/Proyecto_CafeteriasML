@@ -119,6 +119,12 @@ img { display: block; }
 .rangos .eje .pista { border: none; height: 28px; }
 .rangos .eje span { position: absolute; top: 5px; width: 200px; margin-left: -100px; text-align: center; }
 
+table.modelos { flex: 0 0 600px; border-collapse: collapse; font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+table.modelos th { padding: 0 16px 14px 16px; text-align: right; font-size: 21px; color: #12352b; border-bottom: 2.5px solid #12352b; }
+table.modelos td { padding: 17px 16px; text-align: right; border-bottom: 1px solid #dde5e1; }
+table.modelos th:first-child, table.modelos td:first-child { text-align: left; }
+table.modelos tr.elegido td { background: #e6f0ec; color: #016853; font-weight: 700; }
+
 .pasos { display: flex; gap: 22px; }
 .pasos > div { flex: 1 1 0; border-top: 5px solid #016853; background: #f4f8f6; padding: 20px 20px 20px 22px; font-size: 22px; line-height: 1.37; min-height: 256px; }
 .pasos .t { font-size: 25px; font-weight: 700; color: #016853; margin: 0 0 10px 0; line-height: 1.2; }
@@ -241,7 +247,7 @@ _JS = """
     if (inicio === null) return;
     const s = Math.floor((Date.now() - inicio) / 1000);
     reloj.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-    reloj.classList.toggle("tarde", s >= 570);
+    reloj.classList.toggle("tarde", s >= 595);
   }, 500);
   addEventListener("resize", escala);
   addEventListener("hashchange", () => ir((parseInt(location.hash.slice(1)) || 1) - 1));

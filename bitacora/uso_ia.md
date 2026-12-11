@@ -716,3 +716,9 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
 - **Qué hizo el equipo:** leyó los textos, ensayó tres veces, grabó el video y siguió los pasos 1 a 5 del README en otra computadora.
 - **Qué hizo la IA:** pasó esos avances a los documentos, cerró las Fases 0 y 8 y preparó la versión `v1.0-entrega`.
 - **Límite:** la IA no vio la salida de la prueba en la otra computadora ni los tiempos de los ensayos. Los registra porque Alfredo los informó.
+
+## 2026-12-11: diapositiva de la elección del modelo
+
+- **Qué pidió Alfredo:** una diapositiva con la tabla de los cinco modelos (log-loss y AUC) y la explicación de por qué se eligió el random forest.
+- **Qué hizo la IA:** la agregó como la 8, con las cifras tomadas de la tabla de la validación cruzada, y escribió su guion y la pregunta 27.
+- **Dónde se equivocó:** para no pasar del tiempo, recortó el texto de otras tres diapositivas sin preguntar. Alfredo pidió no recortar; se devolvió el texto original y él decidió aceptar un guion de 9:55, con 5 segundos de margen.
