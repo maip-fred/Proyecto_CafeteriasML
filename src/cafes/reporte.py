@@ -23,15 +23,70 @@ from cafes import config, pdf
 
 MD = config.RAIZ / "reports" / "reporte.md"
 PDF = config.RAIZ / "reports" / "reporte.pdf"
-PIE = "Reporte final · ¿Dónde sobrevive una cafetería nueva en la CDMX? · Minería de Datos · ITAM 2026"
-TITULO = "¿Dónde sobrevive una cafetería nueva en la CDMX? Reporte final"
-EXTRAS_INDICE = ("Resumen ejecutivo", "Anexos", "Referencias")
-CSS_EXTRA = """
+PIE = "¿Dónde sobrevive una cafetería nueva en la Ciudad de México? · Minería de Datos, ITAM"
+TITULO = "¿Dónde sobrevive una cafetería nueva en la Ciudad de México? Reporte final"
+CSS_REPORTE = """
+@page { margin: 1.9cm 2cm 1.9cm 2cm; @bottom-left { color: #5f6f68; } @bottom-right { color: #5f6f68; } }
+@page portada { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+html { font-size: 10pt; line-height: 1.43; color: #1f2925; }
+p, li, dd, figcaption, caption, blockquote { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+p { margin: 0 0 6.5pt 0; orphans: 3; widows: 3; }
+li { margin-bottom: 3.5pt; }
+a { color: #016853; }
+strong { color: #12352b; }
+h2 { font-size: 18pt; color: #016853; border-bottom: 1.5pt solid #016853; margin: 0 0 10pt 0; padding-bottom: 4pt; break-before: page; text-align: left; }
+h3 { font-size: 12.5pt; color: #016853; margin: 12pt 0 4pt 0; text-align: left; }
+code { font-size: 8.8pt; background: #f1f5f3; overflow-wrap: anywhere; }
+
+section.portada { page: portada; break-after: page; height: 279mm; box-sizing: border-box; padding: 34mm 28mm 20mm 34mm; border-left: 12mm solid #016853; position: relative; }
+.portada p { text-align: left; hyphens: none; margin: 0; }
+.portada .logo { width: 62mm; display: block; margin-bottom: 9mm; }
+.portada .institucion { font-size: 14pt; color: #016853; font-weight: 500; }
+.portada .materia { font-size: 12pt; color: #5f6f68; margin-top: 2pt; }
+.portada h1 { font-size: 31pt; line-height: 1.18; color: #12352b; margin: 34mm 0 7mm 0; }
+.portada .subtitulo { font-size: 14pt; color: #5f6f68; }
+.portada dl { margin: 22mm 0 0 0; display: grid; grid-template-columns: 30mm 1fr; row-gap: 3pt; font-size: 12.5pt; }
+.portada dt { grid-column: 1; color: #016853; font-weight: 700; }
+.portada dd { grid-column: 2; margin: 0; text-align: left; }
+.portada dt + dd { margin-top: 0; }
+.portada dt + dd + dd + dd + dt, .portada dt:last-of-type, .portada dt:last-of-type + dd { padding-top: 5mm; }
+.portada .fecha { position: absolute; left: 34mm; bottom: 40mm; font-size: 11.5pt; }
+.portada .enlaces { position: absolute; left: 34mm; bottom: 21mm; font-size: 9.2pt; color: #5f6f68; }
+
+nav.indice { break-after: page; }
+nav.indice > p { font-size: 18pt; font-weight: 700; color: #016853; border-bottom: 1.5pt solid #016853; padding-bottom: 4pt; margin: 0 0 10pt 0; }
+nav.indice ol { list-style: none; margin: 0; padding: 0; }
+nav.indice li { margin: 0; text-align: left; }
+nav.indice li.n2 { font-weight: 700; margin-top: 3.4pt; line-height: 1.28; }
+nav.indice li.n3 { padding-left: 14pt; font-size: 9pt; line-height: 1.23; }
+nav.indice a { color: #1f2925; }
+nav.indice li.n2 > a { color: #016853; }
+nav.indice a::after { content: leader(" . ") target-counter(attr(href), page); font-weight: 400; color: #5f6f68; }
+
+.cifras { margin: 11pt 0 14pt 0; }
+.cifras p { display: table; table-layout: fixed; width: 100%; margin: 0; }
+.cifras .c { display: table-cell; width: 25%; border-top: 2.5pt solid #016853; padding: 5pt 4mm 0 0; font-size: 8.8pt; line-height: 1.35; text-align: left; hyphens: none; }
+.cifras .n { display: block; font-size: 18pt; line-height: 1.2; font-weight: 700; color: #016853; }
+.negocio { background: #eaf3ef; border-left: 3pt solid #016853; padding: 8pt 12pt; margin: 12pt 0; break-inside: avoid; }
+.negocio p { margin: 0; }
+
+table { break-inside: avoid; font-size: 8.8pt; line-height: 1.36; margin: 8pt 0 12pt 0; }
+caption { caption-side: top; text-align: left; hyphens: none; font-size: 8.8pt; color: #44544d; padding-bottom: 4pt; break-after: avoid; }
+thead { break-after: avoid; }
+th { background: #016853; color: #ffffff; border: none; }
+th, td { border: none; border-bottom: 0.6pt solid #cddbd5; padding: 4pt 6pt; text-align: left; hyphens: none; }
+th strong { color: #ffffff; }
+#anexos ~ table { break-inside: auto; font-size: 8.2pt; line-height: 1.28; }
+#anexos ~ table td { padding: 2pt 6pt; }
+figure { margin: 8pt 0 12pt 0; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 71mm; display: block; margin: 0 auto; }
+figure img.mediana { max-height: 98mm; }
+figure img.baja { max-height: 60mm; }
+figure img.chica { max-height: 60mm; }
+figcaption { font-size: 8.8pt; line-height: 1.36; color: #44544d; margin-top: 4pt; }
+#refs { font-size: 8.3pt; line-height: 1.3; }
+#refs .csl-entry { text-align: left; hyphens: none; margin-bottom: 3pt; }
 .pendiente { background: #fff3c4; color: #7a5b00; padding: 0 2pt; border-radius: 2pt; }
-figure { margin: 6pt 0 10pt 0; break-inside: avoid; }
-figure img { max-width: 100%; max-height: 92mm; display: block; margin: 0 auto; }
-table { break-inside: avoid; }
-figcaption { font-size: 7.8pt; color: #5b6b75; margin-top: 2pt; }
 """
 
 MARCADOR = re.compile(r"\{\{\s*([a-z0-9_.]+)\s*\}\}")
@@ -469,11 +524,59 @@ def llenar(
     return lleno, pendientes
 
 
+DEFINICION = re.compile(r"^(?:!\[Figura|: Tabla) \{((?:fig|tab):[a-z0-9_]+)\}", re.MULTILINE)
+REFERENCIA = re.compile(r"\{((?:fig|tab):[a-z0-9_]+)\}")
+
+
+def numerar(texto: str) -> str:
+    """Numera las figuras y las tablas en el orden en que aparecen, y sus menciones en el texto.
+
+    Una figura se define con `![Figura {fig:clave}. Pie](ruta)` y una tabla con
+    `: Tabla {tab:clave}. Título`; en el texto se mencionan como `Figura {fig:clave}`.
+
+    Raises:
+        ValueError: si una clave se define dos veces, se menciona sin definir o no se menciona.
+    """
+    definidas = DEFINICION.findall(texto)
+    if len(definidas) != len(set(definidas)):
+        raise ValueError("Hay figuras o tablas definidas dos veces")
+    menciones = REFERENCIA.findall(texto)
+    if sin_definir := sorted(set(menciones) - set(definidas)):
+        raise ValueError(f"Se mencionan y no existen: {', '.join(sin_definir)}")
+    numeros, cuenta = {}, {"fig": 0, "tab": 0}
+    for clave in definidas:
+        tipo = clave.split(":")[0]
+        cuenta[tipo] += 1
+        numeros[clave] = cuenta[tipo]
+    return REFERENCIA.sub(lambda m: str(numeros[m.group(1)]), texto)
+
+
+def indice(cuerpo: str) -> str:
+    """El índice con las secciones y subsecciones; la hoja de estilo pone el número de página."""
+    items = []
+    for nivel, ident, titulo in re.findall(
+        r'<h([23])[^>]*? id="([^"]+)"[^>]*>(.*?)</h\1>', cuerpo, flags=re.DOTALL
+    ):
+        nombre = re.sub(r"<[^>]+>", "", titulo).strip()
+        items.append(f'<li class="n{nivel}"><a href="#{ident}">{nombre}</a></li>')
+    return f'<nav class="indice"><p>Índice</p><ol>{"".join(items)}</ol></nav>'
+
+
+def a_html(texto: str) -> str:
+    """El HTML completo del reporte, a partir del Markdown ya lleno."""
+    cuerpo = pdf.a_html(numerar(texto), desde_texto=True)
+    if "<!-- TOC -->" not in cuerpo:
+        raise SystemExit("Falta el marcador <!-- TOC --> en el Markdown")
+    return (
+        f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{TITULO}</title></head>'
+        f"<body>{cuerpo.replace('<!-- TOC -->', indice(cuerpo))}</body></html>"
+    )
+
+
 def generar(final: bool = False, md: Path = MD, salida: Path = PDF) -> list[str]:
     """Llena el reporte y escribe su PDF. Devuelve las cifras pendientes."""
     lleno, pendientes = llenar(md.read_text(encoding="utf-8"), final)
-    html = pdf.documento(pdf.a_html(lleno, desde_texto=True), TITULO, EXTRAS_INDICE)
-    pdf.escribir(html, salida, md.parent, pdf.css(PIE, CSS_EXTRA))
+    pdf.escribir(a_html(lleno), salida, md.parent, pdf.css(PIE, CSS_REPORTE))
     return pendientes
 
 

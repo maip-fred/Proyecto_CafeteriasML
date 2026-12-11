@@ -76,6 +76,38 @@ def test_llenar_marca_las_pendientes_y_la_final_falla(tablas):
         reporte.llenar("{{ desconocida }}", cifras=CIFRAS, tablas=tablas)
 
 
+def test_numera_figuras_y_tablas_en_orden_de_aparicion():
+    texto = (
+        "Ver Figura {fig:b} y Tabla {tab:t}.\n\n![Figura {fig:a}. Uno](a.png)\n\n"
+        "![Figura {fig:b}. Dos](b.png)\n\n: Tabla {tab:t}. Tres\n"
+    )
+    assert reporte.numerar(texto) == (
+        "Ver Figura 2 y Tabla 1.\n\n![Figura 1. Uno](a.png)\n\n"
+        "![Figura 2. Dos](b.png)\n\n: Tabla 1. Tres\n"
+    )
+    with pytest.raises(ValueError, match="fig:z"):
+        reporte.numerar(texto + "Figura {fig:z}")
+    with pytest.raises(ValueError, match="dos veces"):
+        reporte.numerar(texto + "\n![Figura {fig:a}. Otra](a.png)")
+
+
+def test_cada_figura_y_tabla_del_reporte_se_menciona_en_el_texto():
+    texto = reporte.MD.read_text(encoding="utf-8")
+    menciones = reporte.REFERENCIA.findall(texto)
+    definidas = reporte.DEFINICION.findall(texto)
+    anexos = {"tab:glosario", "tab:repositorio"}
+    assert len(definidas) > 25
+    assert not [d for d in definidas if menciones.count(d) < 2 and d not in anexos]
+
+
+def test_el_indice_lleva_secciones_y_subsecciones():
+    html = '<h2 id="a">1. Uno</h2><h3 id="b">1.1 <em>Dos</em></h3><h4 id="c">No</h4>'
+    indice = reporte.indice(html)
+    assert '<li class="n2"><a href="#a">1. Uno</a></li>' in indice
+    assert '<li class="n3"><a href="#b">1.1 Dos</a></li>' in indice
+    assert "No" not in indice
+
+
 @pytest.mark.parametrize("archivo", ["reporte.md", "exposicion.md", "diapositivas.html"])
 def test_cada_marcador_del_reporte_y_la_exposicion_esta_registrado(archivo):
     texto = (reporte.MD.parent / archivo).read_text(encoding="utf-8")
