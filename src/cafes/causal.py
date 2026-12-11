@@ -189,7 +189,9 @@ def dml_plr(
     e_d = fuera_de_fold(clf, d, "predict_proba")
     e_y = fuera_de_fold(reg, y)
     z = d - e_d
-    theta0 = iv_agrupado(y - e_y, d - e_d, z, bloque)[0]
+    # Un bosque suma en paralelo y θ₀ cambia en el decimal 17 entre corridas. Sin redondear, eso
+    # bastaba para que un árbol resolviera distinto un empate entre cortes y θ se moviera 0.0001.
+    theta0 = round(iv_agrupado(y - e_y, d - e_d, z, bloque)[0], 12)
     g = fuera_de_fold(reg, y - theta0 * d)
     dentro = (e_d >= recorte[0]) & (e_d <= recorte[1])
     theta, se = iv_agrupado((y - g)[dentro], d[dentro], z[dentro], bloque[dentro])

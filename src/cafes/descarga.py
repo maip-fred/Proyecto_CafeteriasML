@@ -2,13 +2,18 @@
 
 Uso:
 
-    just datos                      # baja lo que falte hasta el nivel CAFES_NIVEL
+    just datos                      # baja todo lo que falte
     just datos --solo denue_2020_11 # solo esa fuente
     just verificar                  # revisa los SHA-256 contra el manifest
+    just modelos                    # baja los modelos congelados a models/
 
 Si un archivo ya existe y su SHA-256 coincide con el manifest, no se vuelve a bajar. Si existe
 pero no está en el manifest (por ejemplo, porque se bajó a mano), se registra con la fecha de
 modificación del archivo.
+
+Un archivo recién bajado tiene que dar el SHA-256 del manifest. Si la fuente cambió, la descarga
+falla en lugar de dar otros números en silencio (`--forzar` acepta el archivo nuevo). Las fuentes
+opcionales (la afluencia del Metro) solo avisan, porque la tabla que se usa ya está en `data/manual/`.
 
 Trampa del INEGI: una URL que no existe responde 200 con una página HTML. Por eso cada descarga
 se valida como zip antes de aceptarla.
@@ -146,8 +151,8 @@ def descargar(
         La fila del manifest para esa fuente.
 
     Raises:
-        RuntimeError: si ninguna URL entrega un zip válido, si la edición vigente ya no es la
-            esperada, o si el archivo local ya no coincide con su SHA-256 del manifest.
+        RuntimeError: si ninguna URL entrega un archivo válido, si la edición vigente ya no es la
+            esperada, o si el archivo (local o recién bajado) no da el SHA-256 del manifest.
     """
     destino = fuente.destino
     previa = manifest.get(fuente.clave)
@@ -172,7 +177,7 @@ def descargar(
         except OSError as e:
             print(f"    falló ({e}); se intenta la siguiente URL")
             continue
-        if not es_zip(tmp):
+        if fuente.es_zip and not es_zip(tmp):
             tmp.unlink()
             print("    no es un zip (probablemente la página HTML de 'no existe'); siguiente URL")
             continue
@@ -184,9 +189,18 @@ def descargar(
                     f"{fuente.clave}: la URL entregó la edición {fecha_dic}, no la "
                     f"{fuente.edicion_esperada}. Actualiza las ediciones en config.py."
                 )
+        if previa and not forzar:
+            if sha256(tmp) != previa["sha256"]:
+                tmp.unlink()
+                raise RuntimeError(
+                    f"{fuente.clave}: el archivo de la fuente cambió: no da el SHA-256 del manifest. "
+                    "Con otros datos, los resultados serían otros. Para aceptarlo, --forzar."
+                )
+            tmp.replace(destino)
+            return previa  # el mismo archivo: el manifest no cambia
         tmp.replace(destino)
         return _fila(fuente, url, destino, datetime.now(UTC).date().isoformat())
-    raise RuntimeError(f"{fuente.clave}: ninguna URL entregó un zip válido")
+    raise RuntimeError(f"{fuente.clave}: ninguna URL entregó un archivo válido")
 
 
 def descargar_todo(
@@ -195,7 +209,7 @@ def descargar_todo(
     """Descarga todas las fuentes hasta `nivel` (o solo las indicadas) y actualiza el manifest.
 
     Returns:
-        El número de fuentes que fallaron.
+        El número de fuentes que fallaron, sin contar las opcionales.
     """
     manifest = leer_manifest()
     fuentes = [f for f in config.FUENTES if (f.clave in solo if solo else f.nivel <= nivel)]
@@ -203,16 +217,21 @@ def descargar_todo(
         desconocidas = set(solo) - {f.clave for f in config.FUENTES}
         if desconocidas:
             raise SystemExit(f"Fuentes desconocidas: {sorted(desconocidas)}")
-    errores = 0
+    errores = avisos = 0
     for fuente in fuentes:
         try:
             manifest[fuente.clave] = descargar(fuente, manifest, forzar=forzar)
         except RuntimeError as e:
-            errores += 1
-            print(f"  ERROR {e}")
+            if fuente.opcional:
+                avisos += 1
+                print(f"  AVISO (opcional, se puede seguir) {e}")
+            else:
+                errores += 1
+                print(f"  ERROR {e}")
         escribir_manifest(manifest)  # se guarda tras cada fuente, para no perder avance
     print(
-        f"Listo: {len(fuentes) - errores} de {len(fuentes)} fuentes en data/raw ({config.MANIFEST.name})."
+        f"Listo: {len(fuentes) - errores - avisos} de {len(fuentes)} fuentes en data/raw "
+        f"({config.MANIFEST.name})."
     )
     return errores
 
@@ -220,29 +239,72 @@ def descargar_todo(
 def verificar_manifest() -> list[str]:
     """Revisa que cada archivo del manifest exista y conserve su SHA-256.
 
+    Que falte una fuente opcional no es un problema: `main()` solo lo avisa.
+
     Returns:
         La lista de problemas encontrados; vacía si todo está bien.
     """
+    opcionales = {f.clave for f in config.FUENTES if f.opcional}
     problemas = []
     for clave, fila in leer_manifest().items():
         ruta = config.RAIZ / fila["archivo"]
         if not ruta.exists():
-            problemas.append(f"{clave}: falta {fila['archivo']}")
+            if clave not in opcionales:
+                problemas.append(f"{clave}: falta {fila['archivo']}")
         elif sha256(ruta) != fila["sha256"]:
             problemas.append(f"{clave}: el SHA-256 de {fila['archivo']} no coincide")
     return problemas
+
+
+def bajar_modelos(carpeta: Path = config.MODELS) -> list[str]:
+    """Baja los modelos congelados de la *release* de GitHub y comprueba su SHA-256.
+
+    El SHA-256 es el que quedó en `preregistro.md` (§12 y §13) antes de abrir el test. Un archivo que
+    ya está y coincide no se vuelve a bajar.
+
+    Returns:
+        Una línea por modelo, con lo que se hizo.
+
+    Raises:
+        RuntimeError: si un archivo no da el SHA-256 registrado.
+    """
+    from cafes import particion, preregistro
+
+    lineas = []
+    for nombre, esperado in (
+        ("modelo_final.joblib", particion.hash_registrado()),
+        ("modelo_b.joblib", preregistro.hash_modelo_b()),
+    ):
+        destino = carpeta / nombre
+        if destino.exists() and sha256(destino) == esperado:
+            lineas.append(f"{nombre}: ya estaba, con el SHA-256 del preregistro")
+            continue
+        tmp = _bajar(config.URL_MODELOS + nombre, destino)
+        if sha256(tmp) != esperado:
+            tmp.unlink()
+            raise RuntimeError(f"{nombre}: no da el SHA-256 del preregistro; no se guardó")
+        tmp.replace(destino)
+        lineas.append(f"{nombre}: bajado, con el SHA-256 del preregistro")
+    return lineas
 
 
 def main(argv: list[str] | None = None) -> int:
     """Punto de entrada de `python -m cafes.descarga` (receta `just datos`)."""
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--verificar", action="store_true", help="solo revisa los SHA-256")
+    p.add_argument("--modelos", action="store_true", help="baja los modelos congelados a models/")
     p.add_argument("--solo", nargs="+", metavar="CLAVE", help="claves de config.FUENTES")
     p.add_argument("--forzar", action="store_true", help="vuelve a bajar aunque ya exista")
     p.add_argument("--nivel", type=int, default=config.CAFES_NIVEL, help="nivel máximo (1 a 3)")
     a = p.parse_args(argv)
+    if a.modelos:
+        print("\n".join(bajar_modelos()))
+        return 0
     if a.verificar:
         problemas = verificar_manifest()
+        for f in config.FUENTES:
+            if f.opcional and not f.destino.exists():
+                print(f"{f.clave}: no está en data/raw (opcional: no hace falta para reproducir)")
         print("\n".join(problemas) if problemas else "Manifest verificado: todo coincide.")
         return 1 if problemas else 0
     return 1 if descargar_todo(a.nivel, a.solo, a.forzar) else 0

@@ -1,16 +1,32 @@
 # Pendientes
 
-Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza en cada sesión de trabajo y en cada cierre de fase (`PLAN.md` §1.2, paso 7). El orden general lo da el tablero de `PLAN.md`; aquí está **lo accionable**.
+Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza en cada sesión de trabajo y en cada cierre de fase (`PLAN.md` §1.2, paso 7). El orden general lo da el tablero de `PLAN.md`; aquí está **lo accionable**, empezando por lo que falta.
 
-**Última actualización:** 2026-12-10.
+**Última actualización:** 2026-12-11.
 
 **Leyenda:**
 
 - ⬜ pendiente · 🟡 en curso · ⛔ bloqueado.
-- **Responsable:** Alfredo · Equipo · R1–R4 (roles, cuando se asignen) · IA (Claude).
+- **Responsable:** Alfredo · Equipo · IA (Claude). Los roles R1–R4 del plan no se asignaron.
 - "**Bloquea**" dice qué no puede avanzar mientras esto siga abierto.
 
-## Ahora (bloquean el avance)
+## Lo que falta para entregar
+
+Entrega y exposición: **viernes 2026-12-11, 16:00**. El análisis, el reporte, las diapositivas, el mapa y la documentación están terminados. Falta lo que solo puede hacer el equipo:
+
+| # | Qué | Quién | Para cuándo | Estado |
+|---|---|---|---|---|
+| 5 | **Probarlo en otra computadora:** seguir el README, pasos 1 a 5 (unos 15 minutos), y decir si algo no quedó claro | Jorge o Valentina | 10:30 | ⬜ |
+| 45 | **Leer el reporte,** cada quien su parte y el resumen, y avisar de lo que no pueda explicar | Los tres | 10:30 | ⬜ |
+| 46 | Grabar el **video de respaldo** del mapa, de unos 2 minutos | Alfredo | 12:00 | ⬜ |
+| 47 | **Tres ensayos con cronómetro** (si pasa de 9:45, se recorta) y las preguntas de `reports/exposicion.md` | Los tres | 13:30 | ⬜ |
+| 48 | Aceptar la invitación de GitHub | Jorge y Valentina | 10:30 | ✅ (los dos, comprobado el 2026-12-11) |
+| 10 | Cerrar la Fase 0 con el resultado del #5: bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | 12:00 | ⬜ |
+| 49 | PR final, tag `v1.0-entrega` y entregar los enlaces | IA (PR) / Alfredo | 14:30 | ⬜ |
+
+Todo lo que sigue es el historial: cada tarea, quién la hizo y cuándo se cerró. Las descripciones se dejan como se escribieron; lo que vale es la columna **Estado**.
+
+## Auditoría y equipo
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
@@ -18,37 +34,33 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 | 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ✅ (no hubo desacuerdos: 0 de 40) |
 | 3 | *(2026-12-10: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias; decisiones en equipo. Quién expone cada parte está en `reports/exposicion.md`.)* Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ✅ (2026-12-10: equipo en la portada; `valecov` y `lafarch` invitados, falta que acepten) |
 
-## Fase 0 (para cerrarla)
+## Fase 0
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ⬜ |
+| 5 | Prueba de humo de un segundo integrante: clonar y correr `just setup`, `just datos`, `just interim` y `just test` | Un compañero | El cierre de la Fase 0 | `PLAN.md` §6.2 | ⬜ (arriba) |
 | 9 | **SCIAN.** Ya se sabe (2026-12-09, `03_eda_calidad` §1.1): los diccionarios de 11/2019 a 11/2026 dicen SCIAN 2018, pero 05/2025 ya usa códigos del **SCIAN 2023** en algunos sectores; las nueve clases de 7225 no cambian. Falta: (1) confirmar con la tabla de comparación oficial del INEGI que la 722515 es la misma en 2018 y 2023; (2) la versión de 2015 (cohorte B); (3) revisar si alguna clase de las familias de demanda cambió de prefijo en el SCIAN 2023. Los cambios vistos (931410 → 931411/931412; 511 → 513; 515 → 516) quedan dentro de sus familias, porque estas usan prefijos amplios (`test_variables.py`) | IA | La Fase 3 (variables de demanda) y la Fase 6 (mapa) | `PLAN.md` §6.3 y §9.3 | ✅ (verificado el 2026-12-10 con las tablas comparativas del INEGI, `PLAN.md` v1.41) |
-| 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ |
+| 10 | PR `fase-0-cierre`: entrada en la bitácora, tablero y tag `fase-0` | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ⬜ (arriba) |
 
-## Fase 2 (en curso desde el 2026-12-09)
-
-Las fuentes, la calidad, las variables del DENUE y el diccionario ya están, y no usan la etiqueta. El EDA (#26) usa la etiqueta, así que se corre una sola vez, cuando se congele.
+## Fase 2 (cerrada el 2026-12-10)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 26 | EDA de H1–H4 y H6, solo con el entrenamiento, registrado en `bitacora/hipotesis.md` (incluidas las que fallen). **Hecho el 2026-12-10** (`03` §7, `eda.py`): ninguna diferencia excluye el 0; H3 y H6 no se sostienen | IA | El cierre de la Fase 2 | `PLAN.md` §9.5 | ✅ |
 | 28 | Cierre de la Fase 2: se cierra **con la etiqueta congelada**, después de volver a correr el EDA con ella (unos minutos) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §1.2 | ✅ (cerrada el 2026-12-10, `PLAN.md` v1.40) |
 
-## Fase 3 (en curso desde el 2026-12-09)
-
-Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la selección y el `Pipeline` ya están. Lo que falta y no usa la etiqueta puede avanzar ya; la selección con L1 y la permutación sí la usan.
+## Fase 3 (cerrada el 2026-12-10)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
 | 32 | *(2026-12-10: el tag `preregistro` se pone sin esta revisión, por decisión de Alfredo; se declara en el reporte. Sigue valiendo hacerla antes de abrir el test.)* **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ✅ (2026-12-10: Jorge D. Lafarga revisó la tabla, sin dudas, después de abrir el test; no la cotejó contra el código) |
 | 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **Los pasos 2 y 3 y la tabla final ya están en `04_variables` §14** (2026-12-09), con su regla en `preregistro.md` §7 (D23); corren solos en cuanto se congele la etiqueta, y `just congelar variables` escribe la lista y el SHA-256 de su tabla en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ✅ (2026-12-10: entran 37 de 54; tag `preregistro`) |
 
-## Fases 4 a 6 (notebooks listos y ensayados; corren con la etiqueta congelada)
+## Fases 4 a 6 (cerradas el 2026-12-10)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 37 | **(1), (2), (3) y (3b) hechos el 2026-12-10: etiqueta `y_id`, 37 variables (tag `preregistro`), modelo B y modelo final M3 congelados, con el tag `modelo-congelado` y su *release* (los dos modelos).** **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (3b) [Nv2] `just nb 04b_cohorte_b`, `just nb 05b_modelo_b` y `just congelar modelo-b` (el SHA-256 del modelo B en el preregistro §12), con `models/modelo_b.joblib` en la misma *release*; (4) `just evaluar-test` (el `06` incluye el backtest, §10) (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | 🟡 (pasos 1 a 6 hechos; falta el tag `test-abierto` al fusionar) |
+| 37 | **(1), (2), (3) y (3b) hechos el 2026-12-10: etiqueta `y_id`, 37 variables (tag `preregistro`), modelo B y modelo final M3 congelados, con el tag `modelo-congelado` y su *release* (los dos modelos).** **(1) hecho el 2026-12-10: etiqueta `y_id` congelada. Antes del paso (2) van la afluencia del Metro (#16) y la cohorte B (#22, #17), porque el equipo decidió hacer los tres niveles (`PLAN.md` §1.1).** **Al cerrar el Gate 0, en este orden** (todo ya está programado y ensayado con `just ensayo`): (1) `just congelar etiqueta y_…` y commit; (2) `just nb 04_variables` (pasos 2 y 3, §14) y `just congelar variables`; commit y tag `preregistro`; (3) `just nb 05_modelado` (unas 5 horas, sobre todo la CV anidada) y `just congelar modelo`; commit, tag `modelo-congelado` y *release* con `models/modelo_final.joblib`; (3b) [Nv2] `just nb 04b_cohorte_b`, `just nb 05b_modelo_b` y `just congelar modelo-b` (el SHA-256 del modelo B en el preregistro §12), con `models/modelo_b.joblib` en la misma *release*; (4) `just evaluar-test` (el `06` incluye el backtest, §10) (abre el test **una vez** y corre el `06`) y tag `test-abierto`; (5) `just nb 08_despliegue` y `just nb 09_monitoreo`; (6) escribir las lecturas y conclusiones de cada notebook con los resultados | IA (PR) / Alfredo (fusión) | Las Fases 5 y 6 | `PLAN.md` §10.8, §11 a §13 | ✅ (2026-12-10: los seis pasos, con sus tags) |
 
 ## Fase 6 (mapa y despliegue)
 
@@ -57,11 +69,11 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | 39 | Sensibilidad del mapa con el DENUE 11/2026 (§10.6): `matriz.contexto_despliegue("2026_11", fecha=…)` y correlación de rangos con el mapa base. Necesita el modelo congelado | IA | — | `PLAN.md` §10.6 | ✅ (2026-12-10, `08` §2.1: correlación de rangos de 0.97) |
 | 40 | Dominio de aplicabilidad del mapa. **Programado** (`mapa.dominio()`, `08_despliegue` §2): fuera de soporte si no hay cafeterías de la cohorte a 1 km o si alguna de las 10 variables principales cae fuera de p1–p99; corre con el modelo de despliegue | IA | El mapa final | `PLAN.md` §13.1 | ✅ (2026-12-10: 51% de los hexágonos con soporte) |
 | 41 | **Aprobar D24** (precisiones de implementación de las Fases 4 a 6, `PLAN.md` §4): la lista de variables congelada con su SHA-256; la incertidumbre de la ficha con las p de los remuestreos por celda; las razones en la escala del modelo; los vacíos no cuentan para el dominio; la robustez sin volver a medir la etiqueta contra 11/2024 y 11/2026; el monitoreo en `09`; la alcaldía de B2b por polígono; los empates del top k con peso proporcional; la referencia del PSI (entrenamiento y, al abrir el test, toda la cohorte A); el mapa con dos capas; la ficha sin rango con otro perfil | Alfredo | Nada por ahora (el código ya las usa; si alguna no se aprueba, se cambia antes del Gate 0) | `PLAN.md` D24 | ✅ (aprobada el 2026-12-10) |
-| 42 | *(2026-12-10: hechas la línea de comando de la ficha [Nv2] (con perfil, inversión y utilidad propias) y la ficha técnica en HTML (`08`, `docs/ficha_tecnica.html`); la etiqueta contra 11/2024 y 11/2026 ya está cubierta por `gate0_robustez.csv` (98.8% a 99.7% de coincidencia); "251 y más" con 500 programado como variante de robustez del `06` §5 (`variables.personal_500`; Spearman de 0.996 a 0.998 con las de 300 en el entrenamiento); la cohorte completa, programada en el `06` §5.1 (`robustez.py`, 7,107 cafeterías); solo falta el video del mapa, que se graba con el mapa final.)* **Pendientes del Nv1 de las Fases 5 y 6 que el código todavía no hace:** robustez con la cohorte completa y con la etiqueta medida contra 11/2024 y 11/2026 (§12.5); en el tornado, la sensibilidad de "251 y más" con 500 y el ajuste por truncamiento (que se declaró imposible: el VE es una cota superior) (§12.3); la ficha técnica en HTML en `docs/` (hoy solo `model_card.md`); el video de respaldo del mapa (§13.2); la línea de comando de la ficha [Nv2] | IA | El cierre de las Fases 5 y 6 | `PLAN.md` §12.3, §12.5, §13.2 a §13.4 | 🟡 (todo hecho salvo el video de respaldo del mapa, del equipo; el ajuste por truncamiento no se calcula y se declara) |
+| 42 | *(2026-12-10: hechas la línea de comando de la ficha [Nv2] (con perfil, inversión y utilidad propias) y la ficha técnica en HTML (`08`, `docs/ficha_tecnica.html`); la etiqueta contra 11/2024 y 11/2026 ya está cubierta por `gate0_robustez.csv` (98.8% a 99.7% de coincidencia); "251 y más" con 500 programado como variante de robustez del `06` §5 (`variables.personal_500`; Spearman de 0.996 a 0.998 con las de 300 en el entrenamiento); la cohorte completa, programada en el `06` §5.1 (`robustez.py`, 7,107 cafeterías); solo falta el video del mapa, que se graba con el mapa final.)* **Pendientes del Nv1 de las Fases 5 y 6 que el código todavía no hace:** robustez con la cohorte completa y con la etiqueta medida contra 11/2024 y 11/2026 (§12.5); en el tornado, la sensibilidad de "251 y más" con 500 y el ajuste por truncamiento (que se declaró imposible: el VE es una cota superior) (§12.3); la ficha técnica en HTML en `docs/` (hoy solo `model_card.md`); el video de respaldo del mapa (§13.2); la línea de comando de la ficha [Nv2] | IA | El cierre de las Fases 5 y 6 | `PLAN.md` §12.3, §12.5, §13.2 a §13.4 | ✅ (todo menos el video, que pasó a #46; el ajuste por truncamiento no se puede calcular y se declara) |
 | 43 | **Calibrar el bootstrap por bloques antes de abrir el test:** simular con el entrenamiento (12 bloques al azar como test falso y un score sin señal, unas 500 veces) qué tan seguido T0 y N1 "excluyen" sin que haya señal. Si pasa de 5%, cambiar el método (por ejemplo, una prueba de permutación por bloques) con una nota fechada en el preregistro, **antes** de abrir el test. Motivo: la duda del revisor y que, en un ensayo con etiquetas al azar, N1 salió ✔ por $1,940 (T0 no, y la lectura fue "no concluyente") | IA | Abrir el test | Revisión del PR #20 | ✅ |
-| 44 | *(2026-12-10: redactadas la interpretación de la figura del enlace, la auditoría (§2.4), la calidad (§2.5), el EDA (§2.6), las variables (§3.2) y la selección (§3.4), con sus cifras desde las tablas; y después del modelo congelado, **F4 (§4.1 a §4.4) y las limitaciones (§7)**; faltan el resumen ejecutivo, la figura de t\* (§1.2), F5, F6 y las conclusiones, que esperan el test.)* **Redactar lo pendiente del reporte** (`reports/reporte.md`, marcado con "Pendiente"): resumen ejecutivo, interpretación de cada figura, calidad (F2), EDA de H1 a H6 (#26), variables y selección (F3), F4 a F6, limitaciones y conclusiones. Las cifras ya se llenan solas (`just pdf`); se cierra cuando `just pdf --final` pasa y otra persona revisó cada sección (§15.1) | IA + equipo | La apertura del test | `PLAN.md` §15.1 y §15.3 | 🟡 (2026-12-10: redactado completo; faltan los nombres del equipo (#3) y la revisión cruzada) |
+| 44 | *(2026-12-10: redactadas la interpretación de la figura del enlace, la auditoría (§2.4), la calidad (§2.5), el EDA (§2.6), las variables (§3.2) y la selección (§3.4), con sus cifras desde las tablas; y después del modelo congelado, **F4 (§4.1 a §4.4) y las limitaciones (§7)**; faltan el resumen ejecutivo, la figura de t\* (§1.2), F5, F6 y las conclusiones, que esperan el test.)* **Redactar lo pendiente del reporte** (`reports/reporte.md`, marcado con "Pendiente"): resumen ejecutivo, interpretación de cada figura, calidad (F2), EDA de H1 a H6 (#26), variables y selección (F3), F4 a F6, limitaciones y conclusiones. Las cifras ya se llenan solas (`just pdf`); se cierra cuando `just pdf --final` pasa y otra persona revisó cada sección (§15.1) | IA + equipo | La apertura del test | `PLAN.md` §15.1 y §15.3 | ✅ (2026-12-10: completo; la lectura del equipo pasó a #45) |
 
-## Gate 0 (después de la auditoría)
+## Gate 0 (cerrado el 2026-12-10)
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
@@ -69,11 +81,11 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 | 12 | *(2026-12-10: preregistrado en el §12; X de B armada; **modelo B congelado** (M4a, SHA-256 en el §12); falta su evaluación en toda A, en el `06` §10 al abrir el test; `modelo_b.joblib` ya está en la *release*.)* Cohorte B y **backtest B → A**: primera prioridad del nivel 2 (D21). Se decide si se adelanta con la fecha de la exposición (P3) | IA | — | `PLAN.md` §13.6 | ✅ (2026-12-10: AUC 0.570, límite t de 0.547, `06` §10) |
 | 13 | Cerrar el Gate 0 con un PR `gate-0-cierre` desde `main`: entrada en la bitácora, tablero, tag `gate-0` y **publicar la sal** en `data/manual/auditoria_sal.txt` (D20) | IA (PR) / Alfredo (fusión) | — | `PLAN.md` §7.6 | ✅ (2026-12-10: bitácora, tablero, sal y tag `gate-0`) |
 
-## Puede avanzar ya, en paralelo a la auditoría
+## Otras tareas
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
+| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ✅ (2026-12-11, 16:00) |
 | 20 | *(2026-12-10: **no se evaluó antes de congelar las variables.** El modelo capta parte de eso con `dist_indep` (`06` §6.1). Agregarla ahora, después de ver la CV, cambiaría lo preregistrado: queda como limitación y como primera mejora a futuro.)* **Puntos aproximados en el DENUE:** ya reportado en `03_eda_calidad` §5: 25.2% del entrenamiento comparte el punto exacto con 3 o más negocios, y 58% de esas están en un mercado o plaza. En la Fase 3, evaluar `en_plaza_o_mercado` (del DENUE 11/2020, válida en t0) como variable candidata y si las variables por radio necesitan un ajuste | IA | — | Revisión de la hoja de auditoría (2026-12-09) | ⛔ (ya no se puede sin romper el preregistro; se declara en el reporte) |
 | 22 | Cohorte B, embudo preliminar [Nv2]. **Hecho el 2026-12-10:** 2,616 entrantes; cierre `y_id` de 53.2% contra 11/2019 (D27) | IA | El backtest B → A (D21) | `PLAN.md` §7.5 | ✅ |
 
@@ -83,12 +95,14 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 |---|---|---|---|---|
 | 16 | Afluencia del Metro. **Hecho el 2026-12-10** (D25): el portal empieza en 2021, así que 2014 y 2019 salen del STC; `just afluencia`, `data/manual/afluencia_metro_anual.csv` | IA | `data/README.md` | ✅ |
 | 17 | Marco Geoestadístico 2010 (cohorte B). **Resuelto el 2026-12-10 (D27):** ya no se puede bajar del INEGI; se usan los polígonos del Marco 2020 con la misma clave (2,430 de 2,432 AGEB) | IA | `PLAN.md` D27 | ✅ |
-| 7 | **Censos Económicos 2024 (opcional, D19):** exportar del manejador en línea del INEGI la clase 722515 de la CDMX, estrato de 0 a 10 personas, para una sensibilidad de π e I | Quien tenga tiempo | `PLAN.md` D19 | ⬜ |
+| 7 | **Censos Económicos 2024 (opcional, D19):** exportar del manejador en línea del INEGI la clase 722515 de la CDMX, estrato de 0 a 10 personas, para una sensibilidad de π e I | Quien tenga tiempo | `PLAN.md` D19 | ✂️ (no se usa: no hay archivo descargable; D19) |
 
 ## Hechos recientemente
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Auditoría final del proyecto.** Corrige la reproducción en otra computadora (descargas, modelos y `05b`), completa el reporte (matriz de confusión, F1, limpieza, K-Means), los notebooks `02` y `04`, el mapa, la ficha y todos los documentos. El detalle está en `PLAN.md` §19 (v1.48) y en `bitacora/uso_ia.md` |
+| 2026-12-10 | **Mapa y ficha en lenguaje claro:** razones "a favor" o "en contra"; en el mapa, solo las del lugar. Mismas cifras. Checklist del profesor al día (`PLAN.md` §16) |
 | 2026-12-10 | **Fase 3 cerrada** (#32): revisión de fugas de Jorge D. Lafarga, sin dudas. Equipo en la portada y exposición repartida (#3) |
 | 2026-12-10 | **Test abierto** (18:13) y Fases 5, 6 y 7 cerradas. Concluyente con T0 en el filo; N1 firme; backtest con AUC 0.570; Double ML con −9.8 puntos. Reporte, 12 diapositivas, README y bitácora escritos |
 | 2026-12-10 | **Segundo ensayo completo** antes de abrir el test, ya con el `06` §6.1: 16 de 16 pasos en 25 minutos; con etiquetas al azar, T0 y N1 salen ✘. Conclusiones del `07`; `08` §2.1 programada (#39); respuestas a las 22 preguntas y borrador de las diapositivas (`just diapositivas`). Alfredo aprobó abrir el test |

@@ -60,15 +60,31 @@ Las decisiones del proyecto se tomaron en equipo, con participación equitativa,
 
 ## Dónde está cada cosa
 
+**Lo que se entrega:**
+
+| Qué | Dónde |
+|---|---|
+| El reporte de las seis fases | [`reports/reporte.pdf`](reports/reporte.pdf) |
+| El código, en 13 notebooks ya ejecutados | [`notebooks/`](notebooks/) |
+| Las diapositivas, el guion y las preguntas probables | [`reports/diapositivas.pdf`](reports/diapositivas.pdf) y [`reports/exposicion.md`](reports/exposicion.md) |
+| El mapa | [maip-fred.github.io/Proyecto_CafeteriasML](https://maip-fred.github.io/Proyecto_CafeteriasML/) |
+
+**Lo que lo respalda:**
+
 | Documento | Qué tiene |
 |---|---|
-| [`PLAN.md`](PLAN.md) | El plan fase por fase (CRISP-DM). Su [tablero de estado](PLAN.md#tablero-de-estado) dice qué fases ya terminaron |
 | [`bitacora/readme.md`](bitacora/readme.md) | Qué hicimos en cada fase y por qué, en lenguaje sencillo |
+| [`model_card.md`](model_card.md) | La ficha técnica del modelo: para qué sirve, para qué no y qué tan bueno es |
 | [`preregistro.md`](preregistro.md) | Las reglas escritas antes de ver los resultados: etiqueta, criterios de éxito, variables y modelo |
-| [`reports/reporte.pdf`](reports/reporte.pdf) | El reporte completo |
-| [`propuesta/`](propuesta/) | La propuesta v2 (Markdown y PDF) y el borrador v1 |
-| [`PENDIENTES.md`](PENDIENTES.md) | Lo que falta hacer, quién lo tiene y qué bloquea |
-| [`FUENTES.md`](FUENTES.md) | Reglas de citas, registro de cada cifra externa y la lista completa de referencias (APA 7) |
+| [`PLAN.md`](PLAN.md) | El plan fase por fase (CRISP-DM), cada decisión con su motivo, la [lista de requisitos del curso](PLAN.md#16-checklist-final-contra-los-requisitos-del-profesor) y los [temas que usamos](PLAN.md#161-lo-que-vimos-en-el-curso-y-dónde-lo-usa-el-proyecto) |
+| [`bitacora/hipotesis.md`](bitacora/hipotesis.md) | Las seis hipótesis, incluidas las que fallaron |
+| [`bitacora/uso_ia.md`](bitacora/uso_ia.md) | Qué hizo la IA, qué decidió el equipo y dónde se equivocó |
+| [`data/README.md`](data/README.md) | De dónde sale cada dato, cómo se obtuvo y con qué licencia |
+| [`FUENTES.md`](FUENTES.md) | Reglas de citas, registro de cada cifra externa y la lista de referencias (APA 7) |
+| [`PENDIENTES.md`](PENDIENTES.md) | La lista de tareas del proyecto, con su estado |
+| [`propuesta/`](propuesta/) | La propuesta original |
+
+**El código** está en `src/cafes/`, documentado y con pruebas en `tests/`. Los notebooks llaman a esas funciones, muestran los resultados y los explican.
 
 ## Datos
 
@@ -76,84 +92,174 @@ Usamos datos públicos:
 
 - **INEGI:**
     - Directorio Estadístico Nacional de Unidades Económicas (DENUE), varias ediciones;
-    - Censos Económicos 2019 y 2024;
+    - Censos Económicos 2019;
     - Censos de Población y Vivienda 2010 y 2020;
     - Marco Geoestadístico;
     - INPC.
 - **Gobierno de la Ciudad de México:** estaciones del Metro y del Metrobús, y afluencia del Metro (Portal de Datos Abiertos, CC BY 4.0).
 
-Los archivos no se suben al repositorio: se descargan con `just datos`. Cuándo se bajó cada uno y cómo se cita está en `data/README.md`.
+Los archivos no se suben al repositorio: se descargan con `just datos`. Cuándo se bajó cada uno y cómo se cita está en [`data/README.md`](data/README.md).
 
 *Fuente de los datos: INEGI y Gobierno de la Ciudad de México. Los cálculos, el modelo y sus conclusiones son elaboración propia del equipo y no son cifras oficiales del INEGI.*
 
-## Cómo empezar
+## Reproducir el proyecto paso a paso
 
-Se necesita [uv](https://docs.astral.sh/uv/) y [just](https://github.com/casey/just): `uv tool install rust-just`.
+Hay tres maneras, según cuánto quieras comprobar:
+
+| Quiero… | Qué hago | Tiempo |
+|---|---|---|
+| **Ver los resultados** | Nada que instalar: abre el [mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/), el [reporte](reports/reporte.pdf) o los [notebooks](notebooks/) en GitHub | — |
+| **Comprobar que funciona en mi computadora** | Pasos 1 a 5 | Unos 15 minutos |
+| **Rehacer todos los resultados desde cero** | Pasos 1 a 6 | Unas 4 horas y media |
+
+**Qué computadora se necesita:** 8 GB de memoria, 4 GB libres en disco e internet. Lo probamos en Linux (Ubuntu en WSL2, dentro de Windows 11). En macOS debería funcionar igual. En Windows usa WSL2: sin él no lo hemos probado.
+
+### Paso 1. Instalar las herramientas
+
+Solo la primera vez. Se necesitan `git`, [uv](https://docs.astral.sh/uv/) (instala Python y las librerías) y [just](https://github.com/casey/just) (corre los comandos del proyecto). **No hace falta instalar Python.**
+
+**En Windows,** primero instala WSL2. Abre PowerShell como administrador, corre `wsl --install`, reinicia y abre la aplicación **Ubuntu**. Todo lo que sigue se escribe en esa ventana.
+
+**En Ubuntu o WSL2:**
+
+```bash
+sudo apt update
+sudo apt install -y git curl libgomp1 libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**En macOS,** con [Homebrew](https://brew.sh):
+
+```bash
+brew install git uv libomp pango
+```
+
+**En los dos,** cierra la terminal, ábrela otra vez y corre:
+
+```bash
+uv tool install rust-just
+uv tool update-shell
+```
+
+Vuelve a cerrar y abrir la terminal.
+
+✅ **Salió bien si** `git --version`, `uv --version` y `just --version` contestan con un número.
+
+### Paso 2. Bajar el proyecto
 
 ```bash
 git clone https://github.com/maip-fred/Proyecto_CafeteriasML.git
 cd Proyecto_CafeteriasML
-just setup        # instala Python 3.13 y las dependencias fijadas en uv.lock
-just datos        # baja los datos (unos 450 MB) y verifica sus SHA-256
-just interim      # arma los parquet armonizados del DENUE
-just test         # corre las pruebas
 ```
 
-`just` sin argumentos muestra todas las recetas.
+Usa `git clone` y no el botón *Download ZIP*: el zip no trae las etiquetas de versión (*tags*), y sin ellas el notebook `06` no abre el test. Todos los comandos que siguen se corren dentro de esa carpeta.
 
-## Reproducir todo
+✅ **Salió bien si** `just` muestra la lista de comandos disponibles.
 
-Desde un clon limpio, un solo comando rehace todos los resultados:
+### Paso 3. Instalar el entorno
 
 ```bash
-just reproducir   # setup, datos, verificar, interim, test, notebooks y sellar, en ese orden
+just setup
 ```
 
-Mientras la etiqueta no esté congelada, tarda unos 15 minutos más la descarga. Con la etiqueta y el modelo congelados, el `05` agrega unas 3.5 horas la primera vez con 16 núcleos (sobre todo la CV anidada; después sale de la caché) y necesita `models/modelo_final.joblib`, que se baja de la *release* `modelo-congelado` de GitHub: si falta, el `05` lo reentrena y solo lo acepta si da el mismo SHA-256. Al terminar, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`: los resultados son los mismos que están en el repositorio. La excepción son algunas tablas del `06`, que pueden cambiar en el decimal 16 porque las sumas se hacen en paralelo.
+Instala Python 3.13 y las versiones exactas de cada librería, dentro de la carpeta del proyecto. No toca lo demás de tu computadora. Tarda de 1 a 5 minutos.
 
-**Por qué es reproducible:**
+✅ **Salió bien si** termina con `Installed kernelspec cafes`.
 
-- **Datos.** Se bajan de su fuente oficial. Cada archivo se compara con el SHA-256 de `data/manifest.csv`: si el INEGI cambiara un archivo, `just verificar` falla en lugar de dar otros números.
-- **Entorno.** Python 3.13 y todas las versiones están fijadas en `uv.lock`.
-- **Azar.** Todo usa la semilla `config.SEMILLA` (2026).
-- **Código.** La lógica vive en `src/cafes/`, documentada y con pruebas (`tests/`). Los notebooks solo la llaman y explican los resultados.
-- **Lo que se hizo a mano** está en `data/manual/` y sí se sube, con su fuente y fecha (`data/README.md`): la revisión de cadenas, las fechas de apertura de las estaciones, las respuestas de la auditoría en Street View y la serie del INPC. El INPC se bajó de la API del INEGI con `just inpc`, que necesita una clave gratuita; para replicar no hace falta, porque el CSV ya está en el repositorio.
+### Paso 4. Bajar los datos y los modelos
 
-**Orden de los notebooks** (`just notebooks`). Van en el orden de sus dependencias, no en el de su número:
+```bash
+just datos        # baja las 18 fuentes públicas, unos 470 MB
+just verificar    # comprueba que sean exactamente los mismos archivos
+just modelos      # baja los dos modelos congelados
+just interim      # prepara las nueve ediciones del directorio del INEGI
+```
 
-| Notebook | Necesita | Produce |
+Tarda unos 5 minutos, según tu internet. **No se necesita ninguna clave ni un archivo `.env`.**
+
+✅ **Salió bien si** aparecen `Listo: 18 de 18 fuentes` y `Manifest verificado: todo coincide`. Si alguna de las tres fuentes de afluencia del Metro falla, sale un AVISO y se puede seguir: lo que usa el proyecto ya está en el repositorio.
+
+### Paso 5. Correr las pruebas
+
+```bash
+just test
+```
+
+Tarda unos 3 minutos.
+
+✅ **Salió bien si** termina con `passed` y ningún `failed`. Con esto ya comprobaste que el proyecto funciona en tu computadora.
+
+### Paso 6. Rehacer todos los resultados
+
+```bash
+just notebooks
+```
+
+Vuelve a ejecutar los 13 notebooks, en orden, y al final compara los resultados con los publicados. Deja la computadora encendida y conectada. Lo más lento es el `05`, que entrena y compara los modelos. Para correr los pasos 3 a 6 de un jalón, usa `just reproducir`.
+
+✅ **Salió bien si** termina con `BIEN: las 105 tablas dan los mismos resultados que las publicadas.` Puedes repetir esa comparación cuando quieras con `just comparar`.
+
+Es normal que `git status` marque tablas, notebooks y figuras como modificados. Los modelos suman en paralelo, y el orden de la suma mueve el último decimal. `just comparar` compara los números y no cuenta ese redondeo. Si dice `REVISAR`, muestra cada número que cambió, para ver de qué tamaño es el cambio. Para dejar el repositorio como lo descargaste, corre `git restore .`
+
+### Después: usar lo que hicimos
+
+| Qué | Comando | Necesita |
 |---|---|---|
-| `02_enlace_etiqueta` | `data/raw` y `data/interim` | La cohorte A, sus etiquetas, la muestra de auditoría y `reports/tablas/gate0_*.csv` |
-| `01_negocio` | El CE 2019 y `gate0_embudo.csv` (solo el número de entrantes) | Los supuestos financieros y `reports/tablas/negocio_*.csv` |
-| `00_datos` | `data/manifest.csv`, `data/raw`, `data/interim` y `data/manual` | La tabla de fuentes (`reports/tablas/fuentes.csv`) |
-| `04_variables` | El DENUE 2015 y 11/2020, el Censo 2020, el Marco Geoestadístico, las estaciones de SEMOVI con `estaciones_sin_anio.csv` y el entrenamiento | Las 54 variables del entrenamiento (con la afluencia del Metro, D25) (`data/processed/X_a_train.parquet`, no se sube), su resumen, el diccionario de datos, la auditoría de fugas (`reports/tablas/auditoria_fugas.csv`), las variables casi repetidas que salen, los atípicos, el mapa de calor de correlaciones y la malla H3 del mapa (`data/processed/malla_r9.parquet`) |
-| `04b_cohorte_b` [Nv2] | El DENUE 2015, 2010, 11/2019 y 11/2020, el Censo 2010, las estaciones al 2014-12-31 y la afluencia de 2014 | La cohorte B para el backtest (`data/processed/cohorte_b.parquet` y `X_b.parquet`, no se suben), `reports/tablas/b_*.csv` y la parte descriptiva de H2 |
-| `03_eda_calidad` | `data/interim`, el entrenamiento (después de `just sellar`) y `gate0_*.csv` | La calidad de los datos (`reports/tablas/calidad_*.csv`) y, con la etiqueta congelada, el EDA |
-| `05_modelado` | La etiqueta y la lista de variables congeladas en `preregistro.md`, con el tag `preregistro` | La selección del modelo (`reports/tablas/modelos_cv.csv`), la CV anidada, la importancia en CV y `models/modelo_final.joblib` (no se sube: va como *release*) |
-| `06_evaluacion` | El modelo congelado (tag `modelo-congelado` y su SHA-256 en el preregistro) y la apertura registrada con `just evaluar-test` | Los criterios del preregistro en el test, la evaluación financiera, la robustez, la interpretación, la ética y el modelo de despliegue |
-| `07_zonas` [Nv2] | El entrenamiento de A (`X_a_train`) con su etiqueta congelada y la malla | K-Means de zonas con nombre (K por silueta, codo y Davies-Bouldin), el cierre por zona con IC, las zonas de la malla (`malla_zonas.parquet`) para los popups y la ficha, y H6 exploratoria: `reports/tablas/zonas_*.csv` y `h6_zonas.csv` |
-| `08_despliegue` | El modelo de despliegue y la malla | El mapa (`docs/index.html`), la ficha por ubicación y `model_card.md` |
-| `09_monitoreo` | El entrenamiento y el DENUE 05/2025 | El drift (`reports/tablas/psi_entrenamiento.csv`; al abrir el test, `psi_cohorte_a.csv`) y la calidad del dato entre ediciones. Ya tiene valores reales |
-| `10_dml_cadenas` [Nv3] | Toda la cohorte A (del `06` §9), después de abrir el test | El efecto de una cadena a 250 m o menos sobre la supervivencia con Double ML (el `dml()` del capítulo 9, con folds y error estándar por bloque), placebo y sensibilidad: `reports/tablas/dml_*.csv` |
+| Abrir el mapa en tu computadora | `just mapa` y entra a <http://localhost:8000> | Paso 3 |
+| Evaluar un local | `just ficha 19.35 -99.1622` (latitud y longitud) | Paso 6 |
+| Evaluarlo con tus números | `just ficha 19.35 -99.1622 --inversion 800000 --utilidad 300000` | Paso 6 |
+| Abrir los notebooks | `uv run jupyter lab` | Paso 3 |
+| Rehacer el reporte y las diapositivas | `just pdf --final` y `just diapositivas --final` | Paso 3 |
 
-**Mientras la etiqueta no esté congelada**, `05`, `06` y `08` solo dicen que están pendientes (y `04` §14 también). El orden para correrlos de verdad está en `PENDIENTES.md` #37: `just congelar etiqueta`, `just congelar variables`, `just congelar modelo` y `just evaluar-test`, que abre el test **una sola vez** y lo anota en `reports/tablas/registro_test.csv`. `just ensayo` corre todo ese flujo con **etiquetas al azar** en una copia aislada del repositorio, para comprobar que funciona sin tocar el test ni este repositorio.
+La primera ficha tarda cerca de un minuto, porque arma los datos de toda la ciudad; las siguientes, unos 10 segundos. Para saber la latitud y la longitud de un lugar, haz clic derecho sobre él en Google Maps.
 
-Entre `00_datos` y `03_eda_calidad`, `just notebooks` corre `just sellar`, que parte la cohorte en entrenamiento y test sellado (`PLAN.md` §9.1). Usa los bloques de `data/manual/bloques.csv`, así que en cualquier máquina da el mismo test. El test solo se abre con `particion.cargar_test()`, cuando el modelo esté congelado. Después de `04_variables`, `just sellar-variables` escribe la X del test con la misma función que la del entrenamiento, sin mostrarla (`PLAN.md` §10.5).
+### Si algo falla
 
-**El reporte final** se escribe en `reports/reporte.md` y el guion de la exposición en `reports/exposicion.md`. Ningún número se escribe a mano: cada uno es un marcador `{{ nombre }}` que `just pdf` llena con las tablas de `reports/tablas/` (`src/cafes/reporte.py`) para generar `reports/reporte.pdf`.
-- Mientras falten resultados (los del test, por ejemplo), las cifras pendientes salen resaltadas como ⟦nombre⟧.
-- `just pdf --final` falla si queda alguna.
+| Mensaje | Qué hacer |
+|---|---|
+| `just: command not found` o `uv: command not found` | Cierra y abre la terminal. Si sigue, corre `uv tool update-shell` y vuelve a abrirla |
+| `libgomp.so.1: cannot open shared object file` | `sudo apt install -y libgomp1` |
+| `Library not loaded: libomp.dylib` (macOS) | `brew install libomp` |
+| `cannot load library 'libpango…'` | Solo afecta a los PDF. Instala Pango, como en el paso 1 |
+| `el archivo de la fuente cambió` | El INEGI publicó otra versión. Con otros datos saldrían otros números, por eso se detiene. Escríbenos en los *issues* |
+| `ninguna URL entregó un archivo válido` | La página del INEGI falló. Espera unos minutos y repite `just datos`: sigue donde se quedó |
+| El notebook se detiene con `Kernel died` | Falta memoria. Cierra otros programas y repite con `just nb` y el nombre del notebook, por ejemplo `just nb 06_evaluacion` |
+| El notebook `06` dice `Pendiente: el tag modelo-congelado` | Bajaste el zip. Usa `git clone`, o corre `git fetch --tags` |
 
-**La sal de la auditoría** (`CAFES_SAL`) **no hace falta para replicar.** Solo sirve para que la auditoría sea ciega.
+## Por qué los resultados son los mismos
 
-- Sin la sal, el notebook `02` usa los archivos de auditoría publicados en `data/manual/` y calcula las mismas métricas.
-- Con la sal, vuelve a generar la muestra y comprueba que coincida con la publicada; nunca la sobrescribe.
-- Al cerrar el Gate 0 (2026-12-10) se publicó en `data/manual/auditoria_sal.txt` (`PLAN.md` D20): cualquiera puede rehacer también la muestra. Sin `.env`, el código usa la publicada.
+- **Datos.** Cada archivo se compara con el SHA-256 de `data/manifest.csv`. Si la fuente cambió, la descarga se detiene en lugar de dar otros números.
+- **Entorno.** Python 3.13 y todas las versiones están fijadas en `uv.lock`.
+- **Azar.** Todo usa la misma semilla, 2026 (`config.SEMILLA`).
+- **Modelo.** Se congeló antes de abrir el test. Su SHA-256 está en [`preregistro.md`](preregistro.md), y el notebook `06` no corre con otro.
+- **Lo hecho a mano** está en `data/manual/`, con su fuente y fecha: la auditoría en Street View, las cadenas dudosas, las fechas de las estaciones y la inflación.
+- **Los números del reporte** no se copian: cada uno sale de una tabla de `reports/tablas/`. `just pdf --final` falla si falta alguno.
 
-**Notas por sistema:**
+## Los notebooks, en orden
 
-- **macOS:** LightGBM y XGBoost necesitan `brew install libomp`.
-- **Windows:** el PDF necesita Pango (weasyprint).
+Van en el orden en que dependen unos de otros, no en el de su número. `just notebooks` los corre así:
+
+| # | Notebook | Fase | Qué hace | Tiempo |
+|---|---|---|---|---|
+| 1 | `02_enlace_etiqueta` | 2 | Sigue a cada cafetería entre 2020 y 2025, calcula la etiqueta y decide si es confiable con la auditoría | 2 min |
+| 2 | `01_negocio` | 1 | El cliente, cuánto cuesta abrir, el umbral para abrir y los criterios de éxito | Menos de 1 min |
+| 3 | `00_datos` | 2 | De dónde sale cada dato y la comprobación de que es el mismo | Menos de 1 min |
+| 4 | `04_variables` | 3 | Las 54 variables, la revisión de fugas, la limpieza y la selección de las 37 que entran | 20 min |
+| 5 | `04b_cohorte_b` | 3 | Las cafeterías de 2010 a 2014, para el backtest | 2 min |
+| 6 | `03_eda_calidad` | 2 | La calidad de los datos y el análisis exploratorio de las hipótesis | 3 min |
+| 7 | `05_modelado` | 4 | Compara las reglas simples y los cinco modelos, y congela el ganador | 3 h |
+| 8 | `05b_modelo_b` | 4 | Entrena el modelo del backtest con las cafeterías de 2010 a 2014 | 30 min |
+| 9 | `06_evaluacion` | 5 | Abre el test: métricas, dinero, robustez, interpretación y ética | 15 min |
+| 10 | `07_zonas` | 5 | Agrupa la ciudad en cuatro tipos de zona con K-Means | Menos de 1 min |
+| 11 | `08_despliegue` | 6 | El mapa, la ficha de una ubicación y la ficha técnica | 7 min |
+| 12 | `09_monitoreo` | 6 | Cuánto ha cambiado la ciudad desde que se entrenó el modelo y cómo vigilarlo | 1 min |
+| 13 | `10_dml_cadenas` | Extra | Si una cadena cerca perjudica, con Double ML | 1 min |
+
+Los tiempos son de una laptop con 16 núcleos; no dependen del internet. El `05` reutiliza los estudios de Optuna que ya están en `reports/optuna/`.
+
+**El test no se toca por accidente.** Entre los notebooks, `just sellar` aparta las 690 cafeterías del test, y `just sellar-variables` calcula sus variables sin mostrarlas. Solo el `06` las lee, y solo si el modelo es el congelado. La única apertura quedó anotada en `reports/tablas/registro_test.csv`. Volver a correr el `06` reproduce esos resultados; no es una evaluación nueva.
+
+**El flujo completo se ensayó con etiquetas al azar** antes de abrir el test (`just ensayo`). Con ellas, ningún modelo pareció bueno, como debe ser.
 
 ## Licencia
 

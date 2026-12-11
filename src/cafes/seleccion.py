@@ -309,15 +309,22 @@ def figura_ruta_l1(res: dict, top: int = 12) -> plt.Figure:
             color=graficas.REJILLA if col not in cols else graficas.SERIE,
             lw=1 if col not in cols else 1.6,
         )
-    for col in cols:
+    # los nombres, separados de abajo hacia arriba para que no se encimen
+    bajo, alto = ax.get_ylim()
+    minimo, anterior = (alto - bajo) * 0.035, -np.inf
+    for col in sorted(cols, key=lambda c: ruta[c].iloc[-1]):
+        y_fin = ruta[col].iloc[-1]
+        y_texto = max(y_fin, anterior + minimo)
+        anterior = y_texto
         ax.annotate(
             col.split("__", 1)[1],
-            (ruta.index[-1], ruta[col].iloc[-1]),
+            (ruta.index[-1], y_fin),
+            xytext=(ruta.index[-1] * 2.2, y_texto),
             fontsize=7,
             color=graficas.TEXTO_2,
-            xytext=(3, 0),
-            textcoords="offset points",
             va="center",
+            arrowprops={"arrowstyle": "-", "color": graficas.REJILLA, "lw": 0.6, "shrinkB": 0},
+            annotation_clip=False,
         )
     ax.axvline(c, color=graficas.TEXTO, lw=1, ls="--")
     ax.set_xscale("log")

@@ -151,9 +151,9 @@ def resumen(puntual: dict, replicas: pd.DataFrame) -> pd.DataFrame:
 
 
 def pesos(x: float) -> str:
-    """Pesos redondeados, sin "$-0"."""
+    """Pesos redondeados; los negativos como "−$1,234", sin "$-0"."""
     v = round(float(x))
-    return f"${v:,.0f}" if v != 0 else "$0"
+    return f"−${abs(v):,}" if v < 0 else f"${v:,}"
 
 
 def _fila(criterio, valor, ic, minimo, meta, regla, nota=""):

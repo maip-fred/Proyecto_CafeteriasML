@@ -8,14 +8,23 @@ Apoyar a quien piensa abrir una cafetería independiente pequeña en la CDMX: or
 
 Cohorte A: cafeterías independientes fijas (SCIAN 722515) que entraron al DENUE entre 2016 y 2019, con su desenlace a 5 años (etiqueta `y_id`, auditada en el Gate 0). Variables del entorno en t0 (DENUE, Censo 2020, Metro y Metrobús). El mapa usa la información al 2025-05-31.
 
-## 3. Métricas en el test (bootstrap por bloques)
+## 3. Métricas
 
-- AUC: 0.544 (IC 95%: 0.504 a 0.595)
-- Log-loss: 0.692 (IC 95%: 0.676 a 0.706)
-- ECE: 0.063 (IC 95%: 0.051 a 0.121)
-- Supervivencia del top 10%: 0.652 (IC 95%: 0.462 a 0.829)
+En el test: 690 cafeterías de zonas que el modelo no vio, abierto una sola vez. Los intervalos son t, con bootstrap por bloques.
 
-Criterios del preregistro: T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 ✔; T3 ✘; T4 ✔.
+- AUC: 0.544 (IC 95%: 0.492 a 0.596)
+- Log-loss: 0.692 (IC 95%: 0.675 a 0.710)
+- ECE: 0.063 (IC 95%: 0.022 a 0.104)
+- Supervivencia del top 10%: 0.652 (IC 95%: 0.445 a 0.859), contra 47.7% en general
+
+**El intervalo del AUC incluye el azar (0.5).** El criterio T0 se cumple con el límite de un solo lado que fijó el preregistro (0.5018), por muy poco: con otras semillas del bootstrap, solo en 64% de los casos.
+
+Fuera del test:
+
+- CV anidada en el entrenamiento: AUC de 0.577 (IC 95%: 0.549 a 0.604).
+- Backtest, con otro modelo entrenado solo con cafeterías de 2010 a 2014: AUC de 0.570, con un límite inferior de 0.547.
+
+Criterios del preregistro (mínimo): T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 ✔; T3 ✘; T4 ✔.
 
 ## 4. Desempeño por subgrupo
 
@@ -31,7 +40,7 @@ Una celda sin cafeterías de la cohorte a 1 km, o con alguna de las 10 variables
 
 ## 7. Modelo evaluado y modelo de despliegue (D14)
 
-Evaluado: M3 con calibrador sin calibrar, entrenado sin el test (SHA-256 `895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e`). Despliegue: los mismos hiperparámetros, reentrenado con toda la cohorte A (3,345 cafeterías; SHA-256 `b246b5a1da05ab878f3070f011c8a737630aeeed07988a4808e155de4ff2743d`).
+Evaluado: M3 (random forest), sin calibrar, entrenado sin el test (SHA-256 `895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e`). Despliegue: los mismos hiperparámetros, reentrenado con toda la cohorte A (3,345 cafeterías; SHA-256 `b246b5a1da05ab878f3070f011c8a737630aeeed07988a4808e155de4ff2743d`).
 
 ## 8. Versión, fecha y contacto
 

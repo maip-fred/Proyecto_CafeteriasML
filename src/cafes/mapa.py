@@ -24,7 +24,7 @@ import shap
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from cafes import finanzas, geo, graficas, seleccion
+from cafes import config, finanzas, geo, graficas, seleccion
 
 RADIO_SOPORTE_M = 1000.0
 N_VARIABLES_DOMINIO = 10
@@ -169,9 +169,14 @@ def contribuciones(
 
 
 def razones(
-    contrib: pd.DataFrame, nombres: dict[str, str] | None = None, k: int = N_RAZONES
+    contrib: pd.DataFrame,
+    nombres: dict[str, str] | None = None,
+    k: int = N_RAZONES,
+    direccion: tuple[str, str] = ("sube", "baja"),
 ) -> pd.Series:
-    """Las `k` variables que más mueven el puntaje de cada fila, con su dirección (sube o baja la p).
+    """Las `k` variables que más mueven el puntaje de cada fila, con su dirección.
+
+    `direccion` son las palabras para lo que sube y lo que baja la p.
 
     Solo cuentan las contribuciones distintas de cero: si el modelo da la misma p en todas partes
     (por ejemplo, una logística con todos los coeficientes en cero), lo dice en lugar de inventar
@@ -184,7 +189,7 @@ def razones(
     textos = []
     for fila, idx in zip(a, orden, strict=True):
         partes = [
-            f"{nombres.get(cols[j], cols[j])} ({'sube' if fila[j] > 0 else 'baja'})"
+            f"{nombres.get(cols[j], cols[j])} ({direccion[0] if fila[j] > 0 else direccion[1]})"
             for j in idx
             if abs(fila[j]) > 1e-12
         ]
@@ -241,6 +246,12 @@ _SIN_FONDO_LOCAL = """
 lugar de sus avisos de bloqueo, el mapa sale sin fondo. En un sitio web el fondo sale normal."""
 
 
+_ESTILO_CUADRO = (
+    "white-space: normal; width: 400px; font-size: 13px; line-height: 1.35; padding: 8px 10px;"
+)
+"""El cuadro de cada hexágono: con ancho fijo, para que las razones no se salgan de la pantalla."""
+
+
 def _leyenda(lo: float, hi: float, escala_ve: float) -> str:
     """La leyenda de colores de las dos capas: la p, de claro a oscuro, y el VE, de rojo a azul."""
 
@@ -283,9 +294,9 @@ def _geojson(celdas: pd.DataFrame, color: str) -> dict:
                 "properties": {
                     "color": c[color],
                     "p": f"{c['p']:.0%}",
-                    "ve": f"${c['ve']:,.0f}",
+                    "ve": f"${c['ve']:,.0f}".replace("$-", "−$"),
                     "decision": "conviene abrir" if c["abrir"] else "no conviene",
-                    "razones": c["razones"],
+                    "razones": c["razones"].replace("; ", "<br>"),  # una por renglón
                     "alcaldia": c["alcaldia_nombre"],
                     **({"zona": c["nombre_zona"]} if "nombre_zona" in c.index else {}),
                 },
@@ -354,7 +365,7 @@ def mapa_html(
                 "weight": 0.3,
                 "fillOpacity": 0.75,
             },
-            tooltip=folium.GeoJsonTooltip(fields=campos, aliases=alias),
+            tooltip=folium.GeoJsonTooltip(fields=campos, aliases=alias, style=_ESTILO_CUADRO),
         ).add_to(capa)
         capa.add_to(m)
 
@@ -370,7 +381,7 @@ def mapa_html(
                 "weight": 0,
                 "fillOpacity": 0.45,
             },
-            tooltip="Fuera de soporte: el modelo no vio zonas así",
+            tooltip="Sin calificación: el modelo no vio zonas así",
         ).add_to(capa)
         capa.add_to(m)
 
@@ -399,7 +410,8 @@ def mapa_html(
                 "fillOpacity": 0.8,
             },
             tooltip=folium.GeoJsonTooltip(
-                fields=["p", "celdas"], aliases=["p media", "celdas con soporte"]
+                fields=["p", "celdas"],
+                aliases=["Probabilidad promedio", "Hexágonos con calificación"],
             ),
         ).add_to(capa)
         capa.add_to(m)
@@ -426,7 +438,9 @@ def mapa_html(
         f"<b>{titulo}</b><br>Conviene abrir si la probabilidad de sobrevivir 5 años es al menos "
         f"<b>{t_estrella:.1%}</b> (umbral de equilibrio). Pasa el cursor sobre un hexágono para ver sus datos."
         f"{_leyenda(lo, hi, escala_ve)}"
-        f'<ul style="margin: 6px 0 0 16px; padding: 0;">{avisos}</ul></div>'
+        f'<ul style="margin: 6px 0 0 16px; padding: 0;">{avisos}</ul>'
+        '<div style="margin-top: 6px;"><a href="ficha_tecnica.html">Ficha técnica</a> · '
+        f'<a href="{config.REPOSITORIO}">Reporte y código</a></div></div>'
     )
     m.get_root().html.add_child(folium.Element(caja))
     m.get_root().header.add_child(folium.Element(f"<title>{titulo}</title>{_SIN_FONDO_LOCAL}"))

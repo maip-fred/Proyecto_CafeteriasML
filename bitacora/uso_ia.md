@@ -67,7 +67,7 @@ Política del curso: la IA es tutora, no chofer. Aquí registramos qué le pedim
     - los módulos `nombres.py`, `geo.py`, `enlace.py`, `auditoria.py`, `cohortes.py`, `finanzas.py` y `graficas.py`, con sus pruebas (41);
     - el notebook `02_enlace_etiqueta.ipynb`;
     - cuatro desviaciones del plan: genéricos por vocabulario, auditoría ciega con dos archivos, equivalencias de `estado_real` e `id_cifrado` corto (`PLAN.md` §7).
-- **Qué decidimos nosotros:** _(pendiente: los casos dudosos de cadenas, P4 y la propia auditoría)._
+- **Qué decidimos nosotros:** la auditoría la hicimos nosotros, a mano. Las cadenas dudosas y P4 las delegamos a la IA (entrada siguiente).
 - **Dónde se equivocó la IA:**
     - La regla de cadenas, tal como estaba en el plan, contaba como "marca" nombres que solo describen el giro ("jugos y licuados sin nombre", 168 unidades). Se vio al revisar la tabla de cadenas, y se agregó la regla de vocabulario.
     - Las primeras figuras tenían el pie de fuente encimado y un título que chocaba con otro; se corrigieron al revisarlas.
@@ -95,7 +95,7 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - el notebook `01_negocio.ipynb`, la tabla `supuestos_financieros.csv` y las secciones 1, 2, 9 y 10 de `preregistro.md`;
     - dos decisiones para que el equipo las revise en el PR: D18 (malla de N2 en escala logarítmica) y D19 (el CE 2019 como base, porque el CE 2024 no tiene archivo descargable);
     - mostrar π, I y t\* por alcaldía. Así se ve que π e I se mueven juntos y que t\* es más estable de lo que sugiere la sensibilidad de un supuesto a la vez.
-- **Qué decidimos nosotros:** _(pendiente: revisar D18 y D19 en el PR y exportar el INPC)._
+- **Qué decidimos nosotros:** aprobar D18 y D19, y pedir la clave de la API del INEGI para bajar el INPC en lugar de exportarlo a mano (entradas de más abajo).
 - **Dónde se equivocó la IA:**
     - La primera versión del texto del notebook decía que el rango de 0.5 a 2 veces cubría a casi todas las alcaldías. No era así: en 5 de 10, π es menos de la mitad del de la ciudad.
     - También decía que I caía dentro de los dos rangos comerciales, y queda algo por debajo de uno de ellos. Las dos afirmaciones se corrigieron al cotejar el texto con las tablas.
@@ -681,3 +681,24 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - El mapa salió sin leyenda, y como archivo mostraba avisos de bloqueo de OpenStreetMap. Lo encontró Alfredo al abrirlo.
     - No evaluó a tiempo "está en un mercado o plaza" (#20).
 - **Límite:** el test se abrió sin la revisión de fugas de otra persona del equipo (#32). Jorge D. Lafarga la hizo ese mismo día, después de abrirlo, y no encontró dudas.
+
+## 2026-12-10: auditoría final del proyecto
+
+- **Qué pedimos:** revisar el proyecto de pies a cabeza antes de entregarlo: requisitos del profesor, cifras, notebooks, documentos, páginas y los pasos para reproducirlo en otra computadora.
+- **Qué hizo la IA:** leyó todos los documentos y los 13 notebooks, comprobó los 107 enlaces, usó el mapa y la ficha como lo haría una persona, revisó el PDF página por página y reprodujo el proyecto desde un clon limpio de GitHub.
+- **Errores suyos que encontró:**
+    - **En otra computadora, el proyecto no se reproducía.** `just datos` bajaba 13 de las 18 fuentes y `just verificar` fallaba. En esta máquina no se notaba, porque los archivos ya estaban.
+    - **La promesa del README sobre el SHA-256 era falsa** en una descarga nueva: si el INEGI cambiaba un archivo, el código aceptaba el nuevo sin avisar.
+    - **El `04` no se podía volver a correr.** Exigía que la tabla de la selección saliera idéntica hasta el último decimal, y un random forest suma en paralelo: la diferencia era de 6 × 10⁻¹⁷. Ahora lo que entra tiene que ser idéntico y las importancias, iguales hasta el sexto decimal. Entran las mismas 37 variables.
+    - **El README decía que `git status` no debía marcar cambios** después de rehacer todo. Sí los marca, porque se mueve el último decimal, y quien lo reprodujera habría creído que falló. Ahora `just comparar` compara los números y responde «BIEN» o «REVISAR».
+    - `just notebooks` no corría el `05b`, y sin él el `06` se saltaba el backtest en silencio.
+    - **El reporte no mostraba la matriz de confusión ni el F1,** que el profesor pide por nombre. Estaban en el notebook `06`. La lista de requisitos decía que sí.
+    - La ficha técnica daba el intervalo percentil del AUC (0.504 a 0.595), que parece dejar fuera al azar. El oficial es el t (0.492 a 0.596), que sí lo incluye.
+    - **El reporte no explicaba cómo se integra el modelo en producción** ni cómo se vigilan sus aciertos, que es parte de la Fase 6. Estaba en el notebook `09`. Se encontró al cotejar contra el texto original del profesor, después de haberlo dado por cumplido.
+    - El notebook `02` no tenía conclusiones, y la selección de variables del `04` no tenía lectura.
+    - En el mapa, el cuadro de cada hexágono se salía de la pantalla.
+    - El reporte decía en la portada que el test seguía sellado.
+- **Un error que cometió durante la auditoría:** al corregir la lista de descargas cambió, sin querer, la clave que identifica los estudios de Optuna. Lo detectó antes de correr nada. La clave ahora depende solo del código que decide el modelo, y una prueba comprueba que ese código es idéntico al del tag `modelo-congelado`.
+- **Qué no cambió:** la etiqueta, las variables, el modelo, los criterios y los resultados del test.
+- **Cómo lo verificamos:** con todas las pruebas y al volver a correr los notebooks del `04` al `10` (del 2026-12-10 a las 23:28 al 2026-12-11 a la 1:18). Ningún resultado cambió: la mayor diferencia relativa con las tablas publicadas es de 10⁻¹². Después rehízo todo desde un clon limpio de GitHub (4 h 20 min): 104 de 105 tablas salieron iguales.
+- **Lo que encontró el clon limpio:** la sensibilidad del Double ML con random forest no daba siempre lo mismo. Al repetirla 12 veces, θ se movía hasta 0.0001, porque un redondeo en el decimal 17 cambiaba un empate entre cortes de un árbol. Se corrigió (θ pasó de −0.0921 a −0.0923) y ahora sale igual en 10 de 10 corridas. El resultado principal (−9.8 puntos) no cambió.

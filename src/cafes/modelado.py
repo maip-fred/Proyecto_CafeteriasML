@@ -53,6 +53,13 @@ RUTA_CACHE = config.INTERIM / "cache"
 
 REPETICIONES_PERMUTACION = 10
 
+CODIGO_CONGELADO = "117b26508914f3da3901cdf9c85dcc2d7c5acfb11d70fb12ca8b31376fadd020"
+"""La huella de los módulos completos del modelado en el tag `modelo-congelado`. Es parte de la clave
+de los estudios publicados en `reports/optuna/`."""
+
+CODIGO_DECISIVO = "aba97c8c8614c633e2f9f70aaa5a997bddb30e98ff4122d0dc278cfd8163c3b5"
+"""La huella, en ese mismo tag, de solo el código que decide el modelo (`codigo_decisivo()`)."""
+
 
 def datos(
     y: str,
@@ -269,9 +276,32 @@ def clave_cache(**partes) -> str:
     return hashlib.sha256(texto.encode()).hexdigest()[:16]
 
 
-def huella_codigo(*modulos) -> str:
-    """El SHA-256 del código fuente de los módulos: si el código cambia, la caché no sirve."""
-    return hashlib.sha256("".join(inspect.getsource(m) for m in modulos).encode()).hexdigest()
+def huella_codigo(*objetos) -> str:
+    """El SHA-256 del código fuente de módulos o funciones: si cambia, la caché no sirve."""
+    return hashlib.sha256("".join(inspect.getsource(m) for m in objetos).encode()).hexdigest()
+
+
+def codigo_decisivo() -> str:
+    """La huella del código que decide qué modelo gana, sin las figuras ni la lista de descargas.
+
+    `seleccion.py` también dibuja y `config.py` también dice de dónde se baja cada archivo: un
+    cambio ahí no cambia el experimento, y no debe dejar sin usar los estudios ya publicados.
+    """
+    return huella_codigo(
+        modelos,
+        baselines,
+        pipeline,
+        particion,
+        evaluacion,
+        seleccion.pares_correlacionados,
+        seleccion._se_queda,
+        seleccion.quitar_correlacionadas,
+        seleccion._variable_de_columna,
+        seleccion.ruta_l1,
+        seleccion.permutacion_rf,
+        seleccion.tabla_final,
+        seleccion.pasos_2_y_3,
+    )
 
 
 def en_cache(
@@ -296,7 +326,9 @@ def clave_experimento(d: modelos.Datos, y: str, aj: modelos.Ajustes) -> str:
 
     Nombra la carpeta de los estudios de Optuna (`reports/optuna/<clave>/`) y la caché de la CV
     anidada: si algo de eso cambia, no se reutiliza un estudio ni una CV viejos sin avisar.
+    Mientras el código que decide el modelo siga igual que al congelarlo, la clave es la misma.
     """
+    decisivo = codigo_decisivo()
     return clave_cache(
         y=y,
         vars=d.vars_modelo,
@@ -307,9 +339,7 @@ def clave_experimento(d: modelos.Datos, y: str, aj: modelos.Ajustes) -> str:
         etiqueta=hashlib.sha256(d.y.tobytes()).hexdigest(),
         bloques=hashlib.sha256(np.asarray(d.bloque).tobytes()).hexdigest(),
         semilla=config.SEMILLA,
-        codigo=huella_codigo(
-            modelos, baselines, pipeline, particion, evaluacion, seleccion, config
-        ),
+        codigo=CODIGO_CONGELADO if decisivo == CODIGO_DECISIVO else decisivo,
     )
 
 

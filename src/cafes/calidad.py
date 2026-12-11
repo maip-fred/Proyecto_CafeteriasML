@@ -108,10 +108,12 @@ def tabla_fuentes(manifest: Path = config.MANIFEST, manual: Path = config.MANUAL
                 "fuente": f["fuente"],
                 "tipo": "descarga",
                 "origen": f["url"],
-                "como_se_obtuvo": "`just afluencia` (descarga directa; la URL del portal se "
-                "resuelve con su API CKAN)"
-                if f["fuente"].startswith("metro_afluencia")
-                else "`just datos` (descarga directa, verificada con SHA-256)",
+                "como_se_obtuvo": "`just datos` (descarga directa, verificada con SHA-256)"
+                + (
+                    "; `just afluencia` arma su tabla anual"
+                    if f["fuente"].startswith("metro_afluencia")
+                    else ""
+                ),
                 "edicion": f["edicion"],
                 "fecha": f["fecha_descarga"],
                 "mb": int(f["bytes"]) / 1e6,

@@ -29,7 +29,8 @@ EXTRAS_INDICE = ("Resumen ejecutivo", "Anexos", "Referencias")
 CSS_EXTRA = """
 .pendiente { background: #fff3c4; color: #7a5b00; padding: 0 2pt; border-radius: 2pt; }
 figure { margin: 6pt 0 10pt 0; break-inside: avoid; }
-figure img { max-width: 100%; }
+figure img { max-width: 100%; max-height: 92mm; display: block; margin: 0 auto; }
+table { break-inside: avoid; }
 figcaption { font-size: 7.8pt; color: #5b6b75; margin-top: 2pt; }
 """
 
@@ -59,17 +60,23 @@ def _pesos(x: float) -> str:
     return f"−${abs(v):,}" if v < 0 else f"${v:,}"
 
 
+def _signo(texto: str) -> str:
+    """Un número ya redondeado, con signo de menos tipográfico y sin "-0.0"."""
+    return texto.lstrip("-") if float(texto) == 0 else texto.replace("-", "−")
+
+
 FORMATOS = {
     "entero": lambda x: f"{round(x):,}",
-    "dec2": lambda x: f"{x:.2f}",
-    "dec3": lambda x: f"{x:.3f}",
-    "dec4": lambda x: f"{x:.4f}",
+    "dec2": lambda x: _signo(f"{x:.2f}"),
+    "dec3": lambda x: _signo(f"{x:.3f}"),
+    "dec4": lambda x: _signo(f"{x:.4f}"),
     "pct0": lambda x: f"{100 * x:.0f}%",
     "pct1": lambda x: f"{100 * x:.1f}%",
     "pesos": _pesos,
     "miles": lambda x: f"${x / 1000:,.0f} mil",
-    "millones": lambda x: f"${x / 1e6:,.1f} millones",
-    "puntos": lambda x: f"{100 * x:.1f} puntos",
+    "millones": lambda x: f"{'−' if x < 0 else ''}${abs(x) / 1e6:,.1f} millones",
+    "dec1": lambda x: _signo(f"{x:.1f}"),
+    "puntos": lambda x: f"{_signo(f'{100 * x:.1f}')} puntos",
     "metros": lambda x: f"{x:,.0f} m",
     "texto": str,
 }
@@ -82,6 +89,9 @@ def _t(archivo, columna, formato="dec3", **donde) -> Cifra:
 
 N_FILAS = "n_filas"
 """Como `columna` de una `Cifra`: en lugar de un valor, cuenta las filas que cumplen los filtros."""
+
+SUMA = "suma:"
+"""Prefijo de la `columna` de una `Cifra`: suma esa columna en las filas que cumplen los filtros."""
 
 
 CIFRAS: dict[str, Cifra] = {
@@ -161,6 +171,35 @@ CIFRAS: dict[str, Cifra] = {
     **{f"eda.h6{s}": _t("eda_h6.csv", c, "puntos", grupo="Todas") for s, c in (("", "dif"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))},
     "eda.sup_b": _t("eda_supervivencia_cohortes.csv", "supervivencia", "pct1", grupo="B (2014 → 2019)"),
     "eda.sup_a": _t("eda_supervivencia_cohortes.csv", "supervivencia", "pct1", grupo="A, entrenamiento (2019 → 2025)"),
+    **{
+        f"desc.{v}_{s}": _t("eda_por_clase.csv", c, f, variable=v)
+        for v, f in (
+            ("dist_indep", "metros"),
+            ("dist_cadena", "metros"),
+            ("dist_mb", "metros"),
+            ("comp_indep_a1", "entero"),
+            ("pob_diurna_500", "entero"),
+            ("pob_500", "entero"),
+            ("escolaridad_500", "dec1"),
+        )
+        for s, c in (("sobrevivio", "mediana_sobrevivio"), ("cerro", "mediana_cerro"))
+    },
+    # --- Fase 2: los tipos de zona con K-Means [Nv2] (07_zonas) ---
+    "zonas.k": _t("zonas_k.csv", "k", "entero", elegida="True"),
+    "zonas.silueta": _t("zonas_k.csv", "silueta", "dec2", elegida="True"),
+    **{
+        f"zonas.{k}_{s}": _t("zonas_cierre.csv", c, f, nombre=nombre)
+        for k, nombre in (
+            ("escolaridad", "Residencial de escolaridad alta"),
+            ("periferia", "Periferia poco poblada, lejos del Metro"),
+            ("densidad", "Residencial de alta densidad"),
+            ("oficinas", "Corredor de oficinas"),
+        )
+        for s, c, f in (("n", "n", "entero"), ("cierre", "cierre", "pct1"), ("inf", "ic_inf", "pct1"), ("sup", "ic_sup", "pct1"))
+    },
+    # --- Fase 3: los vacíos del entrenamiento (04_variables §4) ---
+    "vacios.cierre_hist": _t("variables_resumen.csv", "vacios", "entero", variable="cierre_hist_500"),
+    "vacios.censo": _t("variables_resumen.csv", "vacios", "entero", variable="escolaridad_500"),
     # --- Fase 3: la selección de variables (04_variables §14) ---
     "seleccion.candidatas": _t("seleccion_variables.csv", N_FILAS, "entero"),
     "seleccion.entran": _t("seleccion_variables.csv", N_FILAS, "entero", entra="True"),
@@ -203,6 +242,20 @@ CIFRAS: dict[str, Cifra] = {
     "test.h5_t_inf": _t("test_metricas.csv", "ic_t_inf", "dec3", cifra="h5_dif_auc_B2a"),
     "test.h5_t_sup": _t("test_metricas.csv", "ic_t_sup", "dec3", cifra="h5_dif_auc_B2a"),
     "test.n_top10": _t("test_confusion.csv", "abiertas", "entero", punto="top 10%"),
+    # la matriz de confusión con la regla "abrir si p ≥ t*", y lo que vale (06 §2.1 y §3)
+    **{f"confusion.{c.lower()}": _t("test_confusion.csv", c, "entero", punto="t*") for c in ("TP", "FP", "FN", "TN", "abiertas")},
+    "confusion.gana": _t("finanzas_estado_resultados.csv", "total", "millones", celda="TP"),
+    "confusion.pierde": _t("finanzas_estado_resultados.csv", "total", "millones", celda="FP"),
+    "confusion.neto": _t("finanzas_estado_resultados.csv", SUMA + "total", "millones", cuenta="suma"),
+    **{
+        f"clasificacion.{k}_{m}": _t("test_clasificacion.csv", c, "dec2", fila=fila, punto="t*")
+        for k, fila in (("cierra", "cierra"), ("sobrevive", "sobrevive"), ("macro", "macro avg"), ("ponderado", "weighted avg"))
+        for m, c in (("precision", "precision"), ("recall", "recall"), ("f1", "f1-score"))
+    },
+    "clasificacion.accuracy": _t("test_clasificacion.csv", "precision", "dec2", fila="accuracy", punto="t*"),
+    **{f"test.pr_auc_{m.lower()}": _t("test_pr_auc.csv", "pr_auc_cierre", "dec3", modelo=m) for m in ("modelo", "B0")},
+    "test.brier": _t("test_metricas.csv", "valor", "dec3", cifra="brier_modelo"),
+    **{f"test.lift{d}": _t("test_deciles.csv", "lift", "dec2", decil=str(d)) for d in (1, 10)},
     "test.decil9": _t("test_deciles.csv", "supervivencia", "pct1", decil="9"),
     "test.decil10": _t("test_deciles.csv", "supervivencia", "pct1", decil="10"),
     **{
@@ -316,7 +369,7 @@ CIFRAS: dict[str, Cifra] = {
     "modelo.calibrador": _t("modelo_final.csv", "calibrador", "texto"),
     "modelo.n_variables": _t("modelo_final.csv", "variables", "entero"),
 }  # fmt: skip
-"""Cada marcador del reporte y de dónde sale. Las del test no existen hasta abrirlo (D22)."""
+"""Cada marcador del reporte y de dónde sale."""
 
 
 class Pendiente(Exception):
@@ -364,7 +417,11 @@ def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.
             c.columna == N_FILAS
         ):  # cuántas filas cumplen los filtros (p. ej., las variables que entran)
             return FORMATOS[c.formato](float(len(filas)))
-        if c.columna not in datos.columns:
+        if c.columna.startswith(SUMA) and len(filas):
+            return FORMATOS[c.formato](
+                float(filas[c.columna.removeprefix(SUMA)].astype(float).sum())
+            )
+        if c.columna.removeprefix(SUMA) not in datos.columns:
             raise Pendiente(f"{c.archivo}: {c.columna}")
         if len(filas) == 0:
             raise Pendiente(f"{c.archivo}: {dict(c.donde)}")
