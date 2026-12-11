@@ -415,6 +415,8 @@ El riesgo es que el modelo descarte de forma sistemática a las zonas de menor n
 
 Son grupos chicos y sin intervalo, así que indican dónde vigilar, no una conclusión. El mapa no debe usarse para negar crédito o permisos en una zona.
 
+**El riesgo de usarlo a gran escala.** Si muchos inversionistas siguen el mismo mapa, abrirían en las mismas zonas, que suelen ser las más comerciales. Eso podría encarecer la renta, empujar la gentrificación y dejar sin inversión a las zonas con baja calificación o en gris. También invalidaría las predicciones, porque el modelo supone que la competencia es la que ya existe. Por eso es un apoyo para una decisión individual, y una zona en gris significa "no sabemos", no "no conviene".
+
 ### 5.8 ¿Es creíble tanta mortalidad? Comparación con el INEGI [Nv2]
 
 Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cierre }}. El INEGI reporta {{ edn.inegi_2023 }} al año para los servicios de todas las edades [@inegi_edn2023] y {{ edn.primer_anio }} en el primer año de vida [@inegi_evn2015]. Las dos cohortes quedan en medio, como se espera de negocios jóvenes que ya pasaron sus primeros meses. Los periodos y los giros no son idénticos: es una prueba de que el orden de magnitud es razonable.

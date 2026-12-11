@@ -666,3 +666,18 @@ El equipo pidió a la IA decidir "lo que más beneficie al análisis" en tres te
     - las bajas posteriores a t0 (ya medidas en la Fase 3: 0.005 de AUC como mucho).
 - **Qué encontró:** con el DENUE 11/2020 cruzó el entrenamiento con los mercados y plazas que registra el INEGI. El efecto es de compartir el punto: 68.5% de las cafeterías con otra independiente a 5 m o menos están en un mercado o plaza registrado. No es una fuga, y así se interpreta en el reporte.
 - **Límite:** la revisión de fugas por otra persona del equipo (#32) sigue pendiente; no la sustituye esta revisión.
+
+## 2026-12-10: apertura del test, despliegue y redacción
+
+- **Qué decidió el equipo:** Alfredo autorizó abrir el test si el ensayo pasaba completo, y lo confirmó después de una interrupción.
+- **Qué hizo la IA:**
+    - Corrió dos ensayos, abrió el test una vez (18:13) y corrió el `06`, `08`, `09` y `10`.
+    - Repitió el `06`: los números del test salieron idénticos.
+    - Redactó las Fases 4 a 7 del reporte, las conclusiones, el README, la bitácora y las diapositivas.
+- **Lo que propuso después de ver el resultado:** la prueba de estabilidad. T0 pasaba por 0.002, y resultó depender de la semilla (64 de 100). Se reporta como exploratoria y todos los textos lo dicen.
+- **Dónde se equivocó:**
+    - Anticipó que la ganancia en pesos (N1) quedaría solo como "sugerente"; salió firme.
+    - Presentó el backtest como una segunda prueba sin decir al principio que incluye a las cafeterías del test. Se corrigió en el reporte.
+    - El mapa salió sin leyenda, y como archivo mostraba avisos de bloqueo de OpenStreetMap. Lo encontró Alfredo al abrirlo.
+    - No evaluó a tiempo "está en un mercado o plaza" (#20).
+- **Límite:** el test se abrió sin la revisión de fugas de otra persona del equipo (#32).
