@@ -227,6 +227,42 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - `reports/figuras/eda_*.png`;
 - `bitacora/hipotesis.md`.
 
+## Fase 3: preparación de los datos (2026-12-09 a 2026-12-10)
+
+**En una frase:** convertimos cada cafetería en una descripción de su entorno como era a finales de 2019, y revisamos que no se colara nada de lo que pasó después.
+
+**Qué hicimos:**
+
+- Para cada cafetería medimos qué había alrededor: otras cafeterías, cadenas, oficinas, escuelas, hospitales, población, Metro y Metrobús. Salieron 54 variables.
+- Quitamos los negocios que llegaron después de esa fecha, para que el modelo no "viera el futuro".
+- Hicimos una tabla que revisa, variable por variable, de dónde sale el dato y si ya existía en 2019.
+- Con una regla escrita antes, nos quedamos con las 37 que aportan algo.
+- Dejamos preparadas las mismas medidas para las cafeterías selladas, para las de 2010 a 2014 y para el mapa.
+
+**Por qué lo hicimos:** el error más común en estos proyectos es la "fuga": usar sin querer un dato que no se conocía al decidir. El modelo parece excelente y en la vida real no sirve.
+
+**Qué encontramos:**
+
+- Ninguna variable da señales de fuga (`reports/tablas/auditoria_fugas.csv`).
+- Queda un detalle pequeño: en la edición que usamos faltan los negocios que cerraron durante 2020. Regresarlos casi no cambia nada.
+- En 2019 el INEGI tenía cientos de clubes de nutrición registrados como cafeterías, y los corrigió en 2020. Por eso usamos la clasificación corregida.
+- La cantidad de pasajeros del Metro no aporta nada que no diga ya la distancia a la estación.
+
+**Qué le aporta al proyecto:** los datos con los que el modelo aprende, con la seguridad de que son los que tendría alguien que decide hoy.
+
+**Cómo ayuda al cliente:** lo que el modelo le dice se basa en información que sí puede conocer antes de abrir.
+
+**Decisiones que tomamos y por qué:** congelamos la lista de variables antes de entrenar, para no escogerlas viendo los resultados.
+
+**Qué salió mal o nos sorprendió:**
+
+- La revisión de la tabla de fugas por otro integrante se hizo después de abrir el test, no antes como queríamos. Jorge la revisó el 10 de diciembre y no encontró dudas; si hubiera encontrado algo, ya no se habría podido corregir con un test limpio.
+- No probamos a tiempo "está en un mercado o plaza" como variable.
+
+**Qué propuso la IA y qué hicimos con eso:** la IA programó las variables y la tabla de fugas. El equipo aprobó las reglas y revisó la tabla.
+
+**Dónde está:** `notebooks/04_variables.ipynb`, `reports/tablas/diccionario.csv`, `auditoria_fugas.csv` y `seleccion_variables.csv`.
+
 ## Fase 4: modelado (2026-12-09 a 2026-12-10)
 
 **En una frase:** probamos cinco tipos de modelo y nos quedamos con un "bosque aleatorio", que ordena las ubicaciones mejor que el azar aunque con poca ventaja.

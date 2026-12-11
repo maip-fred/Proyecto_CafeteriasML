@@ -16,7 +16,7 @@ Lista viva de todo lo que falta, para que nada se quede en el aire. Se actualiza
 |---|---|---|---|---|---|
 | 2 | **Auditoría manual del enlace.** **Revisión 1: hecha y congelada el 2026-12-10** (200 de 200, tres integrantes; salvedades en `PLAN.md` §7.4). **Revisión 2: hecha y congelada el 2026-12-10** (40 de 40, persona externa). No hubo desacuerdos (0 de 40; ver la nota de concordancia en `PLAN.md` §7.4). Falta correr el Gate 0 (notebook 02) | Alfredo / persona externa | Todo lo demás | `PLAN.md` §7.4 | ✅ (Gate 0 aprobado el 2026-12-10, etiqueta `y_id`) |
 | 38 | **Tercera persona para los desacuerdos** entre la revisión 1 y la 2: alguien que no haya hecho ninguna de las dos. Solo revisa los casos en desacuerdo, que se ven al importar las dos hojas (`auditoria.desacuerdos`), y los anota en `data/manual/auditoria_resoluciones.csv` | Alfredo (decidir quién) | La decisión del Gate 0, si hay desacuerdos | `PLAN.md` §7.4 | ✅ (no hubo desacuerdos: 0 de 40) |
-| 3 | *(2026-12-10: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias; decisiones en equipo. Quién expone cada parte está en `reports/exposicion.md`. Falta invitarlos como colaboradores.)* Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | 🟡 |
+| 3 | *(2026-12-10: Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias; decisiones en equipo. Quién expone cada parte está en `reports/exposicion.md`.)* Integrantes, usuarios de GitHub y reparto de los roles R1–R4 (P2). Invitarlos como colaboradores | Alfredo | El cierre de la Fase 0, el reparto de la auditoría y la revisión cruzada de los PR | `PLAN.md` §3.2 | ✅ (2026-12-10: equipo en la portada; `valecov` y `lafarch` invitados, falta que acepten) |
 
 ## Fase 0 (para cerrarla)
 
@@ -41,7 +41,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 32 | *(2026-12-10: el tag `preregistro` se pone sin esta revisión, por decisión de Alfredo; se declara en el reporte. Sigue valiendo hacerla antes de abrir el test.)* **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ⬜ |
+| 32 | *(2026-12-10: el tag `preregistro` se pone sin esta revisión, por decisión de Alfredo; se declara en el reporte. Sigue valiendo hacerla antes de abrir el test.)* **Revisar la tabla de fugas contra el código** (`reports/tablas/auditoria_fugas.csv`, `fugas.py`, `04_variables` §9): otra persona del equipo, no quien la hizo | Un compañero | El tag `preregistro` | `PLAN.md` §10.3 | ✅ (2026-12-10: Jorge D. Lafarga revisó la tabla, sin dudas, después de abrir el test; no la cotejó contra el código) |
 | 33 | Selección de variables (§10.4). **Paso 1 hecho** (salen 3, entran 50). **Los pasos 2 y 3 y la tabla final ya están en `04_variables` §14** (2026-12-09), con su regla en `preregistro.md` §7 (D23); corren solos en cuanto se congele la etiqueta, y `just congelar variables` escribe la lista y el SHA-256 de su tabla en el preregistro | IA | El tag `preregistro` | `PLAN.md` §10.4 | ✅ (2026-12-10: entran 37 de 54; tag `preregistro`) |
 
 ## Fases 4 a 6 (notebooks listos y ensayados; corren con la etiqueta congelada)
@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Fase 3 cerrada** (#32): revisión de fugas de Jorge D. Lafarga, sin dudas. Equipo en la portada y exposición repartida (#3) |
 | 2026-12-10 | **Test abierto** (18:13) y Fases 5, 6 y 7 cerradas. Concluyente con T0 en el filo; N1 firme; backtest con AUC 0.570; Double ML con −9.8 puntos. Reporte, 12 diapositivas, README y bitácora escritos |
 | 2026-12-10 | **Segundo ensayo completo** antes de abrir el test, ya con el `06` §6.1: 16 de 16 pasos en 25 minutos; con etiquetas al azar, T0 y N1 salen ✘. Conclusiones del `07`; `08` §2.1 programada (#39); respuestas a las 22 preguntas y borrador de las diapositivas (`just diapositivas`). Alfredo aprobó abrir el test |
 | 2026-12-10 | **Reporte F4 y limitaciones** (#44) redactados con sus cifras desde las tablas. **`06` §6.1** nueva: qué mide `dist_indep` (compartir el punto y estar en un mercado o plaza), con `eda.punto_compartido`. Ensayo completo antes de abrir el test: 16 de 16 pasos en 24 minutos, AUC con etiquetas al azar de 0.475 a 0.512 |
