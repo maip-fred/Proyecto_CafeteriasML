@@ -254,7 +254,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | # | Decisión | Opciones | Cuándo |
 |---|---|---|---|
 | P2 | Integrantes y reparto de los roles R1–R4 | **Integrantes (2026-12-10):** Alfredo S. Ibáñez Vargas, Jorge D. Lafarga Axotla y Valentina Covarrubias. No se asignaron los roles R1–R4: las decisiones se tomaron en equipo | Fase 0 |
-| P3 | Fecha de la exposición (D) | — | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* *2026-12-10: **el equipo decide hacer todo el plan (Nv1, Nv2 y Nv3).** Por la §1.1, la afluencia del Metro y la cohorte B van antes de congelar las variables y el modelo; se detuvo la corrida de los pasos 2 y 3 de la selección (`04_variables` §14) antes de que terminara, sin escribir resultados, para repetirla con la afluencia.* |
+| P3 | Fecha de la exposición (D) | **2026-12-11, 16:00** (entrega y exposición; se supo el 2026-12-10 a las 21:58) | En cuanto se conozca. No cambia los niveles (D2), pero sí el calendario de la §17. *2026-12-09: aún no se conoce; el equipo pide terminar lo antes posible. Mientras, se avanza en la ruta crítica sin esperar la fecha, y el Nv2 se decide cuando se sepa* *2026-12-10: **el equipo decide hacer todo el plan (Nv1, Nv2 y Nv3).** Por la §1.1, la afluencia del Metro y la cohorte B van antes de congelar las variables y el modelo; se detuvo la corrida de los pasos 2 y 3 de la selección (`04_variables` §14) antes de que terminara, sin escribir resultados, para repetirla con la afluencia.* |
 
 Resueltas el 2026-12-08: **P1** (repositorio público, ver D6), **P5** (tasa base de 10% real, ver D4) y **P4** (criterio del Gate 0, ver D17). Resuelta el 2026-12-08: **P6** (poder de la evaluación, ver D21).
 
@@ -1722,28 +1722,28 @@ Se reporta en `robustez.csv`:
 
 | Requisito | Evidencia | ✔ |
 |---|---|---|
-| F1: definición del problema | `01_negocio`, reporte §F1 | 🟡 `01_negocio` listo; falta el reporte |
-| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | 🟡 Calculados en `01_negocio` §6, en pesos de 2024; falta el reporte |
-| F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | 🟡 Escritos; se congelan con el tag `preregistro` |
-| F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | 🟡 `00_datos` listo; falta el reporte |
-| F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ⬜ |
-| F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | 🟡 `03_eda_calidad` §1 a §6 listo; falta la auditoría |
+| F1: definición del problema | `01_negocio`, reporte §F1 | ✅ Reporte §1.1 |
+| F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | ✅ Reporte §1.2 |
+| F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | ✅ Reporte §1.3; congelados con el tag `preregistro` |
+| F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ✅ Reporte §2.1 |
+| F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ✅ `03_eda_calidad` §7; reporte §2.6 |
+| F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | ✅ Reporte §2.4 y §2.5 |
 | F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ✅ Reporte de atípicos y `Pipeline` con imputación y recorte dentro de cada fold (`04_variables` §11 y §12) |
 | F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ✅ Las 53 variables del núcleo; log(1 + x), estandarización y one-hot en el `Pipeline` |
-| F3: selección justificada de variables | §10.4 | 🟡 Paso 1 (\|r\| > 0.9) hecho; la ruta L1 y la permutación esperan la etiqueta |
-| F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ⬜ |
+| F3: selección justificada de variables | §10.4 | ✅ 37 de 54 (`04_variables` §14); reporte §3.4 |
+| F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ✅ `05_modelado`; reporte §4.1 y §4.2 |
 | F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6) |
-| F4: ajuste de hiperparámetros | Optuna con CV espacial | ⬜ |
-| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ⬜ |
-| F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ⬜ |
-| F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ⬜ |
-| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ⬜ |
-| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ⬜ |
-| Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio (2026-12-08); falta la prueba de un integrante |
-| Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | 🟡 Al día en todo lo escrito; se mantiene en cada PR |
-| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | ⬜ |
-| Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | 🟡 Sin fugas (auditoría de la §10.3), test sellado, dinero (F1) y bitácora, listos; lo demás va en las Fases 4 y 5 |
-| Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ⬜ |
+| F4: ajuste de hiperparámetros | Optuna con CV espacial | ✅ 100 pruebas por modelo de boosting (`05_modelado` §3.3) |
+| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ✅ `06_evaluacion` §2; reporte §5 |
+| F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ✅ Reporte §5.10 |
+| F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ✅ Mapa público, ficha y ficha técnica; reporte §6.1 y §6.2 |
+| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.3 y §5.5 |
+| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | 🟡 Escrito completo; falta la lectura del equipo |
+| Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio de la misma máquina (2026-12-08); falta otra computadora |
+| Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | ✅ Todos los notebooks con introducción y conclusiones |
+| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 12 diapositivas, reparto y 22 respuestas; faltan los ensayos |
+| Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ✅ Todas; el test se abrió una sola vez |
+| Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ✅ Referencias en APA 7 en el reporte; registro en `FUENTES.md` |
 
 ### 16.1 Lo que vimos en el curso y dónde lo usa el proyecto
 
@@ -1758,20 +1758,20 @@ Para el reporte y la exposición. Las rutas son de `notas_curso/`, la copia loca
 | Distancia haversine y mapas (el caso Ecobici) | notebook `eda_ecobici` | `geo.haversine_m`, `BallTree` en todas las variables por radio | ✅ |
 | Fugas: una variable que no existiría al predecir (`solicitó_baja`) | `capitulos/02_intro_ml.md` | La regla de t0 (§1.4), la prueba de `test_variables.py`, la corrección de los 6,816 negocios posteriores a t0 y la auditoría de fugas (§10.3): la tabla por variable, las bajas de 2020 medidas y la alarma de AUC de cada variable sola | ✅ |
 | Nunca elegir con el test; el test se usa una vez | notebook `intro_regresion` | Test sellado con candados (`particion.cargar_test`, D22) | ✅ |
-| K-Means | `capitulos/02_intro_ml.md`, notebook `mall_customers_kmeans` | Los 60 bloques espaciales de la partición; las zonas K-Means [Nv2] | ✅ / ⬜ |
-| Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ⬜ (la etiqueta ya está congelada; se corre con #26) |
-| Bitácora de hipótesis, incluidas las que fallan | `tareas/` (tarea 01) | `bitacora/hipotesis.md`, H1 a H6 | 🟡 |
-| Umbral por matriz de costos; matriz de confusión como estado de resultados; curva de beneficio | `capitulos/02_intro_ml.md`, `capitulos/04_evaluacion_modelos.md` | t\* = (I − R)/(G + V5 − R) en la Fase 1; matriz en pesos y curva de beneficio en la Fase 5 | 🟡 |
-| ROC/AUC, PR-AUC, deciles, ganancia y lift | `capitulos/04_evaluacion_modelos.md` | T0 (AUC), el top 10% (N1) y la tabla de deciles (Fase 5) | 🟡 Definidos en el preregistro |
-| Baselines | `capitulos/04_evaluacion_modelos.md` | B0, B1, B1b [Nv2], B2a y B2b (Fase 4) | 🟡 Programados y ensayados; corren con el `05` |
-| Regularización L1/L2 y λ por CV; estandarizar | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | Logística con `LogisticRegressionCV` dentro del `Pipeline` (Fase 4) y la ruta L1 de la selección de variables (`seleccion.ruta_l1`) | 🟡 Programada y ensayada |
-| Log-loss y calibración | `capitulos/02_intro_ml.md`, notebook `intro_clasificacion` | T1 (log-loss) y T3 (ECE); la regla de selección por log-loss y la calibración Platt o isotónica (Fase 4) | 🟡 Programados y ensayados |
-| Árboles, bosques y boosting; early stopping; Optuna con CV dentro del objetivo | `capitulos/05_arboles.qmd` a `07_boosting.qmd` | Modelos M1 a M4 con CV espacial, poda `ccp_alpha`, early stopping y Optuna (TPE) con la CV dentro del objetivo (Fase 4) | 🟡 Programados y ensayados |
-| Importancia por permutación frente a MDI | `capitulos/05_arboles.qmd`, notebook `arboles_cancer_seno` | Paso 3 de la selección de variables y la interpretación (Fase 5: permutación en test y en CV, con la MDI al lado) | 🟡 Programada y ensayada |
+| K-Means | `capitulos/02_intro_ml.md`, notebook `mall_customers_kmeans` | Los 60 bloques espaciales de la partición; las zonas K-Means [Nv2] | ✅ |
+| Paradoja de Simpson | notebook `eda_palmer_penguins` | H6 en el EDA | ✅ |
+| Bitácora de hipótesis, incluidas las que fallan | `tareas/` (tarea 01) | `bitacora/hipotesis.md`, H1 a H6 | ✅ |
+| Umbral por matriz de costos; matriz de confusión como estado de resultados; curva de beneficio | `capitulos/02_intro_ml.md`, `capitulos/04_evaluacion_modelos.md` | t\* = (I − R)/(G + V5 − R) en la Fase 1; matriz en pesos y curva de beneficio en la Fase 5 | ✅ |
+| ROC/AUC, PR-AUC, deciles, ganancia y lift | `capitulos/04_evaluacion_modelos.md` | T0 (AUC), el top 10% (N1) y la tabla de deciles (Fase 5) | ✅ |
+| Baselines | `capitulos/04_evaluacion_modelos.md` | B0, B1, B1b [Nv2], B2a y B2b (Fase 4) | ✅ |
+| Regularización L1/L2 y λ por CV; estandarizar | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | Logística con `LogisticRegressionCV` dentro del `Pipeline` (Fase 4) y la ruta L1 de la selección de variables (`seleccion.ruta_l1`) | ✅ |
+| Log-loss y calibración | `capitulos/02_intro_ml.md`, notebook `intro_clasificacion` | T1 (log-loss) y T3 (ECE); la regla de selección por log-loss y la calibración Platt o isotónica (Fase 4) | ✅ |
+| Árboles, bosques y boosting; early stopping; Optuna con CV dentro del objetivo | `capitulos/05_arboles.qmd` a `07_boosting.qmd` | Modelos M1 a M4 con CV espacial, poda `ccp_alpha`, early stopping y Optuna (TPE) con la CV dentro del objetivo (Fase 4) | ✅ |
+| Importancia por permutación frente a MDI | `capitulos/05_arboles.qmd`, notebook `arboles_cancer_seno` | Paso 3 de la selección de variables y la interpretación (Fase 5: permutación en test y en CV, con la MDI al lado) | ✅ |
 | MLOps: monitoreo y deriva | `capitulos/03_crisp_dm.md` | PSI y tabla de monitoreo (Fase 6), versionado con tags y *release*, ensayo de punta a punta | ✅ PSI real con las entrantes 2020→2025 (`09_monitoreo`) |
-| Double ML | `capitulos/09_elasticidades.qmd` | Efecto de una cadena cercana [Nv3] (Fase 7) | ⬜ |
+| Double ML | `capitulos/09_elasticidades.qmd` | Efecto de una cadena cercana [Nv3] (Fase 7) | ✅ |
 | Bootstrap | `capitulos/06_bosques.qmd` | Intervalos por bootstrap de bloques espaciales en el test y su calibración (05 §0: el percentil daba hasta 8.2% de falsos positivos; se usa el intervalo t) | ✅ Calibrado |
-| Validación cruzada y no elegir con el test | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | CV espacial por bloques con banda, CV anidada como segunda evidencia y test sellado con candados | 🟡 Programada y ensayada |
+| Validación cruzada y no elegir con el test | `capitulos/02_intro_ml.md`, notebook `intro_regresion` | CV espacial por bloques con banda, CV anidada como segunda evidencia y test sellado con candados | ✅ |
 
 ---
 

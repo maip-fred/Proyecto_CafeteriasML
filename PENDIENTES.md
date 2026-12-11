@@ -73,7 +73,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | # | Pendiente | Responsable | Bloquea | Origen | Estado |
 |---|---|---|---|---|---|
-| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ⬜ |
+| 15 | Fecha de la exposición (P3). Aún no se conoce (2026-12-09); mientras, se trabaja para terminar lo antes posible | Equipo | El calendario de la §17 y la decisión de hacer el Nv2 | `PLAN.md` §3.2 | ✅ (2026-12-11, 16:00) |
 | 20 | *(2026-12-10: **no se evaluó antes de congelar las variables.** El modelo capta parte de eso con `dist_indep` (`06` §6.1). Agregarla ahora, después de ver la CV, cambiaría lo preregistrado: queda como limitación y como primera mejora a futuro.)* **Puntos aproximados en el DENUE:** ya reportado en `03_eda_calidad` §5: 25.2% del entrenamiento comparte el punto exacto con 3 o más negocios, y 58% de esas están en un mercado o plaza. En la Fase 3, evaluar `en_plaza_o_mercado` (del DENUE 11/2020, válida en t0) como variable candidata y si las variables por radio necesitan un ajuste | IA | — | Revisión de la hoja de auditoría (2026-12-09) | ⛔ (ya no se puede sin romper el preregistro; se declara en el reporte) |
 | 22 | Cohorte B, embudo preliminar [Nv2]. **Hecho el 2026-12-10:** 2,616 entrantes; cierre `y_id` de 53.2% contra 11/2019 (D27) | IA | El backtest B → A (D21) | `PLAN.md` §7.5 | ✅ |
 
