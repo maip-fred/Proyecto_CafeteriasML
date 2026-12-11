@@ -113,6 +113,10 @@ reproducir:
 pdf *args:
     uv run python -m cafes.reporte {{args}}
 
+# Genera reports/diapositivas.pdf desde reports/diapositivas.html, con las cifras de las tablas (--final: falla si falta algo)
+diapositivas *args:
+    uv run python -m cafes.diapositivas {{args}}
+
 # Baja la afluencia del Metro (STC 2014 y 2019, portal de la CDMX 2024-2025) y escribe data/manual/afluencia_metro_anual.csv [Nv2]
 afluencia:
     uv run python -m cafes.afluencia
