@@ -23,15 +23,92 @@ from cafes import config, pdf
 
 MD = config.RAIZ / "reports" / "reporte.md"
 PDF = config.RAIZ / "reports" / "reporte.pdf"
-PIE = "Reporte final · ¿Dónde sobrevive una cafetería nueva en la CDMX? · Minería de Datos · ITAM 2026"
-TITULO = "¿Dónde sobrevive una cafetería nueva en la CDMX? Reporte final"
-EXTRAS_INDICE = ("Resumen ejecutivo", "Anexos", "Referencias")
-CSS_EXTRA = """
+PIE = "¿Dónde sobrevive una cafetería nueva en la Ciudad de México? · Minería de Datos, ITAM"
+TITULO = "¿Dónde sobrevive una cafetería nueva en la Ciudad de México? Reporte final"
+CSS_REPORTE = """
+@page { margin: 1.9cm 2cm 1.9cm 2cm; @bottom-left { color: #5f6f68; } @bottom-right { color: #5f6f68; } }
+@page portada { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+html { font-size: 10pt; line-height: 1.43; color: #1f2925; }
+p, li, dd, figcaption, caption, blockquote { text-align: justify; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+p { margin: 0 0 6.5pt 0; orphans: 3; widows: 3; }
+li { margin-bottom: 3.5pt; }
+a { color: #016853; }
+strong { color: #12352b; }
+h2 { font-size: 18pt; color: #016853; border-bottom: 1.5pt solid #016853; margin: 0 0 10pt 0; padding-bottom: 4pt; break-before: page; text-align: left; }
+h3 { font-size: 12.5pt; color: #016853; margin: 12pt 0 4pt 0; text-align: left; }
+code { font-size: 8.8pt; background: #f1f5f3; overflow-wrap: anywhere; }
+
+section.portada { page: portada; break-after: page; height: 279mm; box-sizing: border-box; padding: 34mm 28mm 20mm 34mm; border-left: 12mm solid #016853; position: relative; }
+.portada p { text-align: left; hyphens: none; margin: 0; }
+.portada .logo { width: 62mm; display: block; margin-bottom: 9mm; }
+.portada .institucion { font-size: 14pt; color: #016853; font-weight: 500; }
+.portada .materia { font-size: 12pt; color: #5f6f68; margin-top: 2pt; }
+.portada h1 { font-size: 31pt; line-height: 1.18; color: #12352b; margin: 34mm 0 7mm 0; }
+.portada .subtitulo { font-size: 14pt; color: #5f6f68; }
+.portada dl { margin: 22mm 0 0 0; display: grid; grid-template-columns: 30mm 1fr; row-gap: 3pt; font-size: 12.5pt; }
+.portada dt { grid-column: 1; color: #016853; font-weight: 700; }
+.portada dd { grid-column: 2; margin: 0; text-align: left; }
+.portada dt + dd { margin-top: 0; }
+.portada dt + dd + dd + dd + dt, .portada dt:last-of-type, .portada dt:last-of-type + dd { padding-top: 5mm; }
+.portada .fecha { position: absolute; left: 34mm; bottom: 40mm; font-size: 11.5pt; }
+.portada .enlaces { position: absolute; left: 34mm; bottom: 21mm; font-size: 9.2pt; color: #5f6f68; }
+
+nav.indice { break-after: page; }
+nav.indice > p { font-size: 18pt; font-weight: 700; color: #016853; border-bottom: 1.5pt solid #016853; padding-bottom: 4pt; margin: 0 0 10pt 0; }
+nav.indice ol { list-style: none; margin: 0; padding: 0; }
+nav.indice li { margin: 0; text-align: left; }
+nav.indice li.n2 { font-weight: 700; margin-top: 3.4pt; line-height: 1.28; }
+nav.indice li.n3 { padding-left: 14pt; font-size: 9pt; line-height: 1.23; }
+nav.indice a { color: #1f2925; }
+nav.indice li.n2 > a { color: #016853; }
+nav.indice a::after { content: leader(" . ") target-counter(attr(href), page); font-weight: 400; color: #5f6f68; }
+
+.cifras { margin: 11pt 0 14pt 0; }
+.cifras p { display: table; table-layout: fixed; width: 100%; margin: 0; }
+.cifras .c { display: table-cell; width: 25%; border-top: 2.5pt solid #016853; padding: 5pt 4mm 0 0; font-size: 8.8pt; line-height: 1.35; text-align: left; hyphens: none; }
+.cifras .n { display: block; font-size: 18pt; line-height: 1.2; font-weight: 700; color: #016853; }
+.negocio { background: #eaf3ef; border-left: 3pt solid #016853; padding: 8pt 12pt; margin: 12pt 0; break-inside: avoid; }
+.negocio p { margin: 0; }
+
+table { break-inside: avoid; font-size: 8.8pt; line-height: 1.36; margin: 8pt 0 12pt 0; }
+caption { caption-side: top; text-align: left; hyphens: none; font-size: 8.8pt; color: #44544d; padding-bottom: 4pt; break-after: avoid; }
+thead { break-after: avoid; }
+th { background: #016853; color: #ffffff; border: none; }
+th, td { border: none; border-bottom: 0.6pt solid #cddbd5; padding: 4pt 6pt; text-align: left; hyphens: none; }
+th strong { color: #ffffff; }
+#anexos ~ table { break-inside: auto; font-size: 8.2pt; line-height: 1.28; }
+#anexos ~ table td { padding: 2pt 6pt; }
+figure { margin: 8pt 0 12pt 0; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 71mm; display: block; margin: 0 auto; }
+figure img.mediana { max-height: 98mm; }
+figure img.baja { max-height: 60mm; }
+figure img.chica { max-height: 60mm; }
+figcaption { font-size: 8.8pt; line-height: 1.36; color: #44544d; margin-top: 4pt; }
+#refs { font-size: 8.3pt; line-height: 1.3; }
+#refs .csl-entry { text-align: left; hyphens: none; margin-bottom: 3pt; }
 .pendiente { background: #fff3c4; color: #7a5b00; padding: 0 2pt; border-radius: 2pt; }
-figure { margin: 6pt 0 10pt 0; break-inside: avoid; }
-figure img { max-width: 100%; max-height: 92mm; display: block; margin: 0 auto; }
-table { break-inside: avoid; }
-figcaption { font-size: 7.8pt; color: #5b6b75; margin-top: 2pt; }
+"""
+
+CSS_SUELTO = """
+h1 { font-size: 23pt; line-height: 1.2; color: #12352b; margin: 4mm 0 3mm 0; }
+h2 { font-size: 14pt; break-before: auto; margin: 15pt 0 6pt 0; padding-bottom: 2.5pt; border-bottom-width: 1pt; break-after: avoid; }
+h3 { font-size: 11.5pt; break-after: avoid; }
+.membrete { border-bottom: 1.5pt solid #016853; padding-bottom: 4mm; }
+.membrete img { width: 34mm; display: block; }
+.membrete p { margin: 2.5mm 0 0 0; color: #5f6f68; font-size: 9.5pt; text-align: left; }
+"""
+
+CSS_EXPLICACION = """
+html { font-size: 11pt; line-height: 1.48; }
+table { font-size: 9.6pt; }
+figcaption { font-size: 9.2pt; }
+"""
+
+CSS_GUION = """
+blockquote { background: #f4f8f6; border-left: 3pt solid #016853; padding: 7pt 12pt; margin: 4pt 0 10pt 0; font-size: 11.2pt; line-height: 1.55; color: #1f2925; text-align: left; hyphens: none; break-inside: avoid; }
+blockquote p { text-align: left; hyphens: none; margin: 0; }
+blockquote em { color: #5f6f68; font-size: 9.6pt; }
+.clic { background: #016853; color: #ffffff; font-size: 7.6pt; font-weight: 700; padding: 1pt 4pt; border-radius: 2pt; white-space: nowrap; }
 """
 
 MARCADOR = re.compile(r"\{\{\s*([a-z0-9_.]+)\s*\}\}")
@@ -72,6 +149,7 @@ FORMATOS = {
     "dec4": lambda x: _signo(f"{x:.4f}"),
     "pct0": lambda x: f"{100 * x:.0f}%",
     "pct1": lambda x: f"{100 * x:.1f}%",
+    "resto_pct1": lambda x: f"{100 * (1 - x):.1f}%",
     "pesos": _pesos,
     "miles": lambda x: f"${x / 1000:,.0f} mil",
     "millones": lambda x: f"{'−' if x < 0 else ''}${abs(x) / 1e6:,.1f} millones",
@@ -101,6 +179,7 @@ CIFRAS: dict[str, Cifra] = {
     "negocio.g": _t("supuestos_financieros.csv", "valor_base", "miles", concepto="G, valor presente de la utilidad"),
     "negocio.r": _t("supuestos_financieros.csv", "valor_base", "pct0", concepto="r, tasa de descuento"),
     "negocio.t_estrella": _t("supuestos_financieros.csv", "valor_base", "dec3", concepto="t*, umbral de decisión"),
+    "negocio.t_estrella_pct": _t("supuestos_financieros.csv", "valor_base", "pct1", concepto="t*, umbral de decisión"),
     "negocio.dve_meta": _t("negocio_impacto.csv", "delta_ve_por_inversionista", "miles", escenario="la meta de N1"),
     "negocio.aperturas": _t("negocio_impacto.csv", "aperturas_por_anio", "entero", escenario="la meta de N1"),
     "negocio.impacto_meta": _t("negocio_impacto.csv", "impacto_anual", "millones", escenario="la meta de N1"),
@@ -121,6 +200,7 @@ CIFRAS: dict[str, Cifra] = {
     "cohorte.n": _t("gate0_embudo.csv", "quedan", "entero", paso="6"),
     "etiqueta.r_estrella": _t("gate0_enlace.csv", "r_estrella", "metros", etiqueta="y_id"),
     "etiqueta.cierre_y_id": _t("gate0_enlace.csv", "tasa_cierre", "pct1", etiqueta="y_id"),
+    "etiqueta.sobrevive_y_id": _t("gate0_enlace.csv", "tasa_cierre", "resto_pct1", etiqueta="y_id"),
     "etiqueta.cierre_rs": _t("gate0_enlace.csv", "tasa_cierre", "pct1", etiqueta="y_enlace_rs"),
     "etiqueta.cierre_rc": _t("gate0_enlace.csv", "tasa_cierre", "pct1", etiqueta="y_enlace_rc"),
     "etiqueta.cierre_sitio": _t("gate0_enlace.csv", "tasa_cierre", "pct1", etiqueta="y_sitio"),
@@ -162,6 +242,9 @@ CIFRAS: dict[str, Cifra] = {
         for s, c in (("", "dif"), ("_inf", "ic_inf"), ("_sup", "ic_sup"))
     },
     "eda.h1_250": _t("eda_h1.csv", "cierre", "pct1", grupo="≤ 250 m"),
+    "eda.h1_500": _t("eda_h1.csv", "cierre", "pct1", grupo="250–500 m"),
+    "eda.h1_1000": _t("eda_h1.csv", "cierre", "pct1", grupo="500 m–1 km"),
+    "eda.h1_2000": _t("eda_h1.csv", "cierre", "pct1", grupo="1–2 km"),
     "eda.h1_lejos": _t("eda_h1.csv", "cierre", "pct1", grupo="> 2 km"),
     **{
         f"eda.h3_{v.split('_')[1]}{s}": _t("eda_h3.csv", c, "puntos", variable=v)
@@ -390,8 +473,10 @@ def _leer(archivo: str, tablas: Path):
     return pd.read_csv(ruta, dtype=str, keep_default_na=False)
 
 
-def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.TABLAS) -> str:
-    """La cifra `nombre` ya con formato.
+def crudo(
+    nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.TABLAS
+) -> float | str:
+    """El valor de la cifra `nombre`, sin redondear (texto, si su formato es `texto`).
 
     Raises:
         KeyError: si `nombre` no está en `cifras`.
@@ -401,11 +486,11 @@ def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.
     c = cifras[nombre]
     datos = _leer(c.archivo, tablas)
     if isinstance(datos, dict):
-        crudo = datos
+        dato = datos
         for k in c.columna.split("."):
-            if not isinstance(crudo, dict) or k not in crudo:
+            if not isinstance(dato, dict) or k not in dato:
                 raise Pendiente(f"{c.archivo}: {c.columna}")
-            crudo = crudo[k]
+            dato = dato[k]
     else:
         filas = datos
         for col, v in c.donde:
@@ -413,27 +498,28 @@ def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.
             if col not in filas.columns:
                 raise ValueError(f"{nombre}: {c.archivo} no tiene la columna {col!r}")
             filas = filas[filas[col] == v]
-        if (
-            c.columna == N_FILAS
-        ):  # cuántas filas cumplen los filtros (p. ej., las variables que entran)
-            return FORMATOS[c.formato](float(len(filas)))
+        if c.columna == N_FILAS:  # cuántas filas cumplen los filtros
+            return float(len(filas))
         if c.columna.startswith(SUMA) and len(filas):
-            return FORMATOS[c.formato](
-                float(filas[c.columna.removeprefix(SUMA)].astype(float).sum())
-            )
+            return float(filas[c.columna.removeprefix(SUMA)].astype(float).sum())
         if c.columna.removeprefix(SUMA) not in datos.columns:
             raise Pendiente(f"{c.archivo}: {c.columna}")
         if len(filas) == 0:
             raise Pendiente(f"{c.archivo}: {dict(c.donde)}")
         if len(filas) > 1:
             raise ValueError(f"{nombre}: los filtros dejan {len(filas)} filas en {c.archivo}")
-        crudo = filas[c.columna].iloc[0]
+        dato = filas[c.columna].iloc[0]
     if c.formato == "texto":
-        return str(crudo)
-    x = float(crudo)
+        return str(dato)
+    x = float(dato)
     if math.isnan(x):
         raise Pendiente(f"{c.archivo}: {nombre} vacío")
-    return FORMATOS[c.formato](x)
+    return x
+
+
+def valor(nombre: str, cifras: dict[str, Cifra] = CIFRAS, tablas: Path = config.TABLAS) -> str:
+    """La cifra `nombre` ya con formato. Falla igual que `crudo`."""
+    return FORMATOS[cifras[nombre].formato](crudo(nombre, cifras, tablas))
 
 
 def llenar(
@@ -469,23 +555,113 @@ def llenar(
     return lleno, pendientes
 
 
-def generar(final: bool = False, md: Path = MD, salida: Path = PDF) -> list[str]:
-    """Llena el reporte y escribe su PDF. Devuelve las cifras pendientes."""
-    lleno, pendientes = llenar(md.read_text(encoding="utf-8"), final)
-    html = pdf.documento(pdf.a_html(lleno, desde_texto=True), TITULO, EXTRAS_INDICE)
-    pdf.escribir(html, salida, md.parent, pdf.css(PIE, CSS_EXTRA))
+DEFINICION = re.compile(r"^(?:!\[Figura|: Tabla) \{((?:fig|tab):[a-z0-9_]+)\}", re.MULTILINE)
+REFERENCIA = re.compile(r"\{((?:fig|tab):[a-z0-9_]+)\}")
+
+
+def numerar(texto: str) -> str:
+    """Numera las figuras y las tablas en el orden en que aparecen, y sus menciones en el texto.
+
+    Una figura se define con `![Figura {fig:clave}. Pie](ruta)` y una tabla con
+    `: Tabla {tab:clave}. Título`; en el texto se mencionan como `Figura {fig:clave}`.
+
+    Raises:
+        ValueError: si una clave se define dos veces, se menciona sin definir o no se menciona.
+    """
+    definidas = DEFINICION.findall(texto)
+    if len(definidas) != len(set(definidas)):
+        raise ValueError("Hay figuras o tablas definidas dos veces")
+    menciones = REFERENCIA.findall(texto)
+    if sin_definir := sorted(set(menciones) - set(definidas)):
+        raise ValueError(f"Se mencionan y no existen: {', '.join(sin_definir)}")
+    numeros, cuenta = {}, {"fig": 0, "tab": 0}
+    for clave in definidas:
+        tipo = clave.split(":")[0]
+        cuenta[tipo] += 1
+        numeros[clave] = cuenta[tipo]
+    return REFERENCIA.sub(lambda m: str(numeros[m.group(1)]), texto)
+
+
+def indice(cuerpo: str) -> str:
+    """El índice con las secciones y subsecciones; la hoja de estilo pone el número de página."""
+    items = []
+    for nivel, ident, titulo in re.findall(
+        r'<h([23])[^>]*? id="([^"]+)"[^>]*>(.*?)</h\1>', cuerpo, flags=re.DOTALL
+    ):
+        nombre = re.sub(r"<[^>]+>", "", titulo).strip()
+        items.append(f'<li class="n{nivel}"><a href="#{ident}">{nombre}</a></li>')
+    return f'<nav class="indice"><p>Índice</p><ol>{"".join(items)}</ol></nav>'
+
+
+def a_html(texto: str, titulo: str = TITULO) -> str:
+    """El HTML completo, a partir del Markdown ya lleno, con el índice donde diga `<!-- TOC -->`."""
+    cuerpo = pdf.a_html(numerar(texto), desde_texto=True)
+    return (
+        f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title></head>'
+        f"<body>{cuerpo.replace('<!-- TOC -->', indice(cuerpo))}</body></html>"
+    )
+
+
+@dataclass(frozen=True)
+class Documento:
+    """Un documento en PDF que se llena con las cifras de las tablas.
+
+    Attributes:
+        md: el Markdown con los marcadores.
+        pdf: dónde se escribe.
+        titulo: el título del archivo.
+        pie: el texto del pie de página.
+        css: los estilos, además de los comunes.
+    """
+
+    md: Path
+    pdf: Path
+    titulo: str
+    pie: str
+    css: str = CSS_REPORTE
+
+
+_REPORTS = config.RAIZ / "reports"
+DOCUMENTOS = {
+    "reporte": Documento(MD, PDF, TITULO, PIE),
+    "guion": Documento(
+        _REPORTS / "exposicion.md",
+        _REPORTS / "guion.pdf",
+        "Guion de la presentación",
+        "Guion de la presentación · Minería de Datos, ITAM",
+        CSS_REPORTE + CSS_SUELTO + CSS_GUION,
+    ),
+    "explicacion": Documento(
+        _REPORTS / "explicacion.md",
+        _REPORTS / "explicacion.pdf",
+        "El proyecto, explicado en palabras simples",
+        "El proyecto, explicado en palabras simples · Minería de Datos, ITAM",
+        CSS_REPORTE + CSS_SUELTO + CSS_EXPLICACION,
+    ),
+}
+"""Los documentos que genera `just pdf`."""
+
+
+def generar(final: bool = False, doc: Documento = DOCUMENTOS["reporte"]) -> list[str]:
+    """Llena un documento y escribe su PDF. Devuelve las cifras pendientes."""
+    lleno, pendientes = llenar(doc.md.read_text(encoding="utf-8"), final)
+    pdf.escribir(a_html(lleno, doc.titulo), doc.pdf, doc.md.parent, pdf.css(doc.pie, doc.css))
     return pendientes
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Línea de comando: `python -m cafes.reporte [--final]`."""
+    """Línea de comando: `python -m cafes.reporte [--final] [--solo NOMBRE]`."""
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--final", action="store_true", help="falla si queda alguna cifra pendiente")
+    p.add_argument("--solo", choices=list(DOCUMENTOS), help="genera solo ese documento")
     a = p.parse_args(argv)
-    pendientes = generar(a.final)
-    print(f"PDF generado: {PDF.relative_to(config.RAIZ)}")
-    if pendientes:
-        print(f"{len(pendientes)} cifras pendientes (resaltadas): {', '.join(pendientes)}")
+    for nombre, doc in DOCUMENTOS.items():
+        if a.solo not in (None, nombre):
+            continue
+        pendientes = generar(a.final, doc)
+        print(f"PDF generado: {doc.pdf.relative_to(config.RAIZ)}")
+        if pendientes:
+            print(f"{len(pendientes)} cifras pendientes (resaltadas): {', '.join(pendientes)}")
     return 0
 
 

@@ -282,7 +282,7 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 - **Ninguna regla simple funciona.** "Más población durante el día" ordena peor que el azar, y la puntuación del artículo que inspiró el proyecto tampoco ordena (`reports/tablas/modelos_cv.csv`).
 - **Los modelos con todas las variables sí ordenan, con poca ventaja.** El que menos se equivocó fue uno de *boosting*. El bosque aleatorio quedó prácticamente empatado y es más simple, así que gana por la regla.
 - **La estimación honesta (CV anidada):** de cada 100 parejas de cafeterías, una que sobrevive y una que cierra, el modelo acierta cuál es cuál en unas 58 (con el azar serían 50). Abrir al azar pierde en promedio unos 84 mil pesos. Abrir en el 10% de lugares que el modelo ve más seguros sube la ganancia esperada en unos 91 mil pesos por cafetería; aun así, en ese 10% la ganancia sigue cerca de cero (`reports/tablas/cv_anidada_resumen.csv`).
-- **Lo que más pesa es estar pegada a otra cafetería independiente**, casi siempre por estar en un mercado o una plaza. Esas cafeterías sobreviven 55% contra 41% (`reports/tablas/importancia_cv.csv`).
+- **Lo que más pesa es estar pegada a otra cafetería independiente**, en dos de cada tres casos dentro de un mercado, una plaza o un centro comercial. Esas cafeterías sobreviven 55% contra 41% (`reports/tablas/importancia_cv.csv`).
 
 **Qué le aporta al proyecto:** un modelo congelado para abrir el test una sola vez, y una expectativa realista de lo que el test debería mostrar.
 

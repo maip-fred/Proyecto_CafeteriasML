@@ -103,7 +103,7 @@ Tipos:
 | GitHub Pages en repositorio privado | Requiere Pro, Team o Enterprise; Pro es gratis para estudiantes | Externa | `github_pages`, `github_student_pack` | P1 |
 | Nombre de la clase 722515 | "Cafeterías, fuentes de sodas, neverías, refresquerías y similares" | Externa | `inegi_scian2023` | Propuesta §3.2 |
 | Definición de la CLEE | Clave única que el INEGI asigna a cada unidad económica | Externa | `nt_renem2019` | Propuesta §3.3 |
-| Muerte de negocios en servicios privados no financieros, nacional | 32.19% en 49 meses (2019–2023); llevado a tasa anual, 9.1% | Externa; la tasa anual es propia (riesgo constante) | `inegi_edn2023` | `06_evaluacion` §11; reporte §5.8 |
+| Muerte de negocios en servicios privados no financieros, nacional | 32.19% en 49 meses (2019–2023); llevado a tasa anual, 9.1% | Externa; la tasa anual es propia (riesgo constante) | `inegi_edn2023` | `06_evaluacion` §11; reporte §2.4 |
 | Muerte de negocios en la CDMX durante la pandemia | 23.9% de los formales y 32.3% de los informales en 27 meses (2019–2021) | Externa | `inegi_edn2021` | `06_evaluacion` §11 |
 | Esperanza de vida al nacer de un negocio de servicios | 8.0 años | Externa | `inegi_evn2015` | `06_evaluacion` §11 |
 | Afluencia del Metro en 2019 | 1,655,049,615 entradas; la suma de las estaciones da lo mismo | Externa, comprobada | `stc_afluencia_2019` | D25; `afluencia_metro_anual.csv` |
@@ -366,3 +366,5 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
 - [x] Decidir la tasa base: 10% real (2026-12-08). Ya están actualizados D4, la §4.3, la §8.2, la prueba `FA(10%, 5)` de la §5.4 y la propuesta.
 - [x] **Fase 1:** boletín 087/15 del INEGI (supervivencia del primer año) y dos referencias comerciales del costo de abrir una cafetería, verificadas el 2026-12-08. Las comerciales solo se usan como comparación de cordura.
 - [x] **Fase 8:** el reporte se genera con `just pdf --final`, sin advertencias de citas, y los 107 enlaces del repositorio se comprobaron (2026-12-10). Algunas editoriales bloquean a los programas (error 403); sus DOI se resolvieron al agregarlos.
+
+**Logo del ITAM** (`reports/recursos/`, en la portada del reporte y de la presentación): versión vectorial de Wikimedia Commons, *File:Logo del ITAM.svg*, en dominio público por derechos de autor. Es una marca registrada del Instituto Tecnológico Autónomo de México y se usa solo para identificar a la institución en un trabajo del curso.
