@@ -89,6 +89,7 @@ Las 53 variables, la tabla de fugas, la X del test sellada, el primer paso de la
 
 | Fecha | Qué |
 |---|---|
+| 2026-12-10 | **Mapa y ficha en lenguaje claro:** razones "a favor" o "en contra"; en el mapa, solo las del lugar. Mismas cifras. Checklist del profesor al día (`PLAN.md` §16) |
 | 2026-12-10 | **Fase 3 cerrada** (#32): revisión de fugas de Jorge D. Lafarga, sin dudas. Equipo en la portada y exposición repartida (#3) |
 | 2026-12-10 | **Test abierto** (18:13) y Fases 5, 6 y 7 cerradas. Concluyente con T0 en el filo; N1 firme; backtest con AUC 0.570; Double ML con −9.8 puntos. Reporte, 12 diapositivas, README y bitácora escritos |
 | 2026-12-10 | **Segundo ensayo completo** antes de abrir el test, ya con el `06` §6.1: 16 de 16 pasos en 25 minutos; con etiquetas al azar, T0 y N1 salen ✘. Conclusiones del `07`; `08` §2.1 programada (#39); respuestas a las 22 preguntas y borrador de las diapositivas (`just diapositivas`). Alfredo aprobó abrir el test |

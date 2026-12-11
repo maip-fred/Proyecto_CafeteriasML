@@ -369,7 +369,7 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 
 **Cómo ayuda al cliente:** empieza por el mapa para descartar zonas y termina con la ficha de cada local.
 
-**Qué salió mal o nos sorprendió:** el mapa se queda corto en los mercados y plazas. Mide el centro de cada hexágono, y la ventaja de compartir el punto con otra cafetería casi nunca cae justo ahí. Un local en un mercado se tiene que evaluar con la ficha.
+**Qué salió mal o nos sorprendió:** el mapa se queda corto en los mercados y plazas. Mide el centro de cada hexágono, y la ventaja de compartir el punto con otra cafetería casi nunca cae justo ahí. Un local en un mercado se tiene que evaluar con la ficha. También vimos que las razones que mostraba el mapa eran demasiado técnicas: las reescribimos en lenguaje claro y dejamos solo las del lugar. Ninguna cifra cambió.
 
 **Dónde está:** el [mapa](https://maip-fred.github.io/Proyecto_CafeteriasML/), `notebooks/08_despliegue.ipynb`, `notebooks/09_monitoreo.ipynb` y `model_card.md`.
 
