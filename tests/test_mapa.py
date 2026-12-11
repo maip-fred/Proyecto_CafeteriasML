@@ -80,6 +80,8 @@ def test_mapa_html_deterministico_y_con_avisos(final, tmp_path):
         assert aviso in texto
     assert "OpenStreetMap" in texto and "Fuera de soporte" in texto
     assert "Tipo de zona" not in texto
+    assert "linear-gradient" in texto and "Sin calificación" in texto  # la leyenda
+    assert "archivo-local" in texto  # sin los avisos de bloqueo de OpenStreetMap
     c = tmp_path / "c.html"  # [Nv2] con el tipo de zona del notebook 07
     mapa.mapa_html(celdas.assign(nombre_zona="Corredor de oficinas"), est, c, finanzas.umbral(S))
     texto_z = c.read_text(encoding="utf-8")

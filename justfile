@@ -113,6 +113,10 @@ reproducir:
 pdf *args:
     uv run python -m cafes.reporte {{args}}
 
+# Abre el mapa en http://localhost:8000 (como archivo, OpenStreetMap no manda el fondo de calles)
+mapa:
+    uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs
+
 # Genera reports/diapositivas.pdf desde reports/diapositivas.html, con las cifras de las tablas (--final: falla si falta algo)
 diapositivas *args:
     uv run python -m cafes.diapositivas {{args}}
