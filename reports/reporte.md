@@ -26,7 +26,11 @@ Minería de Datos · ITAM 2026 · Prof. Saúl Caballero · Equipo: Alfredo S. Ib
 
 ## 1. Fase 1: Entendimiento del negocio
 
-### 1.1 Cliente, decisión y pregunta
+### 1.1 El problema, el cliente y la pregunta
+
+**El contexto.** Entre dos Censos Económicos entran al directorio unas {{ negocio.aperturas }} cafeterías independientes al año en la CDMX. De las que seguimos, {{ etiqueta.cierre_y_id }} ya no estaba cinco años después. Abrir una cuesta unos {{ negocio.inversion }}, y el local es de lo más difícil de cambiar una vez abierto.
+
+**La necesidad.** El directorio del INEGI dice qué negocios hay en cada lugar, pero no en qué lugares han durado. Quien va a invertir no tiene con qué comparar dos locales, ni cómo saber si el riesgo vale la pena.
 
 - **Cliente:** una persona o un grupo pequeño que va a invertir en abrir **una** cafetería independiente en la CDMX, de 0 a 10 personas. No es una cadena (D1).
 - **Decisión:** entre las ubicaciones posibles, ¿dónde abrir? Y, para una ubicación concreta, ¿conviene abrir ahí?
@@ -273,7 +277,7 @@ La afluencia del Metro [Nv2] no entra: la L1 la deja en cero y barajarla no empe
 
 ![Ruta L1: coeficientes contra la penalización. Fuente: elaboración propia con datos de INEGI y SEMOVI.](figuras/seleccion_ruta_l1.png)
 
-**Cómo se lee.** Cada línea es una variable. Hacia un lado la penalización es fuerte y casi todas valen cero; al aflojarla, van entrando. La raya marca la penalización que eligió la CV espacial: las que ahí siguen en cero son las que la L1 descarta.
+**Cómo se lee.** Cada línea es una variable. A la izquierda la penalización es fuerte y casi todas valen cero; al aflojarla, van entrando. La raya marca la penalización que eligió la CV espacial: las que ahí siguen en cero son las que la L1 descarta.
 
 ### 3.5 Limpieza y transformación: el `Pipeline`
 
@@ -408,7 +412,7 @@ Ese 10% son solo {{ test.n_top10 }} cafeterías. La ventaja sobre el azar se dis
 
 *Fuente: elaboración propia con datos de INEGI y SEMOVI (`06_evaluacion` §2.1 y §3, `test_confusion.csv` y `finanzas_estado_resultados.csv`). Pesos de 2024.*
 
-**El saldo es de {{ confusion.neto }} a favor.** Abrir en cualquiera de las {{ particion.test }}, en cambio, pierde dinero en promedio ({{ test.ve_azar }} por cafetería). No abrir vale cero: no se gana, pero tampoco se arriesga la inversión.
+**El saldo es de {{ confusion.neto }} a favor.** Abrir en cualquiera de las {{ particion.test }}, en cambio, pierde dinero en promedio ({{ test.ve_azar }} por cafetería). No abrir vale cero: no se gana, pero tampoco se arriesga la inversión. El saldo es la cuenta de este test, no una garantía.
 
 **Sensibilidad.** El supuesto que más mueve el VE del top 10% es la utilidad anual, de {{ tornado.pi_bajo }} con la mitad a {{ tornado.pi_alto }} con el doble. Le sigue la inversión: de {{ tornado.i_bajo }} si cuesta la mitad a {{ tornado.i_alto }} si cuesta el doble. La tasa de descuento pesa menos y no cambia el signo. Por eso la ficha pide los números de cada inversionista.
 
@@ -506,7 +510,7 @@ Llevado a tasa anual, la cohorte A cierra {{ edn.a_cierre }} y la B {{ edn.b_cie
 
 ### 5.9 ¿Una cadena cerca perjudica? Double ML [Nv3]
 
-El modelo predice, pero no dice por qué. Para H1 se estimó el **efecto** de tener una cadena a 250 m o menos con Double Machine Learning [@chernozhukov2018dml]: se quita, de la supervivencia y de la presencia de la cadena, todo lo que explican las demás variables del lugar, y se comparan los sobrantes.
+El modelo ordena lugares, pero no dice por qué unos duran más. Para H1 se estimó el **efecto** de tener una cadena a 250 m o menos con Double Machine Learning [@chernozhukov2018dml]: se quita, de la supervivencia y de la presencia de la cadena, todo lo que explican las demás variables del lugar, y se comparan los sobrantes.
 
 - **Resultado:** {{ dml.principal }} de supervivencia (IC de {{ dml.principal_inf }} a {{ dml.principal_sup }}). Excluye el cero por muy poco. La comparación simple daba {{ dml.ingenua }}.
 - **El signo se mantiene en todas las variantes,** aunque con radios de 200 y 300 m el intervalo incluye el cero ({{ dml.r200 }} y {{ dml.r300 }}).
@@ -538,17 +542,34 @@ El mapa está publicado en <https://maip-fred.github.io/Proyecto_CafeteriasML/>.
 
 Para una coordenada y un perfil de negocio, la ficha da la probabilidad con un rango, el valor esperado, la decisión, las tres razones y si el punto queda fuera de lo que el modelo vio. Acepta la inversión y la utilidad de cada inversionista, porque son los supuestos que más cambian la respuesta (§5.2). Se usa desde la línea de comando: `just ficha 19.35 -99.1622`.
 
-### 6.3 Monitoreo y mantenimiento
+### 6.3 Cómo se integra en producción
 
-Se comparó a las cafeterías que entraron al directorio entre 2020 y 2025 con las de la cohorte, con el PSI [@yurdakul2018psi]. De las 48 variables, {{ psi.estables }} están estables, {{ psi.alerta }} en alerta y {{ psi.accion }} piden acción. **Las diez que más pesan en el modelo están estables,** así que se puede usar hoy. Una de las dos que piden acción, la afluencia del Metro, no entra al modelo; la otra, el crecimiento de la zona, casi no pesa.
+El modelo trabaja **por lotes**: cada vez que sale una edición del DENUE se recalcula toda la ciudad y se publica el mapa. No hace falta calificar en tiempo real, porque el directorio cambia dos veces al año.
 
-| Cuándo | Qué se hace |
-|---|---|
-| Cada edición del DENUE | Recalcular las variables y el mapa, y medir el PSI |
-| Cada Censo Económico (el próximo, en 2029) | Armar la cohorte nueva con su desenlace, evaluar y reentrenar |
-| Cuando cambie el umbral t\* más de 0.05 | Actualizar los supuestos financieros y el mapa |
+| Paso | Qué pasa | Estado |
+|---|---|---|
+| 1. Entran los datos | Se baja la edición nueva y se comprueba que el archivo esté completo y con las columnas de siempre | Funciona |
+| 2. Se calculan las variables | Con el mismo código del entrenamiento, para que signifiquen lo mismo | Funciona |
+| 3. Se califica | El modelo da la probabilidad de cada hexágono, se pasa a pesos y se marca lo que queda fuera de soporte | Funciona |
+| 4. Se publica | Si las pruebas pasan, el mapa se sube a GitHub Pages. Es un sitio estático: no necesita servidor ni cuesta | Funciona |
+| 5. Se consulta | El inversionista descarta zonas en el mapa y evalúa cada local con la ficha | Funciona; la ficha, por línea de comando |
+| 6. Ficha en línea | Un formulario web que pida la dirección, la inversión y la utilidad, y llame a la misma función de la ficha | Propuesta |
 
-El mapa es un sitio estático y no cuesta mantenerlo. La ficha técnica está en `model_card.md` [@mitchell2019modelcards].
+El paso de una edición a otra ya se probó: el mapa se rehízo con el DENUE 11/2026 (§6.1). Cada versión del modelo lleva su etiqueta en el repositorio y su SHA-256, así que siempre se puede volver a la anterior. La ficha técnica, con sus usos previstos y no previstos, está en `model_card.md` [@mitchell2019modelcards].
+
+### 6.4 Mantenimiento: cómo se sabría que el modelo ya no sirve
+
+**El problema:** saber si el modelo se degradó tarda cinco años, porque hay que esperar a ver quién cerró. Por eso se vigila en dos tiempos: lo que cambia en la ciudad, con cada edición, y los aciertos, con cada Censo Económico.
+
+| Qué se vigila | Cuándo | Señal de alarma | Qué se hace |
+|---|---|---|---|
+| Las 10 variables que más pesan (PSI) | Cada edición del DENUE | 0.10, alerta; 0.25, acción | Revisar la variable; si son varias, reentrenar |
+| Los datos: conteos, coordenadas y columnas | Cada edición del DENUE | Cambian más de 5%, o cambia el formato | Corregir la lectura antes de publicar |
+| Los aciertos: AUC y log-loss | Cada Censo Económico; el próximo, en 2029 | El AUC ya no le gana al azar, con la regla de T0 | Reentrenar con la cohorte nueva |
+| La calibración (ECE) | Cada Censo Económico | Más de 0.05; hoy es {{ test.ece }} | Recalibrar; mientras tanto, la ficha da un rango |
+| El negocio: t\* | Cuando cambien los costos o la utilidad | Se mueve más de 0.05 | Actualizar los supuestos y el mapa |
+
+**La primera revisión ya está hecha.** Se comparó a las cafeterías que entraron al directorio entre 2020 y 2025 con las de la cohorte, con el PSI [@yurdakul2018psi]. De las 48 variables, {{ psi.estables }} están estables, {{ psi.alerta }} en alerta y {{ psi.accion }} piden acción. **Las diez que más pesan en el modelo están estables,** así que se puede usar hoy. Una de las dos que piden acción, la afluencia del Metro, no entra al modelo; la otra, el crecimiento de la zona, casi no pesa.
 
 ## 7. Limitaciones
 
@@ -556,7 +577,7 @@ El mapa es un sitio estático y no cuesta mantenerlo. La ficha técnica está en
 - **Truncamiento.** Solo vemos las cafeterías que llegaron vivas a un levantamiento del DENUE. Las que abrieron y cerraron entre dos levantamientos nunca aparecen. Por eso la probabilidad del modelo no incluye la mortalidad de los primeros meses, y el VE es una **cota superior** (§1.2).
 - **El COVID.** La cohorte A abrió entre 2016 y 2019, y su horizonte de cinco años incluye la pandemia. El modelo aprende de un periodo atípico. El backtest mide cuánto se sostiene un modelo entrenado antes del COVID, y se sostuvo (§5.5).
 - **Poder del test.** El test tiene {{ particion.test }} cafeterías en 12 bloques. El efecto mínimo que N1 detecta con 80% de poder es de {{ negocio.mde_n1 }}, y la meta de 10 puntos tiene un poder de {{ negocio.poder_meta }}. N1 se cumplió, pero con un intervalo muy ancho; por eso también se reporta la CV anidada (§4.3). Con tan pocos bloques, el bootstrap percentil resultó optimista, y T0 y N1 se deciden con el límite t, calibrado por simulación (§1.3).
-- **Supuestos financieros.** La inversión y la utilidad son promedios de la clase en los Censos Económicos 2019 [@inegi_ce2019], no las de un local concreto. La sensibilidad (§5.2) muestra cuánto cambia la decisión con cada supuesto, y la ficha acepta los números propios del inversionista (§6).
+- **Supuestos financieros.** La inversión y la utilidad son promedios de la clase en los Censos Económicos 2019 [@inegi_ce2019], no las de un local concreto. La sensibilidad (§5.2) muestra cuánto cambia la decisión con cada supuesto, y la ficha acepta los números propios del inversionista (§6.2).
 - **La clase 722515 es mixta.** Junta cafeterías con fuentes de sodas, neverías y refresquerías. En 11/2019 además incluía cientos de clubes de nutrición, que el INEGI reclasificó en 2020. Por eso la competencia y las cadenas se miden con la clasificación de 11/2020.
 - **Puntos compartidos.** En mercados y plazas, muchos negocios tienen la misma coordenada: {{ calidad.cafes_compartido }} de las cafeterías del entrenamiento comparte el punto con 3 o más negocios (§2.5). Los conteos por anillo no se ven afectados, pero la distancia mínima encuentra "vecinas" a 0 m. Por eso `dist_indep` mide sobre todo estar en un mercado o plaza (§4.4). Teníamos anotado evaluar "está en un mercado o plaza" como variable candidata y no lo hicimos antes de congelar la lista. Agregarla después de ver la CV habría roto el preregistro, así que queda como la primera mejora a futuro.
 - **t0 con la edición 11/2020.** Las variables se miden con el DENUE 11/2020 sin las altas posteriores a 2019, porque es la edición que trae los resultados definitivos de los Censos Económicos 2019. A esa edición le faltan los negocios que cerraron en 2020 antes del levantamiento. Devolverlos al universo cambia muy poco cada variable (`auditoria_fugas.csv`; para `dist_indep`, §4.4).

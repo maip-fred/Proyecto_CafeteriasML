@@ -7,7 +7,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 - **Si el plan y la propuesta difieren, manda el plan.** Todas las diferencias están en la §19.
 - La propuesta solo se actualiza, regenerando su PDF, cuando cambia el diseño: la pregunta, la población, la etiqueta, las ediciones, los criterios o el alcance.
 
-**Última actualización:** 2026-12-10 (v1.47: razones del mapa y de la ficha en lenguaje claro, sin cambiar ninguna cifra; v1.46: **Fase 3 cerrada** con la revisión de fugas; equipo en la portada; v1.45: **test abierto y Fases 5, 6 y 7 cerradas**; reporte, diapositivas y README escritos; v1.44: **Fase 4 cerrada**: gana M3 (random forest) por la regla de un error estándar y queda congelado; CV anidada con AUC 0.577 y ΔVE₁₀ positivo; v1.43: robustez completa programada (cohorte completa, "251 y más" con 500), ficha con inversión y utilidad propias y en HTML; v1.42: tag `preregistro` y modelado en curso; reporte F2–F3; v1.41: SCIAN verificado; v1.40: **Fase 2 cerrada** con el EDA de las hipótesis; v1.39: modelo B congelado [Nv2]; v1.38: validación con el EDN [Nv2]; v1.37: zonas K-Means [Nv2], Double ML programado [Nv3], ficha por línea de comando y evaluación del backtest programada; v1.36: **variables congeladas (37 de 54)**; cohorte B [Nv2] armada y backtest preregistrado (D27); afluencia del Metro [Nv2] (D25); se hacen los tres niveles; **Gate 0 aprobado**: la etiqueta `y_id` pasa la auditoría (precision y recall ≥ 0.935) y queda congelada; sal publicada; D24 aprobada. Antes, v1.28: Fases 4 a 6 listas y ensayadas, bootstrap calibrado y esqueleto del reporte; pendientes en `PENDIENTES.md`) · **Estado global:** propuesta, verificación de datos, Gate 0 y Fases 1 a 7 terminadas; la Fase 0 espera la prueba en otra computadora (#5); la Fase 8 está en curso. **Repositorio:** <https://github.com/maip-fred/Proyecto_CafeteriasML>.
+**Última actualización:** 2026-12-10 (v1.48: auditoría final del proyecto antes de la entrega). El historial completo está en la §19.
 
 ---
 
@@ -16,16 +16,16 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | Fase | Nombre | Nivel | Estado | Inicio | Cierre | Entrada en `bitacora/readme.md` | Tag |
 |---|---|---|---|---|---|---|---|
 | — | Propuesta y verificación de datos | — | ✅ Terminada | 2026-12-07 | 2026-12-08 | "Antes de empezar" | — |
-| 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 En curso | 2026-12-08 | — | — | `fase-0` |
+| 0 | Setup: repositorio, entorno y datos | Nv1 | 🟡 Todo listo; falta la prueba en la computadora de otro integrante (#5) | 2026-12-08 | — | — | `fase-0` |
 | G0 | Gate 0: viabilidad de la etiqueta | Nv1 | ✅ Pasa: etiqueta `y_id` (precision y recall entre 0.935 y 0.953) | 2026-12-08 | 2026-12-10 | "Gate 0: la etiqueta pasa la auditoría" | `gate-0` |
 | 1 | Entendimiento del negocio | Nv1 | ✅ Terminada | 2026-12-08 | 2026-12-09 | "Fase 1: entendimiento del negocio" | `fase-1` |
 | 2 | Entendimiento de los datos | Nv1 | ✅ Terminada: test sellado (D22), fuentes, calidad, variables y diccionario, y el EDA de las hipótesis con la etiqueta congelada (`03` §7) | 2026-12-09 | 2026-12-10 | "Fase 2: entendimiento de los datos" | `fase-2` |
 | 3 | Preparación de los datos | Nv1 + Nv2 | ✅ Terminada: 37 variables congeladas, X de A, B y la malla, afluencia del Metro y `Pipeline`. Jorge D. Lafarga revisó la tabla de fugas el 2026-12-10, sin dudas, después de abrir el test (D26) | 2026-12-09 | 2026-12-10 | "Fase 3: preparación de los datos" | `fase-3`, `preregistro` |
 | 4 | Modelado | Nv1 | ✅ Terminada: gana **M3** (random forest) por la regla de un error estándar y queda congelado (SHA-256 `895fc7f3…` en el preregistro §13); CV anidada con AUC 0.577 y ΔVE₁₀ +90,925 pesos (T0 y N1 se cumplen con el límite t). Tag y *release* publicados | 2026-12-09 | 2026-12-10 | "Fase 4: modelado" | `fase-4`, `modelo-congelado` |
-| 5 | Evaluación | Nv1 + Nv2 | ✅ Terminada: test abierto una sola vez (2026-12-10 18:13). Lectura: **concluyente, con T0 en el filo** (AUC 0.544, límite 0.5018; pasa con 64 de 100 semillas). N1 firme (+163,472 pesos). No se cumplen T2 ni T3. Backtest: AUC 0.570, límite 0.547. El tag se pone al fusionar | 2026-12-09 | 2026-12-10 | "Fase 5: evaluación" | `test-abierto`, `fase-5` |
-| 6 | Despliegue | Nv1 + Nv2 | ✅ Terminada: mapa con leyenda y avisos (4,502 de 8,828 hexágonos con calificación), ficha, ficha técnica y monitoreo. Falta el video de respaldo (equipo). El mapa se publica al fusionar | 2026-12-09 | 2026-12-10 | "Fase 6: despliegue" | `fase-6` |
+| 5 | Evaluación | Nv1 + Nv2 | ✅ Terminada: test abierto una sola vez (2026-12-10 18:13). Lectura: **concluyente, con T0 en el filo** (AUC 0.544, límite 0.5018; pasa con 64 de 100 semillas). N1 firme (+163,472 pesos). No se cumplen T2 ni T3. Backtest: AUC 0.570, límite 0.547. Tags publicados | 2026-12-09 | 2026-12-10 | "Fase 5: evaluación" | `test-abierto`, `fase-5` |
+| 6 | Despliegue | Nv1 + Nv2 | ✅ Terminada: mapa con leyenda y avisos (4,502 de 8,828 hexágonos con calificación), ficha, ficha técnica y monitoreo. El mapa está publicado. Falta el video de respaldo (equipo) | 2026-12-09 | 2026-12-10 | "Fase 6: despliegue" | `fase-6` |
 | 7 | Extra causal (Double ML) | Nv3 | ✅ Terminada: una cadena a 250 m va con −9.8 puntos de supervivencia en zonas comerciales (IC de −19.5 a −0.1); placebo en cero. Sugerente, no demostrado | 2026-12-10 | 2026-12-10 | "Fase 7: ¿una cadena cerca perjudica?" | `fase-7` |
-| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 Reporte, README, 12 diapositivas (`just diapositivas`) y 22 respuestas escritos. Falta del equipo: nombres y roles (#3), revisión cruzada, prueba en otra computadora (#5), ensayos y video | 2026-12-09 | — | — | `v1.0-entrega` |
+| 8 | Entregables: reporte, README final y exposición | Nv1 | 🟡 Reporte, README, 12 diapositivas (`just diapositivas`) y 26 respuestas escritos, y auditoría final hecha (v1.48). Falta del equipo: leer el reporte, la prueba en otra computadora (#5), los ensayos y el video | 2026-12-09 | — | — | `v1.0-entrega` |
 
 **Leyenda:**
 
@@ -156,10 +156,10 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 6. **Notebooks delgados.**
     - La lógica vive en `src/cafes/`. Los notebooks llaman funciones, muestran resultados e **interpretan**.
     - Cada notebook corre de arriba abajo en un kernel limpio y se sube **con sus salidas**.
-    - Los notebooks leen `config.CAFES_NIVEL` (1, 2 o 3; variable de entorno `CAFES_NIVEL`) para decidir qué secciones ejecutar. `just datos` también baja solo hasta ese nivel.
+    - `just datos` baja todo. Con la variable de entorno `CAFES_NIVEL` (1, 2 o 3) baja solo hasta ese nivel. *(2026-12-10: antes el valor por omisión era 1, y en un clon limpio faltaban 5 fuentes.)*
 7. **Cada figura lleva** título, ejes con unidades, la fuente en el pie y un párrafo de interpretación debajo. El pie sigue el formato que exigen los términos del INEGI: *Fuente: elaboración propia con datos de INEGI, DENUE 11/2020.*
 8. **Ningún número se escribe a mano en el reporte.**
-    - `reporte.md` usa marcadores del tipo `{{ test.auc }}`, y `generar_pdf.py` los llena desde `reports/tablas/*.csv`.
+    - `reporte.md` usa marcadores del tipo `{{ test.auc }}`, y `cafes.reporte` los llena desde `reports/tablas/*.csv`.
     - Un número sin tabla de origen hace fallar la generación.
 9. **Git.**
     - Una rama por tema (`fase-3-variables`, por ejemplo) y PR con revisión de otra persona.
@@ -227,7 +227,7 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D4 | Tasa de descuento | **10% real anual**, que equivale a unos 14% nominales. Rango de 4% a 15% real; el 8% anterior se reporta como sensibilidad | (1) Todo se expresa en pesos constantes de 2024, así que la tasa debe ser real. (2) Base: tasa real libre de riesgo de 2.9% (Cetes a 364 días, 6.88%, deflactados con la inflación esperada de 3.89%) a 3.7% (Udibonos a 3 años), más la prima de riesgo de capital para México, de 6.69%. La suma da de 9.6% a 10.4%. Fuentes: Banxico, consulta del 08/12/2026; Banxico, Encuesta de expectativas de noviembre de 2026; Damodaran, 2026. Sustituye al 8% de la v1.1, cuya prima de "unos 5 puntos" no tenía fuente (P5, resuelta por el equipo). (3) **No** se agrega prima por riesgo de cierre, porque el cierre ya está en p(x) y sumarla lo contaría dos veces. (4) La tasa no cambia el ranking de ubicaciones; solo mueve el nivel del VE y el umbral t\* | 2026-12-08 (10%: decisión del equipo sobre P5) |
 | D5 | Resolución H3 | **Resolución 9** (0.105 km², hexágonos de unos 350–400 m de ancho) para calificar y para el mapa. **Resolución 8** (0.737 km²) como capa de resumen y para publicar agregados. **Resolución 7 u 8**, con al menos 10 casos por hexágono, para los mapas descriptivos del EDA | La resolución 9 equivale a la zona de influencia caminable y al radio de enlace medido (r\* ≈ 182 m). Un hexágono de resolución 8, de casi 1 km, mezclaría calles muy distintas. Áreas verificadas con `h3.average_hexagon_area` | 2026-12-08 |
 | D6 | Repositorio | **Público**, creado por el equipo: <https://github.com/maip-fred/Proyecto_CafeteriasML>. La carpeta local se conecta a ese repositorio | Decisión del equipo (P1). Al ser público, GitHub Pages es gratis y el profesor tiene acceso directo | 2026-12-08 |
-| D7 | Notebooks | Sí: 11 notebooks, del 00 al 10 (§5.3), con la lógica en `src/cafes/` | El profesor pide código 100% reproducible en `.ipynb` | 2026-12-08 |
+| D7 | Notebooks | Sí: 13 notebooks, del 00 al 10, con 04b y 05b para el backtest [Nv2] (§5.3), y la lógica en `src/cafes/` | El profesor pide código 100% reproducible en `.ipynb` | 2026-12-08 |
 | D8 | Ediciones del DENUE | **t0 de A:** 11/2020. Sus metadatos dicen que se actualizó con los resultados definitivos de los CE 2019. **Etiqueta de A:** 05/2025; robustez con 11/2024 y 11/2026. **t0 de B:** 2015 (archivo del 25/02/2015, CE 2014). **Etiqueta de B:** 11/2020. **Historia de la zona de B:** 2010. **Despliegue:** 05/2025. **11/2026** solo para monitoreo y como sensibilidad | El CE 2024 entra en la edición 11/2024 (mismo `fecha_alta` = 2024-11), y la 05/2025 conserva el 98.6% de sus `id`. Las ediciones intermedias casi no dan de baja negocios pequeños: de 05/2025 a 11/2026 se conserva el 99.8% de los `id`. Calcular las variables del mapa con 11/2026 contaría como competencia a cafeterías ya cerradas. Por eso el despliegue usa la edición con calidad de censo más reciente | 2026-12-08 |
 | D9 | Cómo se detecta un entrante | **A:** su `id` no existe en el DENUE 2015 en ninguna clase, **y** 2016-01 ≤ `fecha_alta` ≤ 2019-11. Las que tienen `fecha_alta` 2020-04 o 2020-11 (unas 69) entraron después del censo y se reportan aparte. **B:** `fecha_alta` posterior a JULIO 2010 en el DENUE 2015, es decir, MARZO 2011, JUNIO 2012, JULIO 2013 o DICIEMBRE 2014. La edición 2010 no tiene `id`, así que no se puede usar el otro criterio | Verificado (§4.2) | 2026-12-08 |
 | D10 | Bitácora narrativa | `bitacora/readme.md` | Para que no choque con `README.md` (§1.3) | 2026-12-08 |
@@ -250,6 +250,8 @@ Hoja de ruta completa del proyecto final de Minería de Datos (ITAM 2026, Prof. 
 | D23 | Regla de la tabla final de la selección de variables (§10.4; propuesta por la IA, aprobada por Alfredo el 2026-12-09) | Una variable del paso 1 sale **solo si las dos señales coinciden** en que no aporta: la ruta L1 la deja en cero en el C elegido **y** su importancia por permutación media (RF preliminar, folds de validación) es ≤ 0. Las protegidas (las que usan las hipótesis y los baselines) se quedan siempre | Cada método tiene un punto ciego. La L1 no ve efectos no lineales y, entre variables parecidas, deja una casi al azar. La permutación subestima las variables correlacionadas, porque al barajar una la otra la cubre, y es ruidosa con unas 2,000 cafeterías. Exigir que coincidan evita tirar una variable útil por el punto ciego de uno. Se descartaron: no quitar nada más (la selección se quedaría en el paso 1) y quitar con una sola señal (tiraría variables útiles). Se espera poca ganancia en AUC: el beneficio es la justificación (requisito de la F3) y un modelo más fácil de explicar. **Sesgo declarado:** la selección se hace una vez con la CV del entrenamiento y la CV anidada no la repite, así que la CV queda un poco optimista; el test lo corrige | 2026-12-09 |
 
 ### 3.2 Decisiones pendientes (las toma el equipo; se anotan aquí con fecha)
+
+*No queda ninguna abierta (2026-12-10).*
 
 | # | Decisión | Opciones | Cuándo |
 |---|---|---|---|
@@ -318,18 +320,18 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 | Censo de Población 2020, AGEB urbana CDMX | Población residente (A y despliegue) | `inegi.org.mx/contenidos/programas/ccpv/2020/datosabiertos/ageb_manzana/ageb_mza_urbana_09_cpv2020_csv.zip` (13.0 MB) | ✔ Descargado. Variables verificadas: `POBTOT`, `P_15A17`, `P_18A24`, `GRAPROES`, `VPH_INTER`, `VPH_AUTOM`, `TVIVPARHAB`. Mezcla filas de AGEB y de manzana |
 | Censo de Población 2010, AGEB urbana CDMX | Población residente (B) [Nv2] | `inegi.org.mx/contenidos/programas/ccpv/2010/datosabiertos/ageb_y_manzana/resageburb_09_2010_csv.zip` (9.8 MB) | ✔ Descargado. Mismas variables, con nombres en minúsculas |
 | Marco Geoestadístico (versión de 2020), CDMX | Polígonos de AGEB y alcaldías; contorno de la CDMX | `inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/889463807469/09_ciudaddemexico.zip` (83.2 MB) | ✔ Descargado el 2026-12-08. Versión confirmada en su `léeme.txt`: corte al cierre del Censo de Población y Vivienda 2020 |
-| Marco Geoestadístico 2010 | Polígonos de las AGEB de 2010 para la cohorte B [Nv2]. Las claves y los polígonos cambian respecto a 2020 | inegi.org.mx | Localizar en la Fase 0 |
-| Líneas y estaciones del Metro | Distancia a las estaciones abiertas en t0 | `datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro` (SHP, XLSX y KMZ; actualizado 2026-09-01) | ✔ Existe. **No trae fecha de apertura**: hace falta una tabla manual (§6.3) |
-| Líneas y estaciones del Metrobús | Igual que el Metro | `datos.cdmx.gob.mx/dataset/geolocalizacion-metrobus` | ✔ Existe. Mismo pendiente de las fechas |
+| Marco Geoestadístico 2010 | Polígonos de las AGEB de 2010 para la cohorte B [Nv2] | inegi.org.mx | ✂️ Ya no se puede bajar; se usan los de 2020 con la misma clave (D27) |
+| Líneas y estaciones del Metro | Distancia a las estaciones abiertas en t0 | `datos.cdmx.gob.mx/dataset/lineas-y-estaciones-del-metro` (SHP, XLSX y KMZ; actualizado 2026-09-01) | ✔ Descargado. El archivo SHP trae el `AÑO` de apertura; las que no lo traen están en `estaciones_sin_anio.csv` |
+| Líneas y estaciones del Metrobús | Igual que el Metro | `datos.cdmx.gob.mx/dataset/geolocalizacion-metrobus` | ✔ Descargado. Igual que el Metro |
 | Afluencia diaria del Metro | Afluencia de la estación más cercana; variante B1b [Nv2] | `datos.cdmx.gob.mx/dataset/afluencia-diaria-del-metro-cdmx` (2021 a 10/2026) y, para 2014 y 2019, `metro.cdmx.gob.mx/afluencia-de-estacion-por-linea-<año>` (STC) | ✔ *2026-12-10:* el portal empieza en 2021; 2014 y 2019 salen del STC, validados contra sus totales publicados (D25). `just afluencia` |
 | Censos Económicos 2019, datos abiertos CDMX | I, G y R: estrato 0–10 de la clase 722515 | `inegi.org.mx/contenidos/programas/ce/2019/Datosabiertos/ce2019_cdmx_csv.zip` (8.5 MB) | ✔ Descargado. Tiene 48 filas de la 722515 por alcaldía y estrato |
-| Censos Económicos 2024 | Actualizar I, G y R | SAIC o datos abiertos. La URL de datos abiertos con el patrón de 2019 no existe | ⚠ Localizar en la Fase 0. Si no está, la base es el CE 2019 actualizado con el INPC |
-| INPC (INEGI) | Pasar todo a pesos de 2024 | INEGI (BIE) | Descargar en la Fase 0 |
+| Censos Económicos 2024 | Actualizar I, G y R | SAIC o datos abiertos. La URL de datos abiertos con el patrón de 2019 no existe | ✂️ No hay archivo descargable; la base es el CE 2019 en pesos de 2024 (D19) |
+| INPC (INEGI) | Pasar todo a pesos de 2024 | API del INEGI, serie 910392 | ✔ `data/manual/inpc_mensual.csv` (`just inpc`) |
 | Tasas de Banxico | Fundamento de la tasa (D4) | Banxico, "Tasas de interés en el mercado de valores" (SIE) | ✔ Consultado el 08/12/2026: Cetes a 364 días en 6.88% nominal; Udibonos a 3 años en 3.66% real |
 | Encuesta de expectativas de Banxico | Inflación esperada, para pasar de tasa nominal a real | Banxico, Encuesta de noviembre de 2026, cuadro 2 | ✔ Mediana a 12 meses: 3.89% |
 | Primas de riesgo por país (Damodaran) | Prima de riesgo de capital (D4) | NYU Stern, `ctryprem.html` (actualizado el 2026-01-05) | ✔ México, Baa2: diferencial por incumplimiento de 1.62%, prima país de 2.46%, prima total de 6.69% |
-| Tablas de comparación del SCIAN (2007↔2013, 2013↔2018, 2018↔2023) | Estabilidad de la clase 722515; descripción de 2010 | inegi.org.mx (SCIAN) | Revisión manual en la Fase 0 |
-| EDN 2020, 2021 y 2023, y simulador de esperanza de vida de los negocios | Validación externa [Nv2]; ajuste por truncamiento (§8.2) | inegi.org.mx | Documentado en la propuesta |
+| Tablas de comparación del SCIAN (2007↔2013, 2013↔2018, 2018↔2023) | Estabilidad de la clase 722515; descripción de 2010 | inegi.org.mx (SCIAN) | ✔ Verificado el 2026-12-10 (§6.3) |
+| EDN 2020, 2021 y 2023, y simulador de esperanza de vida de los negocios | Validación externa [Nv2]; ajuste por truncamiento (§8.2) | inegi.org.mx | ✔ Usado en `06_evaluacion` §11 (§12.6) |
 
 **Cifras del CE 2019 para la clase 722515 en la CDMX, estrato de 0 a 10 personas.** Son 8,323 unidades. Cifras por unidad, en pesos de 2018 (el año de referencia del censo):
 
@@ -359,7 +361,7 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 
 ```
 <repo>/                         # el nombre lo define el equipo
-├── README.md                   # portada provisional que enlaza al tablero de PLAN.md; en la Fase 8 pasa a ser el README final
+├── README.md                   # la portada: qué es, resultados y cómo reproducirlo paso a paso
 ├── PLAN.md                     # este documento
 ├── PENDIENTES.md              # lista viva de lo que falta, con responsable y qué bloquea
 ├── FUENTES.md                  # reglas de citas, registro de cifras externas y referencias verificadas
@@ -384,15 +386,18 @@ Son cifras **preliminares**, calculadas con un script exploratorio. El Gate 0 la
 │       ├── cierres_temporales.csv     # cierres temporales de estaciones, con fuente
 │       ├── cadenas_revisadas.csv      # marca, ¿es cadena?, motivo
 │       ├── nombres_genericos.csv      # nombres que no son marca
+│       ├── inpc_mensual.csv           # inflación, de la API del INEGI
+│       ├── afluencia_metro_anual.csv  # y afluencia_nombres.csv [Nv2]
 │       ├── bloques.csv                # centroides de los 60 bloques y cuáles son de test
-│       └── auditoria_enlace.csv       # resultado de la auditoría, con el id cifrado
+│       └── auditoria_*.csv            # la auditoría, con el id cifrado y la sal publicada
 ├── src/cafes/                  # paquete instalable (uv sync lo instala en modo editable)
 ├── tests/                      # pytest
-├── notebooks/                  # 00 a 10 (§5.3)
-├── models/                     # NO se sube: se regeneran; el modelo evaluado en test va como release de GitHub
+├── notebooks/                  # 00 a 10, con 04b y 05b (§5.3)
+├── models/                     # NO se sube: los dos congelados se bajan con `just modelos`; los demás se regeneran
 ├── reports/
-│   ├── reporte.md · reporte.pdf · generar_pdf.py
-│   ├── diapositivas.pdf        # exportadas desde la herramienta que elija el equipo; la fuente se enlaza en el README
+│   ├── reporte.md · reporte.pdf          # `just pdf`
+│   ├── diapositivas.html · diapositivas.pdf   # `just diapositivas`
+│   ├── exposicion.md           # guion, reparto y preguntas probables
 │   ├── figuras/                # PNG a 200 dpi, generadas por los notebooks
 │   ├── tablas/                 # CSV de todos los números citados en el reporte
 │   └── optuna/                 # estudios de Optuna (SQLite)
@@ -425,7 +430,7 @@ __pycache__/
 | Módulo | Responsabilidad | Funciones principales |
 |---|---|---|
 | `config.py` | Rutas, `SEMILLA`, ediciones, URL (incluida la de respaldo de la vigente), fechas t0, radios, constantes financieras base, `CAFES_NIVEL` | `variable_entorno()` |
-| `descarga.py` | Descargar sin repetir lo ya descargado; verificar que sea un zip; escribir `manifest.csv` con el SHA-256 | `descargar_todo()`, `verificar_manifest()` |
+| `descarga.py` | Descargar sin repetir lo ya descargado; verificar que sea un zip y que dé el SHA-256 de `manifest.csv`; bajar los modelos congelados | `descargar_todo()`, `verificar_manifest()`, `bajar_modelos()` |
 | `inpc.py` | INPC mensual de la API del INEGI (serie 910392), sin imprimir la clave | `parsear_serie()`, `recortar()`, `bajar()`, `main()` |
 | `archivos.py` | Escritura de archivos publicados que nunca los cambia en silencio | `escribir_o_verificar()` |
 | `calidad.py` | Tabla de fuentes y calidad por edición (§9.2 y §9.3); no usa la etiqueta | `tabla_fuentes()`, `calidad_edicion()`, `vacios()`, `compartidos()`, `scian_declarado()`, `esquema_edicion()` |
@@ -434,8 +439,8 @@ __pycache__/
 | `afluencia.py` [Nv2] | Afluencia del Metro por estación: lee y valida las tablas del STC (2014 y 2019) y el archivo diario del portal (2024 y 2025), lleva los nombres a la capa y escribe `data/manual/afluencia_metro_anual.csv` (`just afluencia`) | `leer_stc()`, `anual_stc()`, `anual_ckan()`, `por_estacion()`, `normalizar()`, `canonico()`, `reparar()`, `bajar_y_tabular()` |
 | `denue.py` | Leer y armonizar los cuatro esquemas | `leer_edicion(ed, con_pii=False)` |
 | `nombres.py` | Normalizar nombres y razones sociales; nombres genéricos; cadenas; subtipo | `normalizar()`, `es_generico()`, `marcar_cadenas()`, `subtipo()` |
-| `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar(a, b)`, `radio_empirico()`, `etiquetas()` |
-| `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `escribir_o_verificar()` |
+| `enlace.py` | Enlace por `id`, similitud, rescate, r\*, las tres etiquetas | `enlazar_por_id()`, `radio_empirico()`, `rescatar()`, `etiquetar()` |
+| `auditoria.py` | Muestra estratificada; precision y recall ponderados con bootstrap estratificado; cotas con no verificables; kappa; sal y archivos publicados que nunca se sobrescriben (D20) | `muestra_auditoria()`, `metricas_auditoria()`, `sal()`, `decidir_gate0()` |
 | `hoja_auditoria.py` | Excel de la auditoría, uno por revisión, con instrucciones, listas y enlaces; importación de respuestas sin borrar las capturadas | `exportar()`, `leer_excel()`, `combinar()` |
 | `geo.py` | Haversine, `BallTree`, vecinos en un radio, proyección EPSG:6372 y el contorno de la CDMX | `haversine_m()`, `arbol()`, `vecinos_en_radio()`, `a_metros()`, `contorno_cdmx()`, `dentro_cdmx()` |
 | `malla.py` | Malla H3 de resolución 9 del despliegue (§10.6): celdas, alcaldía, perfil típico y su X | `celdas()`, `celdas_cdmx()`, `alcaldias()`, `perfil_tipico()`, `construir()` |
@@ -450,20 +455,23 @@ __pycache__/
 | `evaluacion.py` | Métricas de la §11.6 (log-loss, AUC, PR-AUC de cierre, Brier, ECE) por fold y su resumen; top k, deciles con lift, matriz de confusión, reporte de clasificación, curva de confiabilidad y **bootstrap por bloques** (§12.2) | `metricas()`, `ece()`, `por_fold()`, `resumen()`, `top()`, `deciles()`, `confusion()`, `reporte_clasificacion()`, `curva_confiabilidad()`, `bootstrap_bloques()`, `intervalo()` |
 | `criterios.py` | Los criterios del preregistro §1 (T0–T4, N1–N3, H5) con sus reglas exactas, en el test y en la CV anidada, y la tabla de lectura; los intervalos t que deciden; la calibración del bootstrap con scores sin señal | `cifras()`, `evaluar()`, `resumen()`, `tabla()`, `excluye()`, `lectura()`, `limite_t()`, `intervalo_t()`, `auc_rangos()`, `score_nulo()`, `calibrar_bootstrap()`, `resumen_calibracion()` |
 | `preregistro.py` | Escribe una sola vez, y lee, lo que se congela: la etiqueta (§3), la lista de variables con el SHA-256 de su tabla (§7) y el SHA-256 del modelo (§13) | `escribir_etiqueta()`, `escribir_variables()`, `variables_congeladas()`, `escribir_hash_modelo()`, `estado()` |
-| `modelado.py` | El flujo del notebook `05`: datos, score de B2b, modelo sin entrenar con los hiperparámetros congelados, importancia en CV, guardar sin reemplazar el congelado, caché de la CV anidada | `datos()`, `cafes_t0_ubicacion()`, `score_b2b_oof()`, `modelo_b2b()`, `estimador_fijo()`, `importancia_cv()`, `guardar_modelo()`, `en_cache()` |
+| `modelado.py` | El flujo del notebook `05`: datos, score de B2b, modelo sin entrenar con los hiperparámetros congelados, importancia en CV, guardar sin reemplazar el congelado, caché de la CV anidada, y la clave de los estudios de Optuna, que solo cambia si cambia el código que decide el modelo | `datos()`, `cafes_t0_ubicacion()`, `score_b2b_oof()`, `modelo_b2b()`, `estimador_fijo()`, `importancia_cv()`, `guardar_modelo()`, `clave_experimento()`, `codigo_decisivo()`, `en_cache()` |
 | `etiqueta.py` | La etiqueta congelada del Gate 0, leída del preregistro §3; mientras no exista, nada corre con la etiqueta real | `congelada()` |
 | `cohortes.py` | Embudo de la cohorte A (§7.1) | `embudo_cohorte_a()`, `ids_edicion()` |
 | `graficas.py` | Estilo común de las figuras, pie de fuente y tablas deterministas para los notebooks | `estilo()`, `pie_fuente()`, `guardar()`, `tabla()` |
 | `finanzas.py` | Lectura del CE 2019; π, I, G, R, V5, VE, t\*, ΔVE, sensibilidad, umbrales de N2, malla descriptiva, deflactor del INPC y efecto mínimo detectable, y simulación de poder de T0 y N1 (D21); estado de resultados, curva de beneficio y tornado del VE (§12.3) | `leer_ce2019()`, `cifras_ce()`, `supuestos()`, `ve()`, `umbral()`, `delta_ve()`, `valor_politica()`, `escenarios()`, `sensibilidad()`, `tornado_ve()`, `estado_resultados()`, `curva_beneficio()`, `umbrales_n2()`, `malla_ve()`, `por_alcaldia()`, `simular_poder()`, `deflactor()`, `efecto_minimo_detectable()` |
-| `interpretacion.py` | Permutación, SHAP, PDP/ICE, reglas del árbol | `importancias()`, `shap_resumen()`, `razones_top3()` |
 | `zonas.py` [Nv2] | K-Means de zonas, perfiles y asignación a la malla | `elegir_k()`, `ajustar()`, `centroides()`, `nombres()`, `asignar()`, `cierre_por_zona()` |
 | `mapa.py` | Calificar la malla, dominio de aplicabilidad, razones (SHAP o coeficiente × valor) y el mapa de folium (§13.1 y §13.2) | `calificar()`, `dominio()`, `contribuciones()`, `razones()`, `resumen_res8()`, `mapa_html()` |
-| `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`. La línea de comando [Nv2] queda pendiente |
+| `ficha.py` | La ficha por ubicación (§13.3) y las p de los 50 remuestreos por bloques en cada celda | `evaluar_ubicacion()`, `remuestreos()`, `Recursos`, `como_tabla()`, `como_texto()`, `contexto_guardado()`; línea de comando: `just ficha` |
 | `monitoreo.py` | PSI de las variables y las entrantes entre ediciones censales (§13.5) | `psi()`, `psi_categorica()`, `tabla_psi()`, `nivel()`, `entrantes()` |
 | `backtest.py` [Nv2] | La cohorte B (población, etiquetas contra 11/2019 y 11/2020, bloques), sus datos, la selección de variables con el procedimiento de A y la parte descriptiva de H2 | `construir_cohorte()`, `variables_candidatas()`, `datos()`, `seleccionar_variables()`, `cierre_por_quintil()` |
 | `ensayo.py` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`just ensayo`) | `preparar()`, `verificar_aislamiento()`, `correr()`, `resumen()` |
 | `pdf.py` | Markdown → PDF con citas APA 7 (pandoc y weasyprint), común a la propuesta y al reporte | `css()`, `a_html()`, `indice()`, `documento()`, `escribir()` |
 | `reporte.py` | Llena los marcadores `{{ nombre }}` del reporte y la exposición con las tablas, y genera `reports/reporte.pdf` (`just pdf`) | `CIFRAS`, `valor()`, `llenar()`, `generar()` |
+| `diapositivas.py` | Llena `reports/diapositivas.html` con las mismas cifras del reporte y genera el PDF (`just diapositivas`) | `armar()`, `generar()` |
+| `eda.py` | El EDA de las hipótesis: intervalos de Wilson, diferencias y pendientes con bootstrap por bloques, y qué mide `dist_indep` | `wilson()`, `diferencia()`, `pendiente()`, `simpson()`, `por_clase()`, `punto_compartido()` |
+| `edn.py` [Nv2] | Comparación de la tasa de cierre con las cifras del INEGI (§12.6) | `anualizar()`, `tabla()`, `dentro_del_rango()` |
+| `robustez.py` | La cohorte completa, con las cafeterías que ya existían (§12.5) | `datos_cohorte_completa()`, `resumen_por_grupo()` |
 | `causal.py` [Nv3] | Double ML (el `dml()` del capítulo 9, con folds por bloque y error estándar agrupado) | `controles()`, `tratamiento()`, `placebo()`, `iv_agrupado()`, `dml_plr()` |
 
 ### 5.3 Notebooks
@@ -476,12 +484,14 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `01_negocio.ipynb` | 1 | Nv1 | Cliente, pregunta, supuestos financieros (π, I, G, R, t\*), criterios de éxito y poder de la evaluación (T0 y N1). No usa la etiqueta; la comparación de t\* con la tasa base está en `02` y en `06` |
 | `02_enlace_etiqueta.ipynb` | G0 | Nv1 | Embudo de la cohorte A, enlace, r\*, las tres etiquetas, auditoría, decisión del Gate 0 y comparación de t\* con la tasa base |
 | `03_eda_calidad.ipynb` | 2 | Nv1 | Sellado del test, calidad, variables del DENUE (primera versión), EDA de H1–H4 y H6, diccionario |
-| `04_variables.ipynb` | 3 | Nv1 + Nv2 | Censo, movilidad, auditoría de fugas, selección, pipeline, malla y cohorte B [Nv2] |
+| `04_variables.ipynb` | 3 | Nv1 + Nv2 | Censo, movilidad, auditoría de fugas, selección, pipeline y malla |
+| `04b_cohorte_b.ipynb` | 3 | Nv2 | Cohorte B: embudo, etiqueta, variables y la parte descriptiva de H2 |
 | `05_modelado.ipynb` | 4 | Nv1 | Baselines, M1–M4, Optuna, calibración, selección, congelamiento y H5 en CV |
-| `06_evaluacion.ipynb` | 5 | Nv1 | Apertura del test, métricas, finanzas, el paper contra la realidad, robustez, interpretación, ética, decisión y modelo de despliegue |
+| `05b_modelo_b.ipynb` | 4 | Nv2 | El modelo del backtest, con el mismo procedimiento que el principal |
+| `06_evaluacion.ipynb` | 5 | Nv1 + Nv2 | Apertura del test, métricas, finanzas, el paper contra la realidad, robustez, interpretación, ética, decisión, modelo de despliegue, backtest y validación con el EDN [Nv2] |
 | `07_zonas.ipynb` | 5 | Nv2 | K-Means de zonas y perfiles con nombre |
 | `08_despliegue.ipynb` | 6 | Nv1 (zonas: Nv2) | Malla calificada, dominio de aplicabilidad, mapa, ficha y ficha técnica |
-| `09_backtest_monitoreo.ipynb` | 6 | Nv1 (backtest: Nv2) | PSI real y calidad del dato; backtest B → A [Nv2] |
+| `09_monitoreo.ipynb` | 6 | Nv1 | PSI real, calidad del dato y estrategia de mantenimiento |
 | `10_dml_cadenas.ipynb` | 7 | Nv3 | Efecto de una cadena cercana con Double ML y placebo |
 
 ### 5.4 Pruebas automáticas (`tests/`)
@@ -489,7 +499,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | Prueba | Qué garantiza |
 |---|---|
 | `test_geo.py` | Los anillos cuentan bien en datos de juguete con distancias conocidas; la propia cafetería **no** cuenta como su competencia; haversine contra un valor calculado a mano |
-| `test_descarga.py` | La página HTML de "no existe" no se acepta como zip; la fecha del diccionario del DENUE se lee bien; un archivo ya registrado no se vuelve a bajar; un archivo que cambió respecto al manifest es error |
+| `test_descarga.py` | La página HTML de "no existe" no se acepta como zip; la fecha del diccionario del DENUE se lee bien; un archivo ya registrado no se vuelve a bajar; un archivo que cambió respecto al manifest es error, también si se acaba de bajar; `just datos` baja todo lo que `just verificar` revisa; un modelo solo se guarda con el SHA-256 del preregistro |
 | `test_denue.py` | Los cuatro esquemas dan las mismas columnas y tipos; "JULIO 2010" → 2010-07; "2017 03" → 2017-03; con `con_pii=False` no hay columnas de datos personales |
 | `test_nombres.py` | La normalización quita acentos y sufijos societarios; los nombres genéricos no cuentan como cadena |
 | `test_enlace.py` | Un `id` que reaparece sobrevive; un cambio de `id` con el mismo nombre a r\* o menos sobrevive; una mudanza a más de r\* cuenta como cierre |
@@ -506,18 +516,27 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `test_criterios.py` | Las cifras contra un cálculo a mano; con señal se cumplen T0, N1, T1 y T2 y sin señal T0 no; sin un baseline, N3 y T2 quedan sin decidir; H5 compara al paper con B1 y se rechaza si el paper es el modelo con señal; los pesos no salen como "$-0"; la lectura es la del preregistro; el bootstrap remuestrea bloques completos; el AUC por rangos es el de scikit-learn con empates; T0 y N1 usan el límite t y T2 el intervalo t; sin señal, la calibración da pocos falsos positivos; el score nulo no usa la etiqueta y se parece dentro del bloque |
 | `test_reporte.py` | Una cifra se lee de un CSV con filtros o de un JSON, con su formato; lo que no existe es pendiente y un filtro ambiguo es error; sin "$-0"; el borrador marca las pendientes y el final falla; cada marcador del reporte y de la exposición está registrado; toda cifra cuya tabla ya existe se resuelve |
 | `test_preregistro.py` | La etiqueta, la lista de variables y el hash del modelo se escriben una vez y no se reemplazan; si la tabla de la selección cambia después de congelarla, se detecta, pero no por los finales de línea de Windows; el preregistro real tiene cada línea pendiente una vez |
-| `test_modelado.py` | `estimador_fijo` reproduce al modelo final en M1–M4b; la importancia en CV encuentra la variable con señal; `guardar_modelo` no reemplaza uno congelado y, en un clon limpio, solo guarda el reentrenado si tiene el SHA-256 congelado; la caché calcula una vez y su clave cambia con la etiqueta y los ajustes; la CV anidada repite la selección de variables en cada fold |
-| `test_mapa.py` | La decisión usa t\*; las razones encuentran la variable con señal (M1, M3 y M4a); el dominio marca lo lejano, lo fuera de rango y la categoría nueva; el mapa sale idéntico en dos corridas y con los avisos; los remuestreos dan un rango; el PSI vale 0 sin cambio y pasa 0.25 con un corrimiento de una desviación |
+| `test_modelado.py` | `estimador_fijo` reproduce al modelo final en M1–M4b; la importancia en CV encuentra la variable con señal; `guardar_modelo` no reemplaza uno congelado y, en un clon limpio, solo guarda el reentrenado si tiene el SHA-256 congelado; la caché calcula una vez y su clave cambia con la etiqueta y los ajustes; el código que decide el modelo sigue igual que al congelarlo; la CV anidada repite la selección de variables en cada fold |
+| `test_mapa.py` | La decisión usa t\*; las razones encuentran la variable con señal (M1, M3 y M4a); el dominio marca lo lejano, lo fuera de rango y la categoría nueva; el mapa sale idéntico en dos corridas y con los avisos; los remuestreos dan un rango; el PSI vale 0 sin cambio y pasa 0.25 con un corrimiento de una desviación; el cuadro de cada hexágono no se sale de la pantalla; la ficha cabe en la terminal; el contexto que se guarda en disco no lleva nombres ni razón social |
 | `test_etiqueta.py` | La etiqueta se lee del preregistro, y una que no es candidata es error |
 | `test_baselines.py` | B0 es la tasa del entrenamiento; POI suma todas las familias a 1 km; el score AHP respeta pesos y signos con la escala del entrenamiento; B2b califica cada cafetería con un modelo que no vio su zona y sin variables de cadenas |
 | `test_modelos.py` | Con una cohorte de juguete: los folds son siempre los mismos; el early stopping aparta bloques completos; la regla de un error estándar; el calibrador corrige una probabilidad exagerada; toda la selección de punta a punta aprende una señal conocida y, con una etiqueta al azar, ningún modelo parece bueno; el estudio de Optuna se carga sin reoptimizar; el modelo final se guarda y predice igual; la CV anidada valida cada fila una vez |
 | `test_finanzas.py` | t\* = (I − R)/(G + V5 − R); el VE en t\* vale 0; FA(10%, 5) = 3.7908 y FA(8%, 5) = 3.9927; π, I y V5 contra un censo de juguete calculado a mano; el deflactor no cambia t\*; el efecto mínimo detectable contra un cálculo a mano; el estado de resultados no cuenta dos veces lo que no se abre; la curva de beneficio acumula en orden de p; el tornado en la base da el VE base; con los datos, el CE 2019 reproduce π = $182,103 e I = $364,787 |
 | `test_inpc.py` | La respuesta de la API se lee y se recorta bien; otra serie (no mensual o el indicador viejo 628194) es error; la clave nunca aparece en un mensaje; con los datos, el CSV publicado coincide con los boletines del INEGI (diciembre de 2024 = 137.949; 4.21% anual) |
 | `test_calidad.py` | Duplicados, puntos compartidos, coordenadas fuera, semifijos, estrato vacío, fechas censuradas y posteriores a la edición, en una edición de juguete; con los datos, las filas de la tabla de fuentes coinciden con el inventario |
-| `test_censo.py` | Con dos AGEB cuadradas y un círculo en su borde, los conteos y los cocientes ponderados dan lo esperado; una AGEB suprimida no entra en ese cociente; con los datos, faltan exactamente las 2 AGEB sin polígono |
+| `test_censo.py` (cont.) | Con dos AGEB cuadradas y un círculo en su borde, los conteos y los cocientes ponderados dan lo esperado; una AGEB suprimida no entra en ese cociente; con los datos, faltan exactamente las 2 AGEB sin polígono |
 | `test_movilidad.py` | Solo cuentan las estaciones abiertas en t0 (ni las de 2020, ni las sin verificar, ni las de la ruta de 2022); un transbordo cuenta una vez; en otra fecha cuentan lo que ya abrió y se quitan los cierres temporales; con los datos, las 195 de Metro están abiertas en 2019, `abiertas_en(2019-12-31)` da lo mismo que la regla de la cohorte A, y el 2025-05-31 la Línea 1 tiene 17 estaciones y Tacubaya sigue con las Líneas 7 y 9 |
 | `test_afluencia.py` | Las tablas del STC se suman por trimestre y los nombres se llevan a la capa; el bloque anual debe ser la suma de los trimestres; una tabla que no cuadra con su gran total se rechaza; una estación que falta en un trimestre es error; el texto mal codificado se repara; el archivo diario exige el año completo y una estación con 0 en todo el año queda faltante |
 | `test_malla.py` | Una celda entra si toca una AGEB urbana o tiene un negocio a 1 km o menos; el perfil típico es la mediana y la moda; la X del mapa tiene las columnas del modelo y una celda no se excluye a sí misma; con los datos, las celdas cubren la superficie de la CDMX y el Zócalo cae en Cuauhtémoc |
+| `test_archivos.py` | Lo publicado no se reescribe; una diferencia de redondeo se acepta donde se pide; una decisión distinta siempre es error |
+| `test_eda.py` | Wilson, las tasas, las diferencias y las pendientes contra valores conocidos; Simpson cambia de signo en un caso hecho para eso; compartir el punto se separa de estar en una plaza |
+| `test_backtest.py` [Nv2] | El cierre por quintil; la lectura usa el límite t; el cambio de importancia entre épocas; el modelo B solo se guarda con su SHA-256; las variables comunes no incluyen el cierre histórico |
+| `test_edn.py` [Nv2] | La tasa anual contra un cálculo a mano; los meses entre ediciones; la tabla y su rango |
+| `test_robustez.py` | No se arma si el test no está abierto; la antigüedad entra con su tipo; el resumen por grupo |
+| `test_zonas.py` [Nv2] | La K se elige dentro del rango fijado; K-Means se ajusta, se nombra y se asigna a la malla; los nombres repetidos se numeran; el cierre por zona |
+| `test_causal.py` [Nv3] | Con datos simulados, el Double ML recupera el efecto verdadero y la comparación ingenua no; sin efecto, da cero; los controles no incluyen cadenas ni variables del establecimiento |
+| `test_diapositivas.py` | Las cifras se llenan, las diapositivas se numeran y lo que falta se avisa; `--final` falla si falta algo |
+| `test_ensayo.py` | Cada reemplazo del ensayo aparece una sola vez en el código; la cohorte completa no usa la etiqueta real en el ensayo |
 
 ### 5.5 Entorno
 
@@ -548,7 +567,8 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 |---|---|
 | `just setup` | `uv sync` y registra el kernel `cafes` |
 | `just datos` | Descarga todo, escribe `data/manifest.csv` y verifica los checksums. Si un archivo ya existe con el checksum correcto, no lo vuelve a bajar |
-| `just interim` | Armoniza el DENUE, el Censo y las estaciones a parquet |
+| `just interim` | Armoniza las nueve ediciones del DENUE a parquet |
+| `just modelos` | Baja a `models/` los dos modelos congelados, de la *release* de GitHub, y comprueba su SHA-256 |
 | `just verificar` | Revisa los SHA-256 de `data/raw` contra el manifest |
 | `just inpc` | Baja el INPC de la API del INEGI (necesita `INEGI_TOKEN` en `.env`) y escribe o comprueba `data/manual/inpc_mensual.csv`. Para replicar no hace falta: el CSV está en el repositorio |
 | `just sellar` | Sella el test (§9.1, D22). Si `data/manual/bloques.csv` existe, usa esos bloques y da el mismo test |
@@ -556,12 +576,15 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 | `just test` / `just test-rapido` / `just lint` / `just formato` | `pytest` (todas, o solo las que no necesitan `data/raw`); `ruff check` y `ruff format --check`; `ruff format` y `ruff check --fix` |
 | `just propuesta` / `just referencias` | Regeneran el PDF de la propuesta y la lista de referencias de `FUENTES.md` |
 | `just nb <nombre>` | Ejecuta un notebook en su lugar (`jupyter nbconvert --execute --inplace`) |
-| `just notebooks` | Ejecuta los notebooks en el orden de sus dependencias: `02`, `01`, `00`, `sellar`, `04`, `sellar-variables`, `03`, `05`, `06`, `08` y `09`. Mientras falte la etiqueta o el modelo, `05`, `06` y `08` solo dicen que están pendientes. Al volver a correr `06` con el mismo modelo (mismo hash) **se reproducen** los resultados del test, no se hace una evaluación nueva |
-| `just reproducir` | Desde un clon limpio: `setup`, `datos`, `verificar`, `interim`, `test` y `notebooks`. En la Fase 8 se le agrega `pdf`. Sustituye a la receta `todo` de versiones anteriores del plan |
+| `just notebooks` | Ejecuta los notebooks en el orden de sus dependencias: `02`, `01`, `00`, `sellar`, `04`, `04b`, `sellar-variables`, `03`, `05`, `05b`, `06`, `07`, `08`, `09` y `10`. Mientras falte la etiqueta o el modelo, `05`, `06` y `08` solo dicen que están pendientes. Al volver a correr `06` con el mismo modelo (mismo hash) **se reproducen** los resultados del test, no se hace una evaluación nueva |
+| `just reproducir` | Desde un clon limpio: `setup`, `datos`, `verificar`, `modelos`, `interim`, `test` y `notebooks` |
 | `just congelar etiqueta <y>` / `just congelar variables` / `just congelar modelo` | Escriben en `preregistro.md` la etiqueta (§3), la lista de variables con el SHA-256 de su tabla (§7) o el SHA-256 del modelo (§13). Nunca reemplazan un valor congelado |
 | `just evaluar-test` | Abre el test por primera vez y corre el `06`. Exige el tag `modelo-congelado` y el hash correcto. Después se niega a correr otra vez salvo con `--forzar`, y ese uso queda registrado en `reports/tablas/registro_test.csv` (`particion.registrar_apertura`) |
 | `just ensayo` | Ensayo de punta a punta con etiquetas al azar en una copia aislada (`ensayo.py`); `--completo` usa los ajustes del plan |
-| `just nb 08_despliegue` | Regenera `docs/index.html` (en lugar de una receta `just mapa`) |
+| `just nb 08_despliegue` | Regenera `docs/index.html` |
+| `just mapa` | Abre el mapa en <http://localhost:8000> |
+| `just ficha LAT LON` | La ficha de una ubicación, con `--inversion`, `--utilidad`, `--web`, `--estrato`, … |
+| `just diapositivas` | Genera `reports/diapositivas.pdf` |
 | `just pdf` | Genera `reports/reporte.pdf`: llena los marcadores con las tablas y resuelve las citas con pandoc. Falla ante cualquier cita sin entrada |
 
 ---
@@ -577,7 +600,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 ### 6.1 Repositorio
 
 - [x] Recibir el link del repositorio y resolver P1: público, <https://github.com/maip-fred/Proyecto_CafeteriasML> (2026-12-08).
-- [ ] Resolver P2 (integrantes y roles).
+- [x] Resolver P2 (integrantes y roles). *(2026-12-10)*
 - [x] Conectar la carpeta local: primer push el 2026-12-08; PR #1 (`fase-0`) fusionado el 2026-12-08. *La fusión fue antes de cumplir el criterio de salida: la fase sigue 🟡 y se cierra con el PR `fase-0-cierre`.*
     - Si el repositorio está vacío: `git init -b main`, `git remote add origin <url>` y el primer push.
     - Si GitHub ya creó un `README.md` o un `.gitignore`: primero `git pull origin main --allow-unrelated-histories` y luego se combinan.
@@ -607,7 +630,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] `descarga.py` con las fuentes de la §4 y sus URL en `config.py`.
     - Ediciones del DENUE: 2010, 2015, 11/2019, 04/2020, 11/2020, 11/2024, 05/2025, 05/2026 y la vigente, guardada como `2026_11`.
     - Verifica que cada archivo sea un zip de verdad.
-- [ ] Bajar el resto *(2026-12-08: Marco Geoestadístico 2020 y estaciones bajados; faltan la afluencia y el Marco 2010, ver `data/README.md`; el INPC se bajó en la Fase 1 con `just inpc`)*:
+- [x] Bajar el resto *(2026-12-08: Marco Geoestadístico 2020 y estaciones bajados; el INPC se bajó en la Fase 1 con `just inpc`; la afluencia, el 2026-12-10 (D25); el Marco 2010 ya no se puede bajar (D27))*:
     - Censo 2020 y Censo 2010 por AGEB.
     - Marco Geoestadístico 2020, confirmando la versión, y el de 2010 [Nv2].
     - Estaciones de Metro y Metrobús en SHP.
@@ -617,7 +640,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 - [x] **Localizar el CE 2024** de la clase 722515 en la CDMX por estrato: primero en datos abiertos, luego en el SAIC. Si no existe con ese detalle, se anota y la base queda en CE 2019 actualizada con el INPC. *(2026-12-08: los datos abiertos del CE 2024 son un manejador en línea, sin archivo descargable. La base queda en el CE 2019 (D19); el CE 2024 es sensibilidad opcional.)*
 - [x] `manifest.csv` con `fuente`, `edicion`, `url`, `fecha_descarga`, `bytes`, `sha256`, `licencia` (y `archivo` y `cita`): 15 fuentes.
 - [x] `data/README.md` con el origen de cada fuente, cómo se obtuvo, su licencia y cómo se cita: la clave de `referencias.bib` y la frase de atribución ("Fuente: INEGI, …" o CC BY 4.0 para la CDMX).
-- [ ] **Referencias pendientes** (`FUENTES.md` §5):
+- [x] **Referencias pendientes** (`FUENTES.md` §5): *(2026-12-10: las aperturas salen del `AÑO` del archivo oficial de SEMOVI; lo que sigue con fuente de prensa está dicho en `FUENTES.md` §5)*
     - versiones del software tomadas de `uv.lock`;
     - el Marco Geoestadístico, con su versión confirmada;
     - fuentes oficiales para las fechas de apertura y cierre de las líneas;
@@ -694,7 +717,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 > - **`y_sitio` mide densidad:** su cierre baja de 47% en el decil menos denso a 6% en el más denso (`gate0_sitio_densidad.csv`).
 > - **Robustez:** `y_enlace_rs` coincide en 98.9% de los casos contra 11/2024 y en 99.7% contra 11/2026.
 > - **t\* = 0.528 contra una supervivencia base de 0.476** (`y_enlace_rs`, provisional): abrir al azar tiene VE negativo.
-> - **Condiciones 2 y 3 del Gate 0: se cumplen.** La 1 espera la auditoría.
+> - **Condiciones 2 y 3 del Gate 0: se cumplen.** La 1 se cumplió el 2026-12-10, con la auditoría.
 >
 > **Desviaciones del plan, decididas antes de auditar:**
 >
@@ -707,7 +730,7 @@ Cada notebook empieza con una celda que dice qué pregunta responde, qué entra 
 > 4. **`id_cifrado`** usa los primeros 16 caracteres hexadecimales del SHA-256.
 > 5. **Cadenas dudosas** (13 marcas: "La Michoacana" y sus variantes, "Jugos y licuados" más un nombre de pila, "El Oasis", "Cafetería El Cafecito"): **no son cadena** (`cadenas_revisadas.csv`). Son nombres compartidos por dueños independientes, sin franquiciante común.
 >
-> **Pendiente:** la auditoría manual (ver `PENDIENTES.md`).
+> **La auditoría manual terminó el 2026-12-10** y el Gate 0 pasó con `y_id` (§7.4 y §7.5).
 
 ### 7.1 Cohorte A: embudo de selección
 
@@ -804,7 +827,7 @@ Las métricas se pueden recalcular **solo con los dos archivos publicados** (`au
 
 **Cálculo:**
 
-- [ ] **Concordancia.** 40 casos, repartidos en proporción a los estratos, los revisan dos personas por separado.
+- [x] **Concordancia.** 40 casos, repartidos en proporción a los estratos, los revisan dos personas por separado. *(2026-12-10; con la salvedad de abajo)*
     - Se calcula el **kappa de Cohen** sobre sobrevivió/cerró; las 6 categorías se reportan como dato secundario.
     - La meta es 0.7 o más. Los desacuerdos los resuelve una tercera persona.
     - *Precisión del 2026-12-09:* la revisión 2 la hace **una persona fuera del equipo**, porque los compañeros no pueden. No cambia el protocolo: lo que importa es que sea independiente. No ve la revisión 1, ni las etiquetas, ni el estrato; solo recibe la hoja de la revisión 2 con su pestaña de instrucciones. Falta definir quién es la tercera persona de los desacuerdos (`PENDIENTES.md`).
@@ -812,26 +835,26 @@ Las métricas se pueden recalcular **solo con los dos archivos publicados** (`au
     - *Revisión 1 importada y congelada el 2026-12-10 (`just auditoria-importar`, 200 de 200 casos, commit con fecha).* La hicieron **tres integrantes del equipo**, no solo Alfredo. Salvedades declaradas: (1) `anio_imagen_inicial` y `anio_imagen_final` dicen 2020 y 2025 en los 200 casos, es decir, los años de las ediciones de referencia y no los de captura de Street View que pedía la hoja; esas columnas no entran a ninguna métrica, pero no sirven para fechar los desacuerdos; (2) ningún caso tiene nota; (3) 66 respuestas tienen fecha del 2026-12-10 porque dos compañeros actualizaron las suyas ese día; según Alfredo, ninguno vio la clave del algoritmo, que Alfredo recibió el 2026-12-09 en la tarde (`bitacora/uso_ia.md`). La revisión 2 sigue pendiente; el Gate 0 no se calcula hasta decidir qué hacer con ella.
     - *Revisión 2 importada y congelada el 2026-12-10 (40 de 40).* La hizo una persona distinta de los tres de la revisión 1, toda con fecha del 2026-12-09. Tiene las mismas salvedades: años de imagen 2020 y 2025 en los 40 casos y sin notas. Al importarla se corrigió un error del importador: reescribía los años de la revisión 1 como `2020.0` (`hoja_auditoria.leer_respuestas`); los bytes de la revisión 1 no cambiaron.
     - *Concordancia entre revisiones (2026-12-10).* En los 40 casos dobles, la revisión 2 es **idéntica** a la revisión 1 en todas las columnas: estado (las 6 categorías), cafetería en el sitio, **confianza** y años. Además, 14 de esas respuestas de la revisión 1 se actualizaron el 2026-12-10, mientras que la revisión 2 está fechada el 2026-12-09. El equipo afirma que las dos revisiones fueron independientes y honestas, y que puede haber un error en las fechas. **Cómo se trata:** (1) no hay desacuerdos, así que no hace falta tercera persona (#38) y las métricas del Gate 0 usan la revisión 1, como dice el protocolo: el resultado no depende de la revisión 2; (2) el kappa (1.0) se reporta junto con estos hechos y **no** se usa como evidencia de la confiabilidad entre revisores; la confiabilidad de la etiqueta se apoya en la robustez entre ediciones y en las cotas de los no verificables.
-- [ ] **Precision y recall** de "cerró" y de "sobrevivió", para cada etiqueta.
+- [x] **Precision y recall** de "cerró" y de "sobrevivió", para cada etiqueta. *(2026-12-10, `gate0_auditoria.csv`)*
     - Cada estrato se pondera por su tamaño en la población.
     - Intervalos por **bootstrap estratificado** con 2,000 réplicas.
     - **No verificables:** se reportan cotas, contándolos todos como acierto y todos como error.
-- [ ] **Regla de "posible reemplazo".** Se decide con una mitad aleatoria de cada estrato y se mide con la otra mitad.
+- [x] **Regla de "posible reemplazo".** Se decide con una mitad aleatoria de cada estrato y se mide con la otra mitad. *(2026-12-10, `gate0_regla_reemplazo.csv`)*
 - [x] **Etiqueta principal: `y_id`** *(2026-12-10, `gate0_auditoria.csv`: F1 de cerró 0.949 contra 0.946 de `y_enlace` (variante `rc`) y 0.701 de `y_sitio`; gana `y_id`, que además es la más simple. Congelada en `preregistro.md` §3.)* Gana la de mayor F1 en la clase "cerró". Hay empate si |ΔF1| < 0.02, y en empate gana la más simple (`y_id`, luego `y_enlace`, luego `y_sitio`).
 
 ### 7.5 Decisión del Gate 0
 
 - [x] Resolver P4 **antes** de calcular las métricas (D17).
-- [ ] Evaluar las tres condiciones:
+- [x] Evaluar las tres condiciones: *(2026-12-10: se cumplen las tres, `gate0_decision.csv`)*
     1. Las **cuatro** cifras de la etiqueta principal (precision y recall de "cerró" y de "sobrevivió") son ≥ 0.90 en su estimación puntual, más el requisito del IC si así se decidió en P4. Es el criterio T4.
     2. Al menos 1,000 entrantes independientes.
     3. Una tasa de cierre entre 20% y 80%.
-- [ ] Decidir:
+- [x] Decidir: *(2026-12-10: **seguir**, con `y_id`)*
     - **Seguir**, si se cumplen las tres.
     - **Plan B, `y_sitio`**, si falla la 1. Se valida con `cafeteria_en_sitio_final`.
     - **Cohorte completa con la antigüedad como variable**, si falla la 2.
     - **Ajustar la definición**, si falla la 3; por ejemplo, solo cafeterías por palabras clave.
-- [ ] **Primera comparación de t\* con la tasa base** (las cifras de la §8.2 contra la tasa de supervivencia de la etiqueta principal).
+- [x] **Primera comparación de t\* con la tasa base** (las cifras de la §8.2 contra la tasa de supervivencia de la etiqueta principal). *(2026-12-10: 0.528 contra 0.451)*
 - [x] **Cohorte B, embudo preliminar [Nv2].** *(2026-12-10, `cohortes.embudo_cohorte_b`: 7,864 de la clase en 2015 → 6,576 fijas → 6,197 sin cadenas → **2,616 entrantes** (alta de 2010-08 a 2014-12, D27). Cierre `y_id`: 53.2% contra 11/2019 (r\* = 112.8 m) y 51.5% contra 11/2020 (r\* = 122.6 m).)*
     - Población: 722515 en 2015, fija, no cadena, `fecha_alta` posterior a JULIO 2010.
     - Etiqueta: por `id` y rescate en 11/2020, con r\* reestimado con los pares de 2015 → 2020 y la misma s\*.
@@ -990,7 +1013,7 @@ Todos se miden en test, con intervalos al 95% por bootstrap de bloques (unilater
     - Si eso quita más de 25% del entrenamiento, la banda baja a 500 m (el radio de la población diurna y del Censo), y se anota.
     - Se reporta el tamaño final del entrenamiento.
 - [x] **`particion.sellar()`** escribe `cohorte_a_train.parquet` (sin la banda) y `test_sellado.parquet`. Los bloques de test quedan en `bloques.csv` y en `preregistro.md`. Commit.
-- [ ] Desde aquí, todo el trabajo usa `cargar_train()`.
+- [x] Desde aquí, todo el trabajo usa `cargar_train()`.
 
 ### 9.2 Fuentes (requisito de la F2)
 
@@ -1153,7 +1176,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 ### 10.3 Tabla de auditoría de fugas
 
 - [x] `reports/tablas/auditoria_fugas.csv`: variable, fecha de medición, ¿≤ t0? (sí/no), ¿disponible hoy para un inversionista?, y la prueba automática que lo garantiza (2026-12-09, `fugas.py`, `04_variables` §9).
-- [ ] Otra persona del equipo la revisa contra el código.
+- [x] Otra persona del equipo la revisa. *(2026-12-10: Jorge D. Lafarga revisó la tabla, sin dudas, después de abrir el test; no la cotejó contra el código, D26.)*
 
 > **Hecho el 2026-12-09.** Además de lo pedido, la tabla trae una comprobación con datos por familia y una alarma:
 >
@@ -1211,7 +1234,7 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 - [x] Población y etiqueta según §7.5 (D27). *(2026-12-10, `04b_cohorte_b`, `backtest.construir_cohorte`: 2,616 cafeterías en 60 bloques; sobrevive 46.8% contra 11/2019 y 48.5% contra 11/2020; las dos etiquetas coinciden en 97.8%.)*
 - [x] Variables con t0 = 2015 (estaciones al 2014-12-31, sin el tramo de la Línea 12 cerrado), el Censo 2010 con los polígonos del Marco 2020 de la misma clave (D27) y la historia 2010→2015 solo con el total de establecimientos. *(2026-12-10, `matriz.contexto_b`; `X_b.parquet`: 2,616 × 54; `cierre_hist_500` vacía. La comparación con A está en `b_contra_a.csv`: el mayor cambio es el internet en casa, 37% contra 78%.)*
 - [x] **Variables comunes a A y B** para el backtest: todas menos `cierre_hist_500` (`backtest.variables_candidatas`); la afluencia sí entra porque hay 2014 (D25).
-- [ ] Completar H2 (la comparación de A contra B). *(2026-12-10, parte descriptiva en `04b` §3 y `h2_quintiles.csv`: el cierre en el quintil de más oficinas sube de 48.6% en B a 56.2% en A, pero también sube en el de menos, y la pendiente entre quintiles es igual (−3.5 y −3.4 puntos). La prueba con el modelo va en el backtest.)*
+- [x] Completar H2 (la comparación de A contra B): no se sostiene. *(2026-12-10, parte descriptiva en `04b` §3 y `h2_quintiles.csv`: el cierre en el quintil de más oficinas sube de 48.6% en B a 56.2% en A, pero también sube en el de menos, y la pendiente entre quintiles es igual (−3.5 y −3.4 puntos). En el backtest, la importancia de `oficinas_pd_500` apenas cambia entre épocas, `06` §10.)*
 
 ### 10.8 Salidas y criterio de salida
 
@@ -1280,13 +1303,13 @@ Cada hipótesis se registra en `bitacora/hipotesis.md` con su resultado, **inclu
 
 ### 11.1 Validación
 
-- [ ] **`GroupKFoldConBanda(n_splits=5)`** sobre los bloques de entrenamiento.
+- [x] **`GroupKFoldConBanda(n_splits=5)`** sobre los bloques de entrenamiento.
     - En cada fold, se quitan del entrenamiento las cafeterías a menos de 1 km del fold de validación.
     - Si en algún fold eso deja menos de 60% del entrenamiento del fold, la banda interna baja a 500 m (fijado en el preregistro).
     - Los mismos folds para todos los modelos y baselines, con la `SEMILLA`.
     - Se reporta el tamaño de cada fold.
-- [ ] **Aviso de fuga:** si algún modelo da un AUC mayor que 0.85 en la CV, se detiene el trabajo y se busca la fuga antes de seguir. Es la lección del R² de 0.99 del paper.
-- [ ] **CV espacial anidada (D21)**, para la segunda fuente de evidencia:
+- [x] **Aviso de fuga:** si algún modelo da un AUC mayor que 0.85 en la CV, se detiene el trabajo y se busca la fuga antes de seguir. Es la lección del R² de 0.99 del paper. *(no se activó: el mayor fue 0.61)*
+- [x] **CV espacial anidada (D21)**, para la segunda fuente de evidencia: *(2026-12-10, `cv_anidada_resumen.csv`)*
     - Los 5 folds de arriba son los **externos**. En cada uno se repite **toda** la selección (Optuna, calibración y la regla de un error estándar de la §11.6), con `GroupKFoldConBanda` interno sobre los otros 4 folds, con su banda.
     - El modelo elegido dentro del fold predice el fold externo. Así se obtienen predicciones fuera de fold para unas 2,500 cafeterías, que no participaron en elegir el modelo.
     - Con ellas se calculan T0, N1 y ΔVE_10 como segunda fuente de evidencia (tabla de lectura de la §8.3).
@@ -1317,20 +1340,20 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 
 ### 11.4 Optuna
 
-- [ ] `TPESampler(seed=SEMILLA)`, **100 trials** por modelo de boosting, `n_jobs=1` y `MedianPruner`.
+- [x] `TPESampler(seed=SEMILLA)`, **100 trials** por modelo de boosting, `n_jobs=1` y `MedianPruner`.
     - Se reporta el log-loss promedio acumulado tras cada fold con `trial.report()`, para que el pruner funcione.
-- [ ] **Objetivo:** el log-loss promedio de los 5 folds espaciales.
-- [ ] **Early stopping sin contaminar la validación:** dentro de cada fold de entrenamiento se aparta el 15% de sus bloques para el early stopping.
-- [ ] Los estudios se guardan en `reports/optuna/<modelo>.db`. **Si el estudio existe, se carga y no se vuelve a optimizar**, para que sea reproducible.
-- [ ] Se reportan la historia de la optimización y la importancia de los hiperparámetros.
-- [ ] **Se declara un sesgo:** Optuna y la selección usan los mismos folds, así que la CV es algo optimista, sobre todo para M4 (100 trials contra 12 combinaciones de M3). El test lo corrige.
+- [x] **Objetivo:** el log-loss promedio de los 5 folds espaciales.
+- [x] **Early stopping sin contaminar la validación:** dentro de cada fold de entrenamiento se aparta el 15% de sus bloques para el early stopping.
+- [x] Los estudios se guardan en `reports/optuna/<clave del experimento>/<modelo>.db`. **Si el estudio existe, se carga y no se vuelve a optimizar**, para que sea reproducible.
+- [x] Se reportan la historia de la optimización y la importancia de los hiperparámetros. *(`05_modelado` §3.3)*
+- [x] **Se declara un sesgo:** Optuna y la selección usan los mismos folds, así que la CV es algo optimista, sobre todo para M4 (100 trials contra 12 combinaciones de M3). El test lo corrige.
 
 ### 11.5 Calibración (para cada modelo)
 
-- [ ] Para **cada** modelo de M1 a M4, con sus predicciones fuera de fold (OOF), se comparan tres opciones: sin calibrar, Platt e isotónica.
+- [x] Para **cada** modelo de M1 a M4, con sus predicciones fuera de fold (OOF), se comparan tres opciones: sin calibrar, Platt e isotónica. *(`modelos_calibracion.csv`)*
     - La comparación es por CV sobre las OOF: el calibrador se ajusta en 4 partes y se mide en la quinta.
     - Se elige el calibrador con menor log-loss.
-- [ ] Si se usa `class_weight`, se recalibra siempre.
+- [x] Si se usa `class_weight`, se recalibra siempre. *(no se usó: no hay desbalance)*
 
 ### 11.6 Selección, modelo final y congelamiento
 
@@ -1369,7 +1392,7 @@ Las redes neuronales quedan fuera: para datos tabulares, el propio curso recomie
 
 **Entradas:** el modelo congelado con su tag, `X_a_test.parquet` (con `cargar_x_test()`) y la etiqueta del test (con `cargar_test()`), los baselines ajustados, los supuestos financieros y `preregistro.md`.
 
-> **Notebook `06_evaluacion` listo el 2026-12-09** (`criterios.py`, `evaluacion.py`, `finanzas.py`). Corre solo si existen el tag `modelo-congelado`, el SHA-256 del modelo en el preregistro y una apertura registrada (`just evaluar-test`, `particion.registrar_apertura`: la primera vez anota la fecha y el hash en `reports/tablas/registro_test.csv`; después se niega salvo con `--forzar`, y lo anota). Calcula los criterios **con las reglas exactas del preregistro** (`criterios.tabla`: T0 y N1 con el percentil 5 del bootstrap; T2 y las metas con IC bilaterales pareados), **H5 en el test** (regla del preregistro §11: el IC pareado de AUC del paper − AUC de B1 no queda arriba de 0), la lectura de la §1 con N1 de la CV anidada, y lo de las §12.2 a §12.11: métricas con su IC y los de la CV, confusión y reporte en t\* y en el top 10%, deciles, estado de resultados, curva de beneficio, ΔVE top 5/10/20, mapa de calor de I y G con las curvas VE_top 10 = 0 y VE_azar = 0, tornado, t\* por alcaldía, el paper contra la realidad (diferencias pareadas, lift y VE de cada baseline, AUC del score crudo con el signo del paper, Spearman y el mapa agregado de desacuerdos), robustez, permutación en test y en CV con la MDI, SHAP, dependencia parcial, razones de momios y reglas del árbol, ética, y el modelo de despliegue con **toda** la cohorte A (entrenamiento, test y banda). **Queda fuera, por ahora** (PENDIENTES #42): la etiqueta medida contra 11/2024 y 11/2026 en la robustez (ya coincide entre 98.8% y 99.7% con la principal, `gate0_robustez.csv`), la cohorte completa, el ajuste de "251 y más" y el de truncamiento en el tornado, el EDN [Nv2] y las zonas con K-Means [Nv2]. **Limitación:** con 12 bloques, el bootstrap percentil puede dar intervalos estrechos; por eso se reportan también los de la CV y la CV anidada.
+> **Notebook `06_evaluacion` listo el 2026-12-09** (`criterios.py`, `evaluacion.py`, `finanzas.py`). Corre solo si existen el tag `modelo-congelado`, el SHA-256 del modelo en el preregistro y una apertura registrada (`just evaluar-test`, `particion.registrar_apertura`: la primera vez anota la fecha y el hash en `reports/tablas/registro_test.csv`; después se niega salvo con `--forzar`, y lo anota). Calcula los criterios **con las reglas exactas del preregistro** (`criterios.tabla`: T0 y N1 con el límite t del bootstrap; T2 y las metas con IC t bilaterales pareados), **H5 en el test** (regla del preregistro §11: el IC pareado de AUC del paper − AUC de B1 no queda arriba de 0), la lectura de la §1 con N1 de la CV anidada, y lo de las §12.2 a §12.11: métricas con su IC y los de la CV, confusión y reporte en t\* y en el top 10%, deciles, estado de resultados, curva de beneficio, ΔVE top 5/10/20, mapa de calor de I y G con las curvas VE_top 10 = 0 y VE_azar = 0, tornado, t\* por alcaldía, el paper contra la realidad (diferencias pareadas, lift y VE de cada baseline, AUC del score crudo con el signo del paper, Spearman y el mapa agregado de desacuerdos), robustez, permutación en test y en CV con la MDI, SHAP, dependencia parcial, razones de momios y reglas del árbol, ética, y el modelo de despliegue con **toda** la cohorte A (entrenamiento, test y banda). *(Lo que entonces quedaba fuera ya está: la cohorte completa y "251 y más" en el `06` §5, el EDN en el §11 y las zonas en el `07`. El ajuste por truncamiento no se puede calcular y se declara.)* **Limitación:** con 12 bloques, el bootstrap percentil puede dar intervalos estrechos; por eso se reportan también los de la CV y la CV anidada.
 
 **Responsable sugerido:** R3, con R2. **Esfuerzo:** unos 2.5 días-persona, más 1 de Nv2.
 
@@ -1495,13 +1518,13 @@ Se reporta en `robustez.csv`:
 
 ---
 
-## 13. Fase 6: despliegue (`08_despliegue.ipynb` y `09_backtest_monitoreo.ipynb`)
+## 13. Fase 6: despliegue (`08_despliegue.ipynb` y `09_monitoreo.ipynb`)
 
 **Objetivo.** Convertir el modelo en algo que un inversionista pueda usar hoy y dejar definido cómo se mantiene.
 
 **Entradas:** `modelo_despliegue.joblib`, `malla_r9.parquet`, las zonas [Nv2], `X_a_train` como referencia de drift, las ediciones 05/2025, 05/2026 y 11/2026, y `X_b.parquet` [Nv2].
 
-> **Notebooks `08_despliegue` y `09_monitoreo` listos el 2026-12-09** (`mapa.py`, `ficha.py`, `monitoreo.py`). El `08` califica la malla, marca el dominio de aplicabilidad, da las 3 razones de cada celda, escribe `docs/index.html` (identificadores fijos: dos corridas dan el mismo archivo), corre la ficha en tres lugares públicos y arma `model_card.md`. El `09` ya tiene **valores reales**, porque el drift no necesita la etiqueta: de las 47 variables de ubicación, las entrantes 11/2020 → 05/2025 (3,589 cafeterías) quedan estables en 43, en alerta en 3 (`dist_mb`, `alcaldia`, `n_est_800`) y piden acción en 1 (`delta_estab_500`, PSI 0.34: el crecimiento de la zona entre ediciones cambió con el COVID). El backtest [Nv2] queda como sección pendiente del `09`. Precisiones de implementación en D24.
+> **Notebooks `08_despliegue` y `09_monitoreo` listos el 2026-12-09** (`mapa.py`, `ficha.py`, `monitoreo.py`). El `08` califica la malla, marca el dominio de aplicabilidad, da las 3 razones de cada celda, escribe `docs/index.html` (identificadores fijos: dos corridas dan el mismo archivo), corre la ficha en tres lugares públicos y arma `model_card.md`. El `09` ya tiene **valores reales**, porque el drift no necesita la etiqueta: de las 47 variables de ubicación, las entrantes 11/2020 → 05/2025 (3,589 cafeterías) quedan estables en 43, en alerta en 3 (`dist_mb`, `alcaldia`, `n_est_800`) y piden acción en 1 (`delta_estab_500`, PSI 0.34: el crecimiento de la zona entre ediciones cambió con el COVID). El backtest [Nv2] está en el `06` §10. Precisiones de implementación en D24.
 
 **Responsable sugerido:** R4, con R2. **Esfuerzo:** unos 2.5 días-persona, más 1.5 de Nv2.
 
@@ -1532,7 +1555,7 @@ Se reporta en `robustez.csv`:
     - "Asociación, no causa".
     - La fecha de los datos (DENUE 05/2025).
     - La atribución del mapa base (OpenStreetMap).
-- [ ] *(Listo y enlazado; se publica solo al fusionar el PR)* Publicarlo en GitHub Pages y poner el enlace en el README. En `08` se muestra una imagen PNG con el enlace, no el HTML.
+- [x] *(Publicado el 2026-12-10)* Publicarlo en GitHub Pages y poner el enlace en el README. En `08` se muestra una imagen PNG con el enlace, no el HTML.
 - [ ] Un video de respaldo de unos 2 minutos para la exposición.
 
 ### 13.3 Ficha por ubicación
@@ -1656,15 +1679,15 @@ Se reporta en `robustez.csv`:
 
 ### 15.1 Reporte (`reports/reporte.md` → `reporte.pdf`)
 
-- [ ] Estructura, con un objetivo de 25 páginas o menos más anexos. *(2026-12-09: esqueleto en `reports/reporte.md` con todas las secciones; F1 a F3 redactadas con cifras reales; lo demás marcado como pendiente. 8 páginas.)*
+- [x] Estructura, con un objetivo de 25 páginas o menos más anexos. *(2026-12-10: 26 páginas, con las dos de anexos y referencias.)*
     1. Resumen ejecutivo de una página.
     2. F1 a F6.
     3. Limitaciones.
     4. Conclusiones y recomendaciones.
     5. Anexos: diccionario de datos, auditoría del enlace, preregistro, bitácora de hipótesis, ficha técnica del modelo y nota de uso de IA.
-- [ ] Cada figura con un párrafo de interpretación. Cada decisión técnica justificada. Las conclusiones orientadas al negocio.
-- [ ] Todos los números entran por marcadores que se llenan con las tablas (§1.4.8). *(2026-12-09: el mecanismo está hecho y probado, `cafes.reporte.CIFRAS`; con las tablas de un ensayo se llenan todas.)*
-- [ ] **Citas** (§1.4.12):
+- [x] Cada figura con un párrafo de interpretación. Cada decisión técnica justificada. Las conclusiones orientadas al negocio. *(2026-12-10; en la auditoría final se agregaron las dos que faltaban)*
+- [x] Todos los números entran por marcadores que se llenan con las tablas (§1.4.8). *(2026-12-09: el mecanismo está hecho y probado, `cafes.reporte.CIFRAS`; con las tablas de un ensayo se llenan todas.)*
+- [x] **Citas** (§1.4.12). *(2026-12-10: `just pdf --final` pasa sin advertencias y los 107 enlaces se comprobaron. Falta que una persona del equipo coteje el registro)*:
     - cada cifra externa y cada método llevan `[@clave]`;
     - cada figura lleva su pie de fuente;
     - la sección Referencias se genera sola;
@@ -1674,14 +1697,14 @@ Se reporta en `robustez.csv`:
 
 ### 15.2 README final
 
-- [ ] Se escribe a partir de `bitacora/readme.md`. Se revisa que cada entrada de la bitácora tenga su lugar en el README.
-- [ ] Secciones:
+- [x] Se escribe a partir de `bitacora/readme.md`. Se revisa que cada entrada de la bitácora tenga su lugar en el README.
+- [x] Secciones *(2026-12-10)*:
     1. Qué es y para quién.
     2. La pregunta.
     3. Resultados principales en lenguaje claro, con los números de test.
     4. El mapa (enlace).
     5. Cómo funciona, fase por fase, en lenguaje natural.
-    6. Cómo reproducirlo: `just reproducir` (README, "Reproducir todo").
+    6. Cómo reproducirlo, paso a paso y con cómo saber si cada paso salió bien.
     7. Estructura del repositorio.
     8. Datos y licencias.
     9. Limitaciones.
@@ -1690,10 +1713,10 @@ Se reporta en `robustez.csv`:
 
 ### 15.3 Exposición de 10 minutos
 
-- [ ] **Diapositivas:** unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. Sin la cohorte B no hay backtest: su minuto pasa al plan de mantenimiento.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
+- [x] **Diapositivas:** unas 12, una idea por diapositiva, con el guion de la propuesta (§10.3). *(2026-12-09: guion en `reports/exposicion.md`, 12 diapositivas con su minuto, su figura y sus cifras como marcadores, y 20 preguntas probables. 2026-12-10: terminadas, con el backtest en la 7.)* Las figuras salen de `reports/figuras/`. Se exportan a `reports/diapositivas.pdf`.
 - [ ] Demo del mapa y la ficha, con el video de respaldo.
 - [ ] **Tres ensayos cronometrados**, anotando el tiempo de cada uno. Si alguno pasa de 9:45, se recorta.
-- [ ] Preparar 20 preguntas probables con su respuesta. Por ejemplo:
+- [x] Preparar 20 preguntas probables con su respuesta *(2026-12-10: 26, en `reports/exposicion.md`)*. Por ejemplo:
     - ¿Por qué no usar Google Maps?
     - ¿Y si la etiqueta está mal?
     - ¿Qué tan bueno es ese AUC?
@@ -1704,11 +1727,11 @@ Se reporta en `robustez.csv`:
 
 ### 15.4 Congelamiento y verificación final
 
-- [ ] **Congelar el código en D − 3.** Desde ahí solo se corrigen errores.
+- [x] **Congelar el código en D − 3.** Desde ahí solo se corrigen errores. *(La fecha se supo el 2026-12-10 a las 21:58: se congela el 2026-12-11 a las 12:00. Lo que decide el modelo está congelado desde el tag `modelo-congelado`.)*
 - [ ] **Prueba de reproducibilidad.** Un integrante que no escribió el código toma una carpeta nueva y corre `git clone` y `just reproducir`. Después, `git status` no debe mostrar cambios en `reports/tablas/` ni en `data/manual/`. *(2026-12-08: la IA ya lo comprobó en un clon limpio sin `.env`, en la misma máquina; falta la prueba de un integrante en otra.)*
     - Las métricas deben coincidir con las del reporte, con una tolerancia de ±0.005 en el AUC.
     - Se anota cuánto tardó.
-- [ ] Revisar la checklist de la §16 completa.
+- [x] Revisar la checklist de la §16 completa. *(2026-12-10, auditoría final; v1.48)*
 - [ ] Tag `v1.0-entrega`, y subirlo.
 - [ ] Entregar el link del repositorio, el PDF del reporte y las diapositivas.
 
@@ -1722,26 +1745,26 @@ Se reporta en `robustez.csv`:
 
 | Requisito | Evidencia | ✔ |
 |---|---|---|
-| F1: definición del problema | `01_negocio`, reporte §F1 | ✅ Reporte §1.1 |
+| F1: definición del problema (contexto y necesidad) | `01_negocio`, reporte §F1 | ✅ Reporte §1.1 |
 | F1: objetivos (impacto esperado) | ΔVE en pesos y cota del impacto en el mercado (§8) | ✅ Reporte §1.2 |
 | F1: criterios de éxito de negocio | N1–N3 y T0–T4 en `preregistro.md` §1, con su poder en §2 | ✅ Reporte §1.3; congelados con el tag `preregistro` |
 | F2: fuentes (origen y cómo se obtuvieron) | `data/README.md`, `manifest.csv`, `00_datos` | ✅ Reporte §2.1 |
-| F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ✅ `03_eda_calidad` §7; reporte §2.6 |
+| F2: EDA (visualizaciones, estadística descriptiva, hallazgos) | `03_eda_calidad`, H1–H6 | ✅ `03_eda_calidad` §7; reporte §2.6, con medianas por clase y tipos de zona |
 | F2: calidad (faltantes, ruido, inconsistencias) | Reporte de calidad y auditoría del enlace | ✅ Reporte §2.4 y §2.5 |
-| F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ✅ Reporte de atípicos y `Pipeline` con imputación y recorte dentro de cada fold (`04_variables` §11 y §12) |
-| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ✅ Las 53 variables del núcleo; log(1 + x), estandarización y one-hot en el `Pipeline` |
+| F3: limpieza (nulos, valores atípicos) | §10.1 y `Pipeline` | ✅ Reporte de atípicos y `Pipeline` con imputación y recorte dentro de cada fold (`04_variables` §11 y §12); reporte §3.5 |
+| F3: ingeniería de variables (nuevas variables, normalización, encoding) | §10.2 y `04_variables` | ✅ Las 53 variables del núcleo; log(1 + x), estandarización y one-hot en el `Pipeline`; reporte §3.2 y §3.5 |
 | F3: selección justificada de variables | §10.4 | ✅ 37 de 54 (`04_variables` §14); reporte §3.4 |
 | F4: selección justificada de algoritmos | §11.2–11.3, con la columna "por qué" | ✅ `05_modelado`; reporte §4.1 y §4.2 |
-| F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6) |
-| F4: ajuste de hiperparámetros | Optuna con CV espacial | ✅ 100 pruebas por modelo de boosting (`05_modelado` §3.3) |
-| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ✅ `06_evaluacion` §2; reporte §5 |
+| F4: partición train/test | Bloques, bandas y test sellado | ✅ Test sellado (D22, `preregistro.md` §5 y §6); reporte §3.3 |
+| F4: ajuste de hiperparámetros | Optuna con CV espacial | ✅ 100 pruebas por modelo de boosting (`05_modelado` §3.3); reporte §4.1 |
+| F5: métricas detalladas (matriz de confusión, F1, etc.) | §12.2 | ✅ `06_evaluacion` §2; reporte §5.2 (matriz de confusión en pesos) y §5.4 (precision, recall, F1, PR-AUC y lift) |
 | F5: ¿el modelo responde la pregunta de la F1? | §12.10 | ✅ Reporte §5.10 |
-| F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ✅ Mapa público, ficha y ficha técnica; reporte §6.1 y §6.2 |
-| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.3 y §5.5 |
-| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | 🟡 Escrito completo; falta la lectura del equipo |
+| F6: integración a producción | Mapa, ficha, ficha técnica y flujo productivo | ✅ Mapa público, ficha y ficha técnica; reporte §6.1 a §6.3 (cómo se integra, paso por paso) |
+| F6: mantenimiento y monitoreo | PSI real, tabla de monitoreo y backtest | ✅ `09_monitoreo`; reporte §6.4 y §5.5 |
+| Reporte de las 6 fases con interpretación de gráficas | `reporte.pdf` | ✅ 26 páginas, cada figura con su lectura. Falta que el equipo lo lea |
 | Código 100% reproducible en `.ipynb` en GitHub | `just reproducir` y la prueba de reproducibilidad (§15.4) | 🟡 Verificado en un clon limpio de la misma máquina (2026-12-08); falta otra computadora |
 | Código documentado | Docstrings, reglas `D` de ruff (también en las pruebas), notebooks con introducción y conclusiones | ✅ Todos los notebooks con introducción y conclusiones |
-| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 12 diapositivas, reparto y 22 respuestas; faltan los ensayos |
+| Exposición de 10 minutos para audiencia ejecutiva | Ensayos cronometrados | 🟡 12 diapositivas, reparto y 26 respuestas; faltan los ensayos |
 | Prácticas del curso: baseline, sin fugas, CV, test una vez, calibración, dinero, interpretación, ética, bitácora | §1.4, §11, §12 | ✅ Todas; el test se abrió una sola vez |
 | Fuentes citadas: datos, cifras externas, métodos, software, normas y uso de IA | `FUENTES.md`, `referencias.bib`, sección Referencias del reporte | ✅ Referencias en APA 7 en el reporte; registro en `FUENTES.md` |
 
@@ -1790,11 +1813,11 @@ Nv2 que no los cambian (EDN, K-Means, ficha editable, backtest): en F5 y F6.
 
 ### 17.2 Esfuerzo y calendario
 
-D es el día de la exposición (P3); el calendario se fija en cuanto se conozca.
+D es el día de la exposición (P3): **2026-12-11, 16:00**. El proyecto se hizo del 2026-12-07 al 2026-12-11; las fechas reales de cada fase están en el tablero. La tabla es la estimación original.
 
 | Fase | Días-persona | Día objetivo (desde el inicio) | Fecha objetivo |
 |---|---|---|---|
-| F0 | 1.5 | 1 | (por fijar) |
+| F0 | 1.5 | 1 | — |
 | G0 | 3.5 | 2–4 | |
 | F1 | 1.5 | 2–4, en paralelo | |
 | F2 | 2.5 | 5–6 | |
@@ -1859,6 +1882,7 @@ Se suman a los de la propuesta (§12).
 |---|---|---|
 | 2026-12-08 | v1.0: versión inicial del plan | Se adopta la propuesta v2; los datos se verificaron (§4) y se incorporan las respuestas del equipo (D1–D6) |
 | 2026-12-08 | v1.1: correcciones de una revisión completa del plan (43 hallazgos, todos atendidos) | Revisión independiente pedida por el equipo |
+| 2026-12-10 | v1.48: **Auditoría final antes de la entrega.** No cambia la etiqueta, las variables, el modelo, los criterios ni los resultados del test. **Reproducibilidad:** `just datos` baja las 18 fuentes por omisión (antes 13, y `just verificar` fallaba en un clon limpio); una descarga que no da el SHA-256 del manifest es error; `just modelos` baja los modelos congelados; `just notebooks` incluye `05b`; el `04` se puede volver a correr (`archivos.escribir_o_verificar` acepta diferencias de redondeo en las importancias, de 6 × 10⁻¹⁷, y exige idéntico lo que entra); la clave de los estudios de Optuna depende solo del código que decide el modelo (`modelado.codigo_decisivo`), que es idéntico al del tag `modelo-congelado`. **Reporte:** matriz de confusión en pesos, precision, recall, F1, PR-AUC y lift; limpieza y transformación; hiperparámetros; medianas por clase; tipos de zona; el contexto y la necesidad (§1.1); cómo se integra en producción y cómo se vigila la degradación (§6.3 y §6.4). **Notebooks:** lecturas y conclusiones del `02`, lectura de la selección en el `04` y textos viejos. **Ficha técnica:** intervalos t, como el reporte. **Mapa y ficha:** el cuadro cabe en la pantalla; `just ficha` tarda 10 segundos desde la segunda vez y no guarda razón social. **Documentos:** README con los pasos para cualquier computadora, casillas de este plan, `data/README.md`, `FUENTES.md` y `PENDIENTES.md`. Nota fechada en el preregistro |
 | 2026-12-10 | v1.47: **Mapa y ficha legibles:** las razones salen en lenguaje claro ("a favor" o "en contra") y, en el mapa, solo las del lugar: el subtipo y el tamaño son iguales en todos los hexágonos y no ayudan a comparar. Las probabilidades, las decisiones y los valores esperados son los mismos. Fecha de entrega: 2026-12-11, 16:00 |
 | 2026-12-10 | v1.46: **Fase 3 cerrada:** Jorge D. Lafarga revisó la tabla de fugas, sin dudas, después de abrir el test; se declara en el reporte §3.1, como pedía D26. Integrantes en la portada, el README y las diapositivas (P2); no se asignaron los roles R1–R4. Exposición repartida |
 | 2026-12-10 | v1.45: **Test abierto una sola vez** (18:13) y Fases 5, 6 y 7 cerradas. **Lo que difiere del plan:** (1) `06` §8.1, estabilidad de T0 y N1, agregada después de ver el resultado y marcada como exploratoria: T0 se cumple con 64 de 100 semillas y N1 con las 100; (2) no se calcula el ajuste por truncamiento; (3) el mapa trae leyenda, un aviso sobre mercados y plazas, y fondo limpio si se abre como archivo, porque OpenStreetMap lo bloquea; (4) las diapositivas se generan desde HTML con las cifras de las tablas (`diapositivas.py`); (5) `en_plaza_o_mercado` no se evaluó antes de congelar (#20) y se declara; (6) el test se abrió sin la revisión de fugas de otra persona (#32) |
@@ -1983,7 +2007,7 @@ Se suman a los de la propuesta (§12).
 | **PSI** | Índice de estabilidad de la población: mide qué tanto cambiaron los datos entre dos fechas |
 | **π** | La utilidad económica anual de una cafetería, ya descontado el trabajo no pagado del dueño |
 | **R** | Lo que recupera quien cierra |
-| **r\*** | La distancia máxima para considerar que un negocio sigue "en el mismo lugar"; se mide con los datos (unos 180 m) |
+| **r\*** | La distancia máxima para considerar que un negocio sigue "en el mismo lugar"; se mide con los datos (120 m para la cohorte A) |
 | **s\*** | La similitud mínima de nombre para considerar que es el mismo negocio (85 sobre 100) |
 | **SCIAN** | Sistema de Clasificación Industrial de América del Norte. La clase 722515 es "cafeterías, fuentes de sodas, neverías, refresquerías y similares" |
 | **Semifijo** | Un puesto que no es un local establecido |

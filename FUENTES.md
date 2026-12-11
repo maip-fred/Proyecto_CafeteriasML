@@ -1,6 +1,6 @@
 # FUENTES.md: fuentes, citas y cifras externas del proyecto
 
-**Última actualización:** 2026-12-08 (Fase 1: CE 2019, boletín de esperanza de vida y referencias de costos).
+**Última actualización:** 2026-12-10 (auditoría final: todos los enlaces comprobados).
 
 Todo lo que se cita aquí se verificó:
 
@@ -8,7 +8,7 @@ Todo lo que se cita aquí se verificó:
 - los conjuntos de datos, con los metadatos de los propios archivos descargados;
 - las páginas y documentos, abriéndolos ese día.
 
-Lo que falta por verificar está en la sección 5.
+Lo que no se pudo verificar está dicho en la sección 5.
 
 **Archivos:**
 
@@ -17,7 +17,7 @@ Lo que falta por verificar está en la sección 5.
 | `referencias.bib` | La **única** fuente de las referencias (BibLaTeX). Una clave por fuente |
 | `estilos/apa.csl` | Estilo APA 7 (CSL, CC BY-SA 3.0), con dos ajustes para español documentados al inicio del archivo |
 | `estilos/listar_referencias.py` | Regenera la sección 3 de este archivo desde el `.bib` |
-| `propuesta/generar_pdf.py` | Resuelve las citas `[@clave]` de la propuesta con pandoc y falla si alguna no existe. El reporte usará el mismo mecanismo (`just pdf`) |
+| `propuesta/generar_pdf.py` | Resuelve las citas `[@clave]` de la propuesta con pandoc y falla si alguna no existe. El reporte usa el mismo mecanismo (`just pdf`) |
 
 ## 1. Reglas para citar (regla 12 de la §1.4 de `PLAN.md`)
 
@@ -95,14 +95,19 @@ Tipos:
 | Entrantes, cierre, conservación del `id`, desplazamientos y cambio de nombre | Ver `PLAN.md` §4.2 | Propia | Ediciones del DENUE (`inegi_denue_*`) | §4.2; bitácora |
 | Metrobús Línea 7 | Empezó a operar, parcialmente, el 2018-02-28 | Externa | `chilango2018l7` | §6.3; propuesta §4.1 |
 | Metrobús Línea 5, ampliación hasta Preparatoria 1 | 2021-05-03 | Externa | `eluniversal2021l5` | §5.4 y §6.3; propuesta §4.1 |
-| Metrobús Línea 5, tramo San Lázaro–Las Bombas | 2020, día por confirmar | Pendiente | — | §6.3 |
+| Metrobús Línea 5, tramo San Lázaro–Las Bombas | 2020 (el día exacto no tiene fuente verificada; no hace falta, porque es posterior al t0 de las dos cohortes y anterior al del mapa) | Externa, con el `AÑO` de SEMOVI | `semovi_metrobus` | §6.3 |
 | Metro Línea 12 | Cierre el 2021-05-03; tramo subterráneo reabierto el 2023-01-15; tramo elevado el 2024-01-30 | Externa | `paredes2023l12`, `nmas2024l12` | §6.3 |
-| Cohorte A del Gate 0 | 3,345 entrantes independientes; r\* = 120 m; cierre de 52.4% (`y_enlace_rs`, provisional) | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `PLAN.md` §7; `reports/tablas/gate0_*.csv` |
+| Cohorte A del Gate 0 | 3,345 entrantes independientes; r\* = 120 m; cierre de 54.9% con la etiqueta elegida (`y_id`) y de 52.4% con `y_enlace_rs` | Propia | `inegi_denue_2015`, `inegi_denue_2020_11`, `inegi_denue_2025_05` | `PLAN.md` §7; `reports/tablas/gate0_*.csv` |
 | Definición de dato personal | "Cualquier información concerniente a una persona identificada o identificable" | Externa | `lfpdppp2025`, art. 2, fr. V. El art. 9, fr. II, exime del consentimiento a los datos que figuran en fuentes de acceso público | §1.4.4; propuesta §6.6 |
 | Prohibición de descargas masivas de Google Maps | — | Externa | `google_terminos_maps`, art. 2 | §7.4; propuesta §9 |
 | GitHub Pages en repositorio privado | Requiere Pro, Team o Enterprise; Pro es gratis para estudiantes | Externa | `github_pages`, `github_student_pack` | P1 |
 | Nombre de la clase 722515 | "Cafeterías, fuentes de sodas, neverías, refresquerías y similares" | Externa | `inegi_scian2023` | Propuesta §3.2 |
 | Definición de la CLEE | Clave única que el INEGI asigna a cada unidad económica | Externa | `nt_renem2019` | Propuesta §3.3 |
+| Muerte de negocios en servicios privados no financieros, nacional | 32.19% en 49 meses (2019–2023); llevado a tasa anual, 9.1% | Externa; la tasa anual es propia (riesgo constante) | `inegi_edn2023` | `06_evaluacion` §11; reporte §5.8 |
+| Muerte de negocios en la CDMX durante la pandemia | 23.9% de los formales y 32.3% de los informales en 27 meses (2019–2021) | Externa | `inegi_edn2021` | `06_evaluacion` §11 |
+| Esperanza de vida al nacer de un negocio de servicios | 8.0 años | Externa | `inegi_evn2015` | `06_evaluacion` §11 |
+| Afluencia del Metro en 2019 | 1,655,049,615 entradas; la suma de las estaciones da lo mismo | Externa, comprobada | `stc_afluencia_2019` | D25; `afluencia_metro_anual.csv` |
+| La clase 722515 tiene el mismo contenido en el SCIAN 2013, 2018 y 2023 | No aparece entre las clases que cambiaron | Externa | `inegi_scian2018_2013`, `inegi_scian2023_2018` | `PLAN.md` §6.3; `03_eda_calidad` §1.1 |
 
 ### 2.1 Software (versiones fijadas en `uv.lock`, 2026-12-08)
 
@@ -344,20 +349,20 @@ Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate m
     - tasa real libre de riesgo de 2.9% (Cetes deflactados) a 3.7% (Udibono a 3 años);
     - más la prima de riesgo de capital para México de 6.69% (Damodaran).
 
-    El equipo decidió el 2026-12-08 usar **10% real** (D4 de `PLAN.md`). Con eso, t\* sube de 0.50 a **0.53**, por encima de la supervivencia base de 0.51: en promedio, abrir en un punto al azar no conviene, y el valor del modelo es encontrar los puntos que sí.
+    El equipo decidió el 2026-12-08 usar **10% real** (D4 de `PLAN.md`). Con eso, t\* sube de 0.50 a **0.53**, por encima de la supervivencia base (0.51 en ese cálculo preliminar; 0.451 con la etiqueta final): en promedio, abrir en un punto al azar no conviene, y el valor del modelo es encontrar los puntos que sí.
 4. Dos fuentes de la lista anterior de la propuesta se reemplazaron por las primarias:
     - **CentroGeo** (metadatos del DENUE 01/2016): no se pudo abrir, así que la definición de `fecha_alta` se toma del diccionario de datos del propio DENUE.
     - **Catálogos de antecedentes del RNM:** la actualización con los CE 2019 se toma de los metadatos de la edición 11/2020.
 
-## 5. Pendiente
+## 5. Lo que se resolvió y lo que queda dicho
 
 - [x] Versiones del software tomadas de `uv.lock` (sección 2.1), con entradas nuevas para geopandas, h3, folium y RapidFuzz (2026-12-08).
 - [x] Marco Geoestadístico: versión confirmada en su `léeme.txt` y citado como `inegi_marco_geo_2020` (2026-12-08).
-- [ ] **Fase 0:**
-    - buscar fuentes oficiales (STC Metro, Metrobús, SEMOVI) para las fechas de las líneas, que hoy son de prensa;
-    - la fecha de 2020 de la Línea 5;
+- [x] **Fechas de las líneas** (2026-12-10):
+    - el código usa el `AÑO` del archivo oficial de SEMOVI. Solo las 20 estaciones que no lo traen y los cierres temporales se apoyan en prensa y Wikipedia, citadas una por una;
+    - el día exacto de 2020 en que abrió el tramo de la Línea 5 no tiene fuente verificada. No cambia ningún resultado;
     - las estaciones de cada tramo: *resuelto el 2026-12-09 con el `AÑO` del archivo de SEMOVI, `estaciones_sin_anio.csv` y `cierres_temporales.csv`, con fuentes; `aperturas_estaciones.csv` queda como borrador*;
-    - citar los Censos Económicos 2024 si alguien los exporta (opcional, D19). *El INPC ya se citó (`inegi_inpc`), el 2026-12-08.*
+    - los Censos Económicos 2024 no se usaron (D19).
 - [x] Decidir la tasa base: 10% real (2026-12-08). Ya están actualizados D4, la §4.3, la §8.2, la prueba `FA(10%, 5)` de la §5.4 y la propuesta.
 - [x] **Fase 1:** boletín 087/15 del INEGI (supervivencia del primer año) y dos referencias comerciales del costo de abrir una cafetería, verificadas el 2026-12-08. Las comerciales solo se usan como comparación de cordura.
-- [ ] **Fase 8:** generar el reporte con `just pdf` (citas con pandoc) y hacer la revisión cruzada del registro de la sección 2 contra el texto.
+- [x] **Fase 8:** el reporte se genera con `just pdf --final`, sin advertencias de citas, y los 107 enlaces del repositorio se comprobaron (2026-12-10). Algunas editoriales bloquean a los programas (error 403); sus DOI se resolvieron al agregarlos.

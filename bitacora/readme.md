@@ -1,6 +1,6 @@
 # Bitácora del proyecto, en lenguaje natural
 
-Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué aportó. Es el borrador del `README.md` final: cuando lo escribamos (Fase 8), cada entrada de aquí debe tener su lugar allá.
+Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué aportó. De aquí salió el [`README.md`](../README.md), que es el resumen; esto es la historia completa.
 
 **Reglas:**
 
@@ -386,3 +386,28 @@ Este archivo cuenta, fase por fase y sin jerga, qué hicimos, por qué y qué ap
 **Qué salió mal o nos sorprendió:** no tenemos la renta de los locales. Las cadenas van donde la renta es alta, y una renta alta también cierra cafeterías: parte del efecto podría ser eso.
 
 **Dónde está:** `notebooks/10_dml_cadenas.ipynb` y `reports/tablas/dml_*.csv`.
+
+## Antes de entregar: la revisión final (2026-12-10)
+
+**En una frase:** revisamos todo el proyecto como si fuéramos alguien que lo ve por primera vez, y arreglamos lo que no funcionaba.
+
+**Qué hicimos:**
+
+- Bajamos el proyecto de internet en una carpeta vacía y seguimos nuestros propios pasos.
+- Leímos todos los documentos y los 13 notebooks, y comprobamos que cada número saliera de su tabla.
+- Usamos el mapa y la ficha como lo haría un cliente.
+
+**Por qué lo hicimos:** que algo funcione en nuestra computadora no quiere decir que funcione en otra.
+
+**Qué encontramos:**
+
+- **En otra computadora no funcionaba.** Faltaban 5 de las 18 descargas. Aquí no se notaba porque los archivos ya estaban.
+- **El reporte no mostraba algo importante:** de los lugares donde el modelo dijo "abre", cuántos sobrevivieron y cuántos no, y cuánto dinero representa.
+- **El mapa cortaba el texto** con las razones de cada lugar.
+- Varios documentos decían que faltaban cosas que ya estaban hechas.
+
+Todo quedó corregido. Ningún resultado cambió.
+
+**Qué le aporta al proyecto:** ahora cualquiera puede comprobar lo que decimos, con pasos que dicen cómo saber si cada uno salió bien.
+
+**Dónde está:** el [`README.md`](../README.md) (los pasos) y `PLAN.md` §19, versión 1.48 (cada cambio).

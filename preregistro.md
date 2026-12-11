@@ -2,7 +2,9 @@
 
 Lo que aquí se escribe se fija **antes** de abrir el test (Fase 3, tag `preregistro`). Después ya no se cambia. Si algo tuviera que cambiar, se agrega una nota fechada que explique por qué, y ese análisis se reporta como exploratorio.
 
-**Fecha del commit de preregistro:** _(pendiente)_ · **Tag:** `preregistro`
+**Fecha del commit de preregistro:** 2026-12-10, 13:15 (tag `preregistro`). El modelo se congeló ese día a las 17:44 (tag `modelo-congelado`) y el test se abrió a las 18:13.
+
+*Nota del 2026-12-10, después de abrir el test: en una revisión final se completaron esta fecha y la tabla de la §4, que habían quedado sin llenar, y se quitaron avisos de «se llena después». Ningún criterio, regla, lista ni hash cambió (`git diff preregistro -- preregistro.md` muestra cada cambio). Un conteo de la §7 se dejó como se escribió: dice que el paso 1 deja 50 variables, y son 51 con la afluencia del Metro, que se agregó antes de congelar la lista (D25).*
 
 ## 1. Criterios de éxito y fórmulas
 
@@ -92,15 +94,22 @@ La meta de N1 equivale a un AUC de apenas unos 0.56. Con bootstrap por bloques, 
 
 ## 3. Etiqueta
 
-_(Principal y alternativas; resultado del Gate 0.)_
-
 **Etiqueta principal:** `y_id`
 
 *`etiqueta.congelada()` lee esta línea: la selección con la etiqueta (§7) y el modelado solo corren cuando aquí aparezca la etiqueta elegida por la regla del Gate 0, entre comillas invertidas.*
 
 ## 4. Cohorte
 
-_(Embudo de la cohorte A, con los conteos de cada paso.)_
+*Completado el 2026-12-10, después de abrir el test. Los conteos son del Gate 0 (2026-12-08, `reports/tablas/gate0_embudo.csv`), y la cohorte quedó fija desde el 2026-12-09 con el SHA-256 de la §5.*
+
+| Paso | Filtro | Quedan |
+|---|---|---|
+| 1 | Clase 722515 en el DENUE 11/2020 | 9,226 |
+| 2 | Unidad fija (sin semifijos) | 7,752 |
+| 3 | Coordenadas dentro de la CDMX | 7,738 |
+| 4 | No es cadena | 7,145 |
+| 5 | Entrante: su `id` no está en el DENUE 2015 | 3,394 |
+| 6 | `fecha_alta` entre 2016-01 y 2019-11 | **3,345** |
 
 ## 5. Bloques de test
 
@@ -130,8 +139,6 @@ _(Embudo de la cohorte A, con los conteos de cada paso.)_
 - Verificado por fuerza bruta con los datos reales: la distancia mínima entre una cafetería de entrenamiento y una de test es de 1,001 m.
 
 ## 7. Variables
-
-_(Lista final, con la regla de t0 verificada.)_
 
 *Reglas escritas el 2026-12-09, antes de correr los pasos que usan la etiqueta (`seleccion.py`, PLAN.md §10.4):*
 
@@ -230,8 +237,6 @@ El top 5% y el top 20% se reportan como secundarios.
 **SHA-256 de `models/modelo_b.joblib`:** `0c499c02519f749b7b592eef9bfb4ac3281c1eae81bde1abccc4e131bf9f0bdb`
 
 ## 13. Hash del modelo congelado
-
-_(Se llena en la Fase 4, con el tag `modelo-congelado`.)_
 
 **SHA-256 de `models/modelo_final.joblib`:** `895fc7f37795aefaa1f636863cd815fd42aef2677e75b0ea3dcae40e6a7b8b4e`
 

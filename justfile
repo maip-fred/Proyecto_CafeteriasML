@@ -62,7 +62,7 @@ formato:
 nb nombre:
     uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.record_timing=False notebooks/{{nombre}}.ipynb
 
-# Ejecuta todos los notebooks en el orden en que dependen unos de otros (README, "Reproducir todo")
+# Ejecuta todos los notebooks en el orden en que dependen unos de otros (README, "Los notebooks, en orden")
 notebooks:
     just nb 02_enlace_etiqueta
     just nb 01_negocio
