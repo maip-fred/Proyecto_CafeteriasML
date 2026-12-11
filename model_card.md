@@ -19,11 +19,11 @@ Criterios del preregistro: T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 �
 
 ## 4. Desempeño por subgrupo
 
-Ver `reports/tablas/etica_escolaridad.csv` y `etica_alcaldia.csv` (notebook `06` §7).
+Ver `reports/tablas/etica_escolaridad.csv` y `etica_alcaldia.csv` (notebook `06` §7). En el test, el modelo es pesimista en los quintiles 3 y 5 de escolaridad y en la alcaldía Cuauhtémoc: ahí descarta lugares que sí funcionan.
 
 ## 5. Limitaciones
 
-Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. El archivo de estaciones de SEMOVI llega hasta 2023.
+Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. T0 se cumple por muy poco, y T2 y T3 no se cumplen: las probabilidades sirven para ordenar los extremos, no como valores exactos. El mapa mide el centro de cada hexágono: un local dentro de un mercado o plaza se evalúa con la ficha y su coordenada exacta. El archivo de estaciones de SEMOVI llega hasta 2023.
 
 ## 6. Dominio de aplicabilidad
 

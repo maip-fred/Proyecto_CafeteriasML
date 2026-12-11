@@ -48,9 +48,9 @@ nav.toc li { margin-bottom: 1.5pt; }
 </ul>
 <p>Criterios del preregistro: T0 ✔; N1 ✔; N2 ✔; N3 ✔; T1 ✔; T2 ✘; H5 ✔; T3 ✘; T4 ✔.</p>
 <h2 id="desempeño-por-subgrupo">4. Desempeño por subgrupo</h2>
-<p>Ver <code>reports/tablas/etica_escolaridad.csv</code> y <code>etica_alcaldia.csv</code> (notebook <code>06</code> §7).</p>
+<p>Ver <code>reports/tablas/etica_escolaridad.csv</code> y <code>etica_alcaldia.csv</code> (notebook <code>06</code> §7). En el test, el modelo es pesimista en los quintiles 3 y 5 de escolaridad y en la alcaldía Cuauhtémoc: ahí descarta lugares que sí funcionan.</p>
 <h2 id="limitaciones">5. Limitaciones</h2>
-<p>Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. El archivo de estaciones de SEMOVI llega hasta 2023.</p>
+<p>Truncamiento (solo se observan cafeterías que seguían abiertas en 2019), el COVID en la ventana 2019–2024, la clase 722515 mezcla cafeterías con otros negocios, los supuestos financieros (el VE es una cota superior) y SHAP explica el puntaje sin calibrar. T0 se cumple por muy poco, y T2 y T3 no se cumplen: las probabilidades sirven para ordenar los extremos, no como valores exactos. El mapa mide el centro de cada hexágono: un local dentro de un mercado o plaza se evalúa con la ficha y su coordenada exacta. El archivo de estaciones de SEMOVI llega hasta 2023.</p>
 <h2 id="dominio-de-aplicabilidad">6. Dominio de aplicabilidad</h2>
 <p>Una celda sin cafeterías de la cohorte a 1 km, o con alguna de las 10 variables principales fuera del rango p1–p99 de la cohorte, queda fuera de soporte y sin score.</p>
 <h2 id="modelo-evaluado-y-modelo-de-despliegue-d14">7. Modelo evaluado y modelo de despliegue (D14)</h2>
